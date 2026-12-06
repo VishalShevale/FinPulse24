@@ -7,7 +7,13 @@ export const GET: APIRoute = ({ site }) => {
   const pulse = loadMacroPulse();
   const lastMod = (pulse.generated_at || new Date().toISOString()).slice(0, 10);
 
-  const staticPaths = ['/', '/calculators/', ...categories.map((c) => `/${c.slug}/`)];
+  const staticPaths = [
+    '/',
+    '/calculators/',
+    '/about/',
+    '/disclaimer/',
+    ...categories.map((c) => `/${c.slug}/`),
+  ];
 
   const urlsXml = staticPaths
     .map(
@@ -15,7 +21,7 @@ export const GET: APIRoute = ({ site }) => {
     <loc>${baseUrl}${route}</loc>
     <lastmod>${lastMod}</lastmod>
     <changefreq>${idx === 0 ? 'hourly' : 'daily'}</changefreq>
-    <priority>${idx === 0 ? '1.0' : idx === 1 ? '0.9' : '0.8'}</priority>
+    <priority>${idx === 0 ? '1.0' : idx === 1 ? '0.9' : idx <= 3 ? '0.6' : '0.8'}</priority>
   </url>`
     )
     .join('\n');

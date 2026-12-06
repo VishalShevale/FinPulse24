@@ -5,33 +5,39 @@ const { desks } = loadCategoriesConfig();
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-16 border-t border-slate-200 bg-white/70 dark:border-slate-800/80 dark:bg-[#090b10]">
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-    <div class="grid gap-8 md:grid-cols-3">
+<footer class="mt-16 border-t border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Column 1: Brand -->
       <div>
-        <div class="flex items-center gap-2">
-          <span class="font-sans text-base font-bold text-slate-900 dark:text-white">
-            FinPulse<span class="text-emerald-600 dark:text-emerald-400">24</span>
+        <a href="/" class="inline-flex items-center gap-2">
+          <span class="flex h-6 w-6 items-center justify-center rounded bg-[#0F5132] font-serif text-xs font-bold text-[#FAFAF8] dark:bg-emerald-400/15 dark:text-emerald-300">
+            FP
           </span>
-          <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-            12H BRIEF
+          <span class="font-serif text-lg font-bold text-[#0F172A] dark:text-white">
+            FinPulse<span class="text-[#0F5132] dark:text-emerald-400">24</span>
           </span>
-        </div>
-        <p class="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-          Automated 12-hour market &amp; personal finance briefs.
+        </a>
+        <p class="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          Twice-daily Indian market &amp; personal finance intelligence across 24 specialized beats.
+        </p>
+        <p class="mt-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+          Published daily at 07:00 &amp; 19:00 IST
         </p>
       </div>
 
+      <!-- Column 2: Desks -->
       <div>
-        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Editorial Desks
+        <h3 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          Desks
         </h3>
-        <ul class="mt-3 grid grid-cols-1 gap-1.5 text-sm">
+        <ul class="mt-3 space-y-2 text-sm">
           {desks.map((desk) => (
             <li>
               <a
                 href={`/#desk-${desk.id}`}
-                class="text-slate-600 transition hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
+                data-desk-nav={desk.id}
+                class="text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
               >
                 {desk.name}
               </a>
@@ -40,17 +46,59 @@ const year = new Date().getFullYear();
         </ul>
       </div>
 
+      <!-- Column 3: Tools -->
       <div>
-        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <h3 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
           Tools
         </h3>
-        <ul class="mt-3 space-y-1.5 text-sm">
+        <ul class="mt-3 space-y-2 text-sm">
           <li>
             <a
-              href="/calculators/"
-              class="text-slate-600 transition hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
+              href="/calculators/#sip"
+              class="text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
             >
-              SIP &amp; Tax Regime Calculators
+              SIP Wealth Calculator
+            </a>
+          </li>
+          <li>
+            <a
+              href="/calculators/#tax"
+              class="text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              New vs. Old Tax Regime Estimator
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Company -->
+      <div>
+        <h3 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          Company
+        </h3>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li>
+            <a
+              href="/about/"
+              class="text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              About &amp; Methodology
+            </a>
+          </li>
+          <li>
+            <a
+              href="/disclaimer/"
+              class="text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              SEBI &amp; Legal Disclaimer
+            </a>
+          </li>
+          <li>
+            <a
+              href="mailto:editorial@finpulse24.com"
+              class="text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              editorial@finpulse24.com
             </a>
           </li>
         </ul>
@@ -58,10 +106,10 @@ const year = new Date().getFullYear();
     </div>
 
     <div
-      class="mt-8 flex flex-col items-start justify-between gap-2 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-500 sm:flex-row sm:items-center"
+      class="mt-10 flex flex-col items-start justify-between gap-2 border-t border-[#E5E7EB] pt-6 text-xs text-slate-500 dark:border-[#222733] dark:text-slate-400 sm:flex-row sm:items-center"
     >
-      <p>© {year} FinPulse24. Informational synthesis only — not SEBI-registered investment advice.</p>
-      <p class="font-mono">Updated every 12h (07:00 &amp; 19:00 IST)</p>
+      <p>© {year} FinPulse24. Independent financial intelligence — not a SEBI-registered advisor.</p>
+      <p class="font-mono text-[11px]">Morning 07:00 IST · Evening 19:00 IST</p>
     </div>
   </div>
 </footer>

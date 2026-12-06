@@ -8,56 +8,57 @@ const jsonLd = {
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',
   description:
-    'Interactive client-side SIP Wealth Calculator and India New vs Old Income Tax Regime Estimator.',
+    'Interactive SIP Wealth Calculator and India New vs. Old Income Tax Regime Estimator.',
 };
 ---
 
 <BaseLayout
   title="Financial Calculators (SIP & India Tax Regime) — FinPulse24"
-  description="Zero-backend interactive SIP wealth compounding calculator and New vs Old Income Tax Regime quick estimator for India."
+  description="Interactive SIP wealth compounding calculator and New vs. Old Income Tax Regime quick estimator for India."
   canonicalPath="/calculators/"
   jsonLd={jsonLd}
 >
   <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-    <div class="mb-8 flex flex-col gap-3 border-b border-slate-200 pb-6 dark:border-slate-800 sm:flex-row sm:items-end sm:justify-between">
+    <div class="mb-8 flex flex-col gap-3 border-b border-[#E5E7EB] pb-6 dark:border-[#222733] sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <span class="inline-flex items-center rounded-md border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-          Client-Side Tools · Zero Latency
-        </span>
-        <h1 class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-          Interactive Wealth & Tax Calculators
+        <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+          Planning Tools · Client-Side
+        </div>
+        <h1 class="mt-2 font-serif text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+          Interactive Wealth &amp; Tax Calculators
         </h1>
         <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-          Instant browser-side modeling — zero data leaves your device.
+          Instant browser-side modeling — calculations run locally on your device.
         </p>
       </div>
       <a
         href="/"
-        class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-600 hover:underline dark:text-emerald-400"
+        class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
       >
-        ← Back to 24-Category Terminal
+        ← Back to Terminal
       </a>
     </div>
 
     <div class="grid gap-8 lg:grid-cols-2">
       <!-- Calculator 1: SIP Wealth Calculator -->
       <section
+        id="sip"
         aria-labelledby="sip-calc-title"
-        class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#10141d]"
+        class="scroll-mt-24 border border-[#E5E7EB] bg-white p-6 dark:border-[#222733] dark:bg-[#12151C]"
       >
-        <div class="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
+        <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
           <div>
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              Tool 01 · Compounding
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Compounding
             </span>
-            <h2 id="sip-calc-title" class="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+            <h2 id="sip-calc-title" class="mt-1 font-serif text-2xl font-semibold text-[#0F172A] dark:text-white">
               SIP Wealth Calculator
             </h2>
           </div>
           <button
             id="sip-reset"
             type="button"
-            class="rounded-lg border border-slate-200 px-2.5 py-1 font-mono text-xs text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            class="rounded border border-[#E5E7EB] px-2.5 py-1 font-mono text-xs text-slate-600 transition hover:bg-[#FAFAF8] dark:border-[#222733] dark:text-slate-300 dark:hover:bg-[#0B0D11]"
           >
             Reset
           </button>
@@ -69,7 +70,7 @@ const jsonLd = {
               <label for="sip-monthly" class="font-medium text-slate-700 dark:text-slate-300">
                 Monthly SIP Amount (₹)
               </label>
-              <span id="sip-monthly-val" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+              <span id="sip-monthly-val" class="font-mono font-semibold text-[#0F5132] dark:text-emerald-400">
                 ₹15,000
               </span>
             </div>
@@ -80,7 +81,7 @@ const jsonLd = {
               max="200000"
               step="500"
               value="15000"
-              class="mt-2 w-full accent-emerald-500"
+              class="mt-2 w-full accent-[#0F5132] dark:accent-emerald-400"
             />
             <input
               id="sip-monthly-num"
@@ -90,7 +91,7 @@ const jsonLd = {
               step="500"
               value="15000"
               aria-label="Monthly SIP Amount numeric input"
-              class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+              class="mt-2 w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
             />
           </div>
 
@@ -106,7 +107,7 @@ const jsonLd = {
                 max="30"
                 step="0.5"
                 value="12"
-                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+                class="mt-1.5 w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
               />
             </div>
 
@@ -121,7 +122,7 @@ const jsonLd = {
                 max="40"
                 step="1"
                 value="15"
-                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+                class="mt-1.5 w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
               />
             </div>
 
@@ -136,19 +137,19 @@ const jsonLd = {
                 max="50"
                 step="1"
                 value="10"
-                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+                class="mt-1.5 w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
               />
             </div>
           </div>
 
           <!-- SIP Output Panel -->
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-[#090b10]">
+          <div class="border border-[#E5E7EB] bg-[#FAFAF8] p-5 dark:border-[#222733] dark:bg-[#0B0D11]">
             <div class="grid gap-4 sm:grid-cols-3">
               <div>
                 <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Total Invested
                 </div>
-                <div id="sip-out-invested" class="mt-1 font-mono text-lg font-bold text-slate-900 dark:text-white">
+                <div id="sip-out-invested" class="mt-1 font-mono text-lg font-bold text-[#0F172A] dark:text-white">
                   ₹0
                 </div>
               </div>
@@ -156,7 +157,7 @@ const jsonLd = {
                 <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Est. Returns
                 </div>
-                <div id="sip-out-returns" class="mt-1 font-mono text-lg font-bold text-emerald-600 dark:text-emerald-400">
+                <div id="sip-out-returns" class="mt-1 font-mono text-lg font-bold text-[#0F5132] dark:text-emerald-400">
                   ₹0
                 </div>
               </div>
@@ -164,27 +165,26 @@ const jsonLd = {
                 <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Total Value
                 </div>
-                <div id="sip-out-total" class="mt-1 font-mono text-lg font-extrabold text-slate-900 dark:text-white">
+                <div id="sip-out-total" class="mt-1 font-mono text-lg font-bold text-[#0F172A] dark:text-white">
                   ₹0
                 </div>
               </div>
             </div>
 
-            <!-- Visual Allocation Bar -->
             <div class="mt-5">
-              <div class="flex h-3 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                <div id="sip-bar-invested" class="bg-sky-500 transition-all duration-300" style="width: 40%"></div>
-                <div id="sip-bar-returns" class="bg-emerald-500 transition-all duration-300" style="width: 60%"></div>
+              <div class="flex h-2.5 w-full overflow-hidden rounded-sm bg-slate-200 dark:bg-slate-800">
+                <div id="sip-bar-invested" class="bg-slate-500 transition-all duration-300" style="width: 40%"></div>
+                <div id="sip-bar-returns" class="bg-[#0F5132] dark:bg-emerald-400 transition-all duration-300" style="width: 60%"></div>
               </div>
               <div class="mt-2 flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 <span class="flex items-center gap-1.5">
-                  <span class="h-2 w-2 rounded-full bg-sky-500"></span> Principal Invested
+                  <span class="h-2 w-2 rounded-full bg-slate-500"></span> Principal Invested
                 </span>
-                <span id="sip-multiplier" class="font-semibold text-emerald-600 dark:text-emerald-400">
+                <span id="sip-multiplier" class="font-semibold text-[#0F5132] dark:text-emerald-400">
                   0.0x wealth
                 </span>
                 <span class="flex items-center gap-1.5">
-                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span> Compounded Gains
+                  <span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Compounded Gains
                 </span>
               </div>
             </div>
@@ -194,19 +194,20 @@ const jsonLd = {
 
       <!-- Calculator 2: New vs. Old Tax Regime Quick Estimator (India) -->
       <section
+        id="tax"
         aria-labelledby="tax-calc-title"
-        class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#10141d]"
+        class="scroll-mt-24 border border-[#E5E7EB] bg-white p-6 dark:border-[#222733] dark:bg-[#12151C]"
       >
-        <div class="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
+        <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
           <div>
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-              Tool 02 · India Income Tax
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              India Income Tax
             </span>
-            <h2 id="tax-calc-title" class="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+            <h2 id="tax-calc-title" class="mt-1 font-serif text-2xl font-semibold text-[#0F172A] dark:text-white">
               New vs. Old Tax Regime Estimator
             </h2>
           </div>
-          <span class="rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+          <span class="border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 font-mono text-[11px] text-slate-600 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300">
             Incl. 4% Cess
           </span>
         </div>
@@ -222,7 +223,7 @@ const jsonLd = {
               min="0"
               step="25000"
               value="1800000"
-              class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+              class="mt-1.5 w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3.5 py-2.5 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
             />
           </div>
 
@@ -237,7 +238,7 @@ const jsonLd = {
                 min="0"
                 step="5000"
                 value="75000"
-                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+                class="mt-1.5 w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
               />
             </div>
 
@@ -251,22 +252,22 @@ const jsonLd = {
                 min="0"
                 step="10000"
                 value="250000"
-                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+                class="mt-1.5 w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
               />
-              <p class="mt-1 font-mono text-[11px] text-slate-400">
+              <p class="mt-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 ₹50,000 Old Regime Standard Deduction applied automatically
               </p>
             </div>
           </div>
 
           <!-- Tax Comparison Output -->
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-[#090b10]">
+          <div class="border border-[#E5E7EB] bg-[#FAFAF8] p-5 dark:border-[#222733] dark:bg-[#0B0D11]">
             <div class="grid gap-4 sm:grid-cols-2">
-              <div class="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#10141d]">
+              <div class="border border-[#E5E7EB] bg-white p-3.5 dark:border-[#222733] dark:bg-[#12151C]">
                 <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   New Tax Regime
                 </div>
-                <div id="tax-out-new" class="mt-1 font-mono text-xl font-extrabold text-slate-900 dark:text-white">
+                <div id="tax-out-new" class="mt-1 font-mono text-xl font-bold text-[#0F172A] dark:text-white">
                   ₹0
                 </div>
                 <div id="tax-rate-new" class="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">
@@ -274,11 +275,11 @@ const jsonLd = {
                 </div>
               </div>
 
-              <div class="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#10141d]">
+              <div class="border border-[#E5E7EB] bg-white p-3.5 dark:border-[#222733] dark:bg-[#12151C]">
                 <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Old Tax Regime
                 </div>
-                <div id="tax-out-old" class="mt-1 font-mono text-xl font-extrabold text-slate-900 dark:text-white">
+                <div id="tax-out-old" class="mt-1 font-mono text-xl font-bold text-[#0F172A] dark:text-white">
                   ₹0
                 </div>
                 <div id="tax-rate-old" class="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">
@@ -289,13 +290,13 @@ const jsonLd = {
 
             <div
               id="tax-recommendation"
-              class="mt-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300"
+              class="mt-4 border border-[#0F5132]/30 bg-[#0F5132]/8 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300"
             >
               Calculating optimal regime...
             </div>
             <p class="mt-2.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               Uses resident individual slab rates (New Regime 87A rebate up to ₹12L taxable income;
-              Old Regime 87A rebate up to ₹5L taxable income) plus 4% Health & Education Cess.
+              Old Regime 87A rebate up to ₹5L taxable income) plus 4% Health &amp; Education Cess.
             </p>
           </div>
         </div>
@@ -317,7 +318,6 @@ const jsonLd = {
         return inrFmt.format(Math.round(val));
       }
 
-      // --- 1. SIP Wealth Calculator ---
       const sipRange = document.getElementById('sip-monthly');
       const sipNum = document.getElementById('sip-monthly-num');
       const sipValLabel = document.getElementById('sip-monthly-val');
@@ -378,7 +378,6 @@ const jsonLd = {
       });
       computeSIP();
 
-      // --- 2. India New vs Old Tax Regime Estimator ---
       const taxIncome = document.getElementById('tax-income');
       const taxStdNew = document.getElementById('tax-std-new');
       const taxOldDed = document.getElementById('tax-old-ded');
@@ -400,7 +399,6 @@ const jsonLd = {
         const stdNew = Math.max(0, Number(taxStdNew.value) || 0);
         const oldExtraDed = Math.max(0, Number(taxOldDed.value) || 0);
 
-        // New Regime Slabs: 0-4L:0%, 4-8L:5%, 8-12L:10%, 12-16L:15%, 16-20L:20%, 20-24L:25%, >24L:30%
         const taxableNew = Math.max(0, gross - stdNew);
         let newBaseTax = computeSlabs(taxableNew, [
           [400000, 0.0],
@@ -412,14 +410,12 @@ const jsonLd = {
           [Infinity, 0.3],
         ]);
         if (taxableNew <= 1200000) {
-          newBaseTax = 0; // Section 87A rebate
+          newBaseTax = 0;
         } else if (newBaseTax > taxableNew - 1200000) {
-          // Marginal relief near Rs 12L threshold
           newBaseTax = taxableNew - 1200000;
         }
         const totalNewTax = Math.round(newBaseTax * 1.04);
 
-        // Old Regime Slabs: 0-2.5L:0%, 2.5-5L:5%, 5-10L:20%, >10L:30% (incl. 50k std deduction)
         const taxableOld = Math.max(0, gross - 50000 - oldExtraDed);
         let oldBaseTax = computeSlabs(taxableOld, [
           [250000, 0.0],

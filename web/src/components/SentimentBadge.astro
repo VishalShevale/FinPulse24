@@ -9,33 +9,31 @@ const { sentiment } = Astro.props;
 
 const STYLES: Record<string, { text: string; dot: string }> = {
   Bullish: {
-    text: 'bg-emerald-500/8 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300/90',
-    dot: 'bg-emerald-500 dark:bg-emerald-400',
+    text: 'text-emerald-800 dark:text-emerald-300/90',
+    dot: 'bg-emerald-600 dark:bg-emerald-400',
   },
   Bearish: {
-    text: 'bg-rose-500/8 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300/90',
-    dot: 'bg-rose-500 dark:bg-rose-400',
+    text: 'text-rose-800 dark:text-rose-300/90',
+    dot: 'bg-rose-600 dark:bg-rose-400',
   },
   'Policy Shift': {
-    text: 'bg-amber-500/8 text-amber-800 dark:bg-amber-500/10 dark:text-amber-300/90',
-    dot: 'bg-amber-500 dark:bg-amber-400',
+    text: 'text-amber-800 dark:text-amber-300/90',
+    dot: 'bg-amber-600 dark:bg-amber-400',
   },
   Actionable: {
-    text: 'bg-sky-500/8 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300/90',
-    dot: 'bg-sky-500 dark:bg-sky-400',
+    text: 'text-sky-800 dark:text-sky-300/90',
+    dot: 'bg-sky-600 dark:bg-sky-400',
   },
   Neutral: {
-    text: 'bg-slate-500/8 text-slate-600 dark:bg-slate-700/35 dark:text-slate-300/90',
-    dot: 'bg-slate-400 dark:bg-slate-400',
+    text: 'text-slate-600 dark:text-slate-400',
+    dot: 'bg-slate-400 dark:bg-slate-500',
   },
 };
 
 const active = STYLES[sentiment] ?? STYLES.Neutral;
 ---
 
-<span
-  class={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium tracking-tight ${active.text}`}
->
+<span class={`inline-flex items-center gap-1.5 text-xs font-medium ${active.text}`}>
   <span class={`h-1.5 w-1.5 rounded-full ${active.dot}`}></span>
   <span>{sentiment}</span>
 </span>

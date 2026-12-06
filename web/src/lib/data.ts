@@ -7,7 +7,7 @@ export interface DeskConfig {
   id: string;
   name: string;
   description: string;
-  accent: 'emerald' | 'sky' | 'amber' | 'violet';
+  accent?: string;
 }
 
 export interface CategoryConfig {
@@ -66,6 +66,7 @@ export interface MacroPulse {
   categories_covered: number;
   total_articles: number;
   headline: string;
+  executive_summary?: string;
   key_metrics: KeyMetric[];
   key_takeaways: MacroPulseTakeaway[];
 }
@@ -97,7 +98,9 @@ export function loadMacroPulse(): MacroPulse {
     provider_used: 'pending',
     categories_covered: 0,
     total_articles: 0,
-    headline: 'Awaiting first automated 12-hour brief cycle.',
+    headline: 'Twice-daily Indian market & personal finance intelligence across 24 specialized beats.',
+    executive_summary:
+      'Morning and evening editions synthesize equity flows, RBI policy, tax rules, and household credit signals across four editorial desks.',
     key_metrics: [],
     key_takeaways: [],
   };
@@ -150,8 +153,34 @@ export function isValidSourceUrl(url?: string | null): boolean {
   }
 }
 
+export function getEditionLabel(isoString?: string): 'MORNING EDITION' | 'EVENING EDITION' {
+  if (!isoString) return 'MORNING EDITION';
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return 'MORNING EDITION';
+  const istHourStr = new Intl.DateTimeFormat('en-IN', {
+    hour: 'numeric',
+    hour12: false,
+    timeZone: 'Asia/Kolkata',
+  }).format(date);
+  const hour = Number.parseInt(istHourStr, 10);
+  return Number.isFinite(hour) && hour >= 13 ? 'EVENING EDITION' : 'MORNING EDITION';
+}
+
+export function formatEditionDateIST(isoString?: string): string {
+  const date = isoString ? new Date(isoString) : new Date();
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  })
+    .format(date)
+    .toUpperCase();
+}
+
 export function formatTimestampIST(isoString?: string): string {
-  if (!isoString) return 'Pending first run';
+  if (!isoString) return 'Pending edition';
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) return isoString;
   return (

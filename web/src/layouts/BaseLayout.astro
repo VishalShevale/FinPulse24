@@ -24,7 +24,7 @@ const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,27 +44,27 @@ const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Fonts: Inter + JetBrains Mono -->
+    <!-- Editorial Typography: Newsreader + Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap"
       rel="stylesheet"
     />
 
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23090b10'/><text x='16' y='21' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%2334d399'>FP</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230F5132'/><text x='16' y='22' font-family='Georgia,serif' font-size='15' font-weight='bold' text-anchor='middle' fill='%23FAFAF8'>FP</text></svg>"
     />
 
     <script is:inline>
       (function () {
         const stored = localStorage.getItem('fp24-theme');
-        if (stored === 'light') {
-          document.documentElement.classList.remove('dark');
-        } else {
+        if (stored === 'dark') {
           document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
         }
       })();
     </script>
@@ -73,7 +73,7 @@ const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
   </head>
-  <body class="min-h-screen flex flex-col terminal-grid-bg">
+  <body class="min-h-screen flex flex-col">
     <Navbar />
     <main class="flex-1">
       <slot />

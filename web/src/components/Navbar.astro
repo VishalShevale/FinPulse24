@@ -8,34 +8,34 @@ const { desks } = loadCategoriesConfig();
 ---
 
 <header
-  class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/90 backdrop-blur-md dark:border-slate-800/90 dark:bg-[#090b10]/92"
+  class="sticky top-0 z-40 border-b border-[#E5E7EB] bg-[#FAFAF8]/95 backdrop-blur-md dark:border-[#222733] dark:bg-[#0B0D11]/95"
 >
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
-    <a href="/" class="group flex items-center gap-2.5">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-2.5">
       <div
-        class="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/35 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400"
+        class="flex h-8 w-8 items-center justify-center rounded bg-[#0F5132] font-serif text-sm font-bold text-[#FAFAF8] dark:bg-emerald-400/15 dark:text-emerald-300 dark:border dark:border-emerald-400/40"
       >
         FP
       </div>
-      <div class="flex items-center gap-2">
-        <span class="font-sans text-base font-bold tracking-tight text-slate-900 dark:text-white">
-          FinPulse<span class="text-emerald-600 dark:text-emerald-400">24</span>
+      <div class="flex items-baseline gap-2.5">
+        <span class="font-serif text-xl font-bold tracking-tight text-[#0F172A] dark:text-white">
+          FinPulse<span class="text-[#0F5132] dark:text-emerald-400">24</span>
         </span>
         <span
-          class="hidden rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-slate-600 dark:border-slate-700/80 dark:bg-slate-800/70 dark:text-slate-300 sm:inline-block"
+          class="hidden border-l border-[#E5E7EB] pl-2.5 font-mono text-[10px] font-medium uppercase tracking-widest text-slate-500 dark:border-[#222733] dark:text-slate-400 sm:inline-block"
         >
           12H BRIEF
         </span>
       </div>
     </a>
 
-    <nav class="flex items-center gap-1 sm:gap-1.5">
+    <nav class="flex items-center gap-1 sm:gap-2">
       <a
         href="/"
-        class={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+        class={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
           isHome
-            ? 'bg-slate-900 text-white dark:bg-slate-800 dark:text-emerald-400'
-            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
+            ? 'text-[#0F5132] underline decoration-[#0F5132] decoration-2 underline-offset-4 dark:text-emerald-400 dark:decoration-emerald-400'
+            : 'text-slate-600 hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white'
         }`}
       >
         Terminal
@@ -48,7 +48,7 @@ const { desks } = loadCategoriesConfig();
           type="button"
           aria-expanded="false"
           aria-haspopup="true"
-          class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
+          class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
         >
           <span>Desks</span>
           <svg class="h-3.5 w-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -58,16 +58,16 @@ const { desks } = loadCategoriesConfig();
 
         <div
           id="desks-menu-panel"
-          class="hidden absolute right-0 mt-2 w-60 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-800 dark:bg-[#10141d]"
+          class="hidden absolute right-0 mt-2 w-60 rounded-lg border border-[#E5E7EB] bg-white p-1.5 shadow-lg dark:border-[#222733] dark:bg-[#12151C]"
         >
-          <div class="px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-            Jump to Desk
+          <div class="px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            Editorial Desks
           </div>
           {desks.map((desk) => (
             <a
               href={`/#desk-${desk.id}`}
               data-desk-nav={desk.id}
-              class="block rounded-lg px-2.5 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-100 hover:text-emerald-600 dark:text-slate-200 dark:hover:bg-slate-800/80 dark:hover:text-emerald-400"
+              class="block rounded-md px-2.5 py-2 text-xs font-medium text-slate-700 transition hover:bg-[#FAFAF8] hover:text-[#0F5132] dark:text-slate-200 dark:hover:bg-[#0B0D11] dark:hover:text-emerald-400"
             >
               {desk.name}
             </a>
@@ -77,10 +77,10 @@ const { desks } = loadCategoriesConfig();
 
       <a
         href="/calculators/"
-        class={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+        class={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
           isCalculators
-            ? 'bg-slate-900 text-white dark:bg-slate-800 dark:text-emerald-400'
-            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
+            ? 'text-[#0F5132] underline decoration-[#0F5132] decoration-2 underline-offset-4 dark:text-emerald-400 dark:decoration-emerald-400'
+            : 'text-slate-600 hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white'
         }`}
       >
         Calculators
@@ -90,7 +90,7 @@ const { desks } = loadCategoriesConfig();
         id="theme-toggle"
         type="button"
         aria-label="Toggle dark or light mode"
-        class="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-100/80 text-slate-700 transition hover:border-slate-300 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800"
+        class="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-slate-600 transition hover:border-slate-300 hover:text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white"
       >
         <svg
           id="icon-sun"

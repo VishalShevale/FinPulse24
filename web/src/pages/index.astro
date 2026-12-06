@@ -7,153 +7,155 @@ import {
   loadMacroPulse,
   formatTimestampIST,
   formatTimeIST,
+  getEditionLabel,
+  formatEditionDateIST,
 } from '../lib/data';
 
 const { desks } = loadCategoriesConfig();
 const categoryEntries = loadAllCategoryFeeds();
 const pulse = loadMacroPulse();
-const lastUpdatedLabel = formatTimestampIST(pulse.generated_at);
 const defaultDeskId = desks[0]?.id ?? 'markets-desk';
 
-const DESK_ACCENTS: Record<string, { border: string; pill: string }> = {
-  emerald: {
-    border: 'border-slate-200 hover:border-emerald-500/50 dark:border-slate-800 dark:hover:border-emerald-400/50',
-    pill: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
-  },
-  sky: {
-    border: 'border-slate-200 hover:border-sky-500/50 dark:border-slate-800 dark:hover:border-sky-400/50',
-    pill: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25',
-  },
-  amber: {
-    border: 'border-slate-200 hover:border-amber-500/50 dark:border-slate-800 dark:hover:border-amber-400/50',
-    pill: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/25',
-  },
-  violet: {
-    border: 'border-slate-200 hover:border-violet-500/50 dark:border-slate-800 dark:hover:border-violet-400/50',
-    pill: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25',
-  },
-};
+const editionLabel = getEditionLabel(pulse.generated_at);
+const editionDate = formatEditionDateIST(pulse.generated_at);
+const lastUpdatedLabel = formatTimestampIST(pulse.generated_at);
+
+const executiveSummary =
+  pulse.executive_summary ||
+  'Institutional and domestic SIP liquidity continue to support large-cap equities even as regulators tighten SME IPO thresholds, cashless insurance timelines, and digital payment verification. Fixed-income yields and tax-regime breakevens remain central ahead of upcoming central bank policy decisions.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'FinPulse24',
-  description: 'Automated 12-hour market & personal finance briefs across 24 categories.',
+  description:
+    'Twice-daily Indian market & personal finance intelligence across 24 specialized beats.',
   url: Astro.site?.toString() || 'https://finpulse24.pages.dev',
 };
 ---
 
 <BaseLayout
-  title="FinPulse24 — 24-Category Finance Terminal"
-  description="Automated 12-hour market & personal finance briefs across 24 categories organized into Markets, Tax & Wealth, Macro & Banking, and Tools Desks."
+  title="FinPulse24 — Indian Market & Personal Finance Intelligence"
+  description="Twice-daily Indian market & personal finance intelligence across 24 specialized beats."
   canonicalPath="/"
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-    <!-- 12-Hour Macro Pulse Hero + Key Numbers Strip -->
+  <!-- Ultra-thin Full-Width Top Market Strip -->
+  {pulse.key_metrics.length > 0 && (
+    <div class="w-full border-b border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
+      <div class="mx-auto flex max-w-7xl items-center gap-5 overflow-x-auto px-4 py-2 font-mono text-xs sm:px-6 lg:px-8">
+        {pulse.key_metrics.map((m, idx) => (
+          <div class="flex shrink-0 items-center gap-1.5">
+            {idx > 0 && <span class="mr-3 text-slate-300 dark:text-slate-700">|</span>}
+            <span class="text-slate-500 dark:text-slate-400">{m.label}</span>
+            <span class="font-semibold text-[#0F172A] dark:text-white">{m.value}</span>
+            {m.delta && (
+              <span
+                class={
+                  m.delta.startsWith('+')
+                    ? 'text-emerald-700 dark:text-emerald-400'
+                    : m.delta.startsWith('-')
+                    ? 'text-rose-700 dark:text-rose-400'
+                    : 'text-slate-500 dark:text-slate-400'
+                }
+              >
+                {m.delta}
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Asymmetric 12-Column Broadsheet Hero -->
     <section
       aria-labelledby="macro-pulse-heading"
-      class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#10141d]"
+      class="border-b border-[#E5E7EB] pb-9 dark:border-[#222733]"
     >
-      <!-- Key Numbers Strip -->
-      {pulse.key_metrics.length > 0 && (
-        <div class="flex items-center gap-4 overflow-x-auto border-b border-slate-200 bg-slate-50/90 px-5 py-2.5 font-mono text-xs dark:border-slate-800 dark:bg-[#090b10]">
-          <span class="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-            KEY NUMBERS
-          </span>
-          <div class="flex shrink-0 items-center gap-3 text-slate-700 dark:text-slate-200">
-            {pulse.key_metrics.map((m, idx) => (
-              <div class="flex items-center gap-1.5">
-                {idx > 0 && <span class="mr-1.5 text-slate-300 dark:text-slate-700">·</span>}
-                <span class="text-slate-500 dark:text-slate-400">{m.label}:</span>
-                <span class="font-semibold text-slate-900 dark:text-white">{m.value}</span>
-                {m.delta && (
-                  <span
-                    class={
-                      m.delta.startsWith('+')
-                        ? 'text-emerald-600 dark:text-emerald-400'
-                        : m.delta.startsWith('-')
-                        ? 'text-rose-600 dark:text-rose-400'
-                        : 'text-slate-500 dark:text-slate-400'
-                    }
-                  >
-                    ({m.delta})
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div class="p-6 sm:p-7">
-        <div class="flex flex-col gap-4 border-b border-slate-200 pb-5 dark:border-slate-800 lg:flex-row lg:items-center lg:justify-between">
+      <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <!-- Left (7 cols): Edition Header, Serif Lead Headline, Executive Summary -->
+        <div class="flex flex-col justify-between lg:col-span-7">
           <div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
-                12-Hour Macro Pulse
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-slate-500 dark:text-slate-400">
+              <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
+                {editionLabel}
               </span>
-              <span class="font-mono text-xs text-slate-400 dark:text-slate-500">·</span>
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
-                {pulse.categories_covered} Desks &amp; Beats · {pulse.total_articles} Briefs
-              </span>
+              {editionDate && (
+                <>
+                  <span>·</span>
+                  <span>{editionDate}</span>
+                </>
+              )}
+              <span>·</span>
+              <span>4 Desks · 24 Beats</span>
             </div>
 
             <h1
               id="macro-pulse-heading"
-              class="mt-2.5 text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl"
+              class="mt-4 font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-[#0F172A] dark:text-white sm:text-4xl lg:text-[42px]"
             >
               {pulse.headline}
             </h1>
+
+            <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              {executiveSummary}
+            </p>
           </div>
 
-          <div class="flex shrink-0 flex-col items-start gap-0.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-mono text-xs dark:border-slate-800 dark:bg-[#090b10] lg:items-end">
+          <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[#E5E7EB] pt-4 font-mono text-xs text-slate-500 dark:border-[#222733] dark:text-slate-400">
+            <span>Updated</span>
             <time
               datetime={pulse.generated_at}
               id="pulse-timestamp"
-              data-iso={pulse.generated_at}
-              class="font-semibold text-slate-900 dark:text-emerald-400"
+              class="font-medium text-[#0F172A] dark:text-slate-200"
             >
               {lastUpdatedLabel}
             </time>
-            <span id="pulse-relative" class="text-[11px] text-slate-500 dark:text-slate-400">
-              12h Brief Cycle
-            </span>
+            <span>·</span>
+            <span>{pulse.total_articles} Curated Briefs</span>
           </div>
         </div>
 
-        {pulse.key_takeaways.length > 0 ? (
-          <div class="mt-5 grid gap-3.5 md:grid-cols-3">
-            {pulse.key_takeaways.map((item) => (
-              <article class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#0b0f17]">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                    {item.desk}
-                  </span>
-                  <SentimentBadge sentiment={item.sentiment} />
-                </div>
-                <h2 class="mt-2 text-sm font-semibold leading-snug text-slate-900 dark:text-slate-100">
-                  {item.title}
-                </h2>
-                <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                  {item.summary}
-                </p>
-              </article>
-            ))}
+        <!-- Right (5 cols): 3 Stacked Top Briefs with Hairline Dividers -->
+        <div class="border-t border-[#E5E7EB] pt-6 dark:border-[#222733] lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Top Briefs
           </div>
-        ) : (
-          <div class="mt-5 rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
-            Macro pulse synthesis will appear after the next scheduled brief cycle.
-          </div>
-        )}
+
+          {pulse.key_takeaways.length > 0 ? (
+            <div class="mt-3 divide-y divide-[#E5E7EB] dark:divide-[#222733]">
+              {pulse.key_takeaways.map((item) => (
+                <article class="py-4 first:pt-2 last:pb-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      {item.desk}
+                    </span>
+                    <SentimentBadge sentiment={item.sentiment} />
+                  </div>
+                  <h2 class="mt-1.5 font-serif text-lg font-semibold leading-snug text-[#0F172A] dark:text-slate-100">
+                    {item.title}
+                  </h2>
+                  <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    {item.summary}
+                  </p>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">
+              Edition highlights will appear here once published.
+            </p>
+          )}
+        </div>
       </div>
     </section>
 
     <!-- Desk Tabs + Search Bar -->
-    <section id="desks" class="mt-7">
-      <div class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#10141d] lg:flex-row lg:items-center lg:justify-between">
-        <!-- Desk Tabs (Default: Markets Desk) -->
+    <section id="desks" class="mt-8 scroll-mt-20">
+      <div class="flex flex-col gap-4 border-b border-[#E5E7EB] pb-4 dark:border-[#222733] lg:flex-row lg:items-center lg:justify-between">
+        <!-- Desk Tabs: Markets Desk active by default in SSR HTML -->
         <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Editorial Desks">
           {desks.map((desk) => {
             const isDefault = desk.id === defaultDeskId;
@@ -163,10 +165,10 @@ const jsonLd = {
                 role="tab"
                 aria-selected={isDefault ? 'true' : 'false'}
                 data-desk-tab={desk.id}
-                class={`desk-tab-btn rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                class={`desk-tab-btn rounded-md border px-3 py-1.5 text-xs transition ${
                   isDefault
-                    ? 'border-emerald-500/40 bg-emerald-500/12 font-semibold text-emerald-700 dark:text-emerald-300'
-                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-[#090b10] dark:text-slate-300 dark:hover:border-slate-700'
+                    ? 'border-[#0F5132] bg-[#0F5132]/10 font-semibold text-[#0F5132] dark:border-emerald-400/50 dark:bg-emerald-400/10 dark:text-emerald-300'
+                    : 'border-[#E5E7EB] bg-white font-medium text-slate-600 hover:border-slate-300 hover:text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white'
                 }`}
               >
                 {desk.name}
@@ -178,16 +180,16 @@ const jsonLd = {
             role="tab"
             aria-selected="false"
             data-desk-tab="all"
-            class="desk-tab-btn rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-xs font-medium text-slate-600 transition hover:border-slate-300 dark:border-slate-800 dark:bg-[#090b10] dark:text-slate-300 dark:hover:border-slate-700"
+            class="desk-tab-btn rounded-md border border-[#E5E7EB] bg-white px-3 py-1.5 font-mono text-xs font-medium text-slate-600 transition hover:border-slate-300 hover:text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white"
           >
             All (24)
           </button>
         </div>
 
-        <!-- Quick Search -->
-        <div class="relative w-full lg:w-80">
+        <!-- Search Beats -->
+        <div class="relative w-full lg:w-72">
           <svg
-            class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -202,40 +204,40 @@ const jsonLd = {
           <input
             id="category-search"
             type="search"
-            placeholder="Search all 24 categories..."
-            class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3.5 text-xs text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100 dark:placeholder-slate-500"
+            placeholder="Search all 24 beats..."
+            class="w-full rounded-md border border-[#E5E7EB] bg-white py-1.5 pl-8 pr-3 text-xs text-[#0F172A] placeholder-slate-400 focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-emerald-400"
           />
         </div>
       </div>
 
-      <p id="search-empty" class="mt-8 hidden rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-        No finance categories matched your search. Clear the filter to return to the active desk.
+      <p
+        id="search-empty"
+        class="mt-8 hidden border border-dashed border-[#E5E7EB] p-8 text-center text-sm text-slate-500 dark:border-[#222733] dark:text-slate-400"
+      >
+        No beats matched your search. Clear the filter to return to the active desk.
       </p>
 
-      <!-- Compact 3-Column Desk Sections -->
-      <div class="mt-6 space-y-8">
+      <!-- Editorial Hairline Desk Wire Grid -->
+      <div class="mt-6 space-y-10">
         {desks.map((desk) => {
           const items = categoryEntries.filter((entry) => entry.category.desk_id === desk.id);
-          const accent = DESK_ACCENTS[desk.accent] ?? DESK_ACCENTS.emerald;
           const isDefault = desk.id === defaultDeskId;
           return (
             <section
               id={`desk-${desk.id}`}
               data-desk-section={desk.id}
-              class={`desk-section scroll-mt-20 ${isDefault ? '' : 'hidden'}`}
+              class={`desk-section scroll-mt-24 ${isDefault ? '' : 'hidden'}`}
             >
-              <div class="mb-3.5 flex items-baseline justify-between gap-4">
-                <div class="flex items-center gap-2.5">
-                  <h2 class="text-base font-bold tracking-tight text-slate-900 dark:text-white sm:text-lg">
-                    {desk.name}
-                  </h2>
-                  <span class={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium ${accent.pill}`}>
-                    {items.length} categories
-                  </span>
-                </div>
+              <div class="mb-4 flex items-baseline justify-between gap-4">
+                <h2 class="font-serif text-xl font-semibold tracking-tight text-[#0F172A] dark:text-white">
+                  {desk.name}
+                </h2>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  {items.length} Beats
+                </span>
               </div>
 
-              <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div class="grid border-l border-t border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C] sm:grid-cols-2 lg:grid-cols-3">
                 {items.map(({ category, feed }) => {
                   const leadArticle = feed.articles[0];
                   const latestSentiment = leadArticle?.sentiment ?? 'Neutral';
@@ -245,34 +247,34 @@ const jsonLd = {
                       data-category-card
                       data-desk-id={desk.id}
                       data-search-text={`${category.name} ${desk.name} ${leadArticle?.title ?? ''}`.toLowerCase()}
-                      class={`group flex flex-col justify-between rounded-xl border bg-white p-5 transition duration-150 hover:-translate-y-0.5 hover:shadow-md dark:bg-[#10141d] ${accent.border}`}
+                      class="group flex flex-col justify-between border-b border-r border-[#E5E7EB] p-6 transition-colors hover:bg-[#FAFAF8] dark:border-[#222733] dark:hover:bg-[#161a24]"
                     >
                       <div>
                         <div class="flex items-center justify-between gap-2">
-                          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 transition group-hover:text-emerald-600 dark:text-slate-400 dark:group-hover:text-emerald-400">
+                          <span class="text-xs font-semibold uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
                             {category.name}
                           </span>
                           <SentimentBadge sentiment={latestSentiment} />
                         </div>
 
                         {leadArticle ? (
-                          <h3 class="mt-3 line-clamp-3 text-[15px] font-bold leading-snug text-slate-900 transition group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-300">
+                          <h3 class="mt-3 line-clamp-3 font-serif text-lg font-semibold leading-snug text-[#0F172A] decoration-[#0F5132]/60 underline-offset-4 group-hover:text-[#0F5132] group-hover:underline dark:text-slate-100 dark:decoration-emerald-400/60 dark:group-hover:text-emerald-300">
                             {leadArticle.title}
                           </h3>
                         ) : (
                           <p class="mt-3 font-mono text-xs text-slate-400 dark:text-slate-500">
-                            Awaiting next curation cycle
+                            Awaiting next edition
                           </p>
                         )}
                       </div>
 
-                      <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-[11px] text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
+                      <div class="mt-5 flex items-center justify-between border-t border-[#E5E7EB]/70 pt-3 font-mono text-[11px] text-slate-500 dark:border-[#222733] dark:text-slate-400">
                         <span class="truncate">
                           {leadArticle
                             ? `${leadArticle.source_name} · ${formatTimeIST(leadArticle.published_at)}`
                             : 'Pending'}
                         </span>
-                        <span class="shrink-0 font-medium text-slate-600 dark:text-slate-300">
+                        <span class="shrink-0 font-medium text-slate-700 group-hover:text-[#0F5132] dark:text-slate-300 dark:group-hover:text-emerald-400">
                           {feed.article_count} {feed.article_count === 1 ? 'brief' : 'briefs'} →
                         </span>
                       </div>
@@ -289,27 +291,14 @@ const jsonLd = {
 
   <script is:inline define:vars={{ defaultDeskId }}>
     (function () {
-      // Live relative timestamp for Macro Pulse
-      const tsEl = document.getElementById('pulse-timestamp');
-      const relEl = document.getElementById('pulse-relative');
-      if (tsEl && relEl) {
-        const iso = tsEl.getAttribute('data-iso');
-        const parsed = iso ? new Date(iso) : null;
-        if (parsed && !Number.isNaN(parsed.getTime())) {
-          const diffMins = Math.max(0, Math.round((Date.now() - parsed.getTime()) / 60000));
-          if (diffMins < 60) {
-            relEl.textContent = `Updated ${diffMins}m ago`;
-          } else {
-            const hrs = Math.floor(diffMins / 60);
-            relEl.textContent = `Updated ${hrs}h ${diffMins % 60}m ago`;
-          }
-        }
-      }
-
       const searchInput = document.getElementById('category-search');
       const cards = Array.from(document.querySelectorAll('[data-category-card]'));
       const sections = Array.from(document.querySelectorAll('[data-desk-section]'));
       const deskButtons = Array.from(document.querySelectorAll('.desk-tab-btn'));
+      const deskNavLinks = Array.from(document.querySelectorAll('[data-desk-nav]'));
+      const desksContainer = document.getElementById('desks');
+      const menuPanel = document.getElementById('desks-menu-panel');
+      const menuBtn = document.getElementById('desks-menu-btn');
       const emptyState = document.getElementById('search-empty');
 
       let activeDesk = defaultDeskId;
@@ -319,17 +308,20 @@ const jsonLd = {
           const isActive = btn.getAttribute('data-desk-tab') === selectedDesk;
           btn.setAttribute('aria-selected', String(isActive));
 
-          btn.classList.toggle('border-emerald-500/40', isActive);
-          btn.classList.toggle('bg-emerald-500/12', isActive);
-          btn.classList.toggle('text-emerald-700', isActive);
-          btn.classList.toggle('dark:text-emerald-300', isActive);
+          btn.classList.toggle('border-[#0F5132]', isActive);
+          btn.classList.toggle('bg-[#0F5132]/10', isActive);
+          btn.classList.toggle('text-[#0F5132]', isActive);
           btn.classList.toggle('font-semibold', isActive);
+          btn.classList.toggle('dark:border-emerald-400/50', isActive);
+          btn.classList.toggle('dark:bg-emerald-400/10', isActive);
+          btn.classList.toggle('dark:text-emerald-300', isActive);
 
-          btn.classList.toggle('border-slate-200', !isActive);
-          btn.classList.toggle('bg-slate-50', !isActive);
+          btn.classList.toggle('border-[#E5E7EB]', !isActive);
+          btn.classList.toggle('bg-white', !isActive);
+          btn.classList.toggle('font-medium', !isActive);
           btn.classList.toggle('text-slate-600', !isActive);
-          btn.classList.toggle('dark:border-slate-800', !isActive);
-          btn.classList.toggle('dark:bg-[#090b10]', !isActive);
+          btn.classList.toggle('dark:border-[#222733]', !isActive);
+          btn.classList.toggle('dark:bg-[#12151C]', !isActive);
           btn.classList.toggle('dark:text-slate-300', !isActive);
         });
       }
@@ -359,16 +351,25 @@ const jsonLd = {
         }
       }
 
-      function selectDeskFromHash() {
+      function activateDesk(targetDesk, shouldScroll) {
+        const exists = deskButtons.some((b) => b.getAttribute('data-desk-tab') === targetDesk);
+        if (!exists) return;
+        activeDesk = targetDesk;
+        if (searchInput && searchInput.value) {
+          searchInput.value = '';
+        }
+        updateButtonStyles(activeDesk);
+        applyView();
+        if (shouldScroll && desksContainer) {
+          desksContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function selectDeskFromHash(shouldScroll) {
         const hash = window.location.hash || '';
         if (hash.startsWith('#desk-')) {
           const targetDesk = hash.replace('#desk-', '');
-          const exists = deskButtons.some((b) => b.getAttribute('data-desk-tab') === targetDesk);
-          if (exists) {
-            activeDesk = targetDesk;
-            updateButtonStyles(activeDesk);
-            applyView();
-          }
+          activateDesk(targetDesk, shouldScroll);
         }
       }
 
@@ -378,19 +379,30 @@ const jsonLd = {
 
       deskButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          activeDesk = btn.getAttribute('data-desk-tab') || defaultDeskId;
-          if (searchInput && searchInput.value) {
-            searchInput.value = '';
-          }
-          updateButtonStyles(activeDesk);
-          applyView();
+          const targetDesk = btn.getAttribute('data-desk-tab') || defaultDeskId;
+          activateDesk(targetDesk, false);
         });
       });
 
-      window.addEventListener('hashchange', selectDeskFromHash);
-      selectDeskFromHash();
-      updateButtonStyles(activeDesk);
-      applyView();
+      // Direct click listeners for all header dropdown & footer [data-desk-nav] links
+      deskNavLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const targetDesk = link.getAttribute('data-desk-nav');
+          if (!targetDesk) return;
+          e.preventDefault();
+          if (menuPanel && menuBtn) {
+            menuPanel.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '#desk-' + targetDesk);
+          }
+          activateDesk(targetDesk, true);
+        });
+      });
+
+      window.addEventListener('hashchange', () => selectDeskFromHash(true));
+      selectDeskFromHash(false);
     })();
   </script>
 </BaseLayout>
