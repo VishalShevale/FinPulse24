@@ -1,8 +1,8 @@
 {
   "slug": "financial-calculators",
-  "name": "Financial calculators and tools",
-  "hub": "Tools, Learning & Comparisons",
-  "hub_id": "tools-learning-comparisons",
+  "name": "Financial Calculators & Tools",
+  "desk": "Tools Desk",
+  "desk_id": "tools-desk",
   "description": "Updates to tax calculators, EPF/NPS estimators, EMI amortization, XIRR tracking, and wealth-tech platforms.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
@@ -12,7 +12,7 @@
       "title": "Why XIRR Beats Absolute Returns When Auditing Staggered SIP and Lumpsum Portfolios",
       "tldr": [
         "CAGR misleads whenever cashflows occur across multiple dates via SIPs, top-ups, or partial redemptions.",
-        "XIRR annualizes every dated cashflow accurately\u2014benchmarking your real portfolio return against Nifty 50 TRI.",
+        "XIRR annualizes every dated cashflow accurately—benchmarking your real portfolio return against Nifty 50 TRI.",
         "CAS consolidated statements and Excel XIRR formulas reveal hidden fee drag in regular-plan funds."
       ],
       "wallet_impact": "Checking your portfolio's XIRR annually reveals whether active funds or endowment policies are truly beating inflation and index funds.",
@@ -24,7 +24,7 @@
     {
       "title": "Using Loan Amortization Math to Decide Between Home Loan Prepayment and Equity SIP",
       "tldr": [
-        "Prepaying Rs 2 lakh in Year 2 of an 8.5% 20-year loan saves ~Rs 6.8 lakh in cumulative interest.",
+        "Prepaying ₹2 Lakh in Year 2 of an 8.5% 20-year loan saves ~₹6.8 Lakh in cumulative interest.",
         "If post-tax expected equity return (~10.5% after LTCG) exceeds 8.5% loan rate, SIPs create higher net wealth over 12+ years.",
         "Splitting surplus 50/50 balances guaranteed debt freedom with compounding upside."
       ],
@@ -35,9 +35,9 @@
       "published_at": "2026-12-06T07:15:00Z"
     },
     {
-      "title": "New vs Old Tax Regime Calculators Updated for Revised Rs 75,000 Standard Deduction",
+      "title": "New vs Old Tax Regime Calculators Updated for Revised ₹75,000 Standard Deduction",
       "tldr": [
-        "Updated FY26\u201327 tax brackets reduce effective tax by up to Rs 17,500 under the New Regime.",
+        "Updated FY26–27 tax brackets reduce effective tax by up to ₹17,500 under the New Regime.",
         "Interactive side-by-side estimators prevent unnecessary last-minute March 80C policy lock-ins.",
         "Remember to include 4% Health & Education Cess in final net take-home estimates."
       ],

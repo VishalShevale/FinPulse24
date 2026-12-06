@@ -1,8 +1,8 @@
 {
   "slug": "financial-literacy",
-  "name": "Financial literacy and education",
-  "hub": "Tools, Learning & Comparisons",
-  "hub_id": "tools-learning-comparisons",
+  "name": "Financial Literacy & Education",
+  "desk": "Tools Desk",
+  "desk_id": "tools-desk",
   "description": "SEBI/RBI investor awareness drives, finfluencer regulations, scam alerts, and foundational money frameworks.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
@@ -31,7 +31,7 @@
       "wallet_impact": "Never install APK trading apps from social links or transfer money to personal bank accounts promising institutional IPO allotment.",
       "sentiment": "Bearish",
       "source_name": "RBI",
-      "source_url": "https://www.rbi.org.in/",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
       "published_at": "2026-12-06T08:20:00Z"
     },
     {

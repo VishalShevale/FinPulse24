@@ -1,8 +1,8 @@
 {
   "slug": "stock-market",
-  "name": "Stock market",
-  "hub": "Markets & Wealth",
-  "hub_id": "markets-wealth",
+  "name": "Stock Market",
+  "desk": "Markets Desk",
+  "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
@@ -12,7 +12,7 @@
       "title": "Nifty 50 Reclaims 24,850 as Private Banks and IT Lead Broad Rally",
       "tldr": [
         "Nifty 50 gained 0.92% to close at 24,854 while Sensex rose 710 points on heavy institutional buying.",
-        "FIIs turned net buyers with Rs 2,840 crore inflows alongside Rs 1,920 crore from DIIs.",
+        "FIIs turned net buyers with ₹2,840 Cr inflows alongside ₹1,920 Cr from DIIs.",
         "Nifty Bank and Nifty IT rose 1.4% and 1.1% respectively, offsetting mild profit-booking in PSU utilities."
       ],
       "wallet_impact": "Large-cap equity and index fund investors see near-term portfolio gains supported by renewed foreign institutional inflows.",
@@ -24,7 +24,7 @@
     {
       "title": "SEBI Tightens SME IPO Allocation and Lock-In Norms to Curb Speculation",
       "tldr": [
-        "Minimum application size for SME IPO retail tranches raised to Rs 2 lakh to deter uninformed leverage.",
+        "Minimum application size for SME IPO retail tranches raised to ₹2 Lakh to deter uninformed leverage.",
         "Promoter holding above 20% post-issue faces phased 2-year lock-in release instead of 1-year cliff.",
         "Profitability track record requirement tightened to positive operating profit in 2 of the last 3 years."
       ],

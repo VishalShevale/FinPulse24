@@ -4,3 +4,4 @@ httpx==0.28.1
 google-genai==1.10.0
 groq==0.22.0
 pydantic==2.11.3
+googlenewsdecoder>=0.1.7

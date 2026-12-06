@@ -1,7 +1,7 @@
 ---
 import { loadCategoriesConfig } from '../lib/data';
 
-const { hubs } = loadCategoriesConfig();
+const { desks } = loadCategoriesConfig();
 const year = new Date().getFullYear();
 ---
 
@@ -14,27 +14,26 @@ const year = new Date().getFullYear();
             FinPulse<span class="text-emerald-600 dark:text-emerald-400">24</span>
           </span>
           <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-            JAMstack AI Wire
+            12H BRIEF
           </span>
         </div>
         <p class="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-          Automated 12-hour finance intelligence across 24 categories. Built with a zero-cost
-          Git-as-a-Database architecture, Astro static builds, and structured AI curation.
+          Automated 12-hour market &amp; personal finance briefs.
         </p>
       </div>
 
       <div>
         <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Finance Hubs
+          Editorial Desks
         </h3>
         <ul class="mt-3 grid grid-cols-1 gap-1.5 text-sm">
-          {hubs.map((hub) => (
+          {desks.map((desk) => (
             <li>
               <a
-                href={`/#hub-${hub.id}`}
+                href={`/#desk-${desk.id}`}
                 class="text-slate-600 transition hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
               >
-                {hub.name}
+                {desk.name}
               </a>
             </li>
           ))}
@@ -43,7 +42,7 @@ const year = new Date().getFullYear();
 
       <div>
         <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Tools & Indexing
+          Tools
         </h3>
         <ul class="mt-3 space-y-1.5 text-sm">
           <li>
@@ -51,15 +50,7 @@ const year = new Date().getFullYear();
               href="/calculators/"
               class="text-slate-600 transition hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
             >
-              SIP & Tax Regime Calculators
-            </a>
-          </li>
-          <li>
-            <a
-              href="/sitemap.xml"
-              class="font-mono text-xs text-slate-500 transition hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400"
-            >
-              sitemap.xml
+              SIP &amp; Tax Regime Calculators
             </a>
           </li>
         </ul>
@@ -70,7 +61,7 @@ const year = new Date().getFullYear();
       class="mt-8 flex flex-col items-start justify-between gap-2 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-500 sm:flex-row sm:items-center"
     >
       <p>© {year} FinPulse24. Informational synthesis only — not SEBI-registered investment advice.</p>
-      <p class="font-mono">Updated every 12h (07:00 & 19:00 IST)</p>
+      <p class="font-mono">Updated every 12h (07:00 &amp; 19:00 IST)</p>
     </div>
   </div>
 </footer>

@@ -1,19 +1,19 @@
 {
   "slug": "mutual-fund",
-  "name": "Mutual fund",
-  "hub": "Markets & Wealth",
-  "hub_id": "markets-wealth",
+  "name": "Mutual Fund",
+  "desk": "Markets Desk",
+  "desk_id": "markets-desk",
   "description": "SEBI mutual fund circulars, AMFI inflow data, NFOs, index funds, flexi-cap, and debt fund shifts.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
   "article_count": 3,
   "articles": [
     {
-      "title": "AMFI Data Shows Equity Mutual Fund Inflows Cross Rs 34,200 Crore in November",
+      "title": "AMFI Data Shows Equity Mutual Fund Inflows Cross ₹34,200 Crore in November",
       "tldr": [
         "Flexi-cap and multi-cap categories captured 42% of net equity inflows as investors sought diversified mandates.",
         "Small-cap net inflows moderated 14% MoM following stress-test liquidity disclosures.",
-        "Total industry AUM reached a record Rs 68.4 lakh crore backed by steady retail folios."
+        "Total industry AUM reached a record ₹68.4 Lakh Cr backed by steady retail folios."
       ],
       "wallet_impact": "Continued domestic fund inflows create a structural liquidity cushion for Indian equities even during temporary foreign selling bouts.",
       "sentiment": "Bullish",
@@ -37,8 +37,8 @@
     {
       "title": "Passive Index Fund and ETF Share Climbs to 18.2% of Total Industry Assets",
       "tldr": [
-        "Low-cost Nifty 50 and Nifty Next 50 index funds added 19 lakh new retail folios over 6 months.",
-        "Direct-plan index expense ratios compressed to 0.12%\u20130.20%, undercutting active large-cap TERs by 65 bps.",
+        "Low-cost Nifty 50 and Nifty Next 50 index funds added 19 Lakh new retail folios over 6 months.",
+        "Direct-plan index expense ratios compressed to 0.12%–0.20%, undercutting active large-cap TERs by 65 bps.",
         "62% of active large-cap funds trailed their TRI benchmark over the trailing 5-year window."
       ],
       "wallet_impact": "Core large-cap mutual fund investors can save ~0.6% annually in fees by shifting underperforming active funds into direct Nifty 50 index funds.",

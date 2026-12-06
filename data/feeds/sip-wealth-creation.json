@@ -1,19 +1,19 @@
 {
   "slug": "sip-wealth-creation",
-  "name": "SIP and wealth creation",
-  "hub": "Markets & Wealth",
-  "hub_id": "markets-wealth",
+  "name": "SIP & Wealth Creation",
+  "desk": "Markets Desk",
+  "desk_id": "markets-desk",
   "description": "Systematic investment plans, step-up SIP trends, long-term compounding, and retail investor flows.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
   "article_count": 3,
   "articles": [
     {
-      "title": "Monthly SIP Book Hits All-Time High of Rs 25,600 Crore with 9.8 Crore Active Accounts",
+      "title": "Monthly SIP Book Hits All-Time High of ₹25,600 Crore with 9.8 Crore Active Accounts",
       "tldr": [
-        "Gross SIP contributions rose 28% YoY, crossing Rs 25,600 crore per month for the first time.",
+        "Gross SIP contributions rose 28% YoY, crossing ₹25,600 Cr per month for the first time.",
         "SIP stoppage ratio ticked down to 51% from 56% earlier this year, signaling stronger investor stickiness.",
-        "Average SIP ticket size increased to Rs 2,610 led by metro and Tier-2 salaried cohorts."
+        "Average SIP ticket size increased to ₹2,610 led by metro and Tier-2 salaried cohorts."
       ],
       "wallet_impact": "Disciplined SIP investors who stay invested through volatility benefit from rupee-cost averaging and steady market depth.",
       "sentiment": "Bullish",
@@ -24,7 +24,7 @@
     {
       "title": "Adding a 10% Annual Step-Up Doubles 15-Year SIP Corpus Compared to Flat Contributions",
       "tldr": [
-        "A Rs 15,000/month flat SIP at 12% CAGR builds ~Rs 75.6 lakh in 15 years versus Rs 1.41 crore with a 10% step-up.",
+        "A ₹15,000/month flat SIP at 12% CAGR builds ~₹75.6 Lakh in 15 years versus ₹1.41 Cr with a 10% step-up.",
         "Automating step-ups in April aligns investment growth with annual salary appraisals.",
         "Only 14% of active retail SIP mandates currently use automated annual top-up triggers."
       ],

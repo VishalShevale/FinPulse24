@@ -1,8 +1,8 @@
 {
   "slug": "crypto-digital-assets",
-  "name": "Cryptocurrency and digital assets",
-  "hub": "Markets & Wealth",
-  "hub_id": "markets-wealth",
+  "name": "Cryptocurrency & Digital Assets",
+  "desk": "Markets Desk",
+  "desk_id": "markets-desk",
   "description": "Bitcoin, Ethereum, spot ETFs, FIU-IND compliance, VDA taxation, CBDC e-Rupee, and global crypto regulation.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
@@ -13,7 +13,7 @@
       "tldr": [
         "US spot Bitcoin ETFs recorded five consecutive sessions of net inflows led by pension and RIA allocations.",
         "Exchange BTC balances fell to a 6-year low, tightening liquid sell-side supply.",
-        "Options open interest shows heavy call positioning around the $105,000\u2013$110,000 strike zone."
+        "Options open interest shows heavy call positioning around the $105,000–$110,000 strike zone."
       ],
       "wallet_impact": "Global digital asset holders face elevated short-term volatility around key $100k resistance while institutional custody tightens supply.",
       "sentiment": "Bullish",
@@ -37,7 +37,7 @@
     {
       "title": "RBI Expands Programmable e-Rupee CBDC Pilots for Offline Rural and Supply-Chain Flows",
       "tldr": [
-        "Central Bank Digital Currency (CBDC) retail wallets crossed 55 lakh users across 17 partner banks.",
+        "Central Bank Digital Currency (CBDC) retail wallets crossed 55 Lakh users across 17 partner banks.",
         "Programmable features allow direct-benefit subsidies and corporate expense caps on CBDC tokens.",
         "Interoperability with existing UPI QR codes lifted merchant acceptance without new hardware."
       ],

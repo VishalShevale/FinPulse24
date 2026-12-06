@@ -1,8 +1,8 @@
 {
   "slug": "banking",
   "name": "Banking",
-  "hub": "Banking, Credit & Macro",
-  "hub_id": "banking-credit-macro",
+  "desk": "Macro & Banking Desk",
+  "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
@@ -18,7 +18,7 @@
       "wallet_impact": "Competitive deposit mobilization keeps bank FD rates attractive for depositors even as net interest margins face mild pressure.",
       "sentiment": "Policy Shift",
       "source_name": "RBI",
-      "source_url": "https://www.rbi.org.in/",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
       "published_at": "2026-12-06T12:05:00Z"
     },
     {

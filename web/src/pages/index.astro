@@ -6,33 +6,31 @@ import {
   loadAllCategoryFeeds,
   loadMacroPulse,
   formatTimestampIST,
+  formatTimeIST,
 } from '../lib/data';
 
-const { hubs } = loadCategoriesConfig();
+const { desks } = loadCategoriesConfig();
 const categoryEntries = loadAllCategoryFeeds();
 const pulse = loadMacroPulse();
 const lastUpdatedLabel = formatTimestampIST(pulse.generated_at);
+const defaultDeskId = desks[0]?.id ?? 'markets-desk';
 
-const HUB_ACCENTS: Record<string, { border: string; pill: string; heading: string }> = {
+const DESK_ACCENTS: Record<string, { border: string; pill: string }> = {
   emerald: {
-    border: 'border-emerald-500/25 dark:border-emerald-500/25',
-    pill: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
-    heading: 'text-emerald-600 dark:text-emerald-400',
+    border: 'border-slate-200 hover:border-emerald-500/50 dark:border-slate-800 dark:hover:border-emerald-400/50',
+    pill: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
   },
   sky: {
-    border: 'border-sky-500/25 dark:border-sky-500/25',
-    pill: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30',
-    heading: 'text-sky-600 dark:text-sky-400',
+    border: 'border-slate-200 hover:border-sky-500/50 dark:border-slate-800 dark:hover:border-sky-400/50',
+    pill: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25',
   },
   amber: {
-    border: 'border-amber-500/25 dark:border-amber-500/25',
-    pill: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/30',
-    heading: 'text-amber-600 dark:text-amber-400',
+    border: 'border-slate-200 hover:border-amber-500/50 dark:border-slate-800 dark:hover:border-amber-400/50',
+    pill: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/25',
   },
   violet: {
-    border: 'border-violet-500/25 dark:border-violet-500/25',
-    pill: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/30',
-    heading: 'text-violet-600 dark:text-violet-400',
+    border: 'border-slate-200 hover:border-violet-500/50 dark:border-slate-800 dark:hover:border-violet-400/50',
+    pill: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25',
   },
 };
 
@@ -40,102 +38,156 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'FinPulse24',
-  description:
-    'Zero-cost automated 24-category AI finance intelligence terminal updated every 12 hours.',
+  description: 'Automated 12-hour market & personal finance briefs across 24 categories.',
   url: Astro.site?.toString() || 'https://finpulse24.pages.dev',
 };
 ---
 
 <BaseLayout
-  title="FinPulse24 — 24-Category AI Finance Intelligence Terminal"
-  description="12-hour AI-curated Indian and global financial intelligence across 24 categories: markets, mutual funds, taxes, RBI banking, loans, and calculators."
+  title="FinPulse24 — 24-Category Finance Terminal"
+  description="Automated 12-hour market & personal finance briefs across 24 categories organized into Markets, Tax & Wealth, Macro & Banking, and Tools Desks."
   canonicalPath="/"
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-    <!-- 12-Hour Macro Pulse Executive Banner -->
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <!-- 12-Hour Macro Pulse Hero + Key Numbers Strip -->
     <section
       aria-labelledby="macro-pulse-heading"
-      class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#10141d] sm:p-8"
+      class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#10141d]"
     >
-      <div
-        class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl"
-      ></div>
+      <!-- Key Numbers Strip -->
+      {pulse.key_metrics.length > 0 && (
+        <div class="flex items-center gap-4 overflow-x-auto border-b border-slate-200 bg-slate-50/90 px-5 py-2.5 font-mono text-xs dark:border-slate-800 dark:bg-[#090b10]">
+          <span class="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            KEY NUMBERS
+          </span>
+          <div class="flex shrink-0 items-center gap-3 text-slate-700 dark:text-slate-200">
+            {pulse.key_metrics.map((m, idx) => (
+              <div class="flex items-center gap-1.5">
+                {idx > 0 && <span class="mr-1.5 text-slate-300 dark:text-slate-700">·</span>}
+                <span class="text-slate-500 dark:text-slate-400">{m.label}:</span>
+                <span class="font-semibold text-slate-900 dark:text-white">{m.value}</span>
+                {m.delta && (
+                  <span
+                    class={
+                      m.delta.startsWith('+')
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : m.delta.startsWith('-')
+                        ? 'text-rose-600 dark:text-rose-400'
+                        : 'text-slate-500 dark:text-slate-400'
+                    }
+                  >
+                    ({m.delta})
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
-      <div class="relative flex flex-col gap-4 border-b border-slate-200 pb-6 dark:border-slate-800 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span
-              class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300"
+      <div class="p-6 sm:p-7">
+        <div class="flex flex-col gap-4 border-b border-slate-200 pb-5 dark:border-slate-800 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+                12-Hour Macro Pulse
+              </span>
+              <span class="font-mono text-xs text-slate-400 dark:text-slate-500">·</span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                {pulse.categories_covered} Desks &amp; Beats · {pulse.total_articles} Briefs
+              </span>
+            </div>
+
+            <h1
+              id="macro-pulse-heading"
+              class="mt-2.5 text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl"
             >
-              <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
-              12-Hour Macro Pulse
-            </span>
-            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
-              {pulse.categories_covered} Categories · {pulse.total_articles} Curated Briefs
-            </span>
+              {pulse.headline}
+            </h1>
           </div>
 
-          <h1
-            id="macro-pulse-heading"
-            class="mt-3 text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl lg:text-[28px] lg:leading-tight"
-          >
-            {pulse.headline}
-          </h1>
+          <div class="flex shrink-0 flex-col items-start gap-0.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-mono text-xs dark:border-slate-800 dark:bg-[#090b10] lg:items-end">
+            <time
+              datetime={pulse.generated_at}
+              id="pulse-timestamp"
+              data-iso={pulse.generated_at}
+              class="font-semibold text-slate-900 dark:text-emerald-400"
+            >
+              {lastUpdatedLabel}
+            </time>
+            <span id="pulse-relative" class="text-[11px] text-slate-500 dark:text-slate-400">
+              12h Brief Cycle
+            </span>
+          </div>
         </div>
 
-        <div class="flex shrink-0 flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 font-mono text-xs dark:border-slate-800 dark:bg-[#090b10] lg:items-end">
-          <span class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Last Updated
-          </span>
-          <time
-            datetime={pulse.generated_at}
-            id="pulse-timestamp"
-            data-iso={pulse.generated_at}
-            class="font-semibold text-slate-900 dark:text-emerald-400"
-          >
-            {lastUpdatedLabel}
-          </time>
-          <span id="pulse-relative" class="text-[11px] text-slate-500 dark:text-slate-400">
-            Auto-refreshed every 12h
-          </span>
-        </div>
-      </div>
-
-      {pulse.key_takeaways.length > 0 ? (
-        <div class="relative mt-6 grid gap-4 md:grid-cols-3">
-          {pulse.key_takeaways.map((item, idx) => (
-            <article class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#0b0f17]">
-              <div>
+        {pulse.key_takeaways.length > 0 ? (
+          <div class="mt-5 grid gap-3.5 md:grid-cols-3">
+            {pulse.key_takeaways.map((item) => (
+              <article class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#0b0f17]">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    0{idx + 1} · {item.hub}
+                  <span class="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                    {item.desk}
                   </span>
                   <SentimentBadge sentiment={item.sentiment} />
                 </div>
-                <h2 class="mt-2.5 text-sm font-bold leading-snug text-slate-900 dark:text-slate-100">
+                <h2 class="mt-2 text-sm font-semibold leading-snug text-slate-900 dark:text-slate-100">
                   {item.title}
                 </h2>
-                <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                   {item.summary}
                 </p>
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div class="mt-6 rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-          Macro pulse synthesis will appear here after the first scheduled pipeline run.
-        </div>
-      )}
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div class="mt-5 rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            Macro pulse synthesis will appear after the next scheduled brief cycle.
+          </div>
+        )}
+      </div>
     </section>
 
-    <!-- Search & Quick Filter Bar -->
-    <section id="hubs" class="mt-8">
-      <div class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#10141d] sm:flex-row sm:items-center sm:justify-between">
-        <div class="relative flex-1">
+    <!-- Desk Tabs + Search Bar -->
+    <section id="desks" class="mt-7">
+      <div class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#10141d] lg:flex-row lg:items-center lg:justify-between">
+        <!-- Desk Tabs (Default: Markets Desk) -->
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Editorial Desks">
+          {desks.map((desk) => {
+            const isDefault = desk.id === defaultDeskId;
+            return (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isDefault ? 'true' : 'false'}
+                data-desk-tab={desk.id}
+                class={`desk-tab-btn rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                  isDefault
+                    ? 'border-emerald-500/40 bg-emerald-500/12 font-semibold text-emerald-700 dark:text-emerald-300'
+                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-[#090b10] dark:text-slate-300 dark:hover:border-slate-700'
+                }`}
+              >
+                {desk.name}
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-desk-tab="all"
+            class="desk-tab-btn rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-xs font-medium text-slate-600 transition hover:border-slate-300 dark:border-slate-800 dark:bg-[#090b10] dark:text-slate-300 dark:hover:border-slate-700"
+          >
+            All (24)
+          </button>
+        </div>
+
+        <!-- Quick Search -->
+        <div class="relative w-full lg:w-80">
           <svg
-            class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -150,63 +202,37 @@ const jsonLd = {
           <input
             id="category-search"
             type="search"
-            placeholder="Filter 24 categories (e.g., Nifty, SIP, tax, RBI, credit card, NRI)..."
-            class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100 dark:placeholder-slate-500"
+            placeholder="Search all 24 categories..."
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3.5 text-xs text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100 dark:placeholder-slate-500"
           />
-        </div>
-
-        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by Hub">
-          <button
-            type="button"
-            data-hub-filter="all"
-            class="hub-filter-btn rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300"
-          >
-            All (24)
-          </button>
-          {hubs.map((hub) => (
-            <button
-              type="button"
-              data-hub-filter={hub.id}
-              class="hub-filter-btn rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 font-mono text-xs font-medium text-slate-600 transition hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:border-slate-600"
-            >
-              {hub.name.split('&')[0].trim()}
-            </button>
-          ))}
         </div>
       </div>
 
       <p id="search-empty" class="mt-8 hidden rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-        No finance categories matched your filter. Try clearing the search box.
+        No finance categories matched your search. Clear the filter to return to the active desk.
       </p>
 
-      <!-- 4-Hub Bento Grid -->
-      <div class="mt-8 space-y-10">
-        {hubs.map((hub, hubIndex) => {
-          const items = categoryEntries.filter((entry) => entry.category.hub_id === hub.id);
-          const accent = HUB_ACCENTS[hub.accent] ?? HUB_ACCENTS.emerald;
+      <!-- Compact 3-Column Desk Sections -->
+      <div class="mt-6 space-y-8">
+        {desks.map((desk) => {
+          const items = categoryEntries.filter((entry) => entry.category.desk_id === desk.id);
+          const accent = DESK_ACCENTS[desk.accent] ?? DESK_ACCENTS.emerald;
+          const isDefault = desk.id === defaultDeskId;
           return (
             <section
-              id={`hub-${hub.id}`}
-              data-hub-section={hub.id}
-              class="hub-section scroll-mt-20"
+              id={`desk-${desk.id}`}
+              data-desk-section={desk.id}
+              class={`desk-section scroll-mt-20 ${isDefault ? '' : 'hidden'}`}
             >
-              <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider ${accent.pill}`}>
-                      Hub 0{hubIndex + 1}
-                    </span>
-                    <h2 class={`text-lg font-bold tracking-tight text-slate-900 dark:text-white sm:text-xl`}>
-                      {hub.name}
-                    </h2>
-                  </div>
-                  <p class="mt-1 text-xs text-slate-600 dark:text-slate-400 sm:text-sm">
-                    {hub.description}
-                  </p>
+              <div class="mb-3.5 flex items-baseline justify-between gap-4">
+                <div class="flex items-center gap-2.5">
+                  <h2 class="text-base font-bold tracking-tight text-slate-900 dark:text-white sm:text-lg">
+                    {desk.name}
+                  </h2>
+                  <span class={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium ${accent.pill}`}>
+                    {items.length} categories
+                  </span>
                 </div>
-                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
-                  {items.length} categories
-                </span>
               </div>
 
               <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -217,42 +243,38 @@ const jsonLd = {
                     <a
                       href={`/${category.slug}/`}
                       data-category-card
-                      data-hub-id={hub.id}
-                      data-search-text={`${category.name} ${category.description} ${hub.name} ${leadArticle?.title ?? ''}`.toLowerCase()}
-                      class={`group flex flex-col justify-between rounded-2xl border bg-white p-5 transition duration-150 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-md dark:bg-[#10141d] dark:hover:border-emerald-400/50 ${accent.border}`}
+                      data-desk-id={desk.id}
+                      data-search-text={`${category.name} ${desk.name} ${leadArticle?.title ?? ''}`.toLowerCase()}
+                      class={`group flex flex-col justify-between rounded-xl border bg-white p-5 transition duration-150 hover:-translate-y-0.5 hover:shadow-md dark:bg-[#10141d] ${accent.border}`}
                     >
                       <div>
-                        <div class="flex items-start justify-between gap-2">
-                          <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500">
-                            #{String(category.id).padStart(2, '0')}
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 transition group-hover:text-emerald-600 dark:text-slate-400 dark:group-hover:text-emerald-400">
+                            {category.name}
                           </span>
-                          <div class="flex items-center gap-2">
-                            <span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                              {feed.article_count} {feed.article_count === 1 ? 'brief' : 'briefs'}
-                            </span>
-                            <SentimentBadge sentiment={latestSentiment} />
-                          </div>
+                          <SentimentBadge sentiment={latestSentiment} />
                         </div>
 
-                        <h3 class="mt-3 text-base font-bold text-slate-900 transition group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
-                          {category.name}
-                        </h3>
-                        <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                          {category.description}
-                        </p>
-                      </div>
-
-                      <div class="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800/80">
                         {leadArticle ? (
-                          <p class="line-clamp-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-                            <span class="mr-1 font-mono text-emerald-600 dark:text-emerald-400">&gt;</span>
+                          <h3 class="mt-3 line-clamp-3 text-[15px] font-bold leading-snug text-slate-900 transition group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-300">
                             {leadArticle.title}
-                          </p>
+                          </h3>
                         ) : (
-                          <p class="font-mono text-xs text-slate-400 dark:text-slate-500">
+                          <p class="mt-3 font-mono text-xs text-slate-400 dark:text-slate-500">
                             Awaiting next curation cycle
                           </p>
                         )}
+                      </div>
+
+                      <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-[11px] text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
+                        <span class="truncate">
+                          {leadArticle
+                            ? `${leadArticle.source_name} · ${formatTimeIST(leadArticle.published_at)}`
+                            : 'Pending'}
+                        </span>
+                        <span class="shrink-0 font-medium text-slate-600 dark:text-slate-300">
+                          {feed.article_count} {feed.article_count === 1 ? 'brief' : 'briefs'} →
+                        </span>
                       </div>
                     </a>
                   );
@@ -265,7 +287,7 @@ const jsonLd = {
     </section>
   </div>
 
-  <script is:inline>
+  <script is:inline define:vars={{ defaultDeskId }}>
     (function () {
       // Live relative timestamp for Macro Pulse
       const tsEl = document.getElementById('pulse-timestamp');
@@ -284,25 +306,45 @@ const jsonLd = {
         }
       }
 
-      // Client-side search and Hub filter
       const searchInput = document.getElementById('category-search');
       const cards = Array.from(document.querySelectorAll('[data-category-card]'));
-      const sections = Array.from(document.querySelectorAll('[data-hub-section]'));
-      const hubButtons = Array.from(document.querySelectorAll('.hub-filter-btn'));
+      const sections = Array.from(document.querySelectorAll('[data-desk-section]'));
+      const deskButtons = Array.from(document.querySelectorAll('.desk-tab-btn'));
       const emptyState = document.getElementById('search-empty');
 
-      let activeHub = 'all';
+      let activeDesk = defaultDeskId;
 
-      function applyFilters() {
+      function updateButtonStyles(selectedDesk) {
+        deskButtons.forEach((btn) => {
+          const isActive = btn.getAttribute('data-desk-tab') === selectedDesk;
+          btn.setAttribute('aria-selected', String(isActive));
+
+          btn.classList.toggle('border-emerald-500/40', isActive);
+          btn.classList.toggle('bg-emerald-500/12', isActive);
+          btn.classList.toggle('text-emerald-700', isActive);
+          btn.classList.toggle('dark:text-emerald-300', isActive);
+          btn.classList.toggle('font-semibold', isActive);
+
+          btn.classList.toggle('border-slate-200', !isActive);
+          btn.classList.toggle('bg-slate-50', !isActive);
+          btn.classList.toggle('text-slate-600', !isActive);
+          btn.classList.toggle('dark:border-slate-800', !isActive);
+          btn.classList.toggle('dark:bg-[#090b10]', !isActive);
+          btn.classList.toggle('dark:text-slate-300', !isActive);
+        });
+      }
+
+      function applyView() {
         const query = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+        const isSearching = query.length > 0;
         let totalVisible = 0;
 
         cards.forEach((card) => {
-          const hubId = card.getAttribute('data-hub-id') || '';
+          const deskId = card.getAttribute('data-desk-id') || '';
           const haystack = card.getAttribute('data-search-text') || '';
-          const hubMatch = activeHub === 'all' || hubId === activeHub;
+          const deskMatch = isSearching || activeDesk === 'all' || deskId === activeDesk;
           const textMatch = !query || haystack.includes(query);
-          const show = hubMatch && textMatch;
+          const show = deskMatch && textMatch;
           card.classList.toggle('hidden', !show);
           if (show) totalVisible += 1;
         });
@@ -317,31 +359,38 @@ const jsonLd = {
         }
       }
 
-      if (searchInput) {
-        searchInput.addEventListener('input', applyFilters);
+      function selectDeskFromHash() {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#desk-')) {
+          const targetDesk = hash.replace('#desk-', '');
+          const exists = deskButtons.some((b) => b.getAttribute('data-desk-tab') === targetDesk);
+          if (exists) {
+            activeDesk = targetDesk;
+            updateButtonStyles(activeDesk);
+            applyView();
+          }
+        }
       }
 
-      hubButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeHub = btn.getAttribute('data-hub-filter') || 'all';
-          hubButtons.forEach((b) => {
-            const isActive = b === btn;
-            b.classList.toggle('border-emerald-500/40', isActive);
-            b.classList.toggle('bg-emerald-500/15', isActive);
-            b.classList.toggle('text-emerald-700', isActive);
-            b.classList.toggle('dark:text-emerald-300', isActive);
-            b.classList.toggle('font-semibold', isActive);
+      if (searchInput) {
+        searchInput.addEventListener('input', applyView);
+      }
 
-            b.classList.toggle('border-slate-200', !isActive);
-            b.classList.toggle('bg-slate-100', !isActive);
-            b.classList.toggle('text-slate-600', !isActive);
-            b.classList.toggle('dark:border-slate-700', !isActive);
-            b.classList.toggle('dark:bg-slate-800/70', !isActive);
-            b.classList.toggle('dark:text-slate-300', !isActive);
-          });
-          applyFilters();
+      deskButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeDesk = btn.getAttribute('data-desk-tab') || defaultDeskId;
+          if (searchInput && searchInput.value) {
+            searchInput.value = '';
+          }
+          updateButtonStyles(activeDesk);
+          applyView();
         });
       });
+
+      window.addEventListener('hashchange', selectDeskFromHash);
+      selectDeskFromHash();
+      updateButtonStyles(activeDesk);
+      applyView();
     })();
   </script>
 </BaseLayout>

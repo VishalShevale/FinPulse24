@@ -1,9 +1,10 @@
 """FinPulse24 ETL + AI Curation Pipeline.
 
-Fetches RSS feeds across 24 finance categories, extracts clean article text via
-trafilatura (with RSS summary fallback), curates the top 4 high-signal items per
-category using Gemini 2.5 Flash (with Groq fallback), and synthesizes a
-cross-category 12-Hour Macro Pulse into data/pulse.json.
+Fetches RSS feeds across 24 finance categories, decodes Google News RSS links
+to exact live publisher URLs, extracts clean article text via trafilatura
+(with RSS summary fallback), curates top 4 high-signal items per category via
+Gemini 2.5 Flash (with Groq fallback) using deterministic article_id URL
+mapping, and synthesizes a cross-category 12-Hour Macro Pulse into data/pulse.json.
 """
 
 from __future__ import annotations
@@ -20,18 +21,21 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Callable, Optional, TypeVar
+from urllib.parse import urlparse
 
 import feedparser
 import httpx
 import trafilatura
 from google import genai
 from google.genai import types as genai_types
+from googlenewsdecoder import gnewsdecoder
 from groq import Groq
 from pydantic import BaseModel, ValidationError
 
 from schemas import (
     CategoryCurationResponse,
     CategoryFeedFile,
+    CuratedArticle,
     MacroPulseFile,
     MacroPulseResponse,
 )
@@ -73,6 +77,13 @@ def strip_html(raw_text: str) -> str:
     return re.sub(r"\s+", " ", no_tags).strip()
 
 
+def normalize_rupee_text(text: str) -> str:
+    """Normalize any residual 'Rs.' / 'Rs ' currency prefixes to '₹'."""
+    if not text:
+        return text
+    return re.sub(r"\bRs\.?\s*(?=\d)", "₹", text)
+
+
 def parse_entry_timestamp(entry: Any) -> Optional[datetime]:
     """Parse an RSS/Atom entry timestamp into a timezone-aware UTC datetime."""
     for struct_attr in ("published_parsed", "updated_parsed", "created_parsed"):
@@ -103,20 +114,52 @@ def parse_entry_timestamp(entry: Any) -> Optional[datetime]:
     return None
 
 
-def infer_source_name(entry: Any, feed_title: str, url: str) -> str:
-    """Resolve publisher name from RSS entry metadata or URL domain."""
+def is_valid_article_url(url: str) -> bool:
+    """Verify URL is http/https and points to a specific article path, not a root homepage."""
+    if not url or not isinstance(url, str):
+        return False
+    parsed = urlparse(url.strip())
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return False
+    # Reject root homepages like https://economictimes.indiatimes.com or https://www.rbi.org.in/
+    if parsed.path in ("", "/") and not parsed.query:
+        return False
+    return True
+
+
+def resolve_live_url(raw_url: str) -> str:
+    """Decode Google News RSS redirect URLs to the exact live publisher article URL."""
+    url = raw_url.strip()
+    if "news.google.com" not in url:
+        return url
+    try:
+        decoded = gnewsdecoder(url, interval=0.5, timeout=REQUEST_TIMEOUT_SECONDS)
+        if (
+            isinstance(decoded, dict)
+            and (decoded.get("status") or decoded.get("success"))
+            and decoded.get("decoded_url")
+        ):
+            candidate = str(decoded["decoded_url"]).strip()
+            if is_valid_article_url(candidate):
+                return candidate
+    except Exception as exc:
+        logger.debug("Google News decode fallback for %s: %s", url, exc)
+    return url
+
+
+def infer_source_name(entry: Any, feed_title: str, raw_url: str, live_url: str) -> str:
+    """Resolve publisher name from RSS entry metadata or live URL domain."""
     source_obj = entry.get("source")
     if isinstance(source_obj, dict) and source_obj.get("title"):
         return str(source_obj["title"]).strip()[:80]
     title = str(entry.get("title") or "")
-    # Google News titles often end with " - Publisher Name"
-    if "news.google.com" in str(entry.get("link", "")) and " - " in title:
+    if "news.google.com" in raw_url and " - " in title:
         return title.rsplit(" - ", 1)[-1].strip()[:80]
-    if feed_title:
+    if feed_title and "google news" not in feed_title.lower():
         clean_feed = re.sub(r"\s*[-|].*$", "", feed_title).strip()
         if clean_feed:
             return clean_feed[:80]
-    match = re.search(r"https?://(?:www\.)?([^/]+)", url)
+    match = re.search(r"https?://(?:www\.)?([^/]+)", live_url)
     return (match.group(1) if match else "Financial Wire")[:80]
 
 
@@ -144,8 +187,8 @@ def fetch_category_articles(
     category: dict[str, Any],
     http_client: httpx.Client,
     now_utc: datetime,
-) -> list[dict[str, str]]:
-    """Fetch and filter up to 12 recent raw articles across a category's RSS feeds."""
+) -> tuple[list[dict[str, Any]], dict[int, dict[str, str]]]:
+    """Fetch up to 12 recent articles and return (prompt_articles, raw_articles_by_id)."""
     feeds: list[str] = category.get("feeds", [])
     primary_cutoff = now_utc - timedelta(hours=PRIMARY_LOOKBACK_HOURS)
     fallback_cutoff = now_utc - timedelta(hours=FALLBACK_LOOKBACK_HOURS)
@@ -166,13 +209,13 @@ def fetch_category_articles(
 
         feed_title = str(parsed.feed.get("title", "")).strip()
         for entry in parsed.entries[:25]:
-            link = str(entry.get("link") or "").strip()
+            raw_link = str(entry.get("link") or "").strip()
             raw_title = strip_html(str(entry.get("title") or ""))
-            if not link or not raw_title:
+            if not raw_link or not raw_title:
                 continue
 
             norm_title = re.sub(r"[^a-z0-9]+", "", raw_title.lower())[:72]
-            if link in seen_urls or norm_title in seen_titles:
+            if raw_link in seen_urls or norm_title in seen_titles:
                 continue
 
             published_dt = parse_entry_timestamp(entry)
@@ -182,7 +225,7 @@ def fetch_category_articles(
             if published_dt < fallback_cutoff:
                 continue
 
-            seen_urls.add(link)
+            seen_urls.add(raw_link)
             seen_titles.add(norm_title)
 
             summary = strip_html(
@@ -190,8 +233,8 @@ def fetch_category_articles(
             )
             item = {
                 "raw_title": raw_title,
-                "source_name": infer_source_name(entry, feed_title, link),
-                "source_url": link,
+                "feed_title": feed_title,
+                "raw_link": raw_link,
                 "published_at": published_dt.isoformat().replace("+00:00", "Z"),
                 "published_dt": published_dt,
                 "summary": summary,
@@ -209,19 +252,44 @@ def fetch_category_articles(
         needed = MAX_RAW_ARTICLES_PER_CATEGORY - len(selected)
         selected.extend(extended_candidates[:needed])
 
-    enriched: list[dict[str, str]] = []
-    for item in selected:
-        body = extract_clean_text(http_client, item["source_url"], item["summary"])
-        enriched.append(
+    prompt_articles: list[dict[str, Any]] = []
+    raw_articles_by_id: dict[int, dict[str, str]] = {}
+
+    for idx, item in enumerate(selected):
+        live_url = resolve_live_url(item["raw_link"])
+        if not is_valid_article_url(live_url):
+            logger.debug("Skipping non-article URL %s", live_url)
+            continue
+
+        # Deduplicate again after decoding in case two feeds pointed to the same URL
+        if any(meta["url"] == live_url for meta in raw_articles_by_id.values()):
+            continue
+
+        source_name = infer_source_name(
+            {"title": item["raw_title"], "link": item["raw_link"]},
+            item["feed_title"],
+            item["raw_link"],
+            live_url,
+        )
+        body = extract_clean_text(http_client, live_url, item["summary"])
+
+        article_id = len(prompt_articles)
+        raw_articles_by_id[article_id] = {
+            "url": live_url,
+            "source_name": source_name,
+            "published_at": item["published_at"],
+        }
+        prompt_articles.append(
             {
+                "article_id": article_id,
                 "raw_title": item["raw_title"],
-                "source_name": item["source_name"],
-                "source_url": item["source_url"],
+                "source_name": source_name,
                 "published_at": item["published_at"],
                 "content": body,
             }
         )
-    return enriched
+
+    return prompt_articles, raw_articles_by_id
 
 
 def call_with_retries(fn: Callable[[], T], label: str, max_attempts: int = 2) -> T:
@@ -341,32 +409,35 @@ def run_llm_structured(
 
 def curate_category(
     category: dict[str, Any],
-    raw_articles: list[dict[str, str]],
+    prompt_articles: list[dict[str, Any]],
+    raw_articles_by_id: dict[int, dict[str, str]],
     gemini_key: str,
     groq_key: str,
-) -> tuple[CategoryCurationResponse, str]:
-    """Curate up to 4 deduplicated, high-signal articles for a category."""
+) -> tuple[list[CuratedArticle], str]:
+    """Curate up to 4 articles and deterministically map source_article_id -> live URL."""
     system_prompt = (
         "You are a senior institutional financial editor for FinPulse24, serving Indian and "
         "global retail investors, taxpayers, and borrowers. "
-        "Given raw finance articles for a category:\n"
+        "Given raw finance articles (each identified by an integer article_id):\n"
         "1. Deduplicate stories covering the same event.\n"
         "2. Drop PR fluff, sponsored content, stock tips clickbait, and trivial noise.\n"
         "3. Select the TOP 4 highest-signal developments (or fewer if fewer than 4 quality "
         "stories exist).\n"
-        "4. Rewrite each headline to be crisp, factual, and non-clickbait.\n"
-        "5. Write exactly 3 concise TL;DR bullet points backed by facts/numbers from the text.\n"
-        "6. Write a 1-sentence 'wallet_impact' explaining the direct impact on a retail "
+        "4. Return the exact integer source_article_id corresponding to the chosen input item.\n"
+        "5. Rewrite each headline to be crisp, factual, and non-clickbait.\n"
+        "6. Write exactly 3 concise TL;DR bullet points backed by facts/numbers from the text.\n"
+        "7. Write a 1-sentence 'wallet_impact' explaining the direct impact on a retail "
         "investor, earner, or borrower.\n"
-        "7. Classify sentiment strictly as one of: Bullish, Bearish, Policy Shift, Actionable, Neutral.\n"
-        "8. Preserve the exact source_name, source_url, and published_at from the selected input item."
+        "8. Classify sentiment strictly as one of: Bullish, Bearish, Policy Shift, Actionable, Neutral.\n"
+        "9. STRICT CURRENCY RULE: Always format Indian Rupee amounts using the ₹ symbol "
+        "(e.g., ₹25,600 Cr, ₹2 Lakh, ₹1.25 Lakh). NEVER write 'Rs' or 'Rs.'."
     )
     user_prompt = (
-        f"Category: {category['name']} (Hub: {category['hub']})\n"
+        f"Category: {category['name']} (Desk: {category['desk']})\n"
         f"Scope: {category['description']}\n\n"
-        f"Raw Articles JSON:\n{json.dumps(raw_articles, ensure_ascii=False)}"
+        f"Raw Articles JSON:\n{json.dumps(prompt_articles, ensure_ascii=False)}"
     )
-    return run_llm_structured(
+    llm_resp, provider_used = run_llm_structured(
         gemini_key=gemini_key,
         groq_key=groq_key,
         system_prompt=system_prompt,
@@ -374,20 +445,59 @@ def curate_category(
         schema_cls=CategoryCurationResponse,
     )
 
+    curated_articles: list[CuratedArticle] = []
+    used_ids: set[int] = set()
+    for item in llm_resp.articles:
+        if item.source_article_id in used_ids:
+            continue
+        meta = raw_articles_by_id.get(item.source_article_id)
+        if not meta:
+            logger.warning(
+                "Skipping item with invalid source_article_id=%s in %s",
+                item.source_article_id,
+                category["slug"],
+            )
+            continue
+
+        live_url = meta["url"]
+        if not is_valid_article_url(live_url):
+            logger.warning(
+                "Skipping item with invalid/root source_url=%s in %s",
+                live_url,
+                category["slug"],
+            )
+            continue
+
+        used_ids.add(item.source_article_id)
+        curated_articles.append(
+            CuratedArticle(
+                title=normalize_rupee_text(item.title),
+                tldr=[normalize_rupee_text(b) for b in item.tldr],
+                wallet_impact=normalize_rupee_text(item.wallet_impact),
+                sentiment=item.sentiment,
+                source_name=meta["source_name"],
+                source_url=live_url,
+                published_at=meta["published_at"],
+            )
+        )
+
+    return curated_articles, provider_used
+
 
 def synthesize_macro_pulse(
     category_feeds: list[CategoryFeedFile],
     gemini_key: str,
     groq_key: str,
 ) -> tuple[MacroPulseResponse, str]:
-    """Synthesize the top 3 cross-category developments into the 12-Hour Macro Pulse."""
+    """Synthesize the top 3 cross-category developments & key metrics into 12-Hour Macro Pulse."""
     digest = [
         {
             "category": feed.name,
-            "hub": feed.hub,
+            "desk": feed.desk,
             "stories": [
                 {
                     "title": art.title,
+                    "tldr": art.tldr,
                     "sentiment": art.sentiment.value,
                     "wallet_impact": art.wallet_impact,
                 }
@@ -399,9 +509,13 @@ def synthesize_macro_pulse(
     ]
     system_prompt = (
         "You are the Chief Macro Strategist at FinPulse24. Synthesize the top curated stories "
-        "across all finance hubs into a 12-Hour Macro Pulse executive brief. "
-        "Produce one crisp executive headline and exactly 3 cross-category key takeaways "
-        "prioritizing policy shifts, market regime changes, and household wallet impacts."
+        "across all 4 finance desks (Markets Desk, Tax & Wealth Desk, Macro & Banking Desk, Tools Desk) "
+        "into a 12-Hour Macro Pulse executive brief.\n"
+        "- Produce one crisp executive headline.\n"
+        "- Extract 3 to 5 key_metrics (label, value, optional delta) grounded strictly in numbers "
+        "present in the digest (e.g., Nifty 50, Monthly SIP, USD/INR, PPF, Repo Rate).\n"
+        "- Produce exactly 3 cross-category key_takeaways (title, crisp 2-line summary, desk, sentiment).\n"
+        "- STRICT CURRENCY RULE: Always use ₹ for Indian Rupees (never 'Rs' or 'Rs.')."
     )
     user_prompt = f"Curated Category Digest:\n{json.dumps(digest, ensure_ascii=False)}"
     return run_llm_structured(
@@ -465,35 +579,43 @@ def main() -> int:
             slug = category["slug"]
             logger.info("[%d/%d] Processing category: %s", idx, len(categories), slug)
             try:
-                raw_articles = fetch_category_articles(category, http_client, now_utc)
-                if not raw_articles:
+                prompt_articles, raw_articles_by_id = fetch_category_articles(
+                    category, http_client, now_utc
+                )
+                if not prompt_articles:
                     logger.warning("No recent articles found for %s; keeping existing feed.", slug)
                     continue
 
-                curated, provider_used = curate_category(
+                curated_articles, provider_used = curate_category(
                     category=category,
-                    raw_articles=raw_articles,
+                    prompt_articles=prompt_articles,
+                    raw_articles_by_id=raw_articles_by_id,
                     gemini_key=gemini_key,
                     groq_key=groq_key,
                 )
+                if not curated_articles:
+                    logger.warning(
+                        "No articles passed URL/ID validation for %s; keeping existing feed.", slug
+                    )
+                    continue
 
                 feed_file = CategoryFeedFile(
                     slug=slug,
                     name=category["name"],
-                    hub=category["hub"],
-                    hub_id=category["hub_id"],
+                    desk=category["desk"],
+                    desk_id=category["desk_id"],
                     description=category["description"],
                     generated_at=now_iso,
                     provider_used=provider_used,
-                    article_count=len(curated.articles),
-                    articles=curated.articles,
+                    article_count=len(curated_articles),
+                    articles=curated_articles,
                 )
                 out_path = FEEDS_DIR / f"{slug}.json"
                 out_path.write_text(feed_file.model_dump_json(indent=2), encoding="utf-8")
                 updated_feeds.append(feed_file)
                 logger.info(
                     "Saved %d curated articles to %s via %s",
-                    len(curated.articles),
+                    len(curated_articles),
                     out_path.name,
                     provider_used,
                 )
@@ -520,7 +642,8 @@ def main() -> int:
             provider_used=pulse_provider,
             categories_covered=len(pulse_source_feeds),
             total_articles=sum(feed.article_count for feed in pulse_source_feeds),
-            headline=pulse_resp.headline,
+            headline=normalize_rupee_text(pulse_resp.headline),
+            key_metrics=pulse_resp.key_metrics,
             key_takeaways=pulse_resp.key_takeaways,
         )
         PULSE_PATH.write_text(pulse_file.model_dump_json(indent=2), encoding="utf-8")

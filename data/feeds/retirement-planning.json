@@ -1,17 +1,17 @@
 {
   "slug": "retirement-planning",
-  "name": "Retirement planning",
-  "hub": "Personal Finance & Tax",
-  "hub_id": "personal-finance-tax",
+  "name": "Retirement Planning",
+  "desk": "Tax & Wealth Desk",
+  "desk_id": "tax-wealth-desk",
   "description": "EPFO interest rates, NPS PFRDA reforms, UPS/OPS updates, annuity yields, and FIRE corpus planning.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
   "article_count": 3,
   "articles": [
     {
-      "title": "EPFO Digital Passbook and Auto-Settlement Limit Raised to Rs 1 Lakh for Faster Claims",
+      "title": "EPFO Digital Passbook and Auto-Settlement Limit Raised to ₹1 Lakh for Faster Claims",
       "tldr": [
-        "Auto-mode claim settlement for medical, housing, and education advances expanded up to Rs 1 lakh.",
+        "Auto-mode claim settlement for medical, housing, and education advances expanded up to ₹1 Lakh.",
         "EPF interest rate remains among the highest sovereign EEE fixed-income yields for salaried staff.",
         "Checking UAN-Aadhaar seeding prevents transfer delays during job switches."
       ],
@@ -35,13 +35,13 @@
       "published_at": "2026-12-06T08:00:00Z"
     },
     {
-      "title": "Why a 4% Safe Withdrawal Rate Needs Adjustment to 3.2%\u20133.5% for Early Indian Retirees",
+      "title": "Why a 4% Safe Withdrawal Rate Needs Adjustment to 3.2%–3.5% for Early Indian Retirees",
       "tldr": [
-        "Higher Indian CPI and healthcare inflation (6%\u201312%) stress-test traditional US 4% withdrawal math.",
+        "Higher Indian CPI and healthcare inflation (6%–12%) stress-test traditional US 4% withdrawal math.",
         "Holding a 3-year cash/debt bucket shields equity corpus from sequence-of-returns crashes.",
         "Combining SWP from balanced advantage funds with annuity ladders smooths retirement cashflow."
       ],
-      "wallet_impact": "Aspiring early retirees should target 30x\u201333x annual expenses rather than 25x to guard against healthcare inflation shocks.",
+      "wallet_impact": "Aspiring early retirees should target 30x–33x annual expenses rather than 25x to guard against healthcare inflation shocks.",
       "sentiment": "Neutral",
       "source_name": "Moneycontrol",
       "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",

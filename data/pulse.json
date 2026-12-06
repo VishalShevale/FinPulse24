@@ -3,24 +3,51 @@
   "provider_used": "seed:initial-snapshot",
   "categories_covered": 24,
   "total_articles": 73,
-  "headline": "Domestic SIP inflows hit a record Rs 25,600 Cr as RBI stays watchful on food CPI and SEBI tightens retail market safeguards.",
+  "headline": "Domestic SIP inflows hit a record ₹25,600 Cr as RBI watches food CPI and SEBI tightens retail safeguards.",
+  "key_metrics": [
+    {
+      "label": "Nifty 50",
+      "value": "24,854",
+      "delta": "+0.92%"
+    },
+    {
+      "label": "Monthly SIP",
+      "value": "₹25,600 Cr",
+      "delta": "+28% YoY"
+    },
+    {
+      "label": "USD / INR",
+      "value": "84.45",
+      "delta": "Stable"
+    },
+    {
+      "label": "PPF Rate",
+      "value": "7.1%",
+      "delta": "Unchanged"
+    },
+    {
+      "label": "India CPI Core",
+      "value": "~3.6%",
+      "delta": "Softening"
+    }
+  ],
   "key_takeaways": [
     {
-      "title": "Domestic Liquidity Anchors Equities Despite Rich Midcap Valuations",
-      "summary": "Monthly SIP contributions crossed Rs 25,600 crore alongside Rs 34,200 crore in equity fund inflows, propelling Nifty 50 past 24,850 even as midcap multiples prompt rotation toward quality large-caps.",
-      "hub": "Markets & Wealth",
+      "title": "Domestic Flows Anchor Equities Despite Midcap Stretch",
+      "summary": "Monthly SIPs hit ₹25,600 Cr alongside ₹34,200 Cr equity inflows, lifting Nifty 50 past 24,850 while midcaps trade at a 32% valuation premium.",
+      "desk": "Markets Desk",
       "sentiment": "Bullish"
     },
     {
-      "title": "Regulatory Upgrades Protect Policyholders, Borrowers & SME IPO Investors",
-      "summary": "IRDAI enforced 3-hour cashless hospital discharge approvals, RBI mandated RTGS/NEFT beneficiary verification, and SEBI raised SME IPO minimum lots to Rs 2 lakh to curb retail speculation.",
-      "hub": "Personal Finance & Tax",
+      "title": "New Rules Shield Policyholders & SME IPO Retailers",
+      "summary": "IRDAI mandated 3-hour cashless discharges, RBI required RTGS/NEFT name checks, and SEBI raised SME IPO minimums to ₹2 Lakh.",
+      "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Peak Deposit Rates & Tax-Regime Breakevens Favor Proactive Rebalancing",
-      "summary": "With 72% of salaried filers adopting the New Tax Regime and bank FD rates nearing an inflection point, laddering 2\u20135 year sovereign/FD yields and harvesting Rs 1.25 lakh LTCG stand out.",
-      "hub": "Banking, Credit & Macro",
+      "title": "Peak Deposit Rates & Tax Breakevens Favor Rebalancing",
+      "summary": "With 72% choosing the New Tax Regime and FDs near peak cycle, laddering 2–5 year yields and harvesting ₹1.25 Lakh LTCG stand out.",
+      "desk": "Macro & Banking Desk",
       "sentiment": "Actionable"
     }
   ]

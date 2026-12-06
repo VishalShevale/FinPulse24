@@ -1,15 +1,15 @@
 {
   "slug": "loans-borrowing",
-  "name": "Loans and borrowing",
-  "hub": "Banking, Credit & Macro",
-  "hub_id": "banking-credit-macro",
+  "name": "Loans & Borrowing",
+  "desk": "Macro & Banking Desk",
+  "desk_id": "macro-banking-desk",
   "description": "Home loan MCLR/EBLR transmission, personal & auto loan rates, CIBIL credit scores, and NBFC lending norms.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
   "article_count": 3,
   "articles": [
     {
-      "title": "Home Loan Rates Hold Steady at 8.35%\u20138.85% Ahead of Anticipated Policy Easing",
+      "title": "Home Loan Rates Hold Steady at 8.35%–8.85% Ahead of Anticipated Policy Easing",
       "tldr": [
         "Top PSU and private banks offer prime home loan rates starting 8.35% for CIBIL scores above 750.",
         "External Benchmark Linked Rate (EBLR) loans pass through RBI repo cuts within one quarter automatically.",
@@ -24,7 +24,7 @@
     {
       "title": "NBFC Microfinance and Small-Ticket Personal Loan Delinquencies Edge Higher",
       "tldr": [
-        "30+ DPD early-delinquency buckets rose in unsecured loans under Rs 50,000.",
+        "30+ DPD early-delinquency buckets rose in unsecured loans under ₹50,000.",
         "Lenders tightened underwriting for borrowers carrying more than three active unsecured credit lines.",
         "Credit bureaus now refresh borrower credit scores every 15 days under RBI's faster reporting mandate."
       ],
@@ -44,7 +44,7 @@
       "wallet_impact": "Borrowers are shielded from hidden APR spikes and compounding late fees, making loan comparisons across lenders far clearer.",
       "sentiment": "Policy Shift",
       "source_name": "RBI",
-      "source_url": "https://www.rbi.org.in/",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
       "published_at": "2026-12-06T06:30:00Z"
     }
   ]

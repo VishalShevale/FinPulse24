@@ -1,8 +1,8 @@
 {
   "slug": "trending-finance",
-  "name": "Trending and emerging finance topics",
-  "hub": "Tools, Learning & Comparisons",
-  "hub_id": "tools-learning-comparisons",
+  "name": "Trending & Emerging Finance",
+  "desk": "Tools Desk",
+  "desk_id": "tools-desk",
   "description": "AI in wealth management, Account Aggregator, ONDC credit, T+0 settlement, green bonds, and fractional ownership.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
@@ -38,7 +38,7 @@
       "title": "ONDC Financial Services Rail Scales Digital Pre-Approved Credit and Micro-Insurance",
       "tldr": [
         "Open-network protocols enable kirana merchants and gig workers to compare loan offers across multiple NBFCs.",
-        "Standardized sachet health and transit insurance policies launch at sub-Rs 500 annual tickets.",
+        "Standardized sachet health and transit insurance policies launch at sub-₹500 annual tickets.",
         "Unbundling distribution lowers customer acquisition costs passed back as lower APRs."
       ],
       "wallet_impact": "Small merchants and gig workers gain transparent multi-lender credit quotes on a single open interface.",

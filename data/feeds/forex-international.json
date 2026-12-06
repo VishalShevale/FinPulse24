@@ -1,8 +1,8 @@
 {
   "slug": "forex-international",
-  "name": "Forex and international finance",
-  "hub": "Banking, Credit & Macro",
-  "hub_id": "banking-credit-macro",
+  "name": "Forex & International Finance",
+  "desk": "Macro & Banking Desk",
+  "desk_id": "macro-banking-desk",
   "description": "USD/INR exchange rate, India forex reserves, LRS remittance TCS, GIFT City IFSC, and global treasury yields.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
@@ -22,13 +22,13 @@
       "published_at": "2026-12-06T11:50:00Z"
     },
     {
-      "title": "LRS Remittance Rules: Zero TCS Up to Rs 7 Lakh Annually, 5% for Overseas Education",
+      "title": "LRS Remittance Rules: Zero TCS Up to ₹7 Lakh Annually, 5% for Overseas Education",
       "tldr": [
         "Liberalised Remittance Scheme allows resident Indians to remit up to $250,000 per FY.",
-        "Education remittances funded via approved bank loans attract only 0.5% TCS above Rs 7 lakh.",
+        "Education remittances funded via approved bank loans attract only 0.5% TCS above ₹7 Lakh.",
         "Any TCS deducted is fully claimable as credit or refund against annual income tax liability."
       ],
-      "wallet_impact": "Families sending money abroad for tuition or global investing can stay below the Rs 7 lakh annual threshold per PAN to avoid upfront 20% TCS blockage.",
+      "wallet_impact": "Families sending money abroad for tuition or global investing can stay below the ₹7 Lakh annual threshold per PAN to avoid upfront 20% TCS blockage.",
       "sentiment": "Actionable",
       "source_name": "Mint",
       "source_url": "https://www.livemint.com/money/personal-finance",
@@ -44,7 +44,7 @@
       "wallet_impact": "NRIs and affluent Indian investors seeking USD geographic diversification gain a regulated domestic IFSC gateway.",
       "sentiment": "Bullish",
       "source_name": "RBI",
-      "source_url": "https://www.rbi.org.in/",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
       "published_at": "2026-12-06T06:10:00Z"
     }
   ]

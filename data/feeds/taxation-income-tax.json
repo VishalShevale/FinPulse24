@@ -1,8 +1,8 @@
 {
   "slug": "taxation-income-tax",
-  "name": "Taxation and income tax",
-  "hub": "Personal Finance & Tax",
-  "hub_id": "personal-finance-tax",
+  "name": "Taxation & Income Tax",
+  "desk": "Tax & Wealth Desk",
+  "desk_id": "tax-wealth-desk",
   "description": "CBDT notifications, New vs Old Tax Regime updates, capital gains, TDS/TCS rules, and ITR compliance.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
@@ -11,9 +11,9 @@
     {
       "title": "New Tax Regime Adoption Crosses 72% of Salaried Filers After Standard Deduction Hike",
       "tldr": [
-        "Rs 75,000 standard deduction and revised slabs make the New Regime default-optimal for most taxpayers without heavy home loans.",
+        "₹75,000 standard deduction and revised slabs make the New Regime default-optimal for most taxpayers without heavy home loans.",
         "Employer NPS contribution under Section 80CCD(2) up to 14% of basic salary remains deductible under the New Regime.",
-        "Old Regime still wins only when total 80C, 80D, HRA, and 24(b) deductions exceed Rs 4.25\u20134.75 lakh."
+        "Old Regime still wins only when total 80C, 80D, HRA, and 24(b) deductions exceed ₹4.25–4.75 Lakh."
       ],
       "wallet_impact": "Salaried taxpayers should recalculate their exact breakeven deduction threshold before locking in Old Regime investments.",
       "sentiment": "Actionable",
@@ -22,13 +22,13 @@
       "published_at": "2026-12-06T12:15:00Z"
     },
     {
-      "title": "LTCG Exemption at Rs 1.25 Lakh Encourages Annual Tax-Loss and Tax-Gain Harvesting",
+      "title": "LTCG Exemption at ₹1.25 Lakh Encourages Annual Tax-Loss and Tax-Gain Harvesting",
       "tldr": [
-        "Long-term equity capital gains above Rs 1.25 lakh per FY are taxed at 12.5% without indexation.",
+        "Long-term equity capital gains above ₹1.25 Lakh per FY are taxed at 12.5% without indexation.",
         "Short-term equity gains under Section 111A attract 20% tax, increasing the cost of premature exits.",
-        "Harvesting up to Rs 1.25 lakh in realized LTCG before March 31 resets cost basis tax-free."
+        "Harvesting up to ₹1.25 Lakh in realized LTCG before March 31 resets cost basis tax-free."
       ],
-      "wallet_impact": "Equity and mutual fund investors can legally save up to Rs 15,625 in annual tax by booking Rs 1.25 lakh of LTCG before fiscal year-end.",
+      "wallet_impact": "Equity and mutual fund investors can legally save up to ₹15,625 in annual tax by booking ₹1.25 Lakh of LTCG before fiscal year-end.",
       "sentiment": "Policy Shift",
       "source_name": "Mint",
       "source_url": "https://www.livemint.com/money/personal-finance",
@@ -39,7 +39,7 @@
       "tldr": [
         "Disclosing RSUs, ESOPs, and foreign brokerage accounts in Schedule FA is mandatory even if income is below taxable limits.",
         "Non-disclosure carries penalties under the Black Money Act regardless of tax paid abroad.",
-        "AIS and TIS portals now auto-flag overseas LRS remittances above Rs 7 lakh."
+        "AIS and TIS portals now auto-flag overseas LRS remittances above ₹7 Lakh."
       ],
       "wallet_impact": "Tech employees holding US RSUs or foreign accounts must verify Schedule FA filings before December 31 to avoid steep compliance penalties.",
       "sentiment": "Neutral",

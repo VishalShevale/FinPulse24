@@ -1,19 +1,19 @@
 {
   "slug": "salary-side-hustles",
-  "name": "Salary, income and side hustles",
-  "hub": "Personal Finance & Tax",
-  "hub_id": "personal-finance-tax",
+  "name": "Salary, Income & Side Hustles",
+  "desk": "Tax & Wealth Desk",
+  "desk_id": "tax-wealth-desk",
   "description": "Salary hikes, CTC structuring, Section 44ADA freelance taxation, ESOPs, and creator/consulting income streams.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
   "article_count": 3,
   "articles": [
     {
-      "title": "2026\u201327 India Compensation Survey Projects 9.4% Average Increments Led by AI & GCC Roles",
+      "title": "2026–27 India Compensation Survey Projects 9.4% Average Increments Led by AI & GCC Roles",
       "tldr": [
-        "Global Capability Centres (GCCs) and specialized AI/data engineering roles lead with 11%\u201314% projected hikes.",
-        "Traditional IT services and legacy manufacturing project modest 6.5%\u20138% merit budgets.",
-        "Variable performance pay makes up 18%\u201325% of senior CTC packages."
+        "Global Capability Centres (GCCs) and specialized AI/data engineering roles lead with 11%–14% projected hikes.",
+        "Traditional IT services and legacy manufacturing project modest 6.5%–8% merit budgets.",
+        "Variable performance pay makes up 18%–25% of senior CTC packages."
       ],
       "wallet_impact": "Professionals upskilling in AI tooling and domain analytics command stronger base pay leverage during annual appraisal cycles.",
       "sentiment": "Bullish",
@@ -24,7 +24,7 @@
     {
       "title": "Section 44ADA Presumptive Tax Saves Up to 50% Taxable Income for Eligible Freelancers",
       "tldr": [
-        "Independent consultants, designers, and engineers with gross receipts up to Rs 75 lakh (digital) can declare 50% as profit.",
+        "Independent consultants, designers, and engineers with gross receipts up to ₹75 Lakh (digital) can declare 50% as profit.",
         "No detailed books of accounts or tax audit required when using Section 44ADA cleanly.",
         "Quarterly advance tax must still be paid by March 15 in one installment to avoid Section 234B/C interest."
       ],

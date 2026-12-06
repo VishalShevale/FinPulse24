@@ -1,8 +1,8 @@
 {
   "slug": "high-intent-comparisons",
-  "name": "High-intent comparisons",
-  "hub": "Tools, Learning & Comparisons",
-  "hub_id": "tools-learning-comparisons",
+  "name": "High-Intent Comparisons",
+  "desk": "Tools Desk",
+  "desk_id": "tools-desk",
   "description": "Head-to-head breakdowns: Old vs New Tax Regime, FD vs Debt Fund, Index vs Active MF, Term vs Endowment, and Buy vs Rent.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
@@ -11,34 +11,34 @@
     {
       "title": "Arbitrage Funds vs Bank FDs: Post-Tax Return Edge Widens for 30% Slab Investors",
       "tldr": [
-        "Arbitrage funds deliver ~7.0%\u20137.4% annualized yields taxed as equity (12.5% LTCG / 20% STCG).",
+        "Arbitrage funds deliver ~7.0%–7.4% annualized yields taxed as equity (12.5% LTCG / 20% STCG).",
         "Bank FD interest is taxed at full marginal slab rate (31.2% including cess for top earners).",
         "For holding periods over 12 months, arbitrage funds beat a 7.5% FD by ~125 bps post-tax."
       ],
-      "wallet_impact": "Investors in the 30% tax bracket parking 1\u20133 year surplus cash keep significantly more post-tax yield in arbitrage funds than FDs.",
+      "wallet_impact": "Investors in the 30% tax bracket parking 1–3 year surplus cash keep significantly more post-tax yield in arbitrage funds than FDs.",
       "sentiment": "Actionable",
       "source_name": "Mint",
       "source_url": "https://www.livemint.com/money/personal-finance",
       "published_at": "2026-12-06T11:05:00Z"
     },
     {
-      "title": "Direct vs Regular Mutual Funds: How a 1% Trail Fee Erodes Rs 28 Lakh Over 20 Years",
+      "title": "Direct vs Regular Mutual Funds: How a 1% Trail Fee Erodes ₹28 Lakh Over 20 Years",
       "tldr": [
-        "A Rs 20,000/month SIP for 20 years at 12% Direct vs 11% Regular yields Rs 1.98 Cr vs Rs 1.70 Cr.",
+        "A ₹20,000/month SIP for 20 years at 12% Direct vs 11% Regular yields ₹1.98 Cr vs ₹1.70 Cr.",
         "DIY investors comfortable with index or core flexi-cap funds save ~1% annually via Direct plans.",
         "Fee-only SEBI RIAs offer conflict-free advice without recurring percentage AUM trail commissions."
       ],
-      "wallet_impact": "Self-directed investors should verify their mutual fund folios say 'Direct'\u2014not 'Regular'\u2014to avoid losing ~15% of long-term wealth to commissions.",
+      "wallet_impact": "Self-directed investors should verify their mutual fund folios say 'Direct'—not 'Regular'—to avoid losing ~15% of long-term wealth to commissions.",
       "sentiment": "Actionable",
       "source_name": "Economic Times",
       "source_url": "https://economictimes.indiatimes.com/wealth/personal-finance-news",
       "published_at": "2026-12-06T08:12:00Z"
     },
     {
-      "title": "Old vs New Tax Regime at Rs 18 Lakh Salary: Exact Breakeven Deduction Math",
+      "title": "Old vs New Tax Regime at ₹18 Lakh Salary: Exact Breakeven Deduction Math",
       "tldr": [
-        "At Rs 18 lakh gross salary, New Regime tax liability is ~Rs 2.21 lakh with zero extra investments needed.",
-        "Old Regime matches this only if combined 80C, 80D, HRA, and home-loan interest deductions exceed Rs 4.35 lakh.",
+        "At ₹18 Lakh gross salary, New Regime tax liability is ~₹2.21 Lakh with zero extra investments needed.",
+        "Old Regime matches this only if combined 80C, 80D, HRA, and home-loan interest deductions exceed ₹4.35 Lakh.",
         "Remember New Regime still permits employer NPS 80CCD(2) deductions up to 14% of basic."
       ],
       "wallet_impact": "Taxpayers without a large home loan or metro HRA exemption usually save both cashflow and tax under the New Regime.",

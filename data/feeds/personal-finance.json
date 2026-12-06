@@ -1,8 +1,8 @@
 {
   "slug": "personal-finance",
-  "name": "Personal finance",
-  "hub": "Personal Finance & Tax",
-  "hub_id": "personal-finance-tax",
+  "name": "Personal Finance",
+  "desk": "Tax & Wealth Desk",
+  "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
@@ -11,7 +11,7 @@
     {
       "title": "NPCI Raises UPI AutoPay and Merchant Mandate Thresholds for Recurring Financial Bills",
       "tldr": [
-        "UPI Lite wallet cap increased to Rs 5,000 with Rs 1,000 per offline PIN-less transaction.",
+        "UPI Lite wallet cap increased to ₹5,000 with ₹1,000 per offline PIN-less transaction.",
         "Recurring SIP, insurance premium, and credit-card e-mandate limits streamlined for faster execution.",
         "UPI monthly volume surpassed 16.5 billion transactions with zero MDR on P2M merchant flows."
       ],
@@ -37,8 +37,8 @@
     {
       "title": "The 50-30-20 Budget Rule Needs a 2026 Urban Rent Adjustment in Tier-1 Cities",
       "tldr": [
-        "Housing and childcare costs now consume 35%\u201342% of take-home pay for young metro households.",
-        "Advisors recommend a 55-20-25 split\u2014trimming discretionary wants to preserve a 25% savings rate.",
+        "Housing and childcare costs now consume 35%–42% of take-home pay for young metro households.",
+        "Advisors recommend a 55-20-25 split—trimming discretionary wants to preserve a 25% savings rate.",
         "Automating salary-day transfers to separate investment accounts cuts lifestyle creep by 40%."
       ],
       "wallet_impact": "Young earners in metros should automate savings on payday rather than waiting to invest whatever remains at month-end.",

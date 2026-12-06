@@ -1,8 +1,8 @@
 {
   "slug": "advanced-investing",
-  "name": "Advanced investing and financial analysis",
-  "hub": "Markets & Wealth",
-  "hub_id": "markets-wealth",
+  "name": "Advanced Investing & Financial Analysis",
+  "desk": "Markets Desk",
+  "desk_id": "markets-desk",
   "description": "Valuation multiples, DCF & forensic accounting, F&O positioning, institutional blocks, and macro-factor models.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",

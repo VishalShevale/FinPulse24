@@ -3,7 +3,7 @@ import path from 'node:path';
 
 export type Sentiment = 'Bullish' | 'Bearish' | 'Policy Shift' | 'Actionable' | 'Neutral';
 
-export interface HubConfig {
+export interface DeskConfig {
   id: string;
   name: string;
   description: string;
@@ -14,14 +14,14 @@ export interface CategoryConfig {
   id: number;
   name: string;
   slug: string;
-  hub: string;
-  hub_id: string;
+  desk: string;
+  desk_id: string;
   description: string;
   feeds: string[];
 }
 
 export interface CategoriesFile {
-  hubs: HubConfig[];
+  desks: DeskConfig[];
   categories: CategoryConfig[];
 }
 
@@ -38,8 +38,8 @@ export interface CuratedArticle {
 export interface CategoryFeed {
   slug: string;
   name: string;
-  hub: string;
-  hub_id: string;
+  desk: string;
+  desk_id: string;
   description: string;
   generated_at: string;
   provider_used: string;
@@ -47,10 +47,16 @@ export interface CategoryFeed {
   articles: CuratedArticle[];
 }
 
+export interface KeyMetric {
+  label: string;
+  value: string;
+  delta?: string | null;
+}
+
 export interface MacroPulseTakeaway {
   title: string;
   summary: string;
-  hub: string;
+  desk: string;
   sentiment: Sentiment;
 }
 
@@ -60,6 +66,7 @@ export interface MacroPulse {
   categories_covered: number;
   total_articles: number;
   headline: string;
+  key_metrics: KeyMetric[];
   key_takeaways: MacroPulseTakeaway[];
 }
 
@@ -75,17 +82,23 @@ export function loadMacroPulse(): MacroPulse {
   const filePath = path.join(DATA_ROOT, 'pulse.json');
   try {
     if (fs.existsSync(filePath)) {
-      return JSON.parse(fs.readFileSync(filePath, 'utf-8')) as MacroPulse;
+      const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as MacroPulse;
+      return {
+        ...parsed,
+        key_metrics: Array.isArray(parsed.key_metrics) ? parsed.key_metrics : [],
+        key_takeaways: Array.isArray(parsed.key_takeaways) ? parsed.key_takeaways : [],
+      };
     }
   } catch {
-    // Fall back to graceful empty state below
+    // Graceful empty state fallback
   }
   return {
     generated_at: new Date().toISOString(),
     provider_used: 'pending',
     categories_covered: 0,
     total_articles: 0,
-    headline: 'Awaiting first automated 12-hour AI curation cycle.',
+    headline: 'Awaiting first automated 12-hour brief cycle.',
+    key_metrics: [],
     key_takeaways: [],
   };
 }
@@ -102,13 +115,13 @@ export function loadCategoryFeed(category: CategoryConfig): CategoryFeed {
       };
     }
   } catch {
-    // Fall back to graceful empty feed
+    // Graceful empty state fallback
   }
   return {
     slug: category.slug,
     name: category.name,
-    hub: category.hub,
-    hub_id: category.hub_id,
+    desk: category.desk,
+    desk_id: category.desk_id,
     description: category.description,
     generated_at: '',
     provider_used: 'pending',
@@ -125,6 +138,18 @@ export function loadAllCategoryFeeds(): Array<{ category: CategoryConfig; feed: 
   }));
 }
 
+export function isValidSourceUrl(url?: string | null): boolean {
+  if (!url || typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!trimmed || trimmed === '#') return false;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 export function formatTimestampIST(isoString?: string): string {
   if (!isoString) return 'Pending first run';
   const date = new Date(isoString);
@@ -135,6 +160,22 @@ export function formatTimestampIST(isoString?: string): string {
       month: 'short',
       year: 'numeric',
       hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+      timeZone: 'Asia/Kolkata',
+    }).format(date) + ' IST'
+  );
+}
+
+export function formatTimeIST(isoString?: string): string {
+  if (!isoString) return '';
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return isoString;
+  return (
+    new Intl.DateTimeFormat('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      hour: 'numeric',
       minute: '2-digit',
       hour12: true,
       timeZone: 'Asia/Kolkata',

@@ -1,8 +1,8 @@
 {
   "slug": "real-estate-finance",
-  "name": "Real estate and property finance",
-  "hub": "Banking, Credit & Macro",
-  "hub_id": "banking-credit-macro",
+  "name": "Real Estate & Property Finance",
+  "desk": "Macro & Banking Desk",
+  "desk_id": "macro-banking-desk",
   "description": "Housing price indices, RERA rulings, stamp duty changes, commercial leasing, REIT yields, and home affordability.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
@@ -11,11 +11,11 @@
     {
       "title": "Top-7 City Residential Prices Rise 9% YoY as Luxury Supply Outpaces Affordable Housing",
       "tldr": [
-        "Units priced above Rs 1.5 crore accounted for 44% of new launches in Mumbai, NCR, and Bengaluru.",
-        "Unsold inventory overhang improved to 14 months\u2014the lowest level in a decade.",
-        "Affordable housing launches below Rs 50 lakh declined 16% YoY due to rising land costs."
+        "Units priced above ₹1.5 Cr accounted for 44% of new launches in Mumbai, NCR, and Bengaluru.",
+        "Unsold inventory overhang improved to 14 months—the lowest level in a decade.",
+        "Affordable housing launches below ₹50 Lakh declined 16% YoY due to rising land costs."
       ],
-      "wallet_impact": "First-time homebuyers face tighter affordable inventory and should factor total stamp duty, GST, and registration (~8%\u201310%) into down payments.",
+      "wallet_impact": "First-time homebuyers face tighter affordable inventory and should factor total stamp duty, GST, and registration (~8%–10%) into down payments.",
       "sentiment": "Neutral",
       "source_name": "Economic Times",
       "source_url": "https://economictimes.indiatimes.com/wealth/real-estate",
@@ -35,11 +35,11 @@
       "published_at": "2026-12-06T08:05:00Z"
     },
     {
-      "title": "Gross Residential Rental Yields Edge Up to 3.8%\u20134.5% in Tech Corridors",
+      "title": "Gross Residential Rental Yields Edge Up to 3.8%–4.5% in Tech Corridors",
       "tldr": [
         "Return-to-office mandates pushed 2BHK and 3BHK rents up 11% YoY in Bengaluru East and Hyderabad West.",
         "Comparing 8.5% mortgage cost against 4% rental yield still favors renting when horizon is under 6 years.",
-        "Section 24(b) Rs 2 lakh interest deduction applies only under the Old Tax Regime for self-occupied homes."
+        "Section 24(b) ₹2 Lakh interest deduction applies only under the Old Tax Regime for self-occupied homes."
       ],
       "wallet_impact": "Young professionals relocating frequently build higher net worth by renting and investing the EMI-vs-rent surplus in index SIPs.",
       "sentiment": "Actionable",

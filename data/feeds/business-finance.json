@@ -1,15 +1,15 @@
 {
   "slug": "business-finance",
-  "name": "Business finance and entrepreneurship",
-  "hub": "Tools, Learning & Comparisons",
-  "hub_id": "tools-learning-comparisons",
+  "name": "Business Finance & Entrepreneurship",
+  "desk": "Tools Desk",
+  "desk_id": "tools-desk",
   "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
   "generated_at": "2026-12-06T13:30:00Z",
   "provider_used": "seed:initial-snapshot",
   "article_count": 3,
   "articles": [
     {
-      "title": "MSME TReDS Invoice Discounting Volumes Cross Rs 1.6 Lakh Crore Annual Run Rate",
+      "title": "MSME TReDS Invoice Discounting Volumes Cross ₹1.6 Lakh Crore Annual Run Rate",
       "tldr": [
         "Mandatory onboarding of large corporates on TReDS portals cut MSME receivable wait times from 90 days to 48 hours.",
         "Discounting rates on AAA-backed corporate invoices hover between 7.5% and 9.2% p.a.",
