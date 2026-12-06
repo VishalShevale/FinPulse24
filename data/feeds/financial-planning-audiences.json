@@ -1,0 +1,51 @@
+{
+  "slug": "financial-planning-audiences",
+  "name": "Financial planning for specific audiences",
+  "hub": "Tools, Learning & Comparisons",
+  "hub_id": "tools-learning-comparisons",
+  "description": "Tailored strategies for NRIs, Gen Z earners, women investors, senior citizens, doctors, and dual-income families.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 3,
+  "articles": [
+    {
+      "title": "NRI Investors Shift Toward NRE FDs and GIFT City Funds After Tax Treaty Clarifications",
+      "tldr": [
+        "NRE fixed deposit interest remains tax-free in India for qualifying non-resident status.",
+        "NRI mutual fund redemptions face TDS at source, recoverable via ITR filing if under exemption limits.",
+        "Maintaining proper PIS/non-PIS demat categorization avoids FEMA compliance headaches."
+      ],
+      "wallet_impact": "NRIs should convert resident savings accounts to NRO/NRE status immediately upon moving abroad to remain FEMA-compliant.",
+      "sentiment": "Actionable",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/nri/invest",
+      "published_at": "2026-12-06T10:30:00Z"
+    },
+    {
+      "title": "Gen Z Earners Drive 47% of New Demat Openings\u2014With Growing Focus on Index + Emergency Funds",
+      "tldr": [
+        "Investors aged 21\u201328 increasingly pair automated SIPs with dedicated high-yield emergency sweeps.",
+        "Buying individual term and health cover before age 26 locks in lifetime low base premiums.",
+        "Avoiding early car-loan upgrades preserves compounding capital in the high-growth 20s decade."
+      ],
+      "wallet_impact": "First-job earners who lock in health insurance and start even a Rs 5,000 SIP at age 23 build double the retirement corpus of a age-32 starter.",
+      "sentiment": "Bullish",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/money/personal-finance",
+      "published_at": "2026-12-06T07:35:00Z"
+    },
+    {
+      "title": "Senior Citizen Portfolio Checklist: Liquidity, Nomination, and SCSS Laddering",
+      "tldr": [
+        "SCSS (8.2%, Rs 30 lakh cap) plus POMIS and RBI Floating Bonds anchor predictable retiree income.",
+        "Updating joint-holder 'Either or Survivor' mandates and demat nominees avoids succession bottlenecks.",
+        "Keeping 20% in conservative equity-savings or balanced funds helps outpace 6%+ medical inflation."
+      ],
+      "wallet_impact": "Retirees should verify bank and demat nominations alongside tax-exempt senior FD/SCSS limits to protect spouse liquidity.",
+      "sentiment": "Neutral",
+      "source_name": "Moneycontrol",
+      "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",
+      "published_at": "2026-12-06T05:10:00Z"
+    }
+  ]
+}

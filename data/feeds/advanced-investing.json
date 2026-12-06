@@ -1,0 +1,51 @@
+{
+  "slug": "advanced-investing",
+  "name": "Advanced investing and financial analysis",
+  "hub": "Markets & Wealth",
+  "hub_id": "markets-wealth",
+  "description": "Valuation multiples, DCF & forensic accounting, F&O positioning, institutional blocks, and macro-factor models.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 3,
+  "articles": [
+    {
+      "title": "SEBI's Weekly F&O Expiry Consolidation Cuts Retail Index Option Volumes by 22%",
+      "tldr": [
+        "Higher contract sizes and single-benchmark weekly expiry norms curbed ultra-short-term retail churn.",
+        "SEBI study previously noted 93% of individual F&O traders incurred net losses over a 3-year span.",
+        "Institutional hedging shifted smoothly to monthly index futures and longer-dated options."
+      ],
+      "wallet_impact": "Active traders face higher margin requirements per lot, reducing over-leveraging while encouraging disciplined positional strategies.",
+      "sentiment": "Policy Shift",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/markets/expert-view",
+      "published_at": "2026-12-06T11:55:00Z"
+    },
+    {
+      "title": "Forensic Screen Flags Rising Working-Capital Days in Mid-Tier EPC Contractors",
+      "tldr": [
+        "Receivable days expanded by 24 days YoY across 18 listed infrastructure subcontractors.",
+        "Operating cashflow-to-EBITDA conversion dropped below 45% despite 20% headline revenue growth.",
+        "Institutional analysts emphasize Free Cash Flow (FCF) yield over order-book-to-bill multiples."
+      ],
+      "wallet_impact": "Fundamental stock pickers should verify cashflow conversion ratios before buying high-growth EPC names on headline P/E alone.",
+      "sentiment": "Bearish",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/companies",
+      "published_at": "2026-12-06T08:40:00Z"
+    },
+    {
+      "title": "Momentum and Quality Factor Indices Outperform Broad Market Over Rolling 3 Years",
+      "tldr": [
+        "Nifty 200 Quality 30 delivered superior downside capture during recent 8% market pullbacks.",
+        "Low-volatility factor allocations trimmed portfolio standard deviation by 280 bps annually.",
+        "Combining Quality + Momentum smart-beta funds reduces single-factor cyclicality."
+      ],
+      "wallet_impact": "Factor-aware investors can blend Quality and Momentum index funds to improve risk-adjusted returns over pure market-cap benchmarks.",
+      "sentiment": "Actionable",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news",
+      "published_at": "2026-12-06T06:40:00Z"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Node / Astro
+web/node_modules/
+web/dist/
+web/.astro/
+.DS_Store
+Thumbs.db

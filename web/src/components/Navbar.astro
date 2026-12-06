@@ -1,0 +1,110 @@
+---
+const pathname = Astro.url.pathname;
+const isCalculators = pathname.startsWith('/calculators');
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/85 backdrop-blur-md dark:border-slate-800/90 dark:bg-[#090b10]/90"
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="group flex items-center gap-2.5">
+      <div
+        class="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400"
+      >
+        FP
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-sans text-base font-bold tracking-tight text-slate-900 dark:text-white">
+            FinPulse<span class="text-emerald-600 dark:text-emerald-400">24</span>
+          </span>
+          <span
+            class="hidden rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-300 sm:inline-block"
+          >
+            12H AI WIRE
+          </span>
+        </div>
+        <p class="hidden font-mono text-[11px] text-slate-500 dark:text-slate-400 md:block">
+          24-Category Finance Intelligence
+        </p>
+      </div>
+    </a>
+
+    <nav class="flex items-center gap-1.5 sm:gap-2">
+      <a
+        href="/"
+        class={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+          !isCalculators
+            ? 'bg-slate-900 text-white dark:bg-slate-800 dark:text-emerald-400'
+            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
+        }`}
+      >
+        Terminal
+      </a>
+      <a
+        href="/#hubs"
+        class="hidden rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white sm:inline-block"
+      >
+        4 Hubs
+      </a>
+      <a
+        href="/calculators/"
+        class={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+          isCalculators
+            ? 'bg-slate-900 text-white dark:bg-slate-800 dark:text-emerald-400'
+            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
+        }`}
+      >
+        Calculators
+      </a>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle dark or light mode"
+        class="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-100/80 text-slate-700 transition hover:border-slate-300 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800"
+      >
+        <svg
+          id="icon-sun"
+          class="hidden h-4 w-4 dark:block"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 3v1m0 16v1m8.66-10h-1M4.34 12h-1m15.02 6.36l-.7-.7M6.34 6.34l-.7-.7m12.72 0l-.7.7M6.34 17.66l-.7.7M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+          />
+        </svg>
+        <svg
+          id="icon-moon"
+          class="block h-4 w-4 dark:hidden"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+          />
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      localStorage.setItem('fp24-theme', isDark ? 'dark' : 'light');
+    });
+  })();
+</script>

@@ -1,0 +1,51 @@
+{
+  "slug": "crypto-digital-assets",
+  "name": "Cryptocurrency and digital assets",
+  "hub": "Markets & Wealth",
+  "hub_id": "markets-wealth",
+  "description": "Bitcoin, Ethereum, spot ETFs, FIU-IND compliance, VDA taxation, CBDC e-Rupee, and global crypto regulation.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 3,
+  "articles": [
+    {
+      "title": "Bitcoin Consolidates Near $98,400 as Spot ETF Institutional Inflows Top $1.2B This Week",
+      "tldr": [
+        "US spot Bitcoin ETFs recorded five consecutive sessions of net inflows led by pension and RIA allocations.",
+        "Exchange BTC balances fell to a 6-year low, tightening liquid sell-side supply.",
+        "Options open interest shows heavy call positioning around the $105,000\u2013$110,000 strike zone."
+      ],
+      "wallet_impact": "Global digital asset holders face elevated short-term volatility around key $100k resistance while institutional custody tightens supply.",
+      "sentiment": "Bullish",
+      "source_name": "CoinDesk",
+      "source_url": "https://www.coindesk.com/markets/",
+      "published_at": "2026-12-06T12:40:00Z"
+    },
+    {
+      "title": "FIU-IND Enforces Strict VDA Reporting and Travel Rule Checks Across Domestic Exchanges",
+      "tldr": [
+        "Offshore crypto platforms without FIU-IND registration remain geo-blocked and subject to AML enforcement.",
+        "Indian VDA investors remain subject to flat 30% tax on gains plus 1% TDS on transactions above threshold.",
+        "Losses from one crypto token cannot be set off against gains in another under Section 115BBH."
+      ],
+      "wallet_impact": "Indian crypto users must trade only on FIU-registered exchanges and maintain exact transaction logs for 30% VDA tax filing.",
+      "sentiment": "Policy Shift",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/markets/cryptocurrency",
+      "published_at": "2026-12-06T09:50:00Z"
+    },
+    {
+      "title": "RBI Expands Programmable e-Rupee CBDC Pilots for Offline Rural and Supply-Chain Flows",
+      "tldr": [
+        "Central Bank Digital Currency (CBDC) retail wallets crossed 55 lakh users across 17 partner banks.",
+        "Programmable features allow direct-benefit subsidies and corporate expense caps on CBDC tokens.",
+        "Interoperability with existing UPI QR codes lifted merchant acceptance without new hardware."
+      ],
+      "wallet_impact": "Retail users can transact via e-Rupee at any standard UPI QR code with instant settlement and zero bank intermediary lag.",
+      "sentiment": "Neutral",
+      "source_name": "Cointelegraph",
+      "source_url": "https://cointelegraph.com/news",
+      "published_at": "2026-12-06T07:10:00Z"
+    }
+  ]
+}

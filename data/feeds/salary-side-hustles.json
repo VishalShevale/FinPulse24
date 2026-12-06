@@ -1,0 +1,51 @@
+{
+  "slug": "salary-side-hustles",
+  "name": "Salary, income and side hustles",
+  "hub": "Personal Finance & Tax",
+  "hub_id": "personal-finance-tax",
+  "description": "Salary hikes, CTC structuring, Section 44ADA freelance taxation, ESOPs, and creator/consulting income streams.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 3,
+  "articles": [
+    {
+      "title": "2026\u201327 India Compensation Survey Projects 9.4% Average Increments Led by AI & GCC Roles",
+      "tldr": [
+        "Global Capability Centres (GCCs) and specialized AI/data engineering roles lead with 11%\u201314% projected hikes.",
+        "Traditional IT services and legacy manufacturing project modest 6.5%\u20138% merit budgets.",
+        "Variable performance pay makes up 18%\u201325% of senior CTC packages."
+      ],
+      "wallet_impact": "Professionals upskilling in AI tooling and domain analytics command stronger base pay leverage during annual appraisal cycles.",
+      "sentiment": "Bullish",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/wealth/earn",
+      "published_at": "2026-12-06T10:35:00Z"
+    },
+    {
+      "title": "Section 44ADA Presumptive Tax Saves Up to 50% Taxable Income for Eligible Freelancers",
+      "tldr": [
+        "Independent consultants, designers, and engineers with gross receipts up to Rs 75 lakh (digital) can declare 50% as profit.",
+        "No detailed books of accounts or tax audit required when using Section 44ADA cleanly.",
+        "Quarterly advance tax must still be paid by March 15 in one installment to avoid Section 234B/C interest."
+      ],
+      "wallet_impact": "Side-hustlers and independent contractors can sharply cut tax outgo using Section 44ADA while remembering the March 15 advance tax rule.",
+      "sentiment": "Actionable",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/money",
+      "published_at": "2026-12-06T07:55:00Z"
+    },
+    {
+      "title": "Startup ESOP Buybacks Rise 24% as Late-Stage Companies Provide Employee Liquidity",
+      "tldr": [
+        "Profitable SaaS and fintech startups executed over $380M in employee ESOP secondary liquidity this year.",
+        "ESOPs face perquisite tax at exercise based on FMV minus strike price, followed by capital gains at sale.",
+        "Understanding cliff, vesting, and post-exit exercise windows avoids forfeiting vested equity."
+      ],
+      "wallet_impact": "Startup employees should plan cash liquidity for exercise-stage perquisite TDS before converting vested ESOP options.",
+      "sentiment": "Neutral",
+      "source_name": "Moneycontrol",
+      "source_url": "https://www.moneycontrol.com/news/business/",
+      "published_at": "2026-12-06T05:40:00Z"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+---
+import { loadCategoriesConfig } from '../lib/data';
+
+const { hubs } = loadCategoriesConfig();
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-16 border-t border-slate-200 bg-white/70 dark:border-slate-800/80 dark:bg-[#090b10]">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 md:grid-cols-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-sans text-base font-bold text-slate-900 dark:text-white">
+            FinPulse<span class="text-emerald-600 dark:text-emerald-400">24</span>
+          </span>
+          <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            JAMstack AI Wire
+          </span>
+        </div>
+        <p class="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          Automated 12-hour finance intelligence across 24 categories. Built with a zero-cost
+          Git-as-a-Database architecture, Astro static builds, and structured AI curation.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Finance Hubs
+        </h3>
+        <ul class="mt-3 grid grid-cols-1 gap-1.5 text-sm">
+          {hubs.map((hub) => (
+            <li>
+              <a
+                href={`/#hub-${hub.id}`}
+                class="text-slate-600 transition hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
+              >
+                {hub.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Tools & Indexing
+        </h3>
+        <ul class="mt-3 space-y-1.5 text-sm">
+          <li>
+            <a
+              href="/calculators/"
+              class="text-slate-600 transition hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              SIP & Tax Regime Calculators
+            </a>
+          </li>
+          <li>
+            <a
+              href="/sitemap.xml"
+              class="font-mono text-xs text-slate-500 transition hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400"
+            >
+              sitemap.xml
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-8 flex flex-col items-start justify-between gap-2 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-500 sm:flex-row sm:items-center"
+    >
+      <p>© {year} FinPulse24. Informational synthesis only — not SEBI-registered investment advice.</p>
+      <p class="font-mono">Updated every 12h (07:00 & 19:00 IST)</p>
+    </div>
+  </div>
+</footer>

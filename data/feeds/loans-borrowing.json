@@ -1,0 +1,51 @@
+{
+  "slug": "loans-borrowing",
+  "name": "Loans and borrowing",
+  "hub": "Banking, Credit & Macro",
+  "hub_id": "banking-credit-macro",
+  "description": "Home loan MCLR/EBLR transmission, personal & auto loan rates, CIBIL credit scores, and NBFC lending norms.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 3,
+  "articles": [
+    {
+      "title": "Home Loan Rates Hold Steady at 8.35%\u20138.85% Ahead of Anticipated Policy Easing",
+      "tldr": [
+        "Top PSU and private banks offer prime home loan rates starting 8.35% for CIBIL scores above 750.",
+        "External Benchmark Linked Rate (EBLR) loans pass through RBI repo cuts within one quarter automatically.",
+        "Making 1 extra EMI prepayment per year trims a 20-year home loan tenure by nearly 3.5 years."
+      ],
+      "wallet_impact": "Existing borrowers on older MCLR or BPLR benchmarks can save thousands in interest by refinancing to an EBLR repo-linked home loan.",
+      "sentiment": "Actionable",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/wealth/borrow",
+      "published_at": "2026-12-06T11:25:00Z"
+    },
+    {
+      "title": "NBFC Microfinance and Small-Ticket Personal Loan Delinquencies Edge Higher",
+      "tldr": [
+        "30+ DPD early-delinquency buckets rose in unsecured loans under Rs 50,000.",
+        "Lenders tightened underwriting for borrowers carrying more than three active unsecured credit lines.",
+        "Credit bureaus now refresh borrower credit scores every 15 days under RBI's faster reporting mandate."
+      ],
+      "wallet_impact": "Borrowers seeking personal loans face stricter credit-score checks; keeping utilization below 30% preserves prime rate eligibility.",
+      "sentiment": "Bearish",
+      "source_name": "Moneycontrol",
+      "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",
+      "published_at": "2026-12-06T08:10:00Z"
+    },
+    {
+      "title": "RBI Caps Penal Charges and Bans Compounding of Penalty Interest on Loan Defaults",
+      "tldr": [
+        "Banks and NBFCs cannot capitalize penal charges into loan principal or charge interest on penalties.",
+        "All foreclosure and prepayment charges on floating-rate individual loans remain strictly prohibited.",
+        "Borrowers receive transparent Key Fact Statements (KFS) showing exact APR before signing."
+      ],
+      "wallet_impact": "Borrowers are shielded from hidden APR spikes and compounding late fees, making loan comparisons across lenders far clearer.",
+      "sentiment": "Policy Shift",
+      "source_name": "RBI",
+      "source_url": "https://www.rbi.org.in/",
+      "published_at": "2026-12-06T06:30:00Z"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "credit-card",
+  "name": "Credit card",
+  "hub": "Banking, Credit & Macro",
+  "hub_id": "banking-credit-macro",
+  "description": "Reward point devaluations, lounge access rule changes, RuPay UPI credit cards, forex markups, and cashback offers.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 3,
+  "articles": [
+    {
+      "title": "Major Issuers Link Airport Lounge Access to Rs 50,000\u2013Rs 75,000 Quarterly Spend",
+      "tldr": [
+        "Multiple mid-tier cards replaced unconditional complimentary lounge visits with spend-based milestones.",
+        "Rent, education, and wallet-load spends now attract 1% surcharge or earn zero reward points across top issuers.",
+        "Travel-focused cards with direct airline/hotel mile transfers retain highest value per point."
+      ],
+      "wallet_impact": "Cardholders should review updated lounge and rent-payment exclusions before swiping to avoid surprise 1% fees and missed perks.",
+      "sentiment": "Bearish",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/wealth/spend",
+      "published_at": "2026-12-06T10:40:00Z"
+    },
+    {
+      "title": "RuPay Credit Cards on UPI Capture 38% of New Card Issuances Across Tier-1 and Tier-2",
+      "tldr": [
+        "Merchant scan-and-pay transactions under Rs 2,000 carry zero fee for customers on RuPay credit lines.",
+        "Flat 1%\u20131.5% cashback RuPay cards boost everyday grocery and utility reward yields.",
+        "Linking credit cards to UPI does not alter your 45-day interest-free billing cycle."
+      ],
+      "wallet_impact": "Everyday spenders can earn rewards on small merchant UPI payments by linking a no-annual-fee RuPay credit card.",
+      "sentiment": "Bullish",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/money/personal-finance",
+      "published_at": "2026-12-06T07:50:00Z"
+    },
+    {
+      "title": "Zero-Forex Markup Credit Cards Cut International Travel Costs by Up to 3.5%",
+      "tldr": [
+        "Standard credit cards charge 3.5% forex markup plus 18% GST on the markup (~4.13% total).",
+        "Zero-forex travel cards and Niyo/Scapia-style variants eliminate cross-currency fees entirely.",
+        "Always choose local currency billing at overseas POS terminals to avoid dynamic currency conversion."
+      ],
+      "wallet_impact": "International travelers save roughly Rs 4,130 per Rs 1 lakh spent abroad by switching to a zero-forex markup card.",
+      "sentiment": "Actionable",
+      "source_name": "Moneycontrol",
+      "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",
+      "published_at": "2026-12-06T05:15:00Z"
+    }
+  ]
+}

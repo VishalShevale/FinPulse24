@@ -1,0 +1,51 @@
+{
+  "slug": "personal-finance",
+  "name": "Personal finance",
+  "hub": "Personal Finance & Tax",
+  "hub_id": "personal-finance-tax",
+  "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 3,
+  "articles": [
+    {
+      "title": "NPCI Raises UPI AutoPay and Merchant Mandate Thresholds for Recurring Financial Bills",
+      "tldr": [
+        "UPI Lite wallet cap increased to Rs 5,000 with Rs 1,000 per offline PIN-less transaction.",
+        "Recurring SIP, insurance premium, and credit-card e-mandate limits streamlined for faster execution.",
+        "UPI monthly volume surpassed 16.5 billion transactions with zero MDR on P2M merchant flows."
+      ],
+      "wallet_impact": "Everyday users get smoother offline UPI Lite payments for small spends and fewer failed AutoPay debits on SIPs and bills.",
+      "sentiment": "Actionable",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/money/personal-finance",
+      "published_at": "2026-12-06T11:30:00Z"
+    },
+    {
+      "title": "RBI Report Flags Household Net Financial Savings Dipping Amid Unsecured Credit Growth",
+      "tldr": [
+        "Household financial liabilities rose faster than gross deposits over the past four quarters.",
+        "Consumer durable BNPL and personal loans accounted for a growing share of urban EMI outgo.",
+        "Planners urge maintaining 6 months of living expenses in liquid sweeps before discretionary borrowing."
+      ],
+      "wallet_impact": "Households carrying high-interest EMI obligations should prioritize debt reduction and rebuild a 6-month emergency buffer.",
+      "sentiment": "Bearish",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/wealth/personal-finance-news",
+      "published_at": "2026-12-06T08:30:00Z"
+    },
+    {
+      "title": "The 50-30-20 Budget Rule Needs a 2026 Urban Rent Adjustment in Tier-1 Cities",
+      "tldr": [
+        "Housing and childcare costs now consume 35%\u201342% of take-home pay for young metro households.",
+        "Advisors recommend a 55-20-25 split\u2014trimming discretionary wants to preserve a 25% savings rate.",
+        "Automating salary-day transfers to separate investment accounts cuts lifestyle creep by 40%."
+      ],
+      "wallet_impact": "Young earners in metros should automate savings on payday rather than waiting to invest whatever remains at month-end.",
+      "sentiment": "Neutral",
+      "source_name": "Moneycontrol",
+      "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",
+      "published_at": "2026-12-06T06:00:00Z"
+    }
+  ]
+}

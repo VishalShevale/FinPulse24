@@ -1,0 +1,366 @@
+{
+  "hubs": [
+    {
+      "id": "markets-wealth",
+      "name": "Markets & Wealth",
+      "description": "Equities, mutual funds, SIP compounding, asset allocation, advanced analysis, and digital assets.",
+      "accent": "emerald"
+    },
+    {
+      "id": "personal-finance-tax",
+      "name": "Personal Finance & Tax",
+      "description": "Household cashflow, income tax rules, insurance protection, retirement corpus, sovereign savings, and income growth.",
+      "accent": "sky"
+    },
+    {
+      "id": "banking-credit-macro",
+      "name": "Banking, Credit & Macro",
+      "description": "RBI policy, banking regulations, loan rates, credit cards, real estate finance, macro indicators, and FX markets.",
+      "accent": "amber"
+    },
+    {
+      "id": "tools-learning-comparisons",
+      "name": "Tools, Learning & Comparisons",
+      "description": "MSME & startup finance, interactive calculators, core financial literacy, cohort planning, emerging trends, and product comparisons.",
+      "accent": "violet"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Stock market",
+      "slug": "stock-market",
+      "hub": "Markets & Wealth",
+      "hub_id": "markets-wealth",
+      "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146842.cms",
+        "https://www.livemint.com/rss/markets",
+        "https://www.moneycontrol.com/rss/marketreports.xml",
+        "https://news.google.com/rss/search?q=Indian+stock+market+Nifty+Sensex+earnings+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Mutual fund",
+      "slug": "mutual-fund",
+      "hub": "Markets & Wealth",
+      "hub_id": "markets-wealth",
+      "description": "SEBI mutual fund circulars, AMFI inflow data, NFOs, index funds, flexi-cap, and debt fund shifts.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/mf/rssfeeds/3592417.cms",
+        "https://www.livemint.com/rss/money",
+        "https://www.moneycontrol.com/rss/mfnews.xml",
+        "https://news.google.com/rss/search?q=mutual+funds+India+AMFI+SEBI+NAV+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "SIP and wealth creation",
+      "slug": "sip-wealth-creation",
+      "hub": "Markets & Wealth",
+      "hub_id": "markets-wealth",
+      "description": "Systematic investment plans, step-up SIP trends, long-term compounding, and retail investor flows.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/mf/analysis/rssfeeds/55640425.cms",
+        "https://www.livemint.com/rss/money",
+        "https://www.moneycontrol.com/rss/mfnews.xml",
+        "https://news.google.com/rss/search?q=SIP+wealth+creation+systematic+investment+plan+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Investment",
+      "slug": "investment",
+      "hub": "Markets & Wealth",
+      "hub_id": "markets-wealth",
+      "description": "Multi-asset allocation, gold/silver ETFs, sovereign bonds, REITs, InvITs, and portfolio rebalancing.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/invest/rssfeeds/49980268.cms",
+        "https://www.livemint.com/rss/markets",
+        "https://www.moneycontrol.com/rss/MCtopnews.xml",
+        "https://news.google.com/rss/search?q=investment+portfolio+asset+allocation+gold+bonds+REITs+India+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Advanced investing and financial analysis",
+      "slug": "advanced-investing",
+      "hub": "Markets & Wealth",
+      "hub_id": "markets-wealth",
+      "description": "Valuation multiples, DCF & forensic accounting, F&O positioning, institutional blocks, and macro-factor models.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/markets/expert-view/rssfeeds/50649960.cms",
+        "https://www.livemint.com/rss/companies",
+        "https://feeds.reuters.com/reuters/businessNews",
+        "https://news.google.com/rss/search?q=equity+valuation+financial+analysis+derivatives+earnings+margin+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Cryptocurrency and digital assets",
+      "slug": "crypto-digital-assets",
+      "hub": "Markets & Wealth",
+      "hub_id": "markets-wealth",
+      "description": "Bitcoin, Ethereum, spot ETFs, FIU-IND compliance, VDA taxation, CBDC e-Rupee, and global crypto regulation.",
+      "feeds": [
+        "https://www.coindesk.com/arc/outboundfeeds/rss/",
+        "https://cointelegraph.com/rss",
+        "https://economictimes.indiatimes.com/markets/cryptocurrency/rssfeeds/82519373.cms",
+        "https://news.google.com/rss/search?q=cryptocurrency+Bitcoin+regulation+India+VDA+ETF+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Personal finance",
+      "slug": "personal-finance",
+      "hub": "Personal Finance & Tax",
+      "hub_id": "personal-finance-tax",
+      "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/personal-finance-news/rssfeeds/49980217.cms",
+        "https://www.livemint.com/rss/money",
+        "https://www.moneycontrol.com/rss/personalfinance.xml",
+        "https://news.google.com/rss/search?q=personal+finance+India+UPI+savings+budgeting+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Taxation and income tax",
+      "slug": "taxation-income-tax",
+      "hub": "Personal Finance & Tax",
+      "hub_id": "personal-finance-tax",
+      "description": "CBDT notifications, New vs Old Tax Regime updates, capital gains, TDS/TCS rules, and ITR compliance.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/tax/rssfeeds/49980182.cms",
+        "https://www.livemint.com/rss/money",
+        "https://www.moneycontrol.com/rss/personalfinance.xml",
+        "https://news.google.com/rss/search?q=income+tax+CBDT+ITR+capital+gains+TDS+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Insurance",
+      "slug": "insurance",
+      "hub": "Personal Finance & Tax",
+      "hub_id": "personal-finance-tax",
+      "description": "IRDAI regulations, term life & health insurance claim ratios, cashless hospitalization, and ULIP/annuity updates.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/insure/rssfeeds/49980338.cms",
+        "https://www.livemint.com/rss/money",
+        "https://www.moneycontrol.com/rss/personalfinance.xml",
+        "https://news.google.com/rss/search?q=IRDAI+health+insurance+term+life+policy+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Retirement planning",
+      "slug": "retirement-planning",
+      "hub": "Personal Finance & Tax",
+      "hub_id": "personal-finance-tax",
+      "description": "EPFO interest rates, NPS PFRDA reforms, UPS/OPS updates, annuity yields, and FIRE corpus planning.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/plan/rssfeeds/49980385.cms",
+        "https://www.livemint.com/rss/money",
+        "https://www.moneycontrol.com/rss/personalfinance.xml",
+        "https://news.google.com/rss/search?q=NPS+EPFO+PFRDA+retirement+pension+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Government savings schemes and fixed income",
+      "slug": "govt-savings-fixed-income",
+      "hub": "Personal Finance & Tax",
+      "hub_id": "personal-finance-tax",
+      "description": "PPF, Sukanya Samriddhi, SCSS, RBI Floating Rate Bonds, G-Secs, corporate FDs, and small savings interest rates.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/save/rssfeeds/49980300.cms",
+        "https://www.rbi.org.in/pressreleases_rss.xml",
+        "https://www.livemint.com/rss/money",
+        "https://news.google.com/rss/search?q=PPF+SCSS+Sukanya+Samriddhi+fixed+deposit+small+savings+rates+India+when:3d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Salary, income and side hustles",
+      "slug": "salary-side-hustles",
+      "hub": "Personal Finance & Tax",
+      "hub_id": "personal-finance-tax",
+      "description": "Salary hikes, CTC structuring, Section 44ADA freelance taxation, ESOPs, and creator/consulting income streams.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/earn/rssfeeds/49980422.cms",
+        "https://www.livemint.com/rss/money",
+        "https://www.moneycontrol.com/rss/business.xml",
+        "https://news.google.com/rss/search?q=salary+hike+CTC+ESOP+freelance+income+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Banking",
+      "slug": "banking",
+      "hub": "Banking, Credit & Macro",
+      "hub_id": "banking-credit-macro",
+      "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
+      "feeds": [
+        "https://www.rbi.org.in/pressreleases_rss.xml",
+        "https://economictimes.indiatimes.com/industry/banking/finance/banking/rssfeeds/13358319.cms",
+        "https://www.livemint.com/rss/industry",
+        "https://news.google.com/rss/search?q=RBI+banking+deposits+HDFC+SBI+ICICI+India+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Loans and borrowing",
+      "slug": "loans-borrowing",
+      "hub": "Banking, Credit & Macro",
+      "hub_id": "banking-credit-macro",
+      "description": "Home loan MCLR/EBLR transmission, personal & auto loan rates, CIBIL credit scores, and NBFC lending norms.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/borrow/rssfeeds/49980241.cms",
+        "https://www.rbi.org.in/pressreleases_rss.xml",
+        "https://www.moneycontrol.com/rss/personalfinance.xml",
+        "https://news.google.com/rss/search?q=home+loan+interest+rate+EMI+CIBIL+NBFC+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Credit card",
+      "slug": "credit-card",
+      "hub": "Banking, Credit & Macro",
+      "hub_id": "banking-credit-macro",
+      "description": "Reward point devaluations, lounge access rule changes, RuPay UPI credit cards, forex markups, and cashback offers.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/spend/rssfeeds/49980458.cms",
+        "https://www.livemint.com/rss/money",
+        "https://www.moneycontrol.com/rss/personalfinance.xml",
+        "https://news.google.com/rss/search?q=credit+card+rewards+devaluation+RuPay+UPI+lounge+India+when:3d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Real estate and property finance",
+      "slug": "real-estate-finance",
+      "hub": "Banking, Credit & Macro",
+      "hub_id": "banking-credit-macro",
+      "description": "Housing price indices, RERA rulings, stamp duty changes, commercial leasing, REIT yields, and home affordability.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/real-estate/rssfeeds/49980359.cms",
+        "https://www.livemint.com/rss/industry",
+        "https://www.moneycontrol.com/rss/realestate.xml",
+        "https://news.google.com/rss/search?q=real+estate+housing+prices+RERA+home+buyers+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Economy and macroeconomics",
+      "slug": "economy-macroeconomics",
+      "hub": "Banking, Credit & Macro",
+      "hub_id": "banking-credit-macro",
+      "description": "RBI MPC repo decisions, CPI inflation, GDP growth, GST collections, fiscal deficit, and US Fed rate trajectory.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms",
+        "https://www.rbi.org.in/pressreleases_rss.xml",
+        "https://www.livemint.com/rss/economy",
+        "https://news.google.com/rss/search?q=India+economy+GDP+CPI+inflation+RBI+MPC+repo+rate+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Forex and international finance",
+      "slug": "forex-international",
+      "hub": "Banking, Credit & Macro",
+      "hub_id": "banking-credit-macro",
+      "description": "USD/INR exchange rate, India forex reserves, LRS remittance TCS, GIFT City IFSC, and global treasury yields.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/markets/forex/rssfeeds/4651962.cms",
+        "https://www.rbi.org.in/pressreleases_rss.xml",
+        "https://www.livemint.com/rss/markets",
+        "https://news.google.com/rss/search?q=USD+INR+rupee+forex+reserves+LRS+GIFT+City+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Business finance and entrepreneurship",
+      "slug": "business-finance",
+      "hub": "Tools, Learning & Comparisons",
+      "hub_id": "tools-learning-comparisons",
+      "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/small-biz/rssfeeds/5575607.cms",
+        "https://www.livemint.com/rss/companies",
+        "https://www.moneycontrol.com/rss/business.xml",
+        "https://news.google.com/rss/search?q=startup+funding+MSME+working+capital+business+finance+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Financial calculators and tools",
+      "slug": "financial-calculators",
+      "hub": "Tools, Learning & Comparisons",
+      "hub_id": "tools-learning-comparisons",
+      "description": "Updates to tax calculators, EPF/NPS estimators, EMI amortization, XIRR tracking, and wealth-tech platforms.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/calculators/rssfeeds/52849664.cms",
+        "https://www.livemint.com/rss/money",
+        "https://www.moneycontrol.com/rss/personalfinance.xml",
+        "https://news.google.com/rss/search?q=financial+calculator+SIP+tax+EMI+XIRR+fintech+tool+India+when:3d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Financial literacy and education",
+      "slug": "financial-literacy",
+      "hub": "Tools, Learning & Comparisons",
+      "hub_id": "tools-learning-comparisons",
+      "description": "SEBI/RBI investor awareness drives, finfluencer regulations, scam alerts, and foundational money frameworks.",
+      "feeds": [
+        "https://www.rbi.org.in/pressreleases_rss.xml",
+        "https://economictimes.indiatimes.com/wealth/plan/rssfeeds/49980385.cms",
+        "https://www.livemint.com/rss/money",
+        "https://news.google.com/rss/search?q=financial+literacy+SEBI+investor+awareness+scam+alert+India+when:3d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Financial planning for specific audiences",
+      "slug": "financial-planning-audiences",
+      "hub": "Tools, Learning & Comparisons",
+      "hub_id": "tools-learning-comparisons",
+      "description": "Tailored strategies for NRIs, Gen Z earners, women investors, senior citizens, doctors, and dual-income families.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/nri/invest/rssfeeds/79761411.cms",
+        "https://www.livemint.com/rss/money",
+        "https://www.moneycontrol.com/rss/personalfinance.xml",
+        "https://news.google.com/rss/search?q=NRI+investment+senior+citizen+women+Gen+Z+financial+planning+India+when:3d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Trending and emerging finance topics",
+      "slug": "trending-finance",
+      "hub": "Tools, Learning & Comparisons",
+      "hub_id": "tools-learning-comparisons",
+      "description": "AI in wealth management, Account Aggregator, ONDC credit, T+0 settlement, green bonds, and fractional ownership.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/tech/technology/rssfeeds/13357270.cms",
+        "https://www.livemint.com/rss/technology",
+        "https://www.moneycontrol.com/rss/technology.xml",
+        "https://news.google.com/rss/search?q=fintech+Account+Aggregator+T%2B0+settlement+AI+finance+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "High-intent comparisons",
+      "slug": "high-intent-comparisons",
+      "hub": "Tools, Learning & Comparisons",
+      "hub_id": "tools-learning-comparisons",
+      "description": "Head-to-head breakdowns: Old vs New Tax Regime, FD vs Debt Fund, Index vs Active MF, Term vs Endowment, and Buy vs Rent.",
+      "feeds": [
+        "https://economictimes.indiatimes.com/wealth/personal-finance-news/rssfeeds/49980217.cms",
+        "https://www.livemint.com/rss/money",
+        "https://www.moneycontrol.com/rss/personalfinance.xml",
+        "https://news.google.com/rss/search?q=(old+vs+new+tax+regime+OR+FD+vs+mutual+fund+OR+buy+vs+rent+OR+term+vs+ULIP)+India+when:3d&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    }
+  ]
+}

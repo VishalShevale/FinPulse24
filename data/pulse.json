@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "categories_covered": 24,
+  "total_articles": 73,
+  "headline": "Domestic SIP inflows hit a record Rs 25,600 Cr as RBI stays watchful on food CPI and SEBI tightens retail market safeguards.",
+  "key_takeaways": [
+    {
+      "title": "Domestic Liquidity Anchors Equities Despite Rich Midcap Valuations",
+      "summary": "Monthly SIP contributions crossed Rs 25,600 crore alongside Rs 34,200 crore in equity fund inflows, propelling Nifty 50 past 24,850 even as midcap multiples prompt rotation toward quality large-caps.",
+      "hub": "Markets & Wealth",
+      "sentiment": "Bullish"
+    },
+    {
+      "title": "Regulatory Upgrades Protect Policyholders, Borrowers & SME IPO Investors",
+      "summary": "IRDAI enforced 3-hour cashless hospital discharge approvals, RBI mandated RTGS/NEFT beneficiary verification, and SEBI raised SME IPO minimum lots to Rs 2 lakh to curb retail speculation.",
+      "hub": "Personal Finance & Tax",
+      "sentiment": "Policy Shift"
+    },
+    {
+      "title": "Peak Deposit Rates & Tax-Regime Breakevens Favor Proactive Rebalancing",
+      "summary": "With 72% of salaried filers adopting the New Tax Regime and bank FD rates nearing an inflection point, laddering 2\u20135 year sovereign/FD yields and harvesting Rs 1.25 lakh LTCG stand out.",
+      "hub": "Banking, Credit & Macro",
+      "sentiment": "Actionable"
+    }
+  ]
+}

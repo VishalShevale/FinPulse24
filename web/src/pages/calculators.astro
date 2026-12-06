@@ -1,0 +1,458 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'FinPulse24 Financial Calculators',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  description:
+    'Interactive client-side SIP Wealth Calculator and India New vs Old Income Tax Regime Estimator.',
+};
+---
+
+<BaseLayout
+  title="Financial Calculators (SIP & India Tax Regime) — FinPulse24"
+  description="Zero-backend interactive SIP wealth compounding calculator and New vs Old Income Tax Regime quick estimator for India."
+  canonicalPath="/calculators/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mb-8 flex flex-col gap-3 border-b border-slate-200 pb-6 dark:border-slate-800 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <span class="inline-flex items-center rounded-md border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+          Client-Side Tools · Zero Latency
+        </span>
+        <h1 class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          Interactive Wealth & Tax Calculators
+        </h1>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+          Instant browser-side modeling — zero data leaves your device.
+        </p>
+      </div>
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-600 hover:underline dark:text-emerald-400"
+      >
+        ← Back to 24-Category Terminal
+      </a>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-2">
+      <!-- Calculator 1: SIP Wealth Calculator -->
+      <section
+        aria-labelledby="sip-calc-title"
+        class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#10141d]"
+      >
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
+          <div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              Tool 01 · Compounding
+            </span>
+            <h2 id="sip-calc-title" class="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+              SIP Wealth Calculator
+            </h2>
+          </div>
+          <button
+            id="sip-reset"
+            type="button"
+            class="rounded-lg border border-slate-200 px-2.5 py-1 font-mono text-xs text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            Reset
+          </button>
+        </div>
+
+        <div class="mt-6 space-y-5">
+          <div>
+            <div class="flex items-center justify-between text-sm">
+              <label for="sip-monthly" class="font-medium text-slate-700 dark:text-slate-300">
+                Monthly SIP Amount (₹)
+              </label>
+              <span id="sip-monthly-val" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                ₹15,000
+              </span>
+            </div>
+            <input
+              id="sip-monthly"
+              type="range"
+              min="500"
+              max="200000"
+              step="500"
+              value="15000"
+              class="mt-2 w-full accent-emerald-500"
+            />
+            <input
+              id="sip-monthly-num"
+              type="number"
+              min="500"
+              max="1000000"
+              step="500"
+              value="15000"
+              aria-label="Monthly SIP Amount numeric input"
+              class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+            />
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div>
+              <label for="sip-rate" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                Expected Return (% p.a.)
+              </label>
+              <input
+                id="sip-rate"
+                type="number"
+                min="1"
+                max="30"
+                step="0.5"
+                value="12"
+                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+              />
+            </div>
+
+            <div>
+              <label for="sip-years" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                Tenure (Years)
+              </label>
+              <input
+                id="sip-years"
+                type="number"
+                min="1"
+                max="40"
+                step="1"
+                value="15"
+                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+              />
+            </div>
+
+            <div>
+              <label for="sip-stepup" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                Annual Step-Up (%)
+              </label>
+              <input
+                id="sip-stepup"
+                type="number"
+                min="0"
+                max="50"
+                step="1"
+                value="10"
+                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+              />
+            </div>
+          </div>
+
+          <!-- SIP Output Panel -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-[#090b10]">
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Total Invested
+                </div>
+                <div id="sip-out-invested" class="mt-1 font-mono text-lg font-bold text-slate-900 dark:text-white">
+                  ₹0
+                </div>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Est. Returns
+                </div>
+                <div id="sip-out-returns" class="mt-1 font-mono text-lg font-bold text-emerald-600 dark:text-emerald-400">
+                  ₹0
+                </div>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Total Value
+                </div>
+                <div id="sip-out-total" class="mt-1 font-mono text-lg font-extrabold text-slate-900 dark:text-white">
+                  ₹0
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual Allocation Bar -->
+            <div class="mt-5">
+              <div class="flex h-3 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                <div id="sip-bar-invested" class="bg-sky-500 transition-all duration-300" style="width: 40%"></div>
+                <div id="sip-bar-returns" class="bg-emerald-500 transition-all duration-300" style="width: 60%"></div>
+              </div>
+              <div class="mt-2 flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                <span class="flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full bg-sky-500"></span> Principal Invested
+                </span>
+                <span id="sip-multiplier" class="font-semibold text-emerald-600 dark:text-emerald-400">
+                  0.0x wealth
+                </span>
+                <span class="flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span> Compounded Gains
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calculator 2: New vs. Old Tax Regime Quick Estimator (India) -->
+      <section
+        aria-labelledby="tax-calc-title"
+        class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#10141d]"
+      >
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
+          <div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+              Tool 02 · India Income Tax
+            </span>
+            <h2 id="tax-calc-title" class="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+              New vs. Old Tax Regime Estimator
+            </h2>
+          </div>
+          <span class="rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            Incl. 4% Cess
+          </span>
+        </div>
+
+        <div class="mt-6 space-y-5">
+          <div>
+            <label for="tax-income" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+              Annual Gross Income (₹)
+            </label>
+            <input
+              id="tax-income"
+              type="number"
+              min="0"
+              step="25000"
+              value="1800000"
+              class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+            />
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="tax-std-new" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                Standard Deduction (New Regime)
+              </label>
+              <input
+                id="tax-std-new"
+                type="number"
+                min="0"
+                step="5000"
+                value="75000"
+                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+              />
+            </div>
+
+            <div>
+              <label for="tax-old-ded" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                Old Regime Deductions (80C + 80D + HRA + 24b)
+              </label>
+              <input
+                id="tax-old-ded"
+                type="number"
+                min="0"
+                step="10000"
+                value="250000"
+                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-[#090b10] dark:text-slate-100"
+              />
+              <p class="mt-1 font-mono text-[11px] text-slate-400">
+                ₹50,000 Old Regime Standard Deduction applied automatically
+              </p>
+            </div>
+          </div>
+
+          <!-- Tax Comparison Output -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-[#090b10]">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#10141d]">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  New Tax Regime
+                </div>
+                <div id="tax-out-new" class="mt-1 font-mono text-xl font-extrabold text-slate-900 dark:text-white">
+                  ₹0
+                </div>
+                <div id="tax-rate-new" class="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  Effective: 0.0%
+                </div>
+              </div>
+
+              <div class="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#10141d]">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Old Tax Regime
+                </div>
+                <div id="tax-out-old" class="mt-1 font-mono text-xl font-extrabold text-slate-900 dark:text-white">
+                  ₹0
+                </div>
+                <div id="tax-rate-old" class="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  Effective: 0.0%
+                </div>
+              </div>
+            </div>
+
+            <div
+              id="tax-recommendation"
+              class="mt-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300"
+            >
+              Calculating optimal regime...
+            </div>
+            <p class="mt-2.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+              Uses resident individual slab rates (New Regime 87A rebate up to ₹12L taxable income;
+              Old Regime 87A rebate up to ₹5L taxable income) plus 4% Health & Education Cess.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatCompactINR(val) {
+        if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
+        if (val >= 100000) return `₹${(val / 100000).toFixed(2)} L`;
+        return inrFmt.format(Math.round(val));
+      }
+
+      // --- 1. SIP Wealth Calculator ---
+      const sipRange = document.getElementById('sip-monthly');
+      const sipNum = document.getElementById('sip-monthly-num');
+      const sipValLabel = document.getElementById('sip-monthly-val');
+      const sipRate = document.getElementById('sip-rate');
+      const sipYears = document.getElementById('sip-years');
+      const sipStepUp = document.getElementById('sip-stepup');
+      const sipReset = document.getElementById('sip-reset');
+
+      function computeSIP() {
+        const baseMonthly = Math.max(0, Number(sipNum.value) || 0);
+        const annualRate = Math.max(0, Number(sipRate.value) || 0) / 100;
+        const years = Math.max(1, Math.min(50, Number(sipYears.value) || 1));
+        const stepUp = Math.max(0, Number(sipStepUp.value) || 0) / 100;
+
+        const monthlyRate = annualRate / 12;
+        let totalInvested = 0;
+        let corpus = 0;
+        let currentMonthly = baseMonthly;
+
+        for (let y = 0; y < years; y++) {
+          for (let m = 0; m < 12; m++) {
+            totalInvested += currentMonthly;
+            corpus = (corpus + currentMonthly) * (1 + monthlyRate);
+          }
+          currentMonthly = currentMonthly * (1 + stepUp);
+        }
+
+        const estReturns = Math.max(0, corpus - totalInvested);
+        const investedPct = corpus > 0 ? Math.round((totalInvested / corpus) * 100) : 50;
+        const returnsPct = 100 - investedPct;
+        const mult = totalInvested > 0 ? (corpus / totalInvested).toFixed(2) : '0.00';
+
+        sipValLabel.textContent = inrFmt.format(baseMonthly);
+        document.getElementById('sip-out-invested').textContent = formatCompactINR(totalInvested);
+        document.getElementById('sip-out-returns').textContent = formatCompactINR(estReturns);
+        document.getElementById('sip-out-total').textContent = formatCompactINR(corpus);
+        document.getElementById('sip-bar-invested').style.width = `${investedPct}%`;
+        document.getElementById('sip-bar-returns').style.width = `${returnsPct}%`;
+        document.getElementById('sip-multiplier').textContent = `${mult}x wealth`;
+      }
+
+      sipRange.addEventListener('input', () => {
+        sipNum.value = sipRange.value;
+        computeSIP();
+      });
+      sipNum.addEventListener('input', () => {
+        sipRange.value = Math.min(200000, Math.max(500, Number(sipNum.value) || 500));
+        computeSIP();
+      });
+      [sipRate, sipYears, sipStepUp].forEach((el) => el.addEventListener('input', computeSIP));
+      sipReset.addEventListener('click', () => {
+        sipRange.value = '15000';
+        sipNum.value = '15000';
+        sipRate.value = '12';
+        sipYears.value = '15';
+        sipStepUp.value = '10';
+        computeSIP();
+      });
+      computeSIP();
+
+      // --- 2. India New vs Old Tax Regime Estimator ---
+      const taxIncome = document.getElementById('tax-income');
+      const taxStdNew = document.getElementById('tax-std-new');
+      const taxOldDed = document.getElementById('tax-old-ded');
+
+      function computeSlabs(taxable, slabs) {
+        let tax = 0;
+        let prev = 0;
+        for (const [limit, rate] of slabs) {
+          if (taxable <= prev) break;
+          const slice = Math.min(taxable, limit) - prev;
+          if (slice > 0) tax += slice * rate;
+          prev = limit;
+        }
+        return tax;
+      }
+
+      function computeTax() {
+        const gross = Math.max(0, Number(taxIncome.value) || 0);
+        const stdNew = Math.max(0, Number(taxStdNew.value) || 0);
+        const oldExtraDed = Math.max(0, Number(taxOldDed.value) || 0);
+
+        // New Regime Slabs: 0-4L:0%, 4-8L:5%, 8-12L:10%, 12-16L:15%, 16-20L:20%, 20-24L:25%, >24L:30%
+        const taxableNew = Math.max(0, gross - stdNew);
+        let newBaseTax = computeSlabs(taxableNew, [
+          [400000, 0.0],
+          [800000, 0.05],
+          [1200000, 0.1],
+          [1600000, 0.15],
+          [2000000, 0.2],
+          [2400000, 0.25],
+          [Infinity, 0.3],
+        ]);
+        if (taxableNew <= 1200000) {
+          newBaseTax = 0; // Section 87A rebate
+        } else if (newBaseTax > taxableNew - 1200000) {
+          // Marginal relief near Rs 12L threshold
+          newBaseTax = taxableNew - 1200000;
+        }
+        const totalNewTax = Math.round(newBaseTax * 1.04);
+
+        // Old Regime Slabs: 0-2.5L:0%, 2.5-5L:5%, 5-10L:20%, >10L:30% (incl. 50k std deduction)
+        const taxableOld = Math.max(0, gross - 50000 - oldExtraDed);
+        let oldBaseTax = computeSlabs(taxableOld, [
+          [250000, 0.0],
+          [500000, 0.05],
+          [1000000, 0.2],
+          [Infinity, 0.3],
+        ]);
+        if (taxableOld <= 500000) {
+          oldBaseTax = 0;
+        }
+        const totalOldTax = Math.round(oldBaseTax * 1.04);
+
+        const effNew = gross > 0 ? ((totalNewTax / gross) * 100).toFixed(1) : '0.0';
+        const effOld = gross > 0 ? ((totalOldTax / gross) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('tax-out-new').textContent = inrFmt.format(totalNewTax);
+        document.getElementById('tax-rate-new').textContent = `Effective: ${effNew}% (Taxable: ${formatCompactINR(taxableNew)})`;
+        document.getElementById('tax-out-old').textContent = inrFmt.format(totalOldTax);
+        document.getElementById('tax-rate-old').textContent = `Effective: ${effOld}% (Taxable: ${formatCompactINR(taxableOld)})`;
+
+        const recEl = document.getElementById('tax-recommendation');
+        const diff = Math.abs(totalOldTax - totalNewTax);
+        if (totalNewTax < totalOldTax) {
+          recEl.textContent = `Recommendation: New Regime saves ${inrFmt.format(diff)} per year with zero lock-in investments.`;
+        } else if (totalOldTax < totalNewTax) {
+          recEl.textContent = `Recommendation: Old Regime saves ${inrFmt.format(diff)} per year given your current deductions.`;
+        } else {
+          recEl.textContent = 'Both regimes result in identical tax liability at this income and deduction level.';
+        }
+      }
+
+      [taxIncome, taxStdNew, taxOldDed].forEach((el) => el.addEventListener('input', computeTax));
+      computeTax();
+    })();
+  </script>
+</BaseLayout>

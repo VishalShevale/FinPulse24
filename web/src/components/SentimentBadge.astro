@@ -1,0 +1,49 @@
+---
+import type { Sentiment } from '../lib/data';
+
+interface Props {
+  sentiment: Sentiment | string;
+  size?: 'sm' | 'md';
+}
+
+const { sentiment, size = 'sm' } = Astro.props;
+
+const STYLES: Record<string, { badge: string; dot: string }> = {
+  Bullish: {
+    badge:
+      'bg-emerald-500/10 text-emerald-700 border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/30',
+    dot: 'bg-emerald-500 dark:bg-emerald-400',
+  },
+  Bearish: {
+    badge:
+      'bg-rose-500/10 text-rose-700 border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/30',
+    dot: 'bg-rose-500 dark:bg-rose-400',
+  },
+  'Policy Shift': {
+    badge:
+      'bg-amber-500/10 text-amber-800 border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/30',
+    dot: 'bg-amber-500 dark:bg-amber-400',
+  },
+  Actionable: {
+    badge:
+      'bg-sky-500/10 text-sky-700 border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-400/30',
+    dot: 'bg-sky-500 dark:bg-sky-400',
+  },
+  Neutral: {
+    badge:
+      'bg-slate-500/10 text-slate-700 border-slate-500/25 dark:bg-slate-700/40 dark:text-slate-300 dark:border-slate-600',
+    dot: 'bg-slate-400',
+  },
+};
+
+const active = STYLES[sentiment] ?? STYLES.Neutral;
+const sizeClass =
+  size === 'md' ? 'px-2.5 py-1 text-xs' : 'px-2 py-0.5 text-[11px]';
+---
+
+<span
+  class={`inline-flex items-center gap-1.5 rounded-md border font-mono font-medium uppercase tracking-wider ${sizeClass} ${active.badge}`}
+>
+  <span class={`h-1.5 w-1.5 rounded-full ${active.dot}`}></span>
+  {sentiment}
+</span>

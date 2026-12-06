@@ -1,0 +1,51 @@
+{
+  "slug": "economy-macroeconomics",
+  "name": "Economy and macroeconomics",
+  "hub": "Banking, Credit & Macro",
+  "hub_id": "banking-credit-macro",
+  "description": "RBI MPC repo decisions, CPI inflation, GDP growth, GST collections, fiscal deficit, and US Fed rate trajectory.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 3,
+  "articles": [
+    {
+      "title": "RBI MPC Maintains Stance Watchful on Food Inflation While Liquidity Surplus Normalizes",
+      "tldr": [
+        "Headline CPI volatility driven by vegetable prices keeps monetary policy cautious despite softening core inflation (~3.6%).",
+        "RBI reiterated commitment to durable 4% CPI alignment while supporting 6.6%\u20137.0% real GDP growth.",
+        "System liquidity moved into mild surplus following variable rate repo and CRR calibration."
+      ],
+      "wallet_impact": "Loan EMIs and FD rates remain in a holding pattern until vegetable inflation cools decisively toward the RBI's 4% target.",
+      "sentiment": "Policy Shift",
+      "source_name": "RBI",
+      "source_url": "https://www.rbi.org.in/",
+      "published_at": "2026-12-06T12:30:00Z"
+    },
+    {
+      "title": "Gross GST Collections Cross Rs 1.82 Lakh Crore, Signaling Resilient Formal Activity",
+      "tldr": [
+        "Monthly GST revenue grew 8.5% YoY supported by festive domestic consumption and import IGST.",
+        "Direct tax and GST buoyancy keeps central fiscal deficit firmly on track toward the 4.5% GDP glide path.",
+        "Steady government capex outlays continue crowding in private manufacturing investment."
+      ],
+      "wallet_impact": "Controlled fiscal deficits keep sovereign bond yields stable, curbing upward pressure on long-term borrowing costs.",
+      "sentiment": "Bullish",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/news/economy",
+      "published_at": "2026-12-06T09:40:00Z"
+    },
+    {
+      "title": "India Services PMI Expands at 58.4 on Strong Global Tech and Consulting Exports",
+      "tldr": [
+        "Services export orders recorded their 14th straight month of expansion.",
+        "Global capability center hiring helped offset subdued merchandise exports in Europe.",
+        "Crude oil holding near $72\u2013$75/bbl supports India's current account deficit below 1.2% of GDP."
+      ],
+      "wallet_impact": "Benign crude prices and strong services exports help contain imported inflation and stabilize household fuel and transport costs.",
+      "sentiment": "Neutral",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/economy",
+      "published_at": "2026-12-06T06:50:00Z"
+    }
+  ]
+}

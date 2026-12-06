@@ -1,0 +1,51 @@
+{
+  "slug": "banking",
+  "name": "Banking",
+  "hub": "Banking, Credit & Macro",
+  "hub_id": "banking-credit-macro",
+  "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 3,
+  "articles": [
+    {
+      "title": "RBI Nudges Banks to Bridge Deposit-Credit Gap as CD Ratios Hover Near 80%",
+      "tldr": [
+        "Systemic credit growth at 12.1% YoY continues to outpace deposit accretion at 11.2%.",
+        "Private banks increased reliance on certificates of deposit (CDs), keeping short-term funding costs elevated.",
+        "CASA ratios across major banks slipped 120 bps YoY as savers migrated toward higher-yielding FDs and equities."
+      ],
+      "wallet_impact": "Competitive deposit mobilization keeps bank FD rates attractive for depositors even as net interest margins face mild pressure.",
+      "sentiment": "Policy Shift",
+      "source_name": "RBI",
+      "source_url": "https://www.rbi.org.in/",
+      "published_at": "2026-12-06T12:05:00Z"
+    },
+    {
+      "title": "Public Sector Banks Report Record H1 Profitability with Gross NPAs Below 2.8%",
+      "tldr": [
+        "Clean corporate balance sheets and higher recoveries pushed PSU bank asset quality to decadal highs.",
+        "Provision coverage ratios across top PSU lenders exceed 76%, strengthening capital adequacy.",
+        "Treasury gains from softening sovereign bond yields provided an added earnings tailwind."
+      ],
+      "wallet_impact": "Bank depositors and PSU bank shareholders benefit from stronger balance-sheet resilience and lower systemic credit-loss risk.",
+      "sentiment": "Bullish",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/industry/banking/finance/banking",
+      "published_at": "2026-12-06T09:15:00Z"
+    },
+    {
+      "title": "RBI Mandates Beneficiary Account Name Verification for All RTGS and NEFT Transfers",
+      "tldr": [
+        "Like UPI and IMPS, RTGS and NEFT portals must display verified beneficiary names before final debit.",
+        "Phased rollout reduces misdirected high-value transfers and invoice fraud.",
+        "Zero extra transaction fees apply for retail online NEFT/RTGS usage."
+      ],
+      "wallet_impact": "Retail and business remitters gain an extra safety check against typos or impersonation scams during large bank transfers.",
+      "sentiment": "Actionable",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/industry/banking",
+      "published_at": "2026-12-06T07:05:00Z"
+    }
+  ]
+}

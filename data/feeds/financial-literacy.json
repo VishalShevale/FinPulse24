@@ -1,0 +1,51 @@
+{
+  "slug": "financial-literacy",
+  "name": "Financial literacy and education",
+  "hub": "Tools, Learning & Comparisons",
+  "hub_id": "tools-learning-comparisons",
+  "description": "SEBI/RBI investor awareness drives, finfluencer regulations, scam alerts, and foundational money frameworks.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 3,
+  "articles": [
+    {
+      "title": "SEBI Bars Unregulated Finfluencers From Using Live Market Data in Paid Courses",
+      "tldr": [
+        "Registered intermediaries are prohibited from associating with unregistered financial influencers.",
+        "Educational content may only use lagged 3-month-old price data without stock-specific buy/sell calls.",
+        "Investors can verify advisor credentials directly on SEBI's registered RIA/RA portal."
+      ],
+      "wallet_impact": "Retail learners are better protected against pump-and-dump WhatsApp/Telegram groups masquerading as financial education.",
+      "sentiment": "Policy Shift",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/wealth/plan",
+      "published_at": "2026-12-06T11:00:00Z"
+    },
+    {
+      "title": "RBI Launches 'Digital Arrest' and Fake-IPO App Fraud Awareness Drive Across Telecoms",
+      "tldr": [
+        "Cyber frauds involving cloned institutional trading apps and fake block-deal allocations surged this year.",
+        "Regulators never conduct video-call arrests or demand escrow verification deposits.",
+        "Victims should immediately dial 1930 or report on cybercrime.gov.in within the golden hour to freeze funds."
+      ],
+      "wallet_impact": "Never install APK trading apps from social links or transfer money to personal bank accounts promising institutional IPO allotment.",
+      "sentiment": "Bearish",
+      "source_name": "RBI",
+      "source_url": "https://www.rbi.org.in/",
+      "published_at": "2026-12-06T08:20:00Z"
+    },
+    {
+      "title": "Three Behavioral Biases Costing First-Time Investors 3.1% in Annualized Returns",
+      "tldr": [
+        "Recency bias, panic selling during 10% corrections, and disposition effect drive poor timing.",
+        "Writing an Investment Policy Statement (IPS) anchors asset-allocation decisions during market noise.",
+        "Checking long-term portfolios quarterly instead of daily sharply lowers impulsive trades."
+      ],
+      "wallet_impact": "Simple rule-based rebalancing once a year outperforms emotional market timing for 90% of retail portfolios.",
+      "sentiment": "Actionable",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/money/personal-finance",
+      "published_at": "2026-12-06T06:05:00Z"
+    }
+  ]
+}

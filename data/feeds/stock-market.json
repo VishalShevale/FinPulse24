@@ -1,0 +1,64 @@
+{
+  "slug": "stock-market",
+  "name": "Stock market",
+  "hub": "Markets & Wealth",
+  "hub_id": "markets-wealth",
+  "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 4,
+  "articles": [
+    {
+      "title": "Nifty 50 Reclaims 24,850 as Private Banks and IT Lead Broad Rally",
+      "tldr": [
+        "Nifty 50 gained 0.92% to close at 24,854 while Sensex rose 710 points on heavy institutional buying.",
+        "FIIs turned net buyers with Rs 2,840 crore inflows alongside Rs 1,920 crore from DIIs.",
+        "Nifty Bank and Nifty IT rose 1.4% and 1.1% respectively, offsetting mild profit-booking in PSU utilities."
+      ],
+      "wallet_impact": "Large-cap equity and index fund investors see near-term portfolio gains supported by renewed foreign institutional inflows.",
+      "sentiment": "Bullish",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news",
+      "published_at": "2026-12-06T11:45:00Z"
+    },
+    {
+      "title": "SEBI Tightens SME IPO Allocation and Lock-In Norms to Curb Speculation",
+      "tldr": [
+        "Minimum application size for SME IPO retail tranches raised to Rs 2 lakh to deter uninformed leverage.",
+        "Promoter holding above 20% post-issue faces phased 2-year lock-in release instead of 1-year cliff.",
+        "Profitability track record requirement tightened to positive operating profit in 2 of the last 3 years."
+      ],
+      "wallet_impact": "Retail IPO applicants face higher capital thresholds in SME issues but gain stronger governance safeguards against post-listing dumps.",
+      "sentiment": "Policy Shift",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/market/ipo",
+      "published_at": "2026-12-06T10:20:00Z"
+    },
+    {
+      "title": "Q3 Auto Sales Print Shows 11% YoY SUV Growth While Entry Two-Wheelers Lag",
+      "tldr": [
+        "Passenger vehicle dispatches grew 8.4% YoY driven by SUVs crossing 54% of total industry mix.",
+        "Rural entry-level motorcycle demand grew just 2.1% YoY amid delayed post-harvest cashflows.",
+        "Auto OEM operating margins remain cushioned by stable steel and aluminum input prices."
+      ],
+      "wallet_impact": "Equity investors holding passenger vehicle and premium component makers benefit from stronger margin visibility than mass two-wheeler plays.",
+      "sentiment": "Neutral",
+      "source_name": "Moneycontrol",
+      "source_url": "https://www.moneycontrol.com/news/business/markets/",
+      "published_at": "2026-12-06T08:50:00Z"
+    },
+    {
+      "title": "Midcap Valuation Premiums Stretch 32% Above 10-Year Historical Median",
+      "tldr": [
+        "Nifty Midcap 150 trades at 31.4x forward earnings compared with its 10-year average of 23.8x.",
+        "Earnings downgrades outnumbered upgrades 1.4-to-1 across industrial and capital goods midcaps.",
+        "Brokerages recommend rotating incremental capital toward quality large-caps with free cashflow yield."
+      ],
+      "wallet_impact": "Retail investors heavily overweight midcap stocks should rebalance excess gains toward large-cap or hybrid allocations to manage drawdown risk.",
+      "sentiment": "Bearish",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/market/stock-market-news",
+      "published_at": "2026-12-06T06:15:00Z"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "govt-savings-fixed-income",
+  "name": "Government savings schemes and fixed income",
+  "hub": "Personal Finance & Tax",
+  "hub_id": "personal-finance-tax",
+  "description": "PPF, Sukanya Samriddhi, SCSS, RBI Floating Rate Bonds, G-Secs, corporate FDs, and small savings interest rates.",
+  "generated_at": "2026-12-06T13:30:00Z",
+  "provider_used": "seed:initial-snapshot",
+  "article_count": 3,
+  "articles": [
+    {
+      "title": "Finance Ministry Keeps PPF at 7.1% and Sukanya Samriddhi at 8.2% for Q3 FY27",
+      "tldr": [
+        "Small savings rates left unchanged across PPF (7.1%), SSY (8.2%), SCSS (8.2%), and NSC (7.7%).",
+        "SSY and SCSS continue to deliver a 100\u2013140 bps spread over top bank fixed deposits.",
+        "Depositing PPF lumpsums before the 5th of each month maximizes monthly interest calculation."
+      ],
+      "wallet_impact": "Conservative savers and senior citizens retain attractive sovereign-backed yields before anticipated central bank rate cuts trim FD rates.",
+      "sentiment": "Policy Shift",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/wealth/save",
+      "published_at": "2026-12-06T11:15:00Z"
+    },
+    {
+      "title": "RBI Floating Rate Savings Bonds Continue Paying 8.05% Reset Linked to NSC Spread",
+      "tldr": [
+        "FRSB 2020 (Taxable) resets semi-annually at NSC rate + 35 bps, currently yielding 8.05%.",
+        "Interest is taxable at slab rate, making it best suited for lower-slab retirees.",
+        "Seven-year lock-in includes premature exit windows for senior citizens aged 60+."
+      ],
+      "wallet_impact": "Senior citizens in the 0%\u201320% tax brackets can lock in sovereign 8.05% payouts through RBI Retail Direct or bank branches.",
+      "sentiment": "Actionable",
+      "source_name": "RBI",
+      "source_url": "https://www.rbi.org.in/",
+      "published_at": "2026-12-06T08:45:00Z"
+    },
+    {
+      "title": "Peak Bank FD Cycle Nears Inflection Point; Laddering 2\u20135 Year Deposits Gains Traction",
+      "tldr": [
+        "Major private and PSU banks hold 18\u201336 month special FD slabs at 7.25%\u20137.75% (8.0%+ for seniors).",
+        "Forward rate expectations suggest FD rates could soften 50\u201375 bps over the next 12 months.",
+        "Laddering deposits across 1, 3, and 5-year buckets balances liquidity and rate lock-in."
+      ],
+      "wallet_impact": "Savers holding excess cash in savings accounts can lock in peak multi-year FD rates now before policy easing compresses yields.",
+      "sentiment": "Neutral",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/money/personal-finance",
+      "published_at": "2026-12-06T06:55:00Z"
+    }
+  ]
+}
