@@ -6,9 +6,19 @@
   html {
     scroll-behavior: smooth;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply overflow-x-clip;
   }
 
   body {
-    @apply bg-[#FAFAF8] text-[#0F172A] antialiased dark:bg-[#0B0D11] dark:text-slate-100;
+    @apply overflow-x-clip bg-[#FAFAF8] text-[#0F172A] antialiased dark:bg-[#0B0D11] dark:text-slate-100;
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

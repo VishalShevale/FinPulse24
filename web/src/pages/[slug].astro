@@ -69,8 +69,8 @@ const jsonLd = {
   ogType="article"
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-    <div class="grid gap-10 lg:grid-cols-[250px_minmax(0,1fr)]">
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
       <!-- Desktop Sidebar across all 4 Desks -->
       <aside class="hidden lg:block">
         <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto border-r border-[#E5E7EB] pr-5 dark:border-[#222733]">
@@ -124,22 +124,32 @@ const jsonLd = {
       </aside>
 
       <!-- Main Category Feed -->
-      <div>
+      <div class="min-w-0">
         <!-- Human-readable Breadcrumb & Editorial Beat Header -->
         <div class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
-          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <a href="/" class="hover:text-[#0F5132] dark:hover:text-emerald-400">Terminal</a>
+          <nav
+            aria-label="Breadcrumb"
+            class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400"
+          >
+            <a href="/" class="inline-flex min-h-[32px] items-center hover:text-[#0F5132] dark:hover:text-emerald-400">
+              Terminal
+            </a>
             <span>/</span>
-            <a href={`/#desk-${category.desk_id}`} class="hover:text-[#0F5132] dark:hover:text-emerald-400">
+            <a
+              href={`/#desk-${category.desk_id}`}
+              class="inline-flex min-h-[32px] items-center hover:text-[#0F5132] dark:hover:text-emerald-400"
+            >
               {category.desk}
             </a>
             <span>/</span>
-            <span class="font-medium text-[#0F172A] dark:text-slate-200">{category.name}</span>
+            <span class="break-words font-medium text-[#0F172A] dark:text-slate-200">
+              {category.name}
+            </span>
           </nav>
 
-          <div class="mt-3.5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h1 class="font-serif text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+          <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div class="min-w-0">
+              <h1 class="break-words font-serif text-2xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-3xl lg:text-4xl">
                 {category.name}
               </h1>
               <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -162,10 +172,10 @@ const jsonLd = {
             {feed.articles.map((article) => {
               const hasLiveUrl = isValidSourceUrl(article.source_url);
               return (
-                <article class="border border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
-                  <div class="p-6">
-                    <!-- Zone 1: Single-line Top Meta Row -->
-                    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <article class="min-w-0 border border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
+                  <div class="p-4 sm:p-6">
+                    <!-- Zone 1: Wrapped Single-line Top Meta Row -->
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                       <SentimentBadge sentiment={article.sentiment} />
                       <span class="text-slate-300 dark:text-slate-700">·</span>
                       <span class="font-medium text-slate-700 dark:text-slate-300">
@@ -178,7 +188,7 @@ const jsonLd = {
                     </div>
 
                     <!-- Zone 2: Serif Headline + 3 Scannable Bullets -->
-                    <h2 class="mt-3 font-serif text-xl font-semibold leading-snug text-[#0F172A] dark:text-white sm:text-2xl">
+                    <h2 class="mt-3 break-words font-serif text-lg font-semibold leading-snug text-[#0F172A] dark:text-white sm:text-xl lg:text-2xl">
                       {article.title}
                     </h2>
 
@@ -186,15 +196,15 @@ const jsonLd = {
                       {article.tldr.map((bullet) => (
                         <li class="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                           <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span>
-                          <span>{bullet}</span>
+                          <span class="min-w-0 break-words">{bullet}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
                   <!-- Zone 3: Bottom Callout Bar (Wallet Impact left + Read source right) -->
-                  <div class="flex flex-col gap-3 border-t border-[#E5E7EB] bg-[#FAFAF8] px-6 py-3.5 dark:border-[#222733] dark:bg-[#0B0D11] sm:flex-row sm:items-center sm:justify-between">
-                    <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                  <div class="flex flex-col gap-3 border-t border-[#E5E7EB] bg-[#FAFAF8] px-4 py-3.5 dark:border-[#222733] dark:bg-[#0B0D11] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                    <p class="min-w-0 break-words text-xs leading-relaxed text-slate-700 dark:text-slate-200">
                       <span class="mr-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
                         Wallet Impact:
                       </span>
@@ -206,7 +216,7 @@ const jsonLd = {
                         href={article.source_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex shrink-0 items-center gap-1 self-start rounded border border-[#E5E7EB] bg-white px-3 py-1.5 font-mono text-xs font-medium text-slate-700 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400 sm:self-center"
+                        class="inline-flex min-h-[40px] shrink-0 items-center gap-1 self-end rounded border border-[#E5E7EB] bg-white px-3.5 py-2 font-mono text-xs font-medium text-slate-700 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400 sm:self-center"
                       >
                         Read source ↗
                       </a>
@@ -217,7 +227,7 @@ const jsonLd = {
             })}
           </div>
         ) : (
-          <div class="mt-6 border border-dashed border-[#E5E7EB] bg-white p-10 text-center dark:border-[#222733] dark:bg-[#12151C]">
+          <div class="mt-6 border border-dashed border-[#E5E7EB] bg-white p-8 text-center dark:border-[#222733] dark:bg-[#12151C] sm:p-10">
             <p class="font-serif text-base font-semibold text-[#0F172A] dark:text-slate-200">
               No curated stories available for {category.name} yet.
             </p>
@@ -226,7 +236,7 @@ const jsonLd = {
             </p>
             <a
               href="/"
-              class="mt-4 inline-flex items-center rounded bg-[#0F5132] px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90 dark:bg-emerald-500 dark:text-slate-950"
+              class="mt-4 inline-flex min-h-[42px] items-center rounded bg-[#0F5132] px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90 dark:bg-emerald-500 dark:text-slate-950"
             >
               Return to Terminal
             </a>
