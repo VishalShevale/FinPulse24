@@ -88,6 +88,24 @@ def normalize_rupee_text(text: str) -> str:
     return re.sub(r"\bRs\.?\s*(?=\d)", "₹", text)
 
 
+def format_utc_iso(dt: datetime) -> str:
+    """Format a datetime as an ISO-8601 UTC string (YYYY-MM-DDTHH:MM:SSZ)."""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def normalize_published_at(raw_ts: Optional[str], fallback_iso: str) -> str:
+    """Normalize an article timestamp to YYYY-MM-DDTHH:MM:SSZ UTC, falling back if invalid."""
+    if raw_ts:
+        try:
+            dt = datetime.fromisoformat(str(raw_ts).strip().replace("Z", "+00:00"))
+            return format_utc_iso(dt)
+        except ValueError:
+            pass
+    return fallback_iso
+
+
 def parse_entry_timestamp(entry: Any) -> Optional[datetime]:
     """Parse an RSS/Atom entry timestamp into a timezone-aware UTC datetime."""
     for struct_attr in ("published_parsed", "updated_parsed", "created_parsed"):
@@ -239,7 +257,7 @@ def fetch_category_articles(
                 "raw_title": raw_title,
                 "feed_title": feed_title,
                 "raw_link": raw_link,
-                "published_at": published_dt.isoformat().replace("+00:00", "Z"),
+                "published_at": format_utc_iso(published_dt),
                 "published_dt": published_dt,
                 "summary": summary,
             }
@@ -481,6 +499,7 @@ def curate_category(
 
     curated_articles: list[CuratedArticle] = []
     used_ids: set[int] = set()
+    fallback_iso = format_utc_iso(datetime.now(timezone.utc))
     for item in llm_resp.articles:
         if item.source_article_id in used_ids:
             continue
@@ -511,7 +530,7 @@ def curate_category(
                 sentiment=item.sentiment,
                 source_name=meta["source_name"],
                 source_url=live_url,
-                published_at=meta["published_at"],
+                published_at=normalize_published_at(meta.get("published_at"), fallback_iso),
             )
         )
 
@@ -600,9 +619,10 @@ def main() -> int:
 
     FEEDS_DIR.mkdir(parents=True, exist_ok=True)
     now_utc = datetime.now(timezone.utc)
-    now_iso = now_utc.isoformat().replace("+00:00", "Z")
+    now_iso = format_utc_iso(now_utc)
 
     updated_feeds: list[CategoryFeedFile] = []
+    updated_feed_paths: list[Path] = []
     headers = {"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/html"}
 
     with httpx.Client(headers=headers, timeout=REQUEST_TIMEOUT_SECONDS) as http_client:
@@ -639,6 +659,7 @@ def main() -> int:
                     desk=category["desk"],
                     desk_id=category["desk_id"],
                     description=category["description"],
+                    updated_at=now_iso,
                     generated_at=now_iso,
                     provider_used=provider_used,
                     article_count=len(curated_articles),
@@ -647,6 +668,7 @@ def main() -> int:
                 out_path = FEEDS_DIR / f"{slug}.json"
                 out_path.write_text(feed_file.model_dump_json(indent=2), encoding="utf-8")
                 updated_feeds.append(feed_file)
+                updated_feed_paths.append(out_path)
                 logger.info(
                     "Saved %d curated articles to %s via %s",
                     len(curated_articles),
@@ -680,8 +702,14 @@ def main() -> int:
             gemini_key=gemini_key,
             groq_key=groq_key,
         )
+        end_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for feed_obj, feed_path in zip(updated_feeds, updated_feed_paths):
+            feed_obj.updated_at = end_iso
+            feed_obj.generated_at = end_iso
+            feed_path.write_text(feed_obj.model_dump_json(indent=2), encoding="utf-8")
+
         pulse_file = MacroPulseFile(
-            generated_at=now_iso,
+            generated_at=end_iso,
             provider_used=pulse_provider,
             categories_covered=len(pulse_source_feeds),
             total_articles=sum(feed.article_count for feed in pulse_source_feeds),
@@ -690,7 +718,7 @@ def main() -> int:
             key_takeaways=pulse_resp.key_takeaways,
         )
         PULSE_PATH.write_text(pulse_file.model_dump_json(indent=2), encoding="utf-8")
-        logger.info("Updated 12-Hour Macro Pulse via %s", pulse_provider)
+        logger.info("Updated 12-Hour Macro Pulse (%s) via %s", end_iso, pulse_provider)
     except Exception as exc:
         logger.error("Failed to generate 12-Hour Macro Pulse: %s", exc)
         return 1

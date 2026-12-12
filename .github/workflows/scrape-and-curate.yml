@@ -52,3 +52,9 @@ jobs:
           fi
           git commit -m "chore(data): 12h curated pulse update [skip ci]"
           git push
+
+      - name: Trigger Cloudflare Pages Rebuild
+        if: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK != '' }}
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: curl -fsS -X POST "$CLOUDFLARE_DEPLOY_HOOK"

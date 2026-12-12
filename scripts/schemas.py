@@ -87,7 +87,8 @@ class CategoryFeedFile(BaseModel):
     desk: str
     desk_id: str
     description: str
-    generated_at: str
+    updated_at: Optional[str] = None
+    generated_at: Optional[str] = None
     provider_used: str
     article_count: int
     articles: List[CuratedArticle]

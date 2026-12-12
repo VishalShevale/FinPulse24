@@ -41,6 +41,7 @@ export interface CategoryFeed {
   desk: string;
   desk_id: string;
   description: string;
+  updated_at?: string;
   generated_at: string;
   provider_used: string;
   article_count: number;
@@ -153,22 +154,29 @@ export function isValidSourceUrl(url?: string | null): boolean {
   }
 }
 
+function resolveDateOrNow(isoString?: string): Date {
+  if (isoString) {
+    const parsed = new Date(isoString);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed;
+    }
+  }
+  return new Date();
+}
+
 export function getEditionLabel(isoString?: string): 'MORNING EDITION' | 'EVENING EDITION' {
-  if (!isoString) return 'MORNING EDITION';
-  const date = new Date(isoString);
-  if (Number.isNaN(date.getTime())) return 'MORNING EDITION';
+  const date = resolveDateOrNow(isoString);
   const istHourStr = new Intl.DateTimeFormat('en-IN', {
     hour: 'numeric',
-    hour12: false,
+    hourCycle: 'h23',
     timeZone: 'Asia/Kolkata',
   }).format(date);
   const hour = Number.parseInt(istHourStr, 10);
-  return Number.isFinite(hour) && hour >= 13 ? 'EVENING EDITION' : 'MORNING EDITION';
+  return Number.isFinite(hour) && hour >= 15 ? 'EVENING EDITION' : 'MORNING EDITION';
 }
 
 export function formatEditionDateIST(isoString?: string): string {
-  const date = isoString ? new Date(isoString) : new Date();
-  if (Number.isNaN(date.getTime())) return '';
+  const date = resolveDateOrNow(isoString);
   return new Intl.DateTimeFormat('en-IN', {
     day: '2-digit',
     month: 'short',
@@ -180,9 +188,7 @@ export function formatEditionDateIST(isoString?: string): string {
 }
 
 export function formatTimestampIST(isoString?: string): string {
-  if (!isoString) return 'Pending edition';
-  const date = new Date(isoString);
-  if (Number.isNaN(date.getTime())) return isoString;
+  const date = resolveDateOrNow(isoString);
   return (
     new Intl.DateTimeFormat('en-IN', {
       day: '2-digit',

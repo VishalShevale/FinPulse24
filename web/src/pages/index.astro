@@ -16,9 +16,10 @@ const categoryEntries = loadAllCategoryFeeds();
 const pulse = loadMacroPulse();
 const defaultDeskId = desks[0]?.id ?? 'markets-desk';
 
-const editionLabel = getEditionLabel(pulse.generated_at);
-const editionDate = formatEditionDateIST(pulse.generated_at);
-const lastUpdatedLabel = formatTimestampIST(pulse.generated_at);
+const effectivePulseTimestamp = pulse.generated_at || new Date().toISOString();
+const editionLabel = getEditionLabel(effectivePulseTimestamp);
+const editionDate = formatEditionDateIST(effectivePulseTimestamp);
+const lastUpdatedLabel = formatTimestampIST(effectivePulseTimestamp);
 
 const executiveSummary =
   pulse.executive_summary ||
@@ -111,7 +112,7 @@ const jsonLd = {
           <div class="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#E5E7EB] pt-4 font-mono text-xs text-slate-500 dark:border-[#222733] dark:text-slate-400">
             <span>Updated</span>
             <time
-              datetime={pulse.generated_at}
+              datetime={effectivePulseTimestamp}
               id="pulse-timestamp"
               class="font-medium text-[#0F172A] dark:text-slate-200"
             >
