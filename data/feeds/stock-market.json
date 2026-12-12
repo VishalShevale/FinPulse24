@@ -4,11 +4,110 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-12T10:44:51Z",
-  "generated_at": "2026-12-12T10:44:51Z",
+  "updated_at": "2026-12-12T12:15:00Z",
+  "generated_at": "2026-12-12T12:15:00Z",
   "provider_used": "groq:openai/gpt-oss-120b",
-  "article_count": 4,
+  "article_count": 5,
   "articles": [
+    {
+      "slug": "nifty-50-reclaims-24850-fii-dii-flows-2026-12-12",
+      "category_slug": "stock-market",
+      "edition": "Evening, 12 Dec 2026",
+      "headline": "Nifty 50 Reclaims 24,850 as Institutional Inflows Lift Large-Cap Banks and IT",
+      "meta_title": "Nifty 50 Reclaims 24,850 on Institutional Inflows",
+      "meta_description": "Nifty 50 climbed 0.92% to 24,854 while Sensex added 710 points on combined ₹4,760 Cr FII and DII net buying.",
+      "primary_keyword": "Nifty 50 institutional inflows",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news",
+      "additional_sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news"
+        }
+      ],
+      "published_at": "2026-12-12T12:15:00Z",
+      "sentiment": "Bullish",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Nifty 50 gained 0.92% to close at 24,854 while Sensex rose 710 points on combined ₹4,760 Cr FII and DII buying.",
+        "Nifty Bank climbed 1.4% and Nifty IT gained 1.1%, offsetting mild profit-booking in state-owned utilities.",
+        "Midcap valuation premiums remain elevated at 31.4x forward earnings versus the 10-year median of 23.8x."
+      ],
+      "intro": "The Nifty 50 closed at 24,854 after gaining 0.92% on December 12, 2026, driven by ₹2,840 Cr in foreign institutional investor (FII) net purchases and ₹1,920 Cr in domestic institutional investor (DII) inflows. For retail equity investors and mutual fund SIP holders, the rebound signals renewed appetite for large-cap private banks and technology exporters even as midcap valuations remain stretched above long-term averages.",
+      "sections": [
+        {
+          "id": "what-drove-the-nifty-50-rebound",
+          "heading": "What Drove the Nifty 50 Rebound Past 24,850",
+          "paragraphs": [
+            "Broad institutional accumulation anchored Indian benchmark indices throughout the afternoon session, pushing the BSE Sensex up 710 points alongside the Nifty 50's 0.92% advance. Combined net institutional purchases reached ₹4,760 Cr, reversing three consecutive sessions of cautious range-bound trading in heavyweight index constituents.",
+            "Private sector lenders and tier-one IT services companies accounted for nearly two-thirds of index point contributions. Nifty Bank advanced 1.4% on steady credit-deposit stabilization expectations, while Nifty IT added 1.1% following benign US Treasury yield commentary and steady enterprise software spending signals."
+          ],
+          "bullets": [
+            "FII net equity inflows totaled ₹2,840 Cr in the cash segment during the session.",
+            "DII buying added ₹1,920 Cr, sustained by steady monthly mutual fund SIP liquidity.",
+            "PSU utility counters saw modest profit-taking after rallying sharply earlier in the quarter."
+          ]
+        },
+        {
+          "id": "sector-flows-and-valuation-dispersion",
+          "heading": "Sector Flows and Large-Cap vs. Midcap Valuation Dispersion",
+          "paragraphs": [
+            "Market breadth remained constructive, though institutional desks clearly favored balance-sheet visibility over high-beta momentum plays. Large-cap private banks continue to trade near their trailing five-year price-to-book averages, giving global allocators an entry point with lower earnings-downgrade risk than smaller industrial names.",
+            "By contrast, the Nifty Midcap 150 trades at roughly 31.4x forward earnings compared with its 10-year median of 23.8x, representing a 32% valuation premium. Recent quarterly earnings revisions across mid-tier capital goods and engineering firms showed downgrades outnumbering upgrades, reinforcing the valuation gap."
+          ],
+          "table": {
+            "headers": [
+              "Index / Segment",
+              "Session Move",
+              "Forward P/E vs. 10Y Avg",
+              "Institutional Bias"
+            ],
+            "rows": [
+              [
+                "Nifty 50 (Large-Cap)",
+                "+0.92% (24,854)",
+                "Near 10Y historical mean",
+                "Net accumulation (FII + DII)"
+              ],
+              [
+                "Nifty Bank",
+                "+1.40%",
+                "Discount to 5Y peak multiples",
+                "Overweight private lenders"
+              ],
+              [
+                "Nifty IT",
+                "+1.10%",
+                "In line with 5Y median",
+                "Selective large-cap buying"
+              ],
+              [
+                "Nifty Midcap 150",
+                "Mixed",
+                "31.4x vs. 23.8x median (+32%)",
+                "Cautious / profit rotation"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "institutional-liquidity-and-sip-cushions",
+          "heading": "How Domestic SIP Liquidity Cushions Volatility",
+          "paragraphs": [
+            "Even when foreign portfolio flows fluctuate around US Federal Reserve rate expectations and currency moves, domestic retail participation has created a structural floor under Indian large-cap equities. Gross monthly mutual fund SIP contributions now exceed ₹25,600 Cr across nearly 9.8 crore active accounts, supplying predictable monthly deployment for flexi-cap and index fund managers.",
+            "This steady domestic bid compresses the depth and duration of routine 5% to 8% market pullbacks compared with pre-2020 cycles. However, liquidity concentration also means that flows into narrow small-cap mandates require tighter risk management when secondary market volumes thin out during global risk-off weeks."
+          ]
+        },
+        {
+          "id": "portfolio-implications-for-retail-investors",
+          "heading": "Practical Portfolio Implications for Retail Investors",
+          "paragraphs": [
+            "For long-term investors deploying capital via monthly SIPs, the session reinforces the value of keeping core allocations anchored in Nifty 50 index funds or diversified flexi-cap schemes rather than chasing extended midcap momentum. When midcap indices trade more than 30% above historical valuation medians, disciplined rebalancing protects accumulated gains without requiring market timing.",
+            "Investors reviewing direct equity holdings should track free cashflow conversion and margin stability across upcoming quarterly results rather than relying on headline order-book announcements. Maintaining a six-month emergency reserve in liquid instruments ensures systematic equity contributions continue uninterrupted through short-term volatility."
+          ]
+        }
+      ]
+    },
     {
       "title": "BofA cuts PI Industries target to ₹1,520, downgrades to Underperform",
       "tldr": [

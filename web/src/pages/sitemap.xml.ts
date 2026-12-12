@@ -1,27 +1,59 @@
 import type { APIRoute } from 'astro';
-import { loadCategoriesConfig, loadMacroPulse } from '../lib/data';
+import {
+  CATEGORY_PAGE_SIZE,
+  loadAllCategoryFeeds,
+  loadMacroPulse,
+} from '../lib/data';
 
 export const GET: APIRoute = ({ site }) => {
   const baseUrl = (site?.toString() || 'https://finpulse24.pages.dev').replace(/\/$/, '');
-  const { categories } = loadCategoriesConfig();
+  const categoryFeeds = loadAllCategoryFeeds();
   const pulse = loadMacroPulse();
   const lastMod = (pulse.generated_at || new Date().toISOString()).slice(0, 10);
 
-  const staticPaths = [
-    '/',
-    '/calculators/',
-    '/about/',
-    '/disclaimer/',
-    ...categories.map((c) => `/${c.slug}/`),
+  const entries: Array<{ loc: string; lastmod: string; changefreq: string; priority: string }> = [
+    { loc: `${baseUrl}/`, lastmod: lastMod, changefreq: 'hourly', priority: '1.0' },
+    { loc: `${baseUrl}/calculators/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/about/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${baseUrl}/disclaimer/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${baseUrl}/privacy/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.6' },
   ];
 
-  const urlsXml = staticPaths
+  for (const { category, feed } of categoryFeeds) {
+    entries.push({
+      loc: `${baseUrl}/${category.slug}/`,
+      lastmod: (feed.updated_at || feed.generated_at || lastMod).slice(0, 10),
+      changefreq: 'daily',
+      priority: '0.8',
+    });
+
+    const totalPages = Math.max(1, Math.ceil(feed.articles.length / CATEGORY_PAGE_SIZE));
+    for (let page = 2; page <= totalPages; page += 1) {
+      entries.push({
+        loc: `${baseUrl}/${category.slug}/page/${page}/`,
+        lastmod: (feed.updated_at || feed.generated_at || lastMod).slice(0, 10),
+        changefreq: 'daily',
+        priority: '0.7',
+      });
+    }
+
+    for (const article of feed.articles) {
+      entries.push({
+        loc: `${baseUrl}/${category.slug}/${article.slug}/`,
+        lastmod: (article.published_at || lastMod).slice(0, 10),
+        changefreq: 'monthly',
+        priority: '0.8',
+      });
+    }
+  }
+
+  const urlsXml = entries
     .map(
-      (route, idx) => `  <url>
-    <loc>${baseUrl}${route}</loc>
-    <lastmod>${lastMod}</lastmod>
-    <changefreq>${idx === 0 ? 'hourly' : 'daily'}</changefreq>
-    <priority>${idx === 0 ? '1.0' : idx === 1 ? '0.9' : idx <= 3 ? '0.6' : '0.8'}</priority>
+      (entry) => `  <url>
+    <loc>${entry.loc}</loc>
+    <lastmod>${entry.lastmod}</lastmod>
+    <changefreq>${entry.changefreq}</changefreq>
+    <priority>${entry.priority}</priority>
   </url>`
     )
     .join('\n');

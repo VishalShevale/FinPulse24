@@ -9,6 +9,7 @@ interface Props {
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  hideFooter?: boolean;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
   jsonLd,
+  hideFooter = false,
 } = Astro.props;
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
@@ -78,6 +80,6 @@ const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath
     <main class="flex-1 min-w-0">
       <slot />
     </main>
-    <Footer />
+    {!hideFooter && <Footer />}
   </body>
 </html>

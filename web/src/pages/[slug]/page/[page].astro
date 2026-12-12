@@ -1,0 +1,58 @@
+---
+import CategoryHubView from '../../../components/CategoryHubView.astro';
+import {
+  CATEGORY_PAGE_SIZE,
+  loadCategoriesConfig,
+  loadCategoryFeed,
+  type CategoryConfig,
+  type CategoryFeed,
+} from '../../../lib/data';
+
+export function getStaticPaths() {
+  const { categories } = loadCategoriesConfig();
+  const paths: Array<{
+    params: { slug: string; page: string };
+    props: {
+      category: CategoryConfig;
+      feed: CategoryFeed;
+      currentPage: number;
+      totalPages: number;
+    };
+  }> = [];
+
+  for (const category of categories) {
+    const feed = loadCategoryFeed(category);
+    const totalPages = Math.max(1, Math.ceil(feed.articles.length / CATEGORY_PAGE_SIZE));
+    for (let page = 2; page <= totalPages; page += 1) {
+      paths.push({
+        params: { slug: category.slug, page: String(page) },
+        props: { category, feed, currentPage: page, totalPages },
+      });
+    }
+  }
+
+  return paths;
+}
+
+interface Props {
+  category: CategoryConfig;
+  feed: CategoryFeed;
+  currentPage: number;
+  totalPages: number;
+}
+
+const { category, feed, currentPage, totalPages } = Astro.props;
+const { desks, categories } = loadCategoriesConfig();
+const start = (currentPage - 1) * CATEGORY_PAGE_SIZE;
+const pageArticles = feed.articles.slice(start, start + CATEGORY_PAGE_SIZE);
+---
+
+<CategoryHubView
+  category={category}
+  feed={feed}
+  desks={desks}
+  categories={categories}
+  pageArticles={pageArticles}
+  currentPage={currentPage}
+  totalPages={totalPages}
+/>

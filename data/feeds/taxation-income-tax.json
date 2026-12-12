@@ -4,11 +4,104 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "CBDT notifications, New vs Old Tax Regime updates, capital gains, TDS/TCS rules, and ITR compliance.",
-  "updated_at": "2026-12-12T10:44:51Z",
-  "generated_at": "2026-12-12T10:44:51Z",
+  "updated_at": "2026-12-12T12:15:00Z",
+  "generated_at": "2026-12-12T12:15:00Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 1,
+  "article_count": 2,
   "articles": [
+    {
+      "slug": "new-tax-regime-75000-standard-deduction-breakeven-2026-12-12",
+      "category_slug": "taxation-income-tax",
+      "edition": "Evening, 12 Dec 2026",
+      "headline": "New Tax Regime Adoption Tops 72% Among Salaried Filers After ₹75,000 Standard Deduction",
+      "meta_title": "New vs. Old Tax Regime Breakeven After ₹75,000 Hike",
+      "meta_description": "Over 72% of salaried filers now choose the New Tax Regime following the ₹75,000 standard deduction and revised slab thresholds.",
+      "primary_keyword": "New vs Old Tax Regime breakeven",
+      "source_name": "Mint",
+      "source_url": "https://www.livemint.com/money/personal-finance",
+      "published_at": "2026-12-12T11:40:00Z",
+      "sentiment": "Actionable",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Over 72% of salaried taxpayers now file under the New Tax Regime due to the ₹75,000 standard deduction and wider lower slabs.",
+        "Employer NPS contributions under Section 80CCD(2) up to 14% of basic salary remain deductible even in the New Regime.",
+        "The Old Regime becomes tax-cheaper at ₹18 Lakh gross income only when total 80C, 80D, and HRA/24(b) claims exceed ₹4.35 Lakh."
+      ],
+      "intro": "More than 72% of salaried Indian taxpayers now opt for the New Tax Regime following the ₹75,000 standard deduction and expanded zero-to-15% slab thresholds. Understanding the exact deduction breakeven before March 31 prevents unnecessary tax-saving lock-ins while preserving cashflow flexibility for households without large mortgage interest or metro rent claims.",
+      "sections": [
+        {
+          "id": "why-salaried-filers-prefer-new-regime",
+          "heading": "Why Salaried Filers Are Shifting to the New Tax Regime",
+          "paragraphs": [
+            "The New Tax Regime has moved from an optional alternative to the default optimal choice for a majority of salaried earners because it delivers upfront slab relief without requiring ₹1.5 Lakh Section 80C lock-ins. Raising the standard deduction to ₹75,000 from ₹50,000 lowered taxable salary automatically while keeping payroll compliance simple.",
+            "Under the Section 87A rebate structure for resident individuals, taxable incomes up to ₹12 Lakh face zero basic income tax under the New Regime, removing tax filing friction for early-career professionals. Even mid-career earners in the ₹15 Lakh to ₹24 Lakh brackets benefit from smoother 15%, 20%, and 25% marginal steps before hitting the 30% peak rate."
+          ]
+        },
+        {
+          "id": "breakeven-deduction-math-across-salaries",
+          "heading": "Exact Breakeven Deduction Math Across Income Brackets",
+          "paragraphs": [
+            "Choosing between regimes comes down to comparing your verified non-standard deductions—Section 80C (capped at ₹1.5 Lakh), Section 80D health insurance, House Rent Allowance (HRA), and Section 24(b) self-occupied home loan interest (up to ₹2 Lakh)—against the breakeven threshold for your gross salary.",
+            "At a gross annual income of ₹18 Lakh, the Old Regime matches or beats the New Regime only when combined eligible deductions exceed roughly ₹4.35 Lakh. Taxpayers who only claim ₹1.5 Lakh under Section 80C and ₹25,000 under Section 80D typically pay more tax under the Old Regime while tying up liquidity."
+          ],
+          "table": {
+            "headers": [
+              "Gross Salary",
+              "New Regime Std. Deduction",
+              "Breakeven Old Regime Claims",
+              "Typical Winner"
+            ],
+            "rows": [
+              [
+                "₹12,00,000",
+                "₹75,000",
+                "Zero tax via 87A rebate",
+                "New Regime"
+              ],
+              [
+                "₹15,00,000",
+                "₹75,000",
+                "~₹3,85,000+",
+                "New Regime (unless HRA + 24b)"
+              ],
+              [
+                "₹18,00,000",
+                "₹75,000",
+                "~₹4,35,000+",
+                "New Regime for non-homeowners"
+              ],
+              [
+                "₹25,00,000",
+                "₹75,000",
+                "~₹5,25,000+",
+                "Depends on HRA + home loan"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "hidden-new-regime-deductions-available",
+          "heading": "Deductions Still Allowed Under the New Tax Regime",
+          "paragraphs": [
+            "Many employees assume the New Tax Regime strips away every tax-saving avenue beyond the ₹75,000 standard deduction. In practice, corporate National Pension System (NPS) contributions routed by an employer under Section 80CCD(2) remain fully deductible up to 14% of basic salary plus dearness allowance.",
+            "Because Section 80CCD(2) sits outside the ₹1.5 Lakh Section 80C ceiling, opting into corporate NPS restructuring allows higher-bracket earners to lower taxable income legally while keeping the lower New Regime slab rates."
+          ],
+          "bullets": [
+            "Standard deduction of ₹75,000 applies automatically to salaried and pension income.",
+            "Employer NPS contribution under Section 80CCD(2) is deductible up to 14% of basic salary.",
+            "Interest on post office savings accounts remains eligible under Section 10(15)(i) limits."
+          ]
+        },
+        {
+          "id": "pre-march-checklist-for-taxpayers",
+          "heading": "Year-End Tax Planning Checklist Before March 31",
+          "paragraphs": [
+            "Salaried taxpayers should compute exact liability under both regimes using verified investment proofs rather than buying high-commission endowment policies solely for Section 80C deductions. Switching between regimes remains flexible each assessment year for salaried individuals without business or professional income.",
+            "Equity and mutual fund investors can separately evaluate realizing up to ₹1.25 Lakh in long-term capital gains before March 31 to utilize the annual tax-free exemption threshold. Keeping Form 16, AIS, and Schedule FA foreign-asset records reconciled early prevents last-minute ITR filing penalties."
+          ]
+        }
+      ]
+    },
     {
       "title": "Supreme Court Directs Banks to Revise Pensions Using RBI Staff Formula",
       "tldr": [

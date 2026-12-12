@@ -4,11 +4,98 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
-  "updated_at": "2026-12-12T10:44:51Z",
-  "generated_at": "2026-12-12T10:44:51Z",
+  "updated_at": "2026-12-12T12:15:00Z",
+  "generated_at": "2026-12-12T12:15:00Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 4,
+  "article_count": 5,
   "articles": [
+    {
+      "slug": "msme-treds-invoice-discounting-45-day-mandate-2026-12-12",
+      "category_slug": "business-finance",
+      "edition": "Morning, 12 Dec 2026",
+      "headline": "MSME TReDS Invoice Discounting Crosses ₹1.6 Lakh Cr Run Rate Amid 45-Day Payment Rules",
+      "meta_title": "MSME TReDS Discounting Tops ₹1.6 Lakh Cr Run Rate",
+      "meta_description": "TReDS invoice discounting crosses ₹1.6 Lakh Cr annually as Section 43B(h) cuts MSME receivable cycles from 90 days to 48 hours.",
+      "primary_keyword": "MSME TReDS invoice discounting",
+      "source_name": "Economic Times",
+      "source_url": "https://economictimes.indiatimes.com/small-biz",
+      "published_at": "2026-12-12T04:45:00Z",
+      "sentiment": "Bullish",
+      "reading_time_mins": 4,
+      "tldr": [
+        "MSME invoice discounting on TReDS portals crossed a ₹1.6 Lakh Cr annual run rate as large corporates onboarded.",
+        "Approved corporate invoices discount within 48 hours at roughly 7.5% to 9.2% p.a. without collateral.",
+        "Section 43B(h) disallows tax deductions on buyer payments to micro and small suppliers delayed beyond 45 days."
+      ],
+      "intro": "Trade Receivables Discounting System (TReDS) volumes have crossed an annualized ₹1.6 Lakh Cr run rate as corporate buyers comply with stricter MSME payment timelines under Section 43B(h) of the Income Tax Act. For small manufacturers and B2B service founders, competitive digital invoice auctions are replacing 90-day working-capital lockups with 48-hour liquidity.",
+      "sections": [
+        {
+          "id": "how-treds-cuts-working-capital-cycles",
+          "heading": "How TReDS Cuts MSME Working-Capital Wait Times",
+          "paragraphs": [
+            "Under traditional B2B supply chains, micro and small suppliers often wait 60 to 120 days for large corporate buyers to settle approved invoices, forcing founders to borrow on expensive 14% to 18% overdraft lines. TReDS flips that credit pricing by allowing banks and NBFC factors to bid on the buyer's higher credit rating once the buyer accepts the invoice on the platform.",
+            "Because discounting occurs without recourse to the MSME seller, approved invoices tied to AA- or AAA-rated corporate buyers settle in roughly 48 hours at annualized financing costs between 7.5% and 9.2%."
+          ]
+        },
+        {
+          "id": "section-43bh-and-treds-onboarding-rules",
+          "heading": "Section 43B(h) Enforcement and Mandatory Corporate Onboarding",
+          "paragraphs": [
+            "Two regulatory levers accelerated adoption across domestic supply chains. First, lowering the mandatory corporate TReDS onboarding turnover threshold brought thousands of mid-to-large buyers onto RBI-licensed exchanges. Second, Section 43B(h) bars corporate buyers from claiming income tax expense deductions in the same financial year if payments to registered micro and small suppliers exceed 45 days.",
+            "To enforce these statutory timelines cleanly, suppliers must display their active Udyam Registration number and micro or small enterprise classification prominently on every GST tax invoice."
+          ],
+          "table": {
+            "headers": [
+              "Financing Channel",
+              "Typical Turnaround",
+              "Annualized Cost",
+              "Collateral Required"
+            ],
+            "rows": [
+              [
+                "TReDS (Corporate-backed)",
+                "~48 hours",
+                "7.5% – 9.2% p.a.",
+                "None (non-recourse)"
+              ],
+              [
+                "Bank Cash Credit / OD",
+                "15–30 days setup",
+                "10.5% – 13.5% p.a.",
+                "Property / inventory"
+              ],
+              [
+                "Unsecured NBFC Loan",
+                "3–7 days",
+                "15.0% – 21.0% p.a.",
+                "Personal guarantee"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "practical-steps-for-msme-founders",
+          "heading": "Onboarding Steps for Small Business Founders",
+          "paragraphs": [
+            "Founders selling to listed companies, public sector undertakings, or large private manufacturers can register once on an RBI-licensed TReDS exchange using their Udyam certificate, GSTIN, PAN, and corporate bank details. Once live, suppliers upload approved GST invoices and select the lowest bank discount bid directly from the dashboard.",
+            "Even when buyers already pay within 30 to 45 days, keeping a verified TReDS profile active acts as an on-demand liquidity buffer during peak inventory or seasonal payroll quarters."
+          ],
+          "bullets": [
+            "Verify your Udyam classification (Micro or Small) is active and printed on every invoice.",
+            "Reconcile GSTR-1 and e-invoicing data promptly so corporate buyers approve bills without holdbacks.",
+            "Compare net discounting fees against early-payment cash discounts before accepting bids."
+          ]
+        },
+        {
+          "id": "broader-impact-on-unit-economics",
+          "heading": "Why Faster Receivables Reshape MSME Unit Economics",
+          "paragraphs": [
+            "Reducing receivable days from 90 days to under one week frees cash that small operators can reinvest into raw-material bulk discounts or capacity upgrades without diluting equity. Combined with Account Aggregator cashflow underwriting, formal invoice trails also strengthen a business's eligibility for lower-cost term credit.",
+            "As late-stage venture and SME lenders tighten scrutiny on working-capital conversion, clean TReDS turnover records increasingly differentiate resilient B2B suppliers from cash-constrained peers."
+          ]
+        }
+      ]
+    },
     {
       "title": "PNB Faces Data Privacy Scrutiny Over ₹176-Crore SMS Routing Controversy via Truecaller",
       "tldr": [

@@ -1,5 +1,6 @@
 ---
 import { loadCategoriesConfig } from '../lib/data';
+import NewsletterSignup from './NewsletterSignup.astro';
 
 const { desks } = loadCategoriesConfig();
 const year = new Date().getFullYear();
@@ -7,6 +8,10 @@ const year = new Date().getFullYear();
 
 <footer class="mt-16 border-t border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+    <div class="mb-10">
+      <NewsletterSignup compact={true} />
+    </div>
+
     <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <!-- Column 1: Brand -->
       <div>
@@ -91,6 +96,14 @@ const year = new Date().getFullYear();
               class="inline-flex min-h-[40px] items-center text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
             >
               SEBI &amp; Legal Disclaimer
+            </a>
+          </li>
+          <li>
+            <a
+              href="/privacy/"
+              class="inline-flex min-h-[40px] items-center text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              Privacy Policy
             </a>
           </li>
           <li>

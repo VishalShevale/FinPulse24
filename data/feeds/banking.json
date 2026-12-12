@@ -4,11 +4,104 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-12T10:44:51Z",
-  "generated_at": "2026-12-12T10:44:51Z",
+  "updated_at": "2026-12-12T12:15:00Z",
+  "generated_at": "2026-12-12T12:15:00Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 3,
+  "article_count": 4,
   "articles": [
+    {
+      "slug": "rbi-rtgs-neft-beneficiary-name-verification-2026-12-12",
+      "category_slug": "banking",
+      "edition": "Morning, 12 Dec 2026",
+      "headline": "RBI Mandates Beneficiary Name Verification for All RTGS and NEFT Bank Transfers",
+      "meta_title": "RBI Mandates Beneficiary Name Check for RTGS & NEFT",
+      "meta_description": "Banks must now display verified beneficiary account names before confirming RTGS and NEFT transfers, closing misdirected payment gaps.",
+      "primary_keyword": "RBI RTGS NEFT beneficiary verification",
+      "source_name": "RBI",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
+      "published_at": "2026-12-12T05:30:00Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 4,
+      "tldr": [
+        "RBI requires all banks to display the Core Banking System beneficiary name before finalizing RTGS and NEFT transfers.",
+        "The lookup mirrors UPI and IMPS confirmation checks, reducing misdirected transfers and invoice-impersonation fraud.",
+        "Retail customers continue to pay zero extra transaction fees for online NEFT and RTGS transfers."
+      ],
+      "intro": "The Reserve Bank of India (RBI) has mandated real-time beneficiary account name verification across all RTGS and NEFT fund transfers, bringing large bank-to-bank wires in line with UPI and IMPS safety standards. For households making property down payments and businesses settling vendor invoices, the pre-debit name check closes a critical vulnerability against typos and payment impersonation.",
+      "sections": [
+        {
+          "id": "how-rtgs-neft-name-lookup-works",
+          "heading": "How the Real-Time Beneficiary Name Lookup Works",
+          "paragraphs": [
+            "Previously, RTGS and NEFT transfers routed funds solely using the destination account number and IFSC code, ignoring the recipient name typed by the sender. Even a single mistyped digit could route high-value funds into an unintended account, requiring lengthy bank reconciliation to recover.",
+            "Under the updated RBI framework, when a remitter enters an account number and IFSC code on internet banking, mobile apps, or bank branch portals, the remitting bank queries the destination bank's Core Banking System via NPCI rails and displays the exact registered account holder name before the sender authorizes the OTP."
+          ]
+        },
+        {
+          "id": "comparison-across-indian-payment-rails",
+          "heading": "How Payment Verification Compares Across Indian Rails",
+          "paragraphs": [
+            "UPI popularized instant payee name confirmation for retail peer-to-peer and merchant QR payments, while IMPS subsequently added beneficiary lookup support. Extending the same safeguard to NEFT and RTGS covers high-ticket transactions above ₹2 Lakh that routinely bypass UPI daily caps.",
+            "Banks must offer the verification facility across both digital channels and physical branch counters at zero extra cost to retail remitters, ensuring senior citizens and offline business depositors receive equal fraud protection."
+          ],
+          "table": {
+            "headers": [
+              "Payment Rail",
+              "Typical Ticket Size",
+              "Settlement Speed",
+              "Pre-Debit Name Check"
+            ],
+            "rows": [
+              [
+                "UPI",
+                "Up to ₹1 Lakh (₹5 Lakh tax/IPO)",
+                "Instant (24x7)",
+                "Enabled by default"
+              ],
+              [
+                "IMPS",
+                "Up to ₹5 Lakh",
+                "Instant (24x7)",
+                "Enabled via NPCI"
+              ],
+              [
+                "NEFT",
+                "No minimum / no upper cap",
+                "Half-hourly batches (24x7)",
+                "Now mandatory"
+              ],
+              [
+                "RTGS",
+                "₹2 Lakh and above",
+                "Real-time gross (24x7)",
+                "Now mandatory"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "impact-on-msmes-and-high-value-remitters",
+          "heading": "Why High-Value Remitters and MSMEs Benefit Immediately",
+          "paragraphs": [
+            "Business finance teams frequently face Business Email Compromise (BEC) scams where attackers alter a single digit on a supplier PDF invoice while keeping the legitimate vendor's company name in the email header. Seeing an unfamiliar beneficiary name on the bank confirmation screen creates an immediate stop signal prior to final debit.",
+            "For individual homebuyers transferring booking amounts, stamp duty, or mutual fund lumpsums above ₹2 Lakh, pre-debit confirmation eliminates guesswork around joint-account titles and builder escrow account names."
+          ],
+          "bullets": [
+            "Match the displayed Core Banking name against the recipient's official invoice or cancelled cheque.",
+            "Pause and re-verify by phone if a vendor's displayed account name differs from prior settlements.",
+            "Online retail NEFT and RTGS transfers remain free of RBI-mandated processing charges."
+          ]
+        },
+        {
+          "id": "what-senders-should-check-before-authorizing",
+          "heading": "What Senders Should Check Before Authorizing Transfers",
+          "paragraphs": [
+            "If a destination bank temporarily experiences lookup timeout or displays a partial mismatch on complex trust or escrow names, remitters should send a ₹1 test transfer or confirm directly with the recipient bank branch before releasing large sums.",
+            "Keeping beneficiary whitelists updated inside net-banking portals also reduces manual data-entry errors on recurring rent, tuition, and vendor payments."
+          ]
+        }
+      ]
+    },
     {
       "title": "HDFC Bank Clarifies Duplicate Transaction Alerts Sent Due to Technical Glitch",
       "tldr": [

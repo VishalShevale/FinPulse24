@@ -1,0 +1,150 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<section
+  aria-label="FinPulse24 newsletter signup"
+  class={`rounded-[10px] border border-[#0F5132]/20 bg-[#0F5132]/[0.04] dark:border-emerald-400/20 dark:bg-emerald-400/[0.05] ${
+    compact ? 'p-5' : 'p-6 sm:p-7'
+  }`}
+>
+  <h2 class="font-serif text-xl font-semibold tracking-tight text-[#0F172A] dark:text-white sm:text-2xl">
+    Get the FinPulse24 brief
+  </h2>
+  <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+    The day's key market and money stories, twice daily at 07:00 and 19:00 IST. Short, clear and free.
+  </p>
+
+  <form data-newsletter-form novalidate class="mt-4">
+    <!-- Hidden honeypot field -->
+    <div class="sr-only" aria-hidden="true">
+      <label>
+        Leave this field empty
+        <input type="text" name="website_hp" tabindex="-1" autocomplete="off" value="" />
+      </label>
+    </div>
+
+    <div class="flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
+      <label class="sr-only">Email address</label>
+      <input
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder="you@example.com"
+        class="min-h-[44px] flex-1 rounded-md border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-emerald-400"
+      />
+      <button
+        type="submit"
+        data-newsletter-submit
+        class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[#0F5132] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-emerald-500 dark:text-slate-950"
+      >
+        Subscribe
+      </button>
+    </div>
+
+    <p
+      data-newsletter-status
+      aria-live="polite"
+      class="mt-2.5 min-h-[18px] text-xs font-medium text-slate-600 dark:text-slate-300"
+    ></p>
+  </form>
+
+  <p class="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+    No spam. Unsubscribe anytime. By subscribing you agree to our{' '}
+    <a href="/privacy/" class="underline hover:text-[#0F5132] dark:hover:text-emerald-400">
+      Privacy Policy
+    </a>{' '}
+    and{' '}
+    <a href="/disclaimer/" class="underline hover:text-[#0F5132] dark:hover:text-emerald-400">
+      Disclaimer
+    </a>.
+  </p>
+</section>
+
+<script is:inline>
+  (function () {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    document.querySelectorAll('[data-newsletter-form]').forEach(function (form) {
+      if (form.getAttribute('data-bound') === '1') return;
+      form.setAttribute('data-bound', '1');
+
+      const emailInput = form.querySelector('input[name="email"]');
+      const hpInput = form.querySelector('input[name="website_hp"]');
+      const submitBtn = form.querySelector('[data-newsletter-submit]');
+      const statusEl = form.querySelector('[data-newsletter-status]');
+
+      function setStatus(state, message) {
+        if (!statusEl) return;
+        statusEl.textContent = message;
+        statusEl.classList.remove(
+          'text-emerald-700',
+          'dark:text-emerald-300',
+          'text-rose-700',
+          'dark:text-rose-400',
+          'text-slate-600',
+          'dark:text-slate-300'
+        );
+        if (state === 'success') {
+          statusEl.classList.add('text-emerald-700', 'dark:text-emerald-300');
+        } else if (state === 'error') {
+          statusEl.classList.add('text-rose-700', 'dark:text-rose-400');
+        } else {
+          statusEl.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      }
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (!emailInput || !submitBtn) return;
+
+        const email = emailInput.value.trim();
+        if (!emailPattern.test(email)) {
+          setStatus('error', 'Please enter a valid email address.');
+          emailInput.focus();
+          return;
+        }
+
+        const originalLabel = submitBtn.textContent || 'Subscribe';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Subscribing...';
+        setStatus('loading', 'Submitting your request...');
+
+        try {
+          const response = await fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: email,
+              website_hp: hpInput ? hpInput.value : '',
+            }),
+          });
+          const payload = await response.json().catch(function () {
+            return {};
+          });
+
+          if (!response.ok || !payload.ok) {
+            setStatus(
+              'error',
+              payload.error || 'Unable to subscribe right now. Please try again shortly.'
+            );
+            return;
+          }
+
+          emailInput.value = '';
+          setStatus('success', payload.message || 'Check your inbox to confirm.');
+        } catch (_err) {
+          setStatus('error', 'Network error while subscribing. Please try again.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      });
+    });
+  })();
+</script>

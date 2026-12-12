@@ -1,4 +1,4 @@
-"""Pydantic schemas for FinPulse24 structured LLM curation and JSON outputs."""
+"""Pydantic schemas for FinPulse24 4-stories/day AEO+SEO articles and Macro Pulse."""
 
 from enum import Enum
 from typing import List, Optional
@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, field_validator
 
 
 class Sentiment(str, Enum):
-    """Market or personal-finance signal classification for a curated item."""
+    """Market or personal-finance signal classification."""
 
     BULLISH = "Bullish"
     BEARISH = "Bearish"
@@ -15,68 +15,114 @@ class Sentiment(str, Enum):
     NEUTRAL = "Neutral"
 
 
-class CuratedArticleLLM(BaseModel):
-    """Structured LLM output for a single curated brief referencing a raw article_id."""
+class AdditionalSource(BaseModel):
+    """Secondary corroborating publisher source merged into the same story."""
 
-    source_article_id: int = Field(
+    name: str = Field(..., min_length=2, max_length=80)
+    url: str = Field(..., min_length=8)
+
+
+class ArticleTable(BaseModel):
+    """Optional structured comparison or breakdown table inside a section."""
+
+    headers: List[str] = Field(..., min_length=2, max_length=6)
+    rows: List[List[str]] = Field(..., min_length=1, max_length=12)
+
+
+class ArticleSection(BaseModel):
+    """Single H2 section within a standalone news analysis article."""
+
+    id: str = Field(
         ...,
-        ge=0,
-        description="Exact integer article_id from the provided Raw Articles JSON.",
+        min_length=2,
+        max_length=80,
+        description="Clean kebab-case anchor id derived from heading.",
     )
-    title: str = Field(
-        ...,
-        min_length=8,
-        max_length=180,
-        description="Crisp, factual, non-clickbait headline using ₹ for Indian Rupee figures.",
-    )
-    tldr: List[str] = Field(
-        ...,
-        min_length=3,
-        max_length=3,
-        description="Exactly 3 concise, information-dense bullet points using ₹ (never Rs/Rs.).",
-    )
-    wallet_impact: str = Field(
-        ...,
-        min_length=15,
-        max_length=320,
-        description="1 sentence explaining how this affects a retail investor, earner, or borrower (use ₹).",
-    )
-    sentiment: Sentiment = Field(
-        ...,
-        description="Signal classification: Bullish, Bearish, Policy Shift, Actionable, or Neutral.",
-    )
+    heading: str = Field(..., min_length=6, max_length=140)
+    paragraphs: List[str] = Field(default_factory=list)
+    bullets: Optional[List[str]] = None
+    table: Optional[ArticleTable] = None
+
+
+class ArticleDraftLLM(BaseModel):
+    """Turn 2 structured JSON draft output returned by the LLM."""
+
+    headline: str = Field(..., min_length=12, max_length=180)
+    meta_title: str = Field(..., min_length=12, max_length=60)
+    primary_keyword: str = Field(..., min_length=3, max_length=80)
+    sentiment: Sentiment
+    tldr: List[str] = Field(..., min_length=3, max_length=3)
+    intro: str = Field(..., min_length=40, max_length=900)
+    sections: List[ArticleSection] = Field(..., min_length=4, max_length=4)
 
     @field_validator("tldr")
     @classmethod
     def validate_tldr_items(cls, items: List[str]) -> List[str]:
-        """Ensure each TL;DR bullet is non-empty and trimmed."""
         cleaned = [item.strip() for item in items if item and item.strip()]
         if len(cleaned) != 3:
             raise ValueError("tldr must contain exactly 3 non-empty bullet points")
         return cleaned
 
 
-class CategoryCurationResponse(BaseModel):
-    """Structured LLM response for a single category batch."""
+class StorySelectionLLM(BaseModel):
+    """Selects the single highest-impact event and optional duplicate outlets to merge."""
 
-    articles: List[CuratedArticleLLM] = Field(
-        ...,
-        min_length=1,
-        max_length=4,
-        description="Top 4 deduplicated, high-signal finance developments.",
-    )
+    primary_article_id: int = Field(..., ge=0)
+    merged_article_ids: List[int] = Field(default_factory=list)
+    impact_score: int = Field(..., ge=1, le=10)
+    reason: str = Field(..., min_length=10, max_length=240)
 
 
-class CuratedArticle(BaseModel):
-    """On-disk curated article schema with deterministically mapped publisher URL."""
+class FactCheckVerdict(BaseModel):
+    """Step 6 editorial fact-check verification against scraped source text."""
 
-    title: str
-    tldr: List[str]
-    wallet_impact: str
-    sentiment: Sentiment
+    passed: bool
+    unsupported_claims: List[str] = Field(default_factory=list)
+    corrected_article: Optional[ArticleDraftLLM] = None
+
+
+class ArticleSchema(BaseModel):
+    """Permanent on-disk article schema stored in data/feeds/<category-slug>.json."""
+
+    slug: str
+    category_slug: str
+    edition: str
+    headline: str
+    meta_title: str = Field(..., max_length=60)
+    meta_description: str
+    primary_keyword: str
     source_name: str
     source_url: str
+    additional_sources: Optional[List[AdditionalSource]] = None
     published_at: str
+    sentiment: Sentiment
+    reading_time_mins: int = Field(..., ge=1)
+    tldr: List[str] = Field(..., min_length=3, max_length=3)
+    intro: str
+    sections: List[ArticleSection] = Field(..., min_length=1)
+
+
+class LegacyBriefCompatibility(BaseModel):
+    """Backward-compatible parser for older pre-archive feed entries."""
+
+    slug: Optional[str] = None
+    category_slug: Optional[str] = None
+    edition: Optional[str] = None
+    headline: Optional[str] = None
+    title: Optional[str] = None
+    meta_title: Optional[str] = None
+    meta_description: Optional[str] = None
+    primary_keyword: Optional[str] = None
+    source_name: str
+    source_url: str
+    additional_sources: Optional[List[AdditionalSource]] = None
+    published_at: str
+    sentiment: Sentiment
+    reading_time_mins: Optional[int] = None
+    tldr: List[str]
+    wallet_impact: Optional[str] = None
+    intro: Optional[str] = None
+    sections: Optional[List[ArticleSection]] = None
 
 
 class CategoryFeedFile(BaseModel):
@@ -91,7 +137,7 @@ class CategoryFeedFile(BaseModel):
     generated_at: Optional[str] = None
     provider_used: str
     article_count: int
-    articles: List[CuratedArticle]
+    articles: List[dict]
 
 
 class KeyMetric(BaseModel):
@@ -124,7 +170,7 @@ class MacroPulseResponse(BaseModel):
         ...,
         min_length=3,
         max_length=5,
-        description="3 to 5 crisp headline numbers referenced in the feeds (e.g., Nifty 50, Monthly SIP, USD/INR, PPF).",
+        description="3 to 5 crisp headline numbers referenced in the feeds.",
     )
     key_takeaways: List[MacroPulseTakeaway] = Field(
         ...,

@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SentimentBadge from './SentimentBadge.astro';
+import NewsletterSignup from './NewsletterSignup.astro';
+import {
+  formatTimestampIST,
+  formatClockIST,
+  groupArticlesByEdition,
+  type CategoryConfig,
+  type CategoryFeed,
+  type CuratedArticle,
+  type DeskConfig,
+} from '../lib/data';
+
+interface Props {
+  category: CategoryConfig;
+  feed: CategoryFeed;
+  desks: DeskConfig[];
+  categories: CategoryConfig[];
+  pageArticles: CuratedArticle[];
+  currentPage: number;
+  totalPages: number;
+}
+
+const { category, feed, desks, categories, pageArticles, currentPage, totalPages } = Astro.props;
+
+const editionGroups = groupArticlesByEdition(pageArticles);
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath =
+  currentPage <= 1 ? `/${category.slug}/` : `/${category.slug}/page/${currentPage}/`;
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+const prevPath =
+  currentPage <= 1
+    ? null
+    : currentPage === 2
+    ? `/${category.slug}/`
+    : `/${category.slug}/page/${currentPage - 1}/`;
+const nextPath =
+  currentPage < totalPages ? `/${category.slug}/page/${currentPage + 1}/` : null;
+
+const titleSuffix = currentPage > 1 ? ` (Page ${currentPage})` : '';
+const pageTitle = `${category.name} Briefs${titleSuffix} — FinPulse24`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${category.name} — FinPulse24`,
+  description: category.description,
+  url: pageUrl,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'FinPulse24',
+    url: siteBase,
+  },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: pageArticles.length,
+    itemListElement: pageArticles.map((article, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'NewsArticle',
+        headline: article.headline,
+        datePublished: article.published_at,
+        url: `${siteBase}/${category.slug}/${article.slug}/`,
+        publisher: {
+          '@type': 'Organization',
+          name: 'FinPulse24',
+        },
+        mainEntityOfPage: `${siteBase}/${category.slug}/${article.slug}/`,
+      },
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={`${category.description} Twice-daily Indian market & personal finance intelligence.`}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
+      <!-- Desktop Sidebar across all 4 Desks -->
+      <aside class="hidden lg:block">
+        <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto border-r border-[#E5E7EB] pr-5 dark:border-[#222733]">
+          <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-3 dark:border-[#222733]">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+              Editorial Desks
+            </span>
+            <a
+              href="/"
+              class="font-mono text-[11px] font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+            >
+              Terminal
+            </a>
+          </div>
+
+          <div class="mt-4 space-y-5">
+            {desks.map((desk) => {
+              const deskCats = categories.filter((c) => c.desk_id === desk.id);
+              return (
+                <div>
+                  <a
+                    href={`/#desk-${desk.id}`}
+                    class="block font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500 hover:text-[#0F5132] dark:text-slate-400 dark:hover:text-emerald-400"
+                  >
+                    {desk.name}
+                  </a>
+                  <ul class="mt-1.5 space-y-1">
+                    {deskCats.map((cat) => {
+                      const active = cat.slug === category.slug;
+                      return (
+                        <li>
+                          <a
+                            href={`/${cat.slug}/`}
+                            class={`block rounded px-2 py-1 text-xs transition ${
+                              active
+                                ? 'bg-[#0F5132]/10 font-semibold text-[#0F5132] dark:bg-emerald-400/10 dark:text-emerald-300'
+                                : 'text-slate-600 hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white'
+                            }`}
+                          >
+                            {cat.name}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Category Hub -->
+      <div class="min-w-0">
+        <!-- Breadcrumb & Beat Header -->
+        <div class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+          <nav
+            aria-label="Breadcrumb"
+            class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400"
+          >
+            <a href="/" class="inline-flex min-h-[32px] items-center hover:text-[#0F5132] dark:hover:text-emerald-400">
+              Terminal
+            </a>
+            <span>/</span>
+            <a
+              href={`/#desk-${category.desk_id}`}
+              class="inline-flex min-h-[32px] items-center hover:text-[#0F5132] dark:hover:text-emerald-400"
+            >
+              {category.desk}
+            </a>
+            <span>/</span>
+            <span class="break-words font-medium text-[#0F172A] dark:text-slate-200">
+              {category.name}
+            </span>
+          </nav>
+
+          <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div class="min-w-0">
+              <h1 class="break-words font-serif text-2xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-3xl lg:text-4xl">
+                {category.name}
+              </h1>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {category.description}
+              </p>
+            </div>
+
+            <div class="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400 sm:text-right">
+              <div class="text-[10px] uppercase tracking-widest">Last Edition</div>
+              <div class="mt-0.5 font-medium text-[#0F172A] dark:text-slate-200">
+                {formatTimestampIST(feed.updated_at || feed.generated_at)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edition-Grouped Index (Headline, Source, Time IST, Sentiment Pill, Article Link) -->
+        {editionGroups.length > 0 ? (
+          <div class="mt-6 space-y-8">
+            {editionGroups.map((group) => (
+              <section aria-label={group.edition}>
+                <div class="mb-3 border-b border-[#E5E7EB] pb-2 font-mono text-xs font-semibold uppercase tracking-widest text-[#0F5132] dark:border-[#222733] dark:text-emerald-400">
+                  {group.edition}
+                </div>
+
+                <ul class="divide-y divide-[#E5E7EB] border-b border-[#E5E7EB] bg-white dark:divide-[#222733] dark:border-[#222733] dark:bg-[#12151C]">
+                  {group.items.map((article) => (
+                    <li class="min-w-0">
+                      <a
+                        href={`/${category.slug}/${article.slug}/`}
+                        class="group block px-4 py-4 transition-colors hover:bg-[#FAFAF8] dark:hover:bg-[#161a24] sm:px-5 sm:py-5"
+                      >
+                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                          <SentimentBadge sentiment={article.sentiment} />
+                          <span class="text-slate-300 dark:text-slate-700">·</span>
+                          <span class="font-medium text-slate-700 dark:text-slate-300">
+                            {article.source_name}
+                          </span>
+                          <span class="text-slate-300 dark:text-slate-700">·</span>
+                          <time datetime={article.published_at} class="font-mono text-[11px]">
+                            {formatClockIST(article.published_at)}
+                          </time>
+                        </div>
+
+                        <div class="mt-2 flex items-baseline justify-between gap-4">
+                          <h2 class="min-w-0 break-words font-serif text-lg font-semibold leading-snug text-[#0F172A] decoration-[#0F5132]/60 underline-offset-4 group-hover:text-[#0F5132] group-hover:underline dark:text-slate-100 dark:decoration-emerald-400/60 dark:group-hover:text-emerald-300 sm:text-xl">
+                            {article.headline}
+                          </h2>
+                          <span class="shrink-0 font-mono text-xs text-slate-400 transition group-hover:text-[#0F5132] dark:group-hover:text-emerald-400">
+                            →
+                          </span>
+                        </div>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div class="mt-6 border border-dashed border-[#E5E7EB] bg-white p-8 text-center dark:border-[#222733] dark:bg-[#12151C] sm:p-10">
+            <p class="font-serif text-base font-semibold text-[#0F172A] dark:text-slate-200">
+              No curated stories available for {category.name} yet.
+            </p>
+            <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              Briefs are updated in the 07:00 IST and 19:00 IST editions.
+            </p>
+            <a
+              href="/"
+              class="mt-4 inline-flex min-h-[42px] items-center rounded bg-[#0F5132] px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90 dark:bg-emerald-500 dark:text-slate-950"
+            >
+              Return to Terminal
+            </a>
+          </div>
+        )}
+
+        <!-- Pagination Controls for Older Editions -->
+        {totalPages > 1 && (
+          <nav
+            aria-label="Category pagination"
+            class="mt-8 flex items-center justify-between border-t border-[#E5E7EB] pt-5 font-mono text-xs dark:border-[#222733]"
+          >
+            {prevPath ? (
+              <a
+                href={prevPath}
+                class="inline-flex min-h-[40px] items-center rounded border border-[#E5E7EB] bg-white px-3.5 py-2 text-slate-700 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+              >
+                ← Newer Editions
+              </a>
+            ) : (
+              <span></span>
+            )}
+
+            <span class="text-slate-500 dark:text-slate-400">
+              Page {currentPage} of {totalPages}
+            </span>
+
+            {nextPath ? (
+              <a
+                href={nextPath}
+                class="inline-flex min-h-[40px] items-center rounded border border-[#E5E7EB] bg-white px-3.5 py-2 text-slate-700 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+              >
+                Older Editions →
+              </a>
+            ) : (
+              <span></span>
+            )}
+          </nav>
+        )}
+
+        <!-- Newsletter CTA at bottom of Category Hub -->
+        <div class="mt-10">
+          <NewsletterSignup />
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

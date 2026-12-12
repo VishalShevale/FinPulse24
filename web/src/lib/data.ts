@@ -25,14 +25,65 @@ export interface CategoriesFile {
   categories: CategoryConfig[];
 }
 
-export interface CuratedArticle {
-  title: string;
-  tldr: string[];
-  wallet_impact: string;
-  sentiment: Sentiment;
+export interface AdditionalSource {
+  name: string;
+  url: string;
+}
+
+export interface ArticleTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface ArticleSection {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[] | null;
+  table?: ArticleTable | null;
+}
+
+export interface RawArticleRecord {
+  slug?: string;
+  category_slug?: string;
+  edition?: string;
+  headline?: string;
+  title?: string;
+  meta_title?: string;
+  meta_description?: string;
+  primary_keyword?: string;
   source_name: string;
   source_url: string;
+  additional_sources?: AdditionalSource[] | null;
   published_at: string;
+  sentiment: Sentiment;
+  reading_time_mins?: number;
+  tldr: string[];
+  wallet_impact?: string | null;
+  intro?: string;
+  sections?: ArticleSection[];
+}
+
+export interface CuratedArticle {
+  slug: string;
+  category_slug: string;
+  edition: string;
+  headline: string;
+  /** Alias preserved for homepage compatibility without modifying index.astro. */
+  title: string;
+  meta_title: string;
+  meta_description: string;
+  primary_keyword: string;
+  source_name: string;
+  source_url: string;
+  additional_sources?: AdditionalSource[];
+  published_at: string;
+  sentiment: Sentiment;
+  reading_time_mins: number;
+  tldr: string[];
+  wallet_impact?: string;
+  intro: string;
+  sections: ArticleSection[];
 }
 
 export interface CategoryFeed {
@@ -72,7 +123,202 @@ export interface MacroPulse {
   key_takeaways: MacroPulseTakeaway[];
 }
 
+export const CATEGORY_PAGE_SIZE = 10;
+
 const DATA_ROOT = path.resolve(process.cwd(), '..', 'data');
+const STOPWORDS = new Set([
+  'the',
+  'a',
+  'an',
+  'in',
+  'on',
+  'of',
+  'to',
+  'for',
+  'and',
+  'or',
+  'with',
+  'as',
+  'by',
+  'at',
+  'from',
+  'into',
+  'over',
+  'after',
+]);
+
+function resolveDateOrNow(isoString?: string): Date {
+  if (isoString) {
+    const parsed = new Date(isoString);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed;
+    }
+  }
+  return new Date();
+}
+
+function makeFallbackSlug(headline: string, isoString?: string): string {
+  const date = resolveDateOrNow(isoString);
+  const istParts = new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'Asia/Kolkata',
+  }).format(date);
+  const words = headline
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .split('-')
+    .filter(Boolean)
+    .slice(0, 10)
+    .join('-');
+  return `${words || 'brief'}-${istParts}`;
+}
+
+function makeEditionString(isoString?: string): string {
+  const date = resolveDateOrNow(isoString);
+  const hourStr = new Intl.DateTimeFormat('en-IN', {
+    hour: 'numeric',
+    hourCycle: 'h23',
+    timeZone: 'Asia/Kolkata',
+  }).format(date);
+  const hour = Number.parseInt(hourStr, 10);
+  const period = Number.isFinite(hour) && hour >= 15 ? 'Evening' : 'Morning';
+  const dayMonthYear = new Intl.DateTimeFormat('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  }).format(date);
+  return `${period}, ${dayMonthYear}`;
+}
+
+function trimMetaTitle(title: string): string {
+  const clean = title.replace(/\s+/g, ' ').trim();
+  if (clean.length < 60) return clean;
+  const sliced = clean.slice(0, 56).replace(/\s+\S*$/, '').replace(/[,;:\-]+$/, '');
+  return sliced.length >= 16 ? `${sliced}...` : clean.slice(0, 56);
+}
+
+function normalizeArticle(raw: RawArticleRecord, category: CategoryConfig): CuratedArticle {
+  const headline = (raw.headline || raw.title || 'Untitled Brief').trim();
+  const tldr = Array.isArray(raw.tldr) ? raw.tldr.filter(Boolean) : [];
+  const slug = (raw.slug || makeFallbackSlug(headline, raw.published_at)).trim();
+  const edition = (raw.edition || makeEditionString(raw.published_at)).trim();
+
+  const rawSections = Array.isArray(raw.sections) ? raw.sections : [];
+  const validSections = rawSections.filter((sec) => {
+    const hasParas = Array.isArray(sec.paragraphs) && sec.paragraphs.some((p) => p && p.trim());
+    const hasBullets = Array.isArray(sec.bullets) && sec.bullets.some((b) => b && b.trim());
+    const hasTable =
+      sec.table &&
+      Array.isArray(sec.table.headers) &&
+      sec.table.headers.length > 0 &&
+      Array.isArray(sec.table.rows) &&
+      sec.table.rows.length > 0;
+    return hasParas || hasBullets || hasTable;
+  });
+
+  const sections: ArticleSection[] =
+    validSections.length > 0
+      ? validSections
+      : [
+          {
+            id: 'key-developments',
+            heading: 'Key Developments',
+            paragraphs: tldr.length > 0 ? tldr : [headline],
+            bullets: null,
+            table: null,
+          },
+          ...(raw.wallet_impact
+            ? [
+                {
+                  id: 'retail-wallet-impact',
+                  heading: 'What This Means for Your Finances',
+                  paragraphs: [raw.wallet_impact],
+                  bullets: null,
+                  table: null,
+                },
+              ]
+            : []),
+        ];
+
+  const intro = (raw.intro || tldr[0] || headline).trim();
+  const wordCount =
+    intro.split(/\s+/).length +
+    sections.reduce(
+      (acc, s) =>
+        acc +
+        s.heading.split(/\s+/).length +
+        s.paragraphs.reduce((pa, p) => pa + p.split(/\s+/).length, 0) +
+        (s.bullets ? s.bullets.reduce((ba, b) => ba + b.split(/\s+/).length, 0) : 0),
+      0
+    );
+
+  return {
+    slug,
+    category_slug: raw.category_slug || category.slug,
+    edition,
+    headline,
+    title: headline,
+    meta_title: trimMetaTitle(raw.meta_title || headline),
+    meta_description: (raw.meta_description || tldr[0] || headline).trim(),
+    primary_keyword: (raw.primary_keyword || category.name).trim(),
+    source_name: raw.source_name || 'Financial Wire',
+    source_url: raw.source_url || '',
+    additional_sources: Array.isArray(raw.additional_sources) ? raw.additional_sources : undefined,
+    published_at: raw.published_at || '',
+    sentiment: raw.sentiment || 'Neutral',
+    reading_time_mins: raw.reading_time_mins || Math.max(1, Math.ceil(wordCount / 200)),
+    tldr: tldr.slice(0, 3),
+    wallet_impact: raw.wallet_impact || undefined,
+    intro,
+    sections,
+  };
+}
+
+function tokenizeHeadline(text: string): Set<string> {
+  const tokens = text.toLowerCase().match(/[a-z0-9]+/g) || [];
+  return new Set(tokens.filter((t) => !STOPWORDS.has(t)));
+}
+
+function assertNoCategoryDuplicates(categorySlug: string, articles: CuratedArticle[]): void {
+  const seenSlugs = new Set<string>();
+  const seenHeadlines: Array<{ norm: string; tokens: Set<string>; raw: string }> = [];
+
+  for (const art of articles) {
+    if (seenSlugs.has(art.slug)) {
+      throw new Error(
+        `Duplicate article slug detected in category "${categorySlug}": "${art.slug}".`
+      );
+    }
+    seenSlugs.add(art.slug);
+
+    const norm = art.headline.toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const tokens = tokenizeHeadline(art.headline);
+    for (const prev of seenHeadlines) {
+      if (norm === prev.norm) {
+        throw new Error(
+          `Duplicate headline detected in category "${categorySlug}": "${art.headline}".`
+        );
+      }
+      if (tokens.size >= 4 && prev.tokens.size >= 4) {
+        let intersection = 0;
+        for (const t of tokens) {
+          if (prev.tokens.has(t)) intersection += 1;
+        }
+        const overlap = intersection / Math.min(tokens.size, prev.tokens.size);
+        if (overlap >= 0.85) {
+          throw new Error(
+            `Near-identical headlines detected in category "${categorySlug}": "${art.headline}" vs "${prev.raw}".`
+          );
+        }
+      }
+    }
+    seenHeadlines.push({ norm, tokens, raw: art.headline });
+  }
+}
 
 export function loadCategoriesConfig(): CategoriesFile {
   const filePath = path.join(DATA_ROOT, 'categories.json');
@@ -109,17 +355,29 @@ export function loadMacroPulse(): MacroPulse {
 
 export function loadCategoryFeed(category: CategoryConfig): CategoryFeed {
   const filePath = path.join(DATA_ROOT, 'feeds', `${category.slug}.json`);
-  try {
-    if (fs.existsSync(filePath)) {
-      const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as CategoryFeed;
-      return {
-        ...parsed,
-        articles: Array.isArray(parsed.articles) ? parsed.articles : [],
-        article_count: Array.isArray(parsed.articles) ? parsed.articles.length : 0,
-      };
-    }
-  } catch {
-    // Graceful empty state fallback
+  if (fs.existsSync(filePath)) {
+    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as {
+      updated_at?: string;
+      generated_at?: string;
+      provider_used?: string;
+      articles?: RawArticleRecord[];
+    };
+    const rawArticles = Array.isArray(parsed.articles) ? parsed.articles : [];
+    const articles = rawArticles.map((raw) => normalizeArticle(raw, category));
+    assertNoCategoryDuplicates(category.slug, articles);
+
+    return {
+      slug: category.slug,
+      name: category.name,
+      desk: category.desk,
+      desk_id: category.desk_id,
+      description: category.description,
+      updated_at: parsed.updated_at,
+      generated_at: parsed.generated_at || parsed.updated_at || '',
+      provider_used: parsed.provider_used || 'pending',
+      article_count: articles.length,
+      articles,
+    };
   }
   return {
     slug: category.slug,
@@ -142,6 +400,24 @@ export function loadAllCategoryFeeds(): Array<{ category: CategoryConfig; feed: 
   }));
 }
 
+export function groupArticlesByEdition(
+  articles: CuratedArticle[]
+): Array<{ edition: string; items: CuratedArticle[] }> {
+  const groups: Array<{ edition: string; items: CuratedArticle[] }> = [];
+  const byEdition = new Map<string, CuratedArticle[]>();
+  for (const art of articles) {
+    const key = art.edition || makeEditionString(art.published_at);
+    let bucket = byEdition.get(key);
+    if (!bucket) {
+      bucket = [];
+      byEdition.set(key, bucket);
+      groups.push({ edition: key, items: bucket });
+    }
+    bucket.push(art);
+  }
+  return groups;
+}
+
 export function isValidSourceUrl(url?: string | null): boolean {
   if (!url || typeof url !== 'string') return false;
   const trimmed = url.trim();
@@ -152,16 +428,6 @@ export function isValidSourceUrl(url?: string | null): boolean {
   } catch {
     return false;
   }
-}
-
-function resolveDateOrNow(isoString?: string): Date {
-  if (isoString) {
-    const parsed = new Date(isoString);
-    if (!Number.isNaN(parsed.getTime())) {
-      return parsed;
-    }
-  }
-  return new Date();
 }
 
 export function getEditionLabel(isoString?: string): 'MORNING EDITION' | 'EVENING EDITION' {
@@ -210,6 +476,20 @@ export function formatTimeIST(isoString?: string): string {
     new Intl.DateTimeFormat('en-IN', {
       day: '2-digit',
       month: 'short',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+      timeZone: 'Asia/Kolkata',
+    }).format(date) + ' IST'
+  );
+}
+
+export function formatClockIST(isoString?: string): string {
+  if (!isoString) return '';
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return '';
+  return (
+    new Intl.DateTimeFormat('en-IN', {
       hour: 'numeric',
       minute: '2-digit',
       hour12: true,
