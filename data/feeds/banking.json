@@ -4,11 +4,116 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-12T12:15:00Z",
-  "generated_at": "2026-12-12T12:15:00Z",
+  "updated_at": "2026-12-12T12:56:19Z",
+  "generated_at": "2026-12-12T12:56:19Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 4,
+  "article_count": 5,
   "articles": [
+    {
+      "slug": "saturday-bank-holiday-are-sbi-hdfc-and-other-branches-open-2026-12-12",
+      "category_slug": "banking",
+      "edition": "Evening, 12 Dec 2026",
+      "headline": "Saturday Bank Holiday: Are SBI, HDFC, and Other Branches Open on December 12, 2026?",
+      "meta_title": "Saturday Bank Holiday: RBI Rules for December 12, 2026",
+      "meta_description": "Bank branches across India are closed on Saturday, December 12, 2026, as it is the second Saturday of the month.",
+      "primary_keyword": "RBI bank holiday calendar December 2026",
+      "source_name": "ET Now",
+      "source_url": "https://www.etnownews.com/personal-finance/saturday-bank-holiday-are-sbi-hdfc-icici-pnb-and-other-banks-open-or-closed-on-december-12-2026-check-rbi-calendar-here-article-156657630",
+      "additional_sources": [
+        {
+          "name": "Dailyhunt",
+          "url": "https://m.dailyhunt.in/news/india/english/india+employment+news-epaper-indemnew/are+banks+open+today+december+12+check+the+rbi+holiday+calendar+before+visiting+a+branch-newsid-n736538628"
+        }
+      ],
+      "published_at": "2026-12-12T04:18:27Z",
+      "sentiment": "Actionable",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Bank branches across India are closed on Saturday, December 12, 2026, as it is the second Saturday of the month.",
+        "Under Reserve Bank of India rules, scheduled and non-scheduled banks observe closures on the second and fourth Saturdays.",
+        "Digital banking services, including UPI, mobile apps, and ATMs, remain fully operational during the weekend shutdown."
+      ],
+      "intro": "Bank customers planning to visit physical branches of SBI, HDFC Bank, ICICI Bank, Punjab National Bank, and Bank of Baroda for cash deposits, cheque clearances, loan paperwork, or passbook updates on December 12, 2026, must reschedule their visits. All public and private sector bank branches across India remain closed on this date because it falls on the second Saturday of the month. While physical counters are shut through the weekend, digital banking channels remain fully operational to handle daily transactions without disruption.",
+      "sections": [
+        {
+          "id": "why-bank-branches-are-closed-on-december-12-2026",
+          "heading": "Why Bank Branches Are Closed on December 12, 2026",
+          "paragraphs": [
+            "If you intended to handle banking tasks in person today, you will need to hold off until branches reopen. December 12, 2026, marks the second Saturday of the month, which triggers a mandatory nationwide shutdown for physical bank offices. Consequently, every public and private sector institution across the country remains locked for walk-in transactions.",
+            "This weekend closure extends directly into Sunday, December 13, 2026. Normal banking branch operations will resume nationwide starting Monday, December 14, 2026. Customers seeking in-branch services are advised to verify schedules ahead of time to avoid unnecessary trips."
+          ],
+          "bullets": [
+            "Affected Institutions: State Bank of India (SBI), HDFC Bank, ICICI Bank, Punjab National Bank (PNB), Bank of Baroda (BoB), and other scheduled lenders.",
+            "Closure Dates: Saturday, December 12, and Sunday, December 13, 2026.",
+            "Resumption Date: Monday, December 14, 2026."
+          ]
+        },
+        {
+          "id": "understanding-the-rbis-saturday-banking-and-holiday-rules",
+          "heading": "Understanding the RBI’s Saturday Banking and Holiday Rules",
+          "paragraphs": [
+            "Bank operating schedules in India are governed strictly by regulations established by the Reserve Bank of India. The RBI publishes the official bank holiday calendar at the beginning of every year, outlining national, regional, and seasonal observances that apply to financial institutions.",
+            "Under the current regulatory framework governing weekend operations, all scheduled and non-scheduled banks follow a uniform pattern regarding Saturdays. Banks remain closed on every second and fourth Saturday of the month, while the remaining Saturdays function as regular working days with standard branch hours."
+          ],
+          "table": {
+            "headers": [
+              "Saturday Type",
+              "Branch Operational Status",
+              "Applicable Banks"
+            ],
+            "rows": [
+              [
+                "First Saturday",
+                "Open (Regular Working Day)",
+                "All Public and Private Sector Banks"
+              ],
+              [
+                "Second Saturday",
+                "Closed (Mandatory Holiday)",
+                "All Public and Private Sector Banks"
+              ],
+              [
+                "Third Saturday",
+                "Open (Regular Working Day)",
+                "All Public and Private Sector Banks"
+              ],
+              [
+                "Fourth Saturday",
+                "Closed (Mandatory Holiday)",
+                "All Public and Private Sector Banks"
+              ],
+              [
+                "Fifth Saturday (if applicable)",
+                "Open (Regular Working Day)",
+                "All Public and Private Sector Banks"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "december-2026-banking-calendar-total-holidays-and-regional-schedules",
+          "heading": "December 2026 Banking Calendar: Total Holidays and Regional Schedules",
+          "paragraphs": [
+            "Beyond standard weekend closures, December features a broader selection of state-specific and festival-linked non-working days. According to the official RBI holiday calendar for December 2026, bank branches will experience a total of 17 holidays across various states. These dates encompass national holidays, regional and religious festivals, Sundays, and the mandated second and fourth Saturdays.",
+            "Because holiday observances vary by geography, closures are not always uniform across the country. For example, following the return of normal operations from Monday, December 14, to Thursday, December 17, branches will close on Friday, December 18, exclusively in Meghalaya for regional observances in Shillong."
+          ]
+        },
+        {
+          "id": "uninterrupted-access-how-to-handle-transactions-while-branches-are-close",
+          "heading": "Uninterrupted Access: How to Handle Transactions While Branches Are Closed",
+          "paragraphs": [
+            "Although physical branch counters remain unavailable during weekends and holidays, customers are not cut off from their finances. Digital banking infrastructure operates continuously without interruption, allowing account holders to execute routine banking tasks remotely.",
+            "If you need to transfer funds, check balances, or pay bills while bank branches are closed, several digital channels remain fully active. Customers can leverage internet banking portals, mobile application services, automated teller machines (ATMs) for cash withdrawals, and the Unified Payments Interface (UPI) for instant digital payments."
+          ],
+          "bullets": [
+            "Internet Banking: Access web portals for account management and fund transfers.",
+            "Mobile Banking: Use official bank apps for transactions and statements.",
+            "ATMs: Withdraw physical cash at any operational ATM kiosk.",
+            "UPI: Execute instant peer-to-peer and merchant payments around the clock."
+          ]
+        }
+      ]
+    },
     {
       "slug": "rbi-rtgs-neft-beneficiary-name-verification-2026-12-12",
       "category_slug": "banking",

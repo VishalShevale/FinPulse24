@@ -4,11 +4,85 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-12T10:44:51Z",
-  "generated_at": "2026-12-12T10:44:51Z",
+  "updated_at": "2026-12-12T12:56:19Z",
+  "generated_at": "2026-12-12T12:56:19Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 4,
+  "article_count": 5,
   "articles": [
+    {
+      "slug": "supreme-court-orders-pension-revision-for-iba-member-bank-pensioners-2026-12-12",
+      "category_slug": "personal-finance",
+      "edition": "Evening, 12 Dec 2026",
+      "headline": "Supreme Court Orders Pension Revision for IBA Member-Bank Pensioners Using RBI Formula",
+      "meta_title": "Supreme Court Orders Bank Pension Revision on RBI Formula",
+      "meta_description": "The Supreme Court directed specific banks to update pension payments using the Reserve Bank of India formula.",
+      "primary_keyword": "IBA member-bank pensioners pension revision",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/good-news-for-iba-member-bank-pensioners-supreme-court-orders-pension-revision-on-rbi-formula-what-did-it-say-11797073659449.html",
+      "published_at": "2026-12-12T12:12:26Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "The Supreme Court directed specific banks to update pension payments using the Reserve Bank of India formula.",
+        "The ruling enforces commitments made under the October 29, 1993, bipartite settlement for Indian Banks' Association members.",
+        "The bench emphasized that retired employees retain institutional value and deserve equal fairness and dignity."
+      ],
+      "intro": "In a significant development for personal finance and retirement security across the Indian banking sector, the Supreme Court has directed certain banks to update pension payments using the exact formula followed for retired employees of the Reserve Bank of India. Handed down by a bench comprising Justices Vikram Nath and Sandeep Mehta, the ruling mandates that banks belonging to the Indian Banks' Association must honor their historical pension commitments. The apex court firmly emphasized that superannuated staff members retain enduring institutional value, bringing much-needed judicial clarity to long-standing disputes regarding pension parity and the implementation of past bipartite agreements.",
+      "sections": [
+        {
+          "id": "what-the-supreme-court-ruled-on-bank-pension-updation",
+          "heading": "What the Supreme Court Ruled on Bank Pension Updation",
+          "paragraphs": [
+            "The Supreme Court's directive requires designated financial institutions to adjust and update pension disbursements in alignment with the established standards governing RBI retirees. This decision directly impacts retired personnel associated with member banks operating under the Indian Banks' Association framework.",
+            "By enforcing a uniform calculation method, the judiciary has intervened to resolve disparities that have persisted for years between central banking pensions and commercial bank retirement benefits."
+          ],
+          "bullets": [
+            "Mandates pension updates using the official Reserve Bank of India calculation formula.",
+            "Applies strictly to financial institutions that hold membership within the Indian Banks' Association.",
+            "Enforces compliance with previously established legal undertakings regarding retirement benefits."
+          ]
+        },
+        {
+          "id": "the-legal-foundation-the-1993-bipartite-settlement",
+          "heading": "The Legal Foundation: The 1993 Bipartite Settlement",
+          "paragraphs": [
+            "At the core of the Supreme Court's judgment is the legal weight of the October 29, 1993, bipartite settlement. This historical agreement explicitly provided for pension updation mechanisms designed to run parallel with the pension scheme governing RBI employees.",
+            "The apex court ruled that the respondent banks cannot legally bypass or dilute commitments made under this formal undertaking. Upholding the terms of the 1993 settlement ensures that contractual obligations agreed upon decades ago remain enforceable and protective of aging retirees."
+          ],
+          "bullets": [
+            "Based directly on the bipartite settlement agreement dated October 29, 1993.",
+            "Established mandatory guidelines for linking commercial bank pensions to the RBI scheme.",
+            "Affirmed by the court as a binding institutional obligation rather than an optional discretion."
+          ]
+        },
+        {
+          "id": "judicial-observations-on-retiree-dignity-and-institutional-mindset",
+          "heading": "Judicial Observations on Retiree Dignity and Institutional Mindset",
+          "paragraphs": [
+            "Beyond the strict financial calculations, Justices Vikram Nath and Sandeep Mehta delivered sharp observations regarding corporate culture within the banking sector. The bench explicitly stated that institutional mindsets viewing former workers as a spent force must be discarded immediately.",
+            "The court highlighted that the manner in which an organization treats its retired personnel directly influences the morale of its current workforce and shapes the confidence of prospective entrants joining the banking industry."
+          ],
+          "bullets": [
+            "Declares that employees do not lose institutional value upon superannuation.",
+            "Demands the elimination of dismissive institutional mindsets toward retired professionals.",
+            "Links the fair treatment of retirees directly to active workforce confidence and organizational reputation."
+          ]
+        },
+        {
+          "id": "practical-implications-for-iba-member-bank-pensioners",
+          "heading": "Practical Implications for IBA Member-Bank Pensioners",
+          "paragraphs": [
+            "For thousands of IBA member-bank pensioners, this ruling represents a vital step toward financial parity and improved retirement security. Aligning commercial bank pensions with the RBI formula addresses long-standing economic pressures caused by inflation and stagnant payout structures.",
+            "As affected institutions prepare to implement the Supreme Court's directives, the banking sector faces a definitive shift in how historical pension liabilities and employer obligations are managed moving forward."
+          ],
+          "bullets": [
+            "Delivers structured economic relief and updated payout calculations for eligible retirees.",
+            "Establishes a clear precedent for judicial enforcement of banking sector retirement agreements.",
+            "Reinforces strict corporate accountability regarding long-term employee welfare."
+          ]
+        }
+      ]
+    },
     {
       "title": "Consumer Commission Fines Bank ₹75,000 for Failed UPI Transaction",
       "tldr": [

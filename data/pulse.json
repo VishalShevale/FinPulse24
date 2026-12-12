@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T12:56:19Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 76,
-  "headline": "RBI Repo Rate Hike to 6.0% and Supreme Court Pension Mandate Dominate Macro Landscape as Precious Metals Correct",
+  "total_articles": 82,
+  "headline": "Nifty 50 Reclaims 24,850 Amid FII/DII Inflows, While RBI Repo Rate Sits at 6.0% and MSME TReDS Surpasses ₹1.6 Lakh Cr Run Rate",
   "key_metrics": [
+    {
+      "label": "Nifty 50",
+      "value": "24,854",
+      "delta": "+0.92%"
+    },
     {
       "label": "Repo Rate",
       "value": "6.0%",
       "delta": "+75 bps"
     },
     {
-      "label": "Home Loan Rates",
-      "value": "8.35% - 8.85%",
-      "delta": "Steady"
+      "label": "TReDS Run Rate",
+      "value": "₹1.6 Lakh Cr",
+      "delta": null
     },
     {
-      "label": "MCX Gold",
-      "value": "Down 2%",
-      "delta": "-2% weekly"
-    },
-    {
-      "label": "Silver Drop",
-      "value": "Down 5%",
-      "delta": "-5%"
+      "label": "FII & DII Inflows",
+      "value": "₹4,760 Cr",
+      "delta": null
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Enacts Cumulative 75 Basis Point Repo Rate Hike to 6.0% Amid Inflation Pressures",
-      "summary": "The central bank has raised the repo rate to 6.0% to combat persistent inflation trends. Borrowers must prepare for higher interest outgoes across home, auto, and personal loan segments as lenders pass on transmission costs.",
-      "desk": "Macro & Banking Desk",
-      "sentiment": "Policy Shift"
+      "title": "Nifty 50 Reclaims 24,850 on Institutional Inflows",
+      "summary": "Nifty 50 rose 0.92% to close at 24,854 alongside a 710-point Sensex surge, supported by robust ₹4,760 Cr combined buying from FIIs and DIIs in large-cap banking and IT stocks.",
+      "desk": "Markets Desk",
+      "sentiment": "Bullish"
     },
     {
-      "title": "Supreme Court Directs Banks to Revise Retiree Pensions Using RBI Staff Formula",
-      "summary": "In a major relief for bank retirees, the Supreme Court has mandated the alignment of pension calculations with the RBI staff formula. Beneficiaries can look forward to enhanced monthly payouts and potential arrears.",
+      "title": "MSME TReDS Invoice Discounting Crosses ₹1.6 Lakh Cr Run Rate",
+      "summary": "MSME invoice discounting on TReDS portals surpassed a ₹1.6 Lakh Cr annual run rate, driven by strict 45-day payment rules and increased onboarding of large corporate buyers.",
+      "desk": "Tools Desk",
+      "sentiment": "Bullish"
+    },
+    {
+      "title": "Supreme Court Orders Pension Revision for Bank Retirees",
+      "summary": "The Supreme Court directed IBA member banks to revise retiree pensions and calculate payouts using the official RBI staff formula, bringing enhanced cash flows and arrears.",
       "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
-    },
-    {
-      "title": "Precious Metals Face Pressure as MCX Gold Drops 2% and Silver Plunges 5%",
-      "summary": "Global rate hike signals from the US Federal Reserve and a stronger dollar have triggered sharp corrections in bullion. Retail investors should anticipate near-term volatility and reassess safe-haven allocations.",
-      "desk": "Markets Desk",
-      "sentiment": "Bearish"
     }
   ]
 }
