@@ -69,7 +69,6 @@ export interface CuratedArticle {
   category_slug: string;
   edition: string;
   headline: string;
-  /** Alias preserved for homepage compatibility without modifying index.astro. */
   title: string;
   meta_title: string;
   meta_description: string;
@@ -123,7 +122,62 @@ export interface MacroPulse {
   key_takeaways: MacroPulseTakeaway[];
 }
 
+export interface EditorialArticleEntry {
+  article: CuratedArticle;
+  category: CategoryConfig;
+  sectionName: string;
+}
+
+export interface SearchIndexItem {
+  headline: string;
+  excerpt: string;
+  url: string;
+  category: string;
+  categorySlug: string;
+  section: string;
+  deskId: string;
+  sourceName: string;
+  publishedAt: string;
+  publishedLabel: string;
+  sentiment: Sentiment;
+  keywords: string;
+  kind: 'article' | 'category';
+}
+
 export const CATEGORY_PAGE_SIZE = 10;
+
+export const SECTION_LABELS: Record<string, { name: string; anchor: string; summary: string }> = {
+  'markets-desk': {
+    name: 'Markets',
+    anchor: 'markets',
+    summary: 'Equities, Nifty & Sensex, mutual funds, SIP compounding, asset allocation, and digital assets.',
+  },
+  'tax-wealth-desk': {
+    name: 'Tax & Wealth',
+    anchor: 'tax-wealth',
+    summary: 'Income tax regimes, personal finance, insurance protection, retirement planning, and fixed income.',
+  },
+  'macro-banking-desk': {
+    name: 'Macro & Banking',
+    anchor: 'macro-banking',
+    summary: 'RBI monetary policy, inflation, GDP, banking rules, loans, credit cards, real estate, and FX.',
+  },
+  'tools-desk': {
+    name: 'Tools & Guides',
+    anchor: 'tools-guides',
+    summary: 'Interactive calculators, MSME & business finance, financial literacy, and high-intent comparisons.',
+  },
+};
+
+export function getSectionMeta(deskId: string, fallbackName = 'Markets') {
+  return (
+    SECTION_LABELS[deskId] || {
+      name: fallbackName,
+      anchor: deskId,
+      summary: '',
+    }
+  );
+}
 
 const DATA_ROOT = path.resolve(process.cwd(), '..', 'data');
 const STOPWORDS = new Set([
@@ -226,7 +280,7 @@ function normalizeArticle(raw: RawArticleRecord, category: CategoryConfig): Cura
       : [
           {
             id: 'key-developments',
-            heading: 'Key Developments',
+            heading: `${category.name}: Key Developments`,
             paragraphs: tldr.length > 0 ? tldr : [headline],
             bullets: null,
             table: null,
@@ -235,7 +289,7 @@ function normalizeArticle(raw: RawArticleRecord, category: CategoryConfig): Cura
             ? [
                 {
                   id: 'retail-wallet-impact',
-                  heading: 'What This Means for Your Finances',
+                  heading: `How This Affects Your ${category.name} Decisions`,
                   paragraphs: [raw.wallet_impact],
                   bullets: null,
                   table: null,
@@ -398,6 +452,88 @@ export function loadAllCategoryFeeds(): Array<{ category: CategoryConfig; feed: 
     category,
     feed: loadCategoryFeed(category),
   }));
+}
+
+/**
+ * Collect chronological, cross-category deduplicated articles across all 24 feeds
+ * for the Homepage Latest Intelligence stream and Wire Bar.
+ */
+export function loadLatestUniqueArticles(): EditorialArticleEntry[] {
+  const all = loadAllCategoryFeeds();
+  const flat: EditorialArticleEntry[] = [];
+
+  for (const { category, feed } of all) {
+    const sectionName = getSectionMeta(category.desk_id, category.desk).name;
+    for (const article of feed.articles) {
+      flat.push({ article, category, sectionName });
+    }
+  }
+
+  flat.sort((a, b) => {
+    const ta = new Date(a.article.published_at || 0).getTime();
+    const tb = new Date(b.article.published_at || 0).getTime();
+    return tb - ta;
+  });
+
+  const unique: EditorialArticleEntry[] = [];
+  const seenUrls = new Set<string>();
+  const seenNormTitles = new Set<string>();
+
+  for (const entry of flat) {
+    const url = (entry.article.source_url || '').trim();
+    const normTitle = entry.article.headline.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 72);
+    if (url && seenUrls.has(url)) continue;
+    if (normTitle && seenNormTitles.has(normTitle)) continue;
+    if (url) seenUrls.add(url);
+    if (normTitle) seenNormTitles.add(normTitle);
+    unique.push(entry);
+  }
+
+  return unique;
+}
+
+export function buildSearchIndex(): SearchIndexItem[] {
+  const all = loadAllCategoryFeeds();
+  const items: SearchIndexItem[] = [];
+
+  for (const { category, feed } of all) {
+    const sectionName = getSectionMeta(category.desk_id, category.desk).name;
+    items.push({
+      headline: category.name,
+      excerpt: category.description,
+      url: `/${category.slug}/`,
+      category: category.name,
+      categorySlug: category.slug,
+      section: sectionName,
+      deskId: category.desk_id,
+      sourceName: `${feed.article_count} articles`,
+      publishedAt: feed.updated_at || feed.generated_at || '',
+      publishedLabel: sectionName,
+      sentiment: 'Neutral',
+      keywords: `${category.name} ${sectionName} ${category.description}`.toLowerCase(),
+      kind: 'category',
+    });
+  }
+
+  for (const { article, category, sectionName } of loadLatestUniqueArticles()) {
+    items.push({
+      headline: article.headline,
+      excerpt: article.meta_description || article.intro,
+      url: `/${category.slug}/${article.slug}/`,
+      category: category.name,
+      categorySlug: category.slug,
+      section: sectionName,
+      deskId: category.desk_id,
+      sourceName: article.source_name,
+      publishedAt: article.published_at,
+      publishedLabel: formatTimeIST(article.published_at),
+      sentiment: article.sentiment,
+      keywords: `${article.headline} ${article.primary_keyword} ${category.name} ${sectionName} ${article.source_name}`.toLowerCase(),
+      kind: 'article',
+    });
+  }
+
+  return items;
 }
 
 export function groupArticlesByEdition(

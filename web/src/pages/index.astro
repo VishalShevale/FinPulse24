@@ -1,432 +1,489 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SentimentBadge from '../components/SentimentBadge.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 import {
   loadCategoriesConfig,
-  loadAllCategoryFeeds,
   loadMacroPulse,
-  formatTimestampIST,
-  formatTimeIST,
+  loadAllCategoryFeeds,
+  loadLatestUniqueArticles,
+  getSectionMeta,
   getEditionLabel,
   formatEditionDateIST,
+  formatTimestampIST,
+  formatTimeIST,
+  type CategoryConfig,
+  type CategoryFeed,
 } from '../lib/data';
 
-const { desks } = loadCategoriesConfig();
-const categoryEntries = loadAllCategoryFeeds();
+const { desks, categories } = loadCategoriesConfig();
 const pulse = loadMacroPulse();
-const defaultDeskId = desks[0]?.id ?? 'markets-desk';
+const allFeeds = loadAllCategoryFeeds();
+const latestArticles = loadLatestUniqueArticles();
 
-const effectivePulseTimestamp = pulse.generated_at || new Date().toISOString();
-const editionLabel = getEditionLabel(effectivePulseTimestamp);
-const editionDate = formatEditionDateIST(effectivePulseTimestamp);
-const lastUpdatedLabel = formatTimestampIST(effectivePulseTimestamp);
+const feedBySlug = new Map<string, CategoryFeed>();
+for (const entry of allFeeds) {
+  feedBySlug.set(entry.category.slug, entry.feed);
+}
 
-const executiveSummary =
-  pulse.executive_summary ||
-  'Institutional and domestic SIP liquidity continue to support large-cap equities even as regulators tighten SME IPO thresholds, cashless insurance timelines, and digital payment verification. Fixed-income yields and tax-regime breakevens remain central ahead of upcoming central bank policy decisions.';
+const totalArticles = allFeeds.reduce((sum, item) => sum + item.feed.articles.length, 0);
+const wireItems = latestArticles.slice(0, 8);
+const leadEntry = latestArticles[0] ?? null;
+const secondaryEntries = latestArticles.slice(1, 4);
+const streamEntries = latestArticles.length > 4 ? latestArticles.slice(4) : latestArticles;
+const INITIAL_STREAM_COUNT = 10;
 
-const jsonLd = {
+const editionSourceTimestamp = leadEntry?.article.published_at || pulse.generated_at;
+const editionLabel = getEditionLabel(editionSourceTimestamp);
+const editionDate = formatEditionDateIST(editionSourceTimestamp);
+const lastUpdatedDisplay = formatTimestampIST(pulse.generated_at);
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+
+const webSiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'FinPulse24',
+  url: `${siteBase}/`,
   description:
-    'Twice-daily Indian market & personal finance intelligence across 24 specialized beats.',
-  url: Astro.site?.toString() || 'https://finpulse24.pages.dev',
+    'Institutional Indian financial intelligence across Markets, Tax & Wealth, Macro & Banking, and Tools & Guides.',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${siteBase}/search/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
 };
+
+const TOOL_CARDS = [
+  {
+    name: 'SIP Wealth Calculator',
+    tag: 'Compounding',
+    summary: 'Project corpus growth across monthly SIP contributions, expected CAGR, and horizon.',
+    href: '/tools/#sip',
+  },
+  {
+    name: 'Old vs. New Tax Regime',
+    tag: 'FY Income Tax',
+    summary: 'Compare net tax liability under India’s New and Old slabs with standard deductions.',
+    href: '/tools/#tax',
+  },
+  {
+    name: 'Loan & Home EMI',
+    tag: 'Borrowing',
+    summary: 'Calculate monthly EMI, total interest outgo, and principal ratio across tenures.',
+    href: '/tools/#emi',
+  },
+  {
+    name: 'FD & CAGR Returns',
+    tag: 'Fixed Income',
+    summary: 'Evaluate quarterly compounded FD maturity and annualized CAGR across investments.',
+    href: '/tools/#cagr',
+  },
+];
 ---
 
 <BaseLayout
   title="FinPulse24 — Indian Market & Personal Finance Intelligence"
-  description="Twice-daily Indian market & personal finance intelligence across 24 specialized beats."
+  description="Twice-daily Indian market, taxation, banking, and personal finance intelligence across 24 editorial beats."
   canonicalPath="/"
-  jsonLd={jsonLd}
+  jsonLd={webSiteJsonLd}
+  showFooterNewsletter={false}
 >
-  <!-- Ultra-thin Full-Width Top Market Ticker Strip -->
-  {pulse.key_metrics.length > 0 && (
-    <div class="relative w-full border-b border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
-      <div class="mx-auto flex max-w-7xl flex-nowrap items-center gap-4 overflow-x-auto whitespace-nowrap px-4 py-2.5 pr-8 font-mono text-xs no-scrollbar sm:px-6 lg:px-8">
-        {pulse.key_metrics.map((m, idx) => (
-          <div class="flex shrink-0 items-center gap-1.5">
-            {idx > 0 && <span class="mr-2.5 text-slate-300 dark:text-slate-700">|</span>}
-            <span class="text-slate-500 dark:text-slate-400">{m.label}</span>
-            <span class="font-semibold text-[#0F172A] dark:text-white">{m.value}</span>
-            {m.delta && (
-              <span
-                class={
-                  m.delta.startsWith('+')
-                    ? 'text-emerald-700 dark:text-emerald-400'
-                    : m.delta.startsWith('-')
-                    ? 'text-rose-700 dark:text-rose-400'
-                    : 'text-slate-500 dark:text-slate-400'
-                }
-              >
-                {m.delta}
+  <!-- 1. Compact Breaking / Latest Wire Bar -->
+  {wireItems.length > 0 && (
+    <div class="border-b border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
+      <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
+        <span class="shrink-0 border border-[#0F5132]/25 bg-[#0F5132]/5 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#0F5132] dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-400">
+          Latest Wire
+        </span>
+        <div
+          class="flex min-w-0 flex-1 flex-nowrap items-center gap-5 overflow-x-auto whitespace-nowrap py-0.5 text-xs [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          aria-label="Latest published headlines"
+        >
+          {wireItems.map((entry) => (
+            <a
+              href={`/${entry.category.slug}/${entry.article.slug}/`}
+              class="inline-flex shrink-0 items-center gap-2 text-slate-700 transition-colors hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                {entry.category.name}
               </span>
-            )}
-          </div>
-        ))}
+              <span class="font-medium">{entry.article.headline}</span>
+            </a>
+          ))}
+        </div>
       </div>
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent dark:from-[#12151C] md:hidden"
-      ></div>
     </div>
   )}
 
-  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-    <!-- Asymmetric 12-Column Broadsheet Hero -->
-    <section
-      aria-labelledby="macro-pulse-heading"
-      class="border-b border-[#E5E7EB] pb-8 dark:border-[#222733]"
-    >
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-        <!-- Left (7 cols): Edition Header, Serif Lead Headline, Executive Summary -->
-        <div class="flex min-w-0 flex-col justify-between lg:col-span-7">
-          <div>
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-widest text-slate-500 dark:text-slate-400">
-              <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
-                {editionLabel}
-              </span>
-              {editionDate && (
-                <>
-                  <span>·</span>
-                  <span>{editionDate}</span>
-                </>
-              )}
-              <span>·</span>
-              <span>4 Desks · 24 Beats</span>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- 2. Featured Hero Grid -->
+    <section aria-labelledby="featured-hero-heading" class="border-b border-[#E5E7EB] pb-10 dark:border-[#222733]">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3 dark:border-[#222733]">
+        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+          <span>{editionLabel}</span>
+          <span class="text-slate-400 dark:text-slate-600">·</span>
+          <span class="text-slate-600 dark:text-slate-300">{editionDate}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+          <span>4 Sections · {categories.length} Beats</span>
+          <span class="text-slate-300 dark:text-slate-700">·</span>
+          <span>Updated {lastUpdatedDisplay}</span>
+        </div>
+      </div>
+
+      {leadEntry ? (
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          <!-- Lead Story (7 cols) -->
+          <article class="min-w-0 lg:col-span-7 lg:border-r lg:border-[#E5E7EB] lg:pr-10 dark:lg:border-[#222733]">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href={`/${leadEntry.category.slug}/`}
+                class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] hover:underline dark:text-emerald-400"
+              >
+                {leadEntry.sectionName} · {leadEntry.category.name}
+              </a>
+              <span class="text-slate-300 dark:text-slate-700">·</span>
+              <SentimentBadge sentiment={leadEntry.article.sentiment} />
             </div>
 
             <h1
-              id="macro-pulse-heading"
-              class="mt-3 break-words font-serif text-2xl font-semibold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-3xl lg:text-4xl"
+              id="featured-hero-heading"
+              class="mt-3 font-serif text-2xl font-bold leading-[1.14] tracking-tight text-[#0F172A] dark:text-white sm:text-3xl lg:text-[2.35rem]"
             >
-              {pulse.headline}
+              <a
+                href={`/${leadEntry.category.slug}/${leadEntry.article.slug}/`}
+                class="transition-colors hover:text-[#0F5132] dark:hover:text-emerald-400"
+              >
+                {leadEntry.article.headline}
+              </a>
             </h1>
 
-            <p class="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-              {executiveSummary}
+            <p class="mt-4 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+              {leadEntry.article.intro || leadEntry.article.tldr[0] || leadEntry.article.meta_description}
             </p>
-          </div>
 
-          <div class="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#E5E7EB] pt-4 font-mono text-xs text-slate-500 dark:border-[#222733] dark:text-slate-400">
-            <span>Updated</span>
-            <time
-              datetime={effectivePulseTimestamp}
-              id="pulse-timestamp"
-              class="font-medium text-[#0F172A] dark:text-slate-200"
-            >
-              {lastUpdatedLabel}
-            </time>
-            <span>·</span>
-            <span>{pulse.total_articles} Curated Briefs</span>
-          </div>
-        </div>
+            {leadEntry.article.tldr.length > 0 && (
+              <ul class="mt-4 space-y-1.5 border-l-2 border-[#0F5132] pl-4 text-sm leading-relaxed text-slate-700 dark:border-emerald-400 dark:text-slate-300">
+                {leadEntry.article.tldr.slice(0, 2).map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            )}
 
-        <!-- Right (5 cols): 3 Stacked Top Briefs with Hairline Dividers -->
-        <div class="min-w-0 border-t border-[#E5E7EB] pt-6 dark:border-[#222733] lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-            Top Briefs
-          </div>
-
-          {pulse.key_takeaways.length > 0 ? (
-            <div class="mt-3 divide-y divide-[#E5E7EB] dark:divide-[#222733]">
-              {pulse.key_takeaways.map((item) => (
-                <article class="py-4 first:pt-2 last:pb-0">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      {item.desk}
-                    </span>
-                    <SentimentBadge sentiment={item.sentiment} />
-                  </div>
-                  <h2 class="mt-1.5 break-words font-serif text-base font-semibold leading-snug text-[#0F172A] dark:text-slate-100 sm:text-lg">
-                    {item.title}
-                  </h2>
-                  <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                    {item.summary}
-                  </p>
-                </article>
-              ))}
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-slate-500 dark:text-slate-400">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-medium text-slate-700 dark:text-slate-200">{leadEntry.article.source_name}</span>
+                <span>·</span>
+                <span>{formatTimeIST(leadEntry.article.published_at)}</span>
+                <span>·</span>
+                <span>{leadEntry.article.reading_time_mins} min read</span>
+              </div>
+              <a
+                href={`/${leadEntry.category.slug}/${leadEntry.article.slug}/`}
+                class="font-semibold text-[#0F5132] hover:underline dark:text-emerald-400"
+              >
+                Read full brief →
+              </a>
             </div>
-          ) : (
-            <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">
-              Edition highlights will appear here once published.
-            </p>
-          )}
+          </article>
+
+          <!-- Secondary Lead Stories (5 cols) -->
+          <div class="min-w-0 divide-y divide-[#E5E7EB] border-t border-[#E5E7EB] pt-6 lg:col-span-5 lg:border-t-0 lg:pt-0 dark:divide-[#222733] dark:border-[#222733]">
+            <div class="pb-3">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                Key Market &amp; Policy Briefs
+              </span>
+            </div>
+            {secondaryEntries.map((entry) => (
+              <article class="min-w-0 py-4 first:pt-2 last:pb-0">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <a
+                    href={`/${entry.category.slug}/`}
+                    class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0F5132] hover:underline dark:text-emerald-400"
+                  >
+                    {entry.category.name}
+                  </a>
+                  <SentimentBadge sentiment={entry.article.sentiment} />
+                </div>
+                <h2 class="mt-1.5 font-serif text-lg font-bold leading-snug text-[#0F172A] dark:text-white">
+                  <a
+                    href={`/${entry.category.slug}/${entry.article.slug}/`}
+                    class="transition-colors hover:text-[#0F5132] dark:hover:text-emerald-400"
+                  >
+                    {entry.article.headline}
+                  </a>
+                </h2>
+                <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {entry.article.meta_description || entry.article.tldr[0] || ''}
+                </p>
+                <div class="mt-2 flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  <span>{entry.article.source_name}</span>
+                  <span>·</span>
+                  <span>{formatTimeIST(entry.article.published_at)}</span>
+                  <span>·</span>
+                  <span>{entry.article.reading_time_mins} min read</span>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div class="py-8">
+          <h1 id="featured-hero-heading" class="font-serif text-3xl font-bold text-[#0F172A] dark:text-white">
+            {pulse.headline}
+          </h1>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+            Browse FinPulse24 sections below for published financial briefs and tools.
+          </p>
+        </div>
+      )}
     </section>
 
-    <!-- Desk Tabs (Single-Row Scrollable on Mobile) + Stacked Search Bar -->
-    <section id="desks" class="mt-7 scroll-mt-20">
-      <div class="flex flex-col gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733] lg:flex-row lg:items-center lg:justify-between">
-        <div class="relative min-w-0">
-          <div
-            class="flex flex-nowrap items-center gap-1.5 overflow-x-auto whitespace-nowrap pr-6 no-scrollbar"
-            role="tablist"
-            aria-label="Editorial Desks"
+    <!-- 3. Latest Financial Intelligence (Chronological Feed) -->
+    {streamEntries.length > 0 && (
+      <section aria-labelledby="latest-intelligence-heading" class="border-b border-[#E5E7EB] py-10 dark:border-[#222733]">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Chronological Dispatch
+            </p>
+            <h2 id="latest-intelligence-heading" class="mt-1 font-serif text-2xl font-bold text-[#0F172A] dark:text-white">
+              Latest Financial Intelligence
+            </h2>
+          </div>
+          <a
+            href="/search/"
+            class="font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
           >
-            {desks.map((desk) => {
-              const isDefault = desk.id === defaultDeskId;
-              return (
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={isDefault ? 'true' : 'false'}
-                  data-desk-tab={desk.id}
-                  class={`desk-tab-btn inline-flex min-h-[40px] shrink-0 items-center rounded-md border px-3.5 py-2 text-xs transition ${
-                    isDefault
-                      ? 'border-[#0F5132] bg-[#0F5132]/10 font-semibold text-[#0F5132] dark:border-emerald-400/50 dark:bg-emerald-400/10 dark:text-emerald-300'
-                      : 'border-[#E5E7EB] bg-white font-medium text-slate-600 hover:border-slate-300 hover:text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white'
-                  }`}
-                >
-                  {desk.name}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-desk-tab="all"
-              class="desk-tab-btn inline-flex min-h-[40px] shrink-0 items-center rounded-md border border-[#E5E7EB] bg-white px-3.5 py-2 font-mono text-xs font-medium text-slate-600 transition hover:border-slate-300 hover:text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white"
+            Search all {totalArticles} stories →
+          </a>
+        </div>
+
+        <div
+          id="latest-stream-grid"
+          class="grid grid-cols-1 divide-y divide-[#E5E7EB] border border-[#E5E7EB] bg-white md:grid-cols-2 md:divide-y-0 dark:divide-[#222733] dark:border-[#222733] dark:bg-[#12151C]"
+        >
+          {streamEntries.map((entry, idx) => (
+            <article
+              data-stream-item
+              class={`min-w-0 p-5 md:border-b md:border-[#E5E7EB] md:odd:border-r dark:md:border-[#222733] ${
+                idx >= INITIAL_STREAM_COUNT ? 'hidden' : ''
+              }`}
             >
-              All (24)
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <a
+                    href={`/${entry.category.slug}/`}
+                    class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0F5132] hover:underline dark:text-emerald-400"
+                  >
+                    {entry.category.name}
+                  </a>
+                  <span class="font-mono text-[10px] text-slate-400 dark:text-slate-500">
+                    · {entry.article.edition}
+                  </span>
+                </div>
+                <SentimentBadge sentiment={entry.article.sentiment} />
+              </div>
+
+              <h3 class="mt-2 font-serif text-lg font-bold leading-snug text-[#0F172A] dark:text-white">
+                <a
+                  href={`/${entry.category.slug}/${entry.article.slug}/`}
+                  class="transition-colors hover:text-[#0F5132] dark:hover:text-emerald-400"
+                >
+                  {entry.article.headline}
+                </a>
+              </h3>
+
+              <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {entry.article.meta_description || entry.article.tldr[0] || ''}
+              </p>
+
+              <div class="mt-3 flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                <span>{entry.article.source_name}</span>
+                <span>·</span>
+                <span>{formatTimeIST(entry.article.published_at)}</span>
+                <span>·</span>
+                <span>{entry.article.reading_time_mins} min read</span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {streamEntries.length > INITIAL_STREAM_COUNT && (
+          <div class="mt-5 flex justify-center">
+            <button
+              id="load-more-stream-btn"
+              type="button"
+              class="min-h-[42px] border border-[#E5E7EB] bg-white px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0F172A] transition-colors hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Load more stories ({streamEntries.length - INITIAL_STREAM_COUNT} remaining)
             </button>
           </div>
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#FAFAF8] to-transparent dark:from-[#0B0D11] lg:hidden"
-          ></div>
-        </div>
+        )}
+      </section>
+    )}
 
-        <!-- Search Beats -->
-        <div class="relative w-full lg:w-72">
-          <svg
-            class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
-            />
-          </svg>
-          <input
-            id="category-search"
-            type="search"
-            placeholder="Search all 24 beats..."
-            class="min-h-[42px] w-full rounded-md border border-[#E5E7EB] bg-white py-2 pl-9 pr-3 text-sm text-[#0F172A] placeholder-slate-400 focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-emerald-400 sm:text-xs"
-          />
-        </div>
-      </div>
+    <!-- 4. Dedicated Editorial Section Blocks -->
+    <div class="divide-y divide-[#E5E7EB] dark:divide-[#222733]">
+      {desks.map((desk) => {
+        const meta = getSectionMeta(desk.id, desk.name);
+        const deskCategories = categories.filter((c) => c.desk_id === desk.id);
+        const isToolsSection = desk.id === 'tools-desk';
 
-      <p
-        id="search-empty"
-        class="mt-8 hidden border border-dashed border-[#E5E7EB] p-8 text-center text-sm text-slate-500 dark:border-[#222733] dark:text-slate-400"
-      >
-        No beats matched your search. Clear the filter to return to the active desk.
-      </p>
-
-      <!-- Editorial Hairline Desk Wire Grid -->
-      <div class="mt-6 space-y-10">
-        {desks.map((desk) => {
-          const items = categoryEntries.filter((entry) => entry.category.desk_id === desk.id);
-          const isDefault = desk.id === defaultDeskId;
-          return (
-            <section
-              id={`desk-${desk.id}`}
-              data-desk-section={desk.id}
-              class={`desk-section scroll-mt-24 ${isDefault ? '' : 'hidden'}`}
-            >
-              <div class="mb-3.5 flex items-baseline justify-between gap-4">
-                <h2 class="font-serif text-xl font-semibold tracking-tight text-[#0F172A] dark:text-white">
-                  {desk.name}
+        return (
+          <section id={meta.anchor} aria-labelledby={`section-${meta.anchor}`} class="scroll-mt-20 py-10">
+            <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+              <div class="max-w-2xl">
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+                  Editorial Section · {deskCategories.length} Beats
+                </p>
+                <h2
+                  id={`section-${meta.anchor}`}
+                  class="mt-1 font-serif text-2xl font-bold text-[#0F172A] dark:text-white"
+                >
+                  {meta.name}
                 </h2>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  {items.length} Beats
-                </span>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {meta.summary}
+                </p>
               </div>
+              {isToolsSection ? (
+                <a
+                  href="/tools/"
+                  class="font-mono text-xs font-semibold text-[#0F5132] hover:underline dark:text-emerald-400"
+                >
+                  Open all 4 financial calculators →
+                </a>
+              ) : (
+                <a
+                  href={`/search/?section=${meta.anchor}`}
+                  class="font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+                >
+                  Filter {meta.name} archive →
+                </a>
+              )}
+            </div>
 
-              <div class="grid grid-cols-1 border-l border-t border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C] sm:grid-cols-2 lg:grid-cols-3">
-                {items.map(({ category, feed }) => {
-                  const leadArticle = feed.articles[0];
-                  const latestSentiment = leadArticle?.sentiment ?? 'Neutral';
-                  return (
-                    <a
-                      href={`/${category.slug}/`}
-                      data-category-card
-                      data-desk-id={desk.id}
-                      data-search-text={`${category.name} ${desk.name} ${leadArticle?.title ?? ''}`.toLowerCase()}
-                      class="group flex min-w-0 flex-col justify-between border-b border-r border-[#E5E7EB] p-4 transition-colors hover:bg-[#FAFAF8] dark:border-[#222733] dark:hover:bg-[#161a24] sm:p-5"
-                    >
-                      <div class="min-w-0">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                          <span class="text-xs font-semibold uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
-                            {category.name}
+            {isToolsSection && (
+              <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {TOOL_CARDS.map((tool) => (
+                  <a
+                    href={tool.href}
+                    class="group flex min-w-0 flex-col justify-between border border-[#0F5132]/25 bg-[#F2F7F4] p-4 transition-colors hover:border-[#0F5132] dark:border-emerald-400/20 dark:bg-[#0F1F18] dark:hover:border-emerald-400"
+                  >
+                    <div>
+                      <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+                        {tool.tag}
+                      </span>
+                      <h3 class="mt-1 font-serif text-base font-bold text-[#0F172A] group-hover:text-[#0F5132] dark:text-white dark:group-hover:text-emerald-400">
+                        {tool.name}
+                      </h3>
+                      <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        {tool.summary}
+                      </p>
+                    </div>
+                    <span class="mt-3 font-mono text-[11px] font-semibold text-[#0F5132] dark:text-emerald-400">
+                      Launch calculator →
+                    </span>
+                  </a>
+                ))}
+              </div>
+            )}
+
+            <div class="grid grid-cols-1 border-l border-t border-[#E5E7EB] sm:grid-cols-2 lg:grid-cols-3 dark:border-[#222733]">
+              {deskCategories.map((cat: CategoryConfig) => {
+                const catFeed = feedBySlug.get(cat.slug);
+                const latestItem = catFeed?.articles[0];
+                const articleCount = catFeed?.articles.length ?? 0;
+
+                return (
+                  <article class="flex min-w-0 flex-col justify-between border-b border-r border-[#E5E7EB] bg-white p-5 transition-colors hover:bg-[#FAFAF8] dark:border-[#222733] dark:bg-[#12151C] dark:hover:bg-[#161A23]">
+                    <div>
+                      <div class="flex items-center justify-between gap-2">
+                        <a
+                          href={`/${cat.slug}/`}
+                          class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0F5132] hover:underline dark:text-emerald-400"
+                        >
+                          {cat.name}
+                        </a>
+                        <span class="font-mono text-[10px] text-slate-400 dark:text-slate-500">
+                          {articleCount} {articleCount === 1 ? 'brief' : 'briefs'}
+                        </span>
+                      </div>
+
+                      {latestItem ? (
+                        <h3 class="mt-2.5 font-serif text-[17px] font-bold leading-snug text-[#0F172A] dark:text-white">
+                          <a
+                            href={`/${cat.slug}/${latestItem.slug}/`}
+                            class="transition-colors hover:text-[#0F5132] dark:hover:text-emerald-400"
+                          >
+                            {latestItem.headline}
+                          </a>
+                        </h3>
+                      ) : (
+                        <p class="mt-2.5 text-sm text-slate-500 dark:text-slate-400">
+                          {cat.description}
+                        </p>
+                      )}
+                    </div>
+
+                    <div class="mt-4 flex items-center justify-between gap-2 border-t border-[#E5E7EB]/70 pt-3 dark:border-[#222733]/70">
+                      {latestItem ? (
+                        <>
+                          <SentimentBadge sentiment={latestItem.sentiment} />
+                          <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                            {formatTimeIST(latestItem.published_at)}
                           </span>
-                          <SentimentBadge sentiment={latestSentiment} />
-                        </div>
+                        </>
+                      ) : (
+                        <a
+                          href={`/${cat.slug}/`}
+                          class="font-mono text-[11px] font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+                        >
+                          Open beat →
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </div>
 
-                        {leadArticle ? (
-                          <h3 class="mt-3 line-clamp-3 break-words font-serif text-base font-semibold leading-snug text-[#0F172A] decoration-[#0F5132]/60 underline-offset-4 group-hover:text-[#0F5132] group-hover:underline dark:text-slate-100 dark:decoration-emerald-400/60 dark:group-hover:text-emerald-300 sm:text-lg">
-                            {leadArticle.title}
-                          </h3>
-                        ) : (
-                          <p class="mt-3 font-mono text-xs text-slate-400 dark:text-slate-500">
-                            Awaiting next edition
-                          </p>
-                        )}
-                      </div>
-
-                      <div class="mt-4 flex items-center justify-between gap-2 border-t border-[#E5E7EB]/70 pt-3 font-mono text-[11px] text-slate-500 dark:border-[#222733] dark:text-slate-400">
-                        <span class="min-w-0 truncate">
-                          {leadArticle
-                            ? `${leadArticle.source_name} · ${formatTimeIST(leadArticle.published_at)}`
-                            : 'Pending'}
-                        </span>
-                        <span class="shrink-0 font-medium text-slate-700 group-hover:text-[#0F5132] dark:text-slate-300 dark:group-hover:text-emerald-400">
-                          {feed.article_count} {feed.article_count === 1 ? 'brief' : 'briefs'} →
-                        </span>
-                      </div>
-                    </a>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
-      </div>
+    <!-- 5. Weekly Newsletter Section -->
+    <section aria-label="Newsletter Subscription" class="border-t border-[#E5E7EB] pt-10 dark:border-[#222733]">
+      <NewsletterSignup placement="home" interest="General" />
     </section>
   </div>
 
-  <script is:inline define:vars={{ defaultDeskId }}>
+  <script is:inline>
     (function () {
-      const searchInput = document.getElementById('category-search');
-      const cards = Array.from(document.querySelectorAll('[data-category-card]'));
-      const sections = Array.from(document.querySelectorAll('[data-desk-section]'));
-      const deskButtons = Array.from(document.querySelectorAll('.desk-tab-btn'));
-      const deskNavLinks = Array.from(document.querySelectorAll('[data-desk-nav]'));
-      const desksContainer = document.getElementById('desks');
-      const menuPanel = document.getElementById('desks-menu-panel');
-      const menuBtn = document.getElementById('desks-menu-btn');
-      const mobilePanel = document.getElementById('mobile-menu-panel');
-      const mobileBtn = document.getElementById('mobile-menu-btn');
-      const mobileIconOpen = document.getElementById('mobile-icon-open');
-      const mobileIconClose = document.getElementById('mobile-icon-close');
-      const emptyState = document.getElementById('search-empty');
-
-      let activeDesk = defaultDeskId;
-
-      function updateButtonStyles(selectedDesk) {
-        deskButtons.forEach((btn) => {
-          const isActive = btn.getAttribute('data-desk-tab') === selectedDesk;
-          btn.setAttribute('aria-selected', String(isActive));
-
-          btn.classList.toggle('border-[#0F5132]', isActive);
-          btn.classList.toggle('bg-[#0F5132]/10', isActive);
-          btn.classList.toggle('text-[#0F5132]', isActive);
-          btn.classList.toggle('font-semibold', isActive);
-          btn.classList.toggle('dark:border-emerald-400/50', isActive);
-          btn.classList.toggle('dark:bg-emerald-400/10', isActive);
-          btn.classList.toggle('dark:text-emerald-300', isActive);
-
-          btn.classList.toggle('border-[#E5E7EB]', !isActive);
-          btn.classList.toggle('bg-white', !isActive);
-          btn.classList.toggle('font-medium', !isActive);
-          btn.classList.toggle('text-slate-600', !isActive);
-          btn.classList.toggle('dark:border-[#222733]', !isActive);
-          btn.classList.toggle('dark:bg-[#12151C]', !isActive);
-          btn.classList.toggle('dark:text-slate-300', !isActive);
-        });
-      }
-
-      function applyView() {
-        const query = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
-        const isSearching = query.length > 0;
-        let totalVisible = 0;
-
-        cards.forEach((card) => {
-          const deskId = card.getAttribute('data-desk-id') || '';
-          const haystack = card.getAttribute('data-search-text') || '';
-          const deskMatch = isSearching || activeDesk === 'all' || deskId === activeDesk;
-          const textMatch = !query || haystack.includes(query);
-          const show = deskMatch && textMatch;
-          card.classList.toggle('hidden', !show);
-          if (show) totalVisible += 1;
-        });
-
-        sections.forEach((section) => {
-          const visibleCards = section.querySelectorAll('[data-category-card]:not(.hidden)').length;
-          section.classList.toggle('hidden', visibleCards === 0);
-        });
-
-        if (emptyState) {
-          emptyState.classList.toggle('hidden', totalVisible > 0);
+      const btn = document.getElementById('load-more-stream-btn');
+      if (!btn) return;
+      const items = Array.from(document.querySelectorAll('[data-stream-item]'));
+      btn.addEventListener('click', () => {
+        let revealed = 0;
+        for (const item of items) {
+          if (item.classList.contains('hidden')) {
+            item.classList.remove('hidden');
+            revealed += 1;
+            if (revealed >= 10) break;
+          }
         }
-      }
-
-      function activateDesk(targetDesk, shouldScroll) {
-        const exists = deskButtons.some((b) => b.getAttribute('data-desk-tab') === targetDesk);
-        if (!exists) return;
-        activeDesk = targetDesk;
-        if (searchInput && searchInput.value) {
-          searchInput.value = '';
+        const remaining = items.filter((item) => item.classList.contains('hidden')).length;
+        if (remaining === 0) {
+          btn.remove();
+        } else {
+          btn.textContent = `Load more stories (${remaining} remaining)`;
         }
-        updateButtonStyles(activeDesk);
-        applyView();
-        if (shouldScroll && desksContainer) {
-          desksContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      function selectDeskFromHash(shouldScroll) {
-        const hash = window.location.hash || '';
-        if (hash.startsWith('#desk-')) {
-          const targetDesk = hash.replace('#desk-', '');
-          activateDesk(targetDesk, shouldScroll);
-        }
-      }
-
-      if (searchInput) {
-        searchInput.addEventListener('input', applyView);
-      }
-
-      deskButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const targetDesk = btn.getAttribute('data-desk-tab') || defaultDeskId;
-          activateDesk(targetDesk, false);
-        });
       });
-
-      // Direct click listeners for desktop dropdown, mobile drawer & footer [data-desk-nav] links
-      deskNavLinks.forEach((link) => {
-        link.addEventListener('click', (e) => {
-          const targetDesk = link.getAttribute('data-desk-nav');
-          if (!targetDesk) return;
-          e.preventDefault();
-          if (menuPanel && menuBtn) {
-            menuPanel.classList.add('hidden');
-            menuBtn.setAttribute('aria-expanded', 'false');
-          }
-          if (mobilePanel && mobileBtn) {
-            mobilePanel.classList.add('hidden');
-            mobileBtn.setAttribute('aria-expanded', 'false');
-            if (mobileIconOpen) mobileIconOpen.classList.remove('hidden');
-            if (mobileIconClose) mobileIconClose.classList.add('hidden');
-          }
-          if (window.history && window.history.replaceState) {
-            window.history.replaceState(null, '', '#desk-' + targetDesk);
-          }
-          activateDesk(targetDesk, true);
-        });
-      });
-
-      window.addEventListener('hashchange', () => selectDeskFromHash(true));
-      selectDeskFromHash(false);
     })();
   </script>
 </BaseLayout>

@@ -58,6 +58,7 @@ Keyword rules:
 - Use semantically related terms and natural variations.
 - Avoid keyword cannibalization with existing content.
 - Match headings to the actual intent behind the search.
+- All headings and subheadings (H1, H2, and H3) must be SEO-based: write clear, search-intent-driven headings that naturally incorporate the primary keyword, secondary keywords, or exact high-intent search phrases readers use, rather than vague or clever editorial labels.
 SEO deliverables should include a suitable meta title and meta description when a complete article is requested.
 5. AEO STRATEGY
 Write content so that search engines and AI systems can understand, extract, and accurately represent its information.
@@ -85,6 +86,7 @@ Unless the user specifies otherwise, use the following default structure:
 - No separate conclusion by default.
 The four-H2 structure is a default preference, not an unchangeable restriction. Adapt it when the topic, search intent, or user's explicit instructions require a different structure.
 Each H2 must have a distinct purpose.
+All headings and subheadings (H1, H2, and H3) must be SEO-based: write clear, search-intent-driven headings that naturally incorporate the primary keyword, secondary keywords, or exact high-intent search phrases readers use, rather than vague or clever editorial labels.
 A strong outline should:
 1. Answer the primary search question early.
 2. Establish the subject's essential context.

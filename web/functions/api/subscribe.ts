@@ -135,7 +135,10 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const interest = sanitizeField(body.interest, 'General', 100);
   const rawPlacement = sanitizeField(body.placement, 'footer', 32);
   const placement =
-    rawPlacement === 'article' || rawPlacement === 'category' || rawPlacement === 'footer'
+    rawPlacement === 'home' ||
+    rawPlacement === 'article' ||
+    rawPlacement === 'category' ||
+    rawPlacement === 'footer'
       ? rawPlacement
       : 'footer';
   const consent = sanitizeField(body.consent, 'Agreed', 32);

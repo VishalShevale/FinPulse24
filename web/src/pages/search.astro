@@ -1,0 +1,307 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildSearchIndex, getSectionMeta, loadCategoriesConfig } from '../lib/data';
+
+const { desks } = loadCategoriesConfig();
+const searchIndex = buildSearchIndex();
+const serializedIndex = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${siteBase}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Search',
+      item: `${siteBase}/search/`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Search FinPulse24 Archive — Articles & Beats"
+  description="Search FinPulse24 published market briefs, taxation guides, macro coverage, and all 24 financial editorial beats."
+  canonicalPath="/search/"
+  jsonLd={breadcrumbJsonLd}
+>
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <div class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex items-center gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
+        <span>›</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">Search</span>
+      </nav>
+
+      <h1 class="mt-2 font-serif text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+        Search Financial Intelligence
+      </h1>
+      <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+        Filter published stories and beats across Markets, Tax &amp; Wealth, Macro &amp; Banking, and Tools &amp; Guides.
+      </p>
+
+      <form id="fp24-search-form" action="/search/" method="get" class="mt-5 flex flex-col gap-3 sm:flex-row">
+        <label for="fp24-search-input" class="sr-only">Search articles and beats</label>
+        <input
+          id="fp24-search-input"
+          name="q"
+          type="search"
+          placeholder="Search headlines, RBI, Nifty, tax, SIP, insurance..."
+          autocomplete="off"
+          class="min-h-[46px] flex-1 border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:focus:border-emerald-400"
+        />
+        <button
+          type="submit"
+          class="min-h-[46px] shrink-0 bg-[#0F5132] px-6 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:bg-emerald-500 dark:text-slate-950"
+        >
+          Search
+        </button>
+      </form>
+
+      <div
+        id="fp24-section-filters"
+        class="mt-4 flex flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        role="tablist"
+        aria-label="Filter results by section"
+      >
+        <button
+          type="button"
+          data-filter-section="all"
+          class="min-h-[36px] shrink-0 border border-[#0F5132] bg-[#0F5132] px-3 py-1 font-mono text-xs font-semibold text-white dark:border-emerald-400 dark:bg-emerald-400 dark:text-slate-950"
+        >
+          All
+        </button>
+        {desks.map((desk) => {
+          const meta = getSectionMeta(desk.id, desk.name);
+          return (
+            <button
+              type="button"
+              data-filter-section={meta.anchor}
+              class="min-h-[36px] shrink-0 border border-[#E5E7EB] bg-white px-3 py-1 font-mono text-xs font-medium text-slate-700 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              {meta.name}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    <div class="mt-5 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-slate-400">
+      <span id="fp24-search-count">Loading archive index...</span>
+      <button
+        id="fp24-search-clear"
+        type="button"
+        class="hidden font-semibold text-[#0F5132] hover:underline dark:text-emerald-400"
+      >
+        Clear filters
+      </button>
+    </div>
+
+    <ul
+      id="fp24-search-results"
+      class="mt-4 divide-y divide-[#E5E7EB] border border-[#E5E7EB] bg-white dark:divide-[#222733] dark:border-[#222733] dark:bg-[#12151C]"
+    ></ul>
+
+    <div
+      id="fp24-search-empty"
+      class="mt-6 hidden border border-dashed border-[#E5E7EB] bg-white p-8 text-center dark:border-[#222733] dark:bg-[#12151C]"
+    >
+      <p class="font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+        No matching articles or beats found.
+      </p>
+      <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+        Try broader terms such as Nifty, mutual fund, RBI, tax regime, or browse all sections below.
+      </p>
+      <a
+        href="/"
+        class="mt-4 inline-flex min-h-[40px] items-center bg-[#0F5132] px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90 dark:bg-emerald-500 dark:text-slate-950"
+      >
+        Return to Home
+      </a>
+    </div>
+  </div>
+
+  <script id="fp24-search-index" type="application/json" set:html={serializedIndex}></script>
+
+  <script is:inline>
+    (function () {
+      const indexEl = document.getElementById('fp24-search-index');
+      if (!indexEl) return;
+
+      let records = [];
+      try {
+        records = JSON.parse(indexEl.textContent || '[]');
+      } catch (_) {
+        records = [];
+      }
+
+      const SECTION_ANCHORS = {
+        'markets-desk': 'markets',
+        'tax-wealth-desk': 'tax-wealth',
+        'macro-banking-desk': 'macro-banking',
+        'tools-desk': 'tools-guides',
+      };
+
+      const form = document.getElementById('fp24-search-form');
+      const input = document.getElementById('fp24-search-input');
+      const resultsEl = document.getElementById('fp24-search-results');
+      const emptyEl = document.getElementById('fp24-search-empty');
+      const countEl = document.getElementById('fp24-search-count');
+      const clearBtn = document.getElementById('fp24-search-clear');
+      const filterBtns = Array.from(document.querySelectorAll('[data-filter-section]'));
+
+      const params = new URLSearchParams(window.location.search);
+      let activeSection = params.get('section') || 'all';
+      if (input && params.get('q')) {
+        input.value = params.get('q') || '';
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function updateFilterButtonStyles() {
+        filterBtns.forEach(function (btn) {
+          const isCurrent = btn.getAttribute('data-filter-section') === activeSection;
+          btn.classList.toggle('bg-[#0F5132]', isCurrent);
+          btn.classList.toggle('border-[#0F5132]', isCurrent);
+          btn.classList.toggle('text-white', isCurrent);
+          btn.classList.toggle('dark:bg-emerald-400', isCurrent);
+          btn.classList.toggle('dark:border-emerald-400', isCurrent);
+          btn.classList.toggle('dark:text-slate-950', isCurrent);
+          btn.classList.toggle('bg-white', !isCurrent);
+          btn.classList.toggle('border-[#E5E7EB]', !isCurrent);
+          btn.classList.toggle('text-slate-700', !isCurrent);
+          btn.classList.toggle('dark:bg-[#12151C]', !isCurrent);
+          btn.classList.toggle('dark:border-[#222733]', !isCurrent);
+          btn.classList.toggle('dark:text-slate-300', !isCurrent);
+        });
+      }
+
+      function render() {
+        const query = (input ? input.value : '').trim().toLowerCase();
+        const terms = query ? query.split(/\s+/).filter(Boolean) : [];
+
+        const matched = records.filter(function (item) {
+          const anchor = SECTION_ANCHORS[item.deskId] || item.deskId;
+          if (activeSection !== 'all' && anchor !== activeSection) return false;
+          if (!terms.length) return item.kind === 'article';
+          const haystack = [
+            item.headline,
+            item.excerpt,
+            item.category,
+            item.section,
+            item.keywords,
+            item.sourceName,
+          ]
+            .join(' ')
+            .toLowerCase();
+          return terms.every(function (term) {
+            return haystack.includes(term);
+          });
+        });
+
+        const hasFilters = Boolean(query) || activeSection !== 'all';
+        if (clearBtn) clearBtn.classList.toggle('hidden', !hasFilters);
+
+        if (countEl) {
+          countEl.textContent = `${matched.length} ${matched.length === 1 ? 'result' : 'results'}${query ? ` for "${query}"` : ''}`;
+        }
+
+        if (!resultsEl || !emptyEl) return;
+
+        if (matched.length === 0) {
+          resultsEl.innerHTML = '';
+          resultsEl.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        resultsEl.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+
+        resultsEl.innerHTML = matched
+          .slice(0, 60)
+          .map(function (item) {
+            const typeBadge = item.kind === 'category' ? 'Editorial Beat' : item.sentiment || 'Brief';
+            const metaParts = [item.section, item.category];
+            if (item.sourceName) metaParts.push(item.sourceName);
+            if (item.publishedLabel) metaParts.push(item.publishedLabel);
+
+            return (
+              '<li class="min-w-0">' +
+              `<a href="${escapeHtml(item.url)}" class="group block px-4 py-4 transition-colors hover:bg-[#FAFAF8] dark:hover:bg-[#161A23] sm:px-5">` +
+              '<div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">' +
+              `<span class="font-semibold uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">${escapeHtml(metaParts.join(' · '))}</span>` +
+              `<span class="border border-[#E5E7EB] px-2 py-0.5 text-[10px] dark:border-[#222733]">${escapeHtml(typeBadge)}</span>` +
+              '</div>' +
+              `<h2 class="mt-2 font-serif text-lg font-semibold leading-snug text-[#0F172A] group-hover:text-[#0F5132] dark:text-white dark:group-hover:text-emerald-400">${escapeHtml(item.headline)}</h2>` +
+              `<p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">${escapeHtml(item.excerpt)}</p>` +
+              '</a>' +
+              '</li>'
+            );
+          })
+          .join('');
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          render();
+          const url = new URL(window.location.href);
+          if (input && input.value.trim()) {
+            url.searchParams.set('q', input.value.trim());
+          } else {
+            url.searchParams.delete('q');
+          }
+          if (activeSection !== 'all') {
+            url.searchParams.set('section', activeSection);
+          } else {
+            url.searchParams.delete('section');
+          }
+          window.history.replaceState(null, '', url.toString());
+        });
+      }
+
+      if (input) {
+        input.addEventListener('input', render);
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeSection = btn.getAttribute('data-filter-section') || 'all';
+          updateFilterButtonStyles();
+          render();
+        });
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          if (input) input.value = '';
+          activeSection = 'all';
+          updateFilterButtonStyles();
+          render();
+          window.history.replaceState(null, '', '/search/');
+        });
+      }
+
+      updateFilterButtonStyles();
+      render();
+    })();
+  </script>
+</BaseLayout>

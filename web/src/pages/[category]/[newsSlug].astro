@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import SentimentBadge from '../../components/SentimentBadge.astro';
 import {
   loadCategoriesConfig,
   loadCategoryFeed,
   formatTimeIST,
+  getSectionMeta,
   isValidSourceUrl,
   type CategoryConfig,
   type CuratedArticle,
@@ -14,15 +16,18 @@ export function getStaticPaths() {
   const { categories } = loadCategoriesConfig();
   const paths: Array<{
     params: { category: string; newsSlug: string };
-    props: { category: CategoryConfig; article: CuratedArticle };
+    props: { category: CategoryConfig; article: CuratedArticle; relatedArticles: CuratedArticle[] };
   }> = [];
 
   for (const category of categories) {
     const feed = loadCategoryFeed(category);
     for (const article of feed.articles) {
+      const relatedArticles = feed.articles
+        .filter((candidate) => candidate.slug !== article.slug)
+        .slice(0, 3);
       paths.push({
         params: { category: category.slug, newsSlug: article.slug },
-        props: { category, article },
+        props: { category, article, relatedArticles },
       });
     }
   }
@@ -33,9 +38,11 @@ export function getStaticPaths() {
 interface Props {
   category: CategoryConfig;
   article: CuratedArticle;
+  relatedArticles: CuratedArticle[];
 }
 
-const { category, article } = Astro.props;
+const { category, article, relatedArticles } = Astro.props;
+const sectionMeta = getSectionMeta(category.desk_id, category.desk);
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
 const canonicalPath = `/${category.slug}/${article.slug}/`;
 const pageUrl = `${siteBase}${canonicalPath}`;
@@ -47,7 +54,7 @@ const visibleSections = article.sections.filter((sec) => {
   return hasParas || hasBullets || hasTable;
 });
 
-const jsonLd = {
+const newsArticleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'NewsArticle',
   headline: article.headline,
@@ -56,13 +63,49 @@ const jsonLd = {
   dateModified: article.published_at,
   mainEntityOfPage: pageUrl,
   keywords: article.primary_keyword,
-  articleSection: `${category.desk} · ${category.name}`,
+  articleSection: `${sectionMeta.name} · ${category.name}`,
+  author: {
+    '@type': 'Organization',
+    name: 'FinPulse24 Editorial Desk',
+    url: `${siteBase}/editorial-policy/`,
+  },
   publisher: {
     '@type': 'Organization',
     name: 'FinPulse24',
-    url: siteBase,
+    url: `${siteBase}/`,
   },
   ...(hasLiveSource ? { isBasedOn: article.source_url } : {}),
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${siteBase}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: sectionMeta.name,
+      item: `${siteBase}/#${sectionMeta.anchor}`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: category.name,
+      item: `${siteBase}/${category.slug}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 4,
+      name: article.headline,
+      item: pageUrl,
+    },
+  ],
 };
 ---
 
@@ -71,66 +114,100 @@ const jsonLd = {
   description={article.meta_description}
   canonicalPath={canonicalPath}
   ogType="article"
-  jsonLd={jsonLd}
+  jsonLd={[newsArticleJsonLd, breadcrumbJsonLd]}
   hideFooter={true}
 >
+  <!-- Reading progress bar -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed left-0 right-0 top-0 z-50 h-0.5 bg-transparent"
+  >
+    <div
+      id="reading-progress"
+      class="h-full w-0 bg-[#0F5132] transition-[width] duration-75 dark:bg-emerald-400"
+    ></div>
+  </div>
+
   <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-    <!-- Element 2: Category Label, H1 Headline, Meta Line -->
+    <!-- Element 2: Breadcrumb, Category Label, H1 Headline, Meta Line -->
     <header class="mx-auto max-w-[680px] min-[860px]:ml-[260px]">
-      <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
-        <a href={`/#desk-${category.desk_id}`} class="hover:underline">
-          {category.desk}
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">
+          Home
         </a>
-        <span class="mx-1.5 text-slate-400">·</span>
-        <a href={`/${category.slug}/`} class="hover:underline">
+        <span>›</span>
+        <a
+          href={`/#${sectionMeta.anchor}`}
+          class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400"
+        >
+          {sectionMeta.name}
+        </a>
+        <span>›</span>
+        <a
+          href={`/${category.slug}/`}
+          class="font-semibold text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
           {category.name}
         </a>
-      </div>
+      </nav>
 
       <h1 class="mt-3 break-words font-serif text-3xl font-bold leading-[1.15] tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
         {article.headline}
       </h1>
 
-      <div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[#E5E7EB] pb-5 font-mono text-xs text-slate-500 dark:border-[#222733] dark:text-slate-400">
-        {hasLiveSource ? (
-          <a
-            href={article.source_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-[#0F172A] underline decoration-[#0F5132]/40 underline-offset-4 hover:text-[#0F5132] dark:text-slate-200 dark:decoration-emerald-400/40 dark:hover:text-emerald-400"
-          >
-            {article.source_name} ↗
-          </a>
-        ) : (
-          <span class="font-semibold text-[#0F172A] dark:text-slate-200">{article.source_name}</span>
-        )}
-        <span>·</span>
-        <time datetime={article.published_at}>{formatTimeIST(article.published_at)}</time>
-        <span>·</span>
-        <span>{article.reading_time_mins} min read</span>
-        {article.additional_sources && article.additional_sources.length > 0 && (
-          <>
-            <span>·</span>
-            <span class="inline-flex flex-wrap items-center gap-1.5">
-              <span>Also:</span>
-              {article.additional_sources
-                .filter((src) => isValidSourceUrl(src.url))
-                .map((src, idx) => (
-                  <>
-                    {idx > 0 && <span>,</span>}
-                    <a
-                      href={src.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="underline hover:text-[#0F5132] dark:hover:text-emerald-400"
-                    >
-                      {src.name} ↗
-                    </a>
-                  </>
-                ))}
-            </span>
-          </>
-        )}
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-5 font-mono text-xs text-slate-500 dark:border-[#222733] dark:text-slate-400">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {hasLiveSource ? (
+            <a
+              href={article.source_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-[#0F172A] underline decoration-[#0F5132]/40 underline-offset-4 hover:text-[#0F5132] dark:text-slate-200 dark:decoration-emerald-400/40 dark:hover:text-emerald-400"
+            >
+              {article.source_name} ↗
+            </a>
+          ) : (
+            <span class="font-semibold text-[#0F172A] dark:text-slate-200">{article.source_name}</span>
+          )}
+          <span>·</span>
+          <time datetime={article.published_at}>{formatTimeIST(article.published_at)}</time>
+          <span>·</span>
+          <span>{article.reading_time_mins} min read</span>
+          {article.additional_sources && article.additional_sources.length > 0 && (
+            <>
+              <span>·</span>
+              <span class="inline-flex flex-wrap items-center gap-1.5">
+                <span>Also:</span>
+                {article.additional_sources
+                  .filter((src) => isValidSourceUrl(src.url))
+                  .map((src, idx) => (
+                    <>
+                      {idx > 0 && <span>,</span>}
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="underline hover:text-[#0F5132] dark:hover:text-emerald-400"
+                      >
+                        {src.name} ↗
+                      </a>
+                    </>
+                  ))}
+              </span>
+            </>
+          )}
+        </div>
+
+        <button
+          type="button"
+          data-copy-link={pageUrl}
+          class="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+        >
+          <span>Copy link</span>
+        </button>
       </div>
     </header>
 
@@ -206,7 +283,7 @@ const jsonLd = {
         )}
 
         <!-- Element 5: Detailed News Body (18px Inter, 1.75 line height) -->
-        <div class="space-y-8 font-sans text-[18px] leading-[1.75] text-[#0F172A] dark:text-slate-200">
+        <div id="article-body" class="space-y-8 font-sans text-[18px] leading-[1.75] text-[#0F172A] dark:text-slate-200">
           <p class="break-words">{article.intro}</p>
 
           {visibleSections.map((sec) => (
@@ -220,7 +297,7 @@ const jsonLd = {
               ))}
 
               {sec.bullets && sec.bullets.length > 0 && (
-                <ul class="space-y-2 pl-5 list-disc marker:text-[#0F5132] dark:marker:text-emerald-400">
+                <ul class="list-disc space-y-2 pl-5 marker:text-[#0F5132] dark:marker:text-emerald-400">
                   {sec.bullets.map((item) => (
                     <li class="break-words text-[17px] leading-[1.7]">{item}</li>
                   ))}
@@ -257,6 +334,48 @@ const jsonLd = {
           ))}
         </div>
 
+        <!-- Related Stories (Same Category, Real Published Articles Only) -->
+        {relatedArticles.length > 0 && (
+          <section
+            aria-label="Related stories"
+            class="mt-12 border-t border-[#E5E7EB] pt-7 dark:border-[#222733]"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+                More from {category.name}
+              </span>
+              <a
+                href={`/${category.slug}/`}
+                class="font-mono text-xs font-medium text-slate-500 hover:text-[#0F5132] hover:underline dark:text-slate-400 dark:hover:text-emerald-400"
+              >
+                View all →
+              </a>
+            </div>
+
+            <ul class="mt-4 divide-y divide-[#E5E7EB] border border-[#E5E7EB] bg-white dark:divide-[#222733] dark:border-[#222733] dark:bg-[#12151C]">
+              {relatedArticles.map((related) => (
+                <li class="min-w-0">
+                  <a
+                    href={`/${category.slug}/${related.slug}/`}
+                    class="group block px-4 py-3.5 transition-colors hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]"
+                  >
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                      <SentimentBadge sentiment={related.sentiment} />
+                      <span>·</span>
+                      <span>{related.source_name}</span>
+                      <span>·</span>
+                      <span>{formatTimeIST(related.published_at)}</span>
+                    </div>
+                    <h3 class="mt-1.5 font-serif text-base font-semibold leading-snug text-[#0F172A] group-hover:text-[#0F5132] dark:text-slate-100 dark:group-hover:text-emerald-400">
+                      {related.headline}
+                    </h3>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <!-- Element 6: Newsletter Section (Not in Contents) -->
         <div class="mt-12">
           <NewsletterSignup placement="article" interest={category.name} />
@@ -272,6 +391,49 @@ const jsonLd = {
 
   <script is:inline>
     (function () {
+      // Copy link share button
+      const copyBtn = document.querySelector('[data-copy-link]');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const url = copyBtn.getAttribute('data-copy-link') || window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              copyBtn.textContent = 'Copied link';
+              window.setTimeout(function () {
+                copyBtn.textContent = 'Copy link';
+              }, 2000);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      // Reading progress bar
+      const progressBar = document.getElementById('reading-progress');
+      const articleBody = document.getElementById('article-body');
+      if (progressBar && articleBody) {
+        let ticking = false;
+        const updateProgress = function () {
+          const rect = articleBody.getBoundingClientRect();
+          const total = Math.max(articleBody.offsetHeight - window.innerHeight * 0.65, 1);
+          const scrolled = Math.min(Math.max(-rect.top, 0), total);
+          const pct = Math.round((scrolled / total) * 100);
+          progressBar.style.width = `${pct}%`;
+          ticking = false;
+        };
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (!ticking) {
+              window.requestAnimationFrame(updateProgress);
+              ticking = true;
+            }
+          },
+          { passive: true }
+        );
+        updateProgress();
+      }
+
+      // Scroll-spy for Contents TOC
       const links = Array.from(document.querySelectorAll('[data-toc-link]'));
       const sections = Array.from(document.querySelectorAll('[data-article-section]'));
       if (!links.length || !sections.length) return;

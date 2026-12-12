@@ -1,0 +1,767 @@
+---
+/* Shared 4-calculator Indian personal finance suite: SIP, Income Tax, EMI, FD/CAGR */
+---
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+  <!-- Calculator 1: SIP Wealth Calculator -->
+  <section
+    id="sip"
+    aria-labelledby="sip-calc-title"
+    class="min-w-0 scroll-mt-24 border border-[#E5E7EB] bg-white p-4 dark:border-[#222733] dark:bg-[#12151C] sm:p-6"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+      <div class="min-w-0">
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+          Compounding
+        </span>
+        <h2 id="sip-calc-title" class="mt-1 font-serif text-xl font-semibold text-[#0F172A] dark:text-white sm:text-2xl">
+          SIP Wealth Calculator
+        </h2>
+      </div>
+      <button
+        id="sip-reset"
+        type="button"
+        class="inline-flex min-h-[40px] shrink-0 items-center rounded border border-[#E5E7EB] px-3 py-1.5 font-mono text-xs text-slate-600 transition hover:bg-[#FAFAF8] dark:border-[#222733] dark:text-slate-300 dark:hover:bg-[#0B0D11]"
+      >
+        Reset
+      </button>
+    </div>
+
+    <div class="mt-6 space-y-5">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <label for="sip-monthly" class="font-medium text-slate-700 dark:text-slate-300">
+            Monthly SIP Amount (₹)
+          </label>
+          <span id="sip-monthly-val" class="font-mono font-semibold text-[#0F5132] dark:text-emerald-400">
+            ₹15,000
+          </span>
+        </div>
+        <input
+          id="sip-monthly"
+          type="range"
+          min="500"
+          max="200000"
+          step="500"
+          value="15000"
+          class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+        />
+        <input
+          id="sip-monthly-num"
+          type="number"
+          min="500"
+          max="1000000"
+          step="500"
+          value="15000"
+          aria-label="Monthly SIP Amount numeric input"
+          class="mt-2 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div>
+          <label for="sip-rate" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Expected Return (% p.a.)
+          </label>
+          <input
+            id="sip-rate"
+            type="number"
+            min="1"
+            max="30"
+            step="0.5"
+            value="12"
+            class="mt-1.5 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+          />
+        </div>
+
+        <div>
+          <label for="sip-years" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Tenure (Years)
+          </label>
+          <input
+            id="sip-years"
+            type="number"
+            min="1"
+            max="40"
+            step="1"
+            value="15"
+            class="mt-1.5 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+          />
+        </div>
+
+        <div>
+          <label for="sip-stepup" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Annual Step-Up (%)
+          </label>
+          <input
+            id="sip-stepup"
+            type="number"
+            min="0"
+            max="50"
+            step="1"
+            value="10"
+            class="mt-1.5 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+          />
+        </div>
+      </div>
+
+      <div class="border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11] sm:p-5">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Total Invested
+            </div>
+            <div id="sip-out-invested" class="mt-1 break-words font-mono text-base font-bold text-[#0F172A] dark:text-white sm:text-lg">
+              ₹0
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Est. Returns
+            </div>
+            <div id="sip-out-returns" class="mt-1 break-words font-mono text-base font-bold text-[#0F5132] dark:text-emerald-400 sm:text-lg">
+              ₹0
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Total Value
+            </div>
+            <div id="sip-out-total" class="mt-1 break-words font-mono text-base font-bold text-[#0F172A] dark:text-white sm:text-lg">
+              ₹0
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <div class="flex h-2.5 w-full overflow-hidden rounded-sm bg-slate-200 dark:bg-slate-800">
+            <div id="sip-bar-invested" class="bg-slate-500 transition-all duration-300" style="width: 40%"></div>
+            <div id="sip-bar-returns" class="bg-[#0F5132] transition-all duration-300 dark:bg-emerald-400" style="width: 60%"></div>
+          </div>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-slate-500"></span> Principal Invested
+            </span>
+            <span id="sip-multiplier" class="font-semibold text-[#0F5132] dark:text-emerald-400">
+              0.0x wealth
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Compounded Gains
+            </span>
+          </div>
+        </div>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+          Assumes monthly compounding at annual return ÷ 12, with SIP contributions stepped up once every 12 months. Pre-tax projection.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator 2: New vs. Old Tax Regime Quick Estimator (India) -->
+  <section
+    id="tax"
+    aria-labelledby="tax-calc-title"
+    class="min-w-0 scroll-mt-24 border border-[#E5E7EB] bg-white p-4 dark:border-[#222733] dark:bg-[#12151C] sm:p-6"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+      <div class="min-w-0">
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+          India Income Tax
+        </span>
+        <h2 id="tax-calc-title" class="mt-1 font-serif text-xl font-semibold text-[#0F172A] dark:text-white sm:text-2xl">
+          New vs. Old Tax Regime Estimator
+        </h2>
+      </div>
+      <span class="shrink-0 border border-[#E5E7EB] bg-[#FAFAF8] px-2.5 py-1 font-mono text-[11px] text-slate-600 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300">
+        Incl. 4% Cess
+      </span>
+    </div>
+
+    <div class="mt-6 space-y-5">
+      <div>
+        <label for="tax-income" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+          Annual Gross Income (₹)
+        </label>
+        <input
+          id="tax-income"
+          type="number"
+          min="0"
+          step="25000"
+          value="1800000"
+          class="mt-1.5 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3.5 py-2.5 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="tax-std-new" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Standard Deduction (New Regime)
+          </label>
+          <input
+            id="tax-std-new"
+            type="number"
+            min="0"
+            step="5000"
+            value="75000"
+            class="mt-1.5 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+          />
+        </div>
+
+        <div>
+          <label for="tax-old-ded" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Old Regime Deductions (80C + 80D + HRA + 24b)
+          </label>
+          <input
+            id="tax-old-ded"
+            type="number"
+            min="0"
+            step="10000"
+            value="250000"
+            class="mt-1.5 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+          />
+          <p class="mt-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            ₹50,000 Old Regime Standard Deduction applied automatically
+          </p>
+        </div>
+      </div>
+
+      <div class="border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11] sm:p-5">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+          <div class="min-w-0 border border-[#E5E7EB] bg-white p-3.5 dark:border-[#222733] dark:bg-[#12151C]">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              New Tax Regime
+            </div>
+            <div id="tax-out-new" class="mt-1 break-words font-mono text-lg font-bold text-[#0F172A] dark:text-white sm:text-xl">
+              ₹0
+            </div>
+            <div id="tax-rate-new" class="mt-1 break-words font-mono text-xs text-slate-500 dark:text-slate-400">
+              Effective: 0.0%
+            </div>
+          </div>
+
+          <div class="min-w-0 border border-[#E5E7EB] bg-white p-3.5 dark:border-[#222733] dark:bg-[#12151C]">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Old Tax Regime
+            </div>
+            <div id="tax-out-old" class="mt-1 break-words font-mono text-lg font-bold text-[#0F172A] dark:text-white sm:text-xl">
+              ₹0
+            </div>
+            <div id="tax-rate-old" class="mt-1 break-words font-mono text-xs text-slate-500 dark:text-slate-400">
+              Effective: 0.0%
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="tax-recommendation"
+          class="mt-4 break-words border border-[#0F5132]/30 bg-[#0F5132]/8 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300"
+        >
+          Calculating optimal regime...
+        </div>
+        <p class="mt-2.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+          Uses resident individual below-60 slab rates (New Regime Sec 87A rebate up to ₹12L taxable income with marginal relief;
+          Old Regime Sec 87A rebate up to ₹5L taxable income) plus 4% Health &amp; Education Cess. Excludes surcharge above ₹50L.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator 3: Loan & Home EMI Calculator -->
+  <section
+    id="emi"
+    aria-labelledby="emi-calc-title"
+    class="min-w-0 scroll-mt-24 border border-[#E5E7EB] bg-white p-4 dark:border-[#222733] dark:bg-[#12151C] sm:p-6"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+      <div class="min-w-0">
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+          Borrowing &amp; Credit
+        </span>
+        <h2 id="emi-calc-title" class="mt-1 font-serif text-xl font-semibold text-[#0F172A] dark:text-white sm:text-2xl">
+          Loan &amp; Home EMI Calculator
+        </h2>
+      </div>
+      <button
+        id="emi-reset"
+        type="button"
+        class="inline-flex min-h-[40px] shrink-0 items-center rounded border border-[#E5E7EB] px-3 py-1.5 font-mono text-xs text-slate-600 transition hover:bg-[#FAFAF8] dark:border-[#222733] dark:text-slate-300 dark:hover:bg-[#0B0D11]"
+      >
+        Reset
+      </button>
+    </div>
+
+    <div class="mt-6 space-y-5">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <label for="emi-principal" class="font-medium text-slate-700 dark:text-slate-300">
+            Loan Principal (₹)
+          </label>
+          <span id="emi-principal-val" class="font-mono font-semibold text-[#0F5132] dark:text-emerald-400">
+            ₹50,00,000
+          </span>
+        </div>
+        <input
+          id="emi-principal"
+          type="number"
+          min="10000"
+          step="50000"
+          value="5000000"
+          class="mt-2 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="emi-rate" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Interest Rate (% p.a.)
+          </label>
+          <input
+            id="emi-rate"
+            type="number"
+            min="0.1"
+            max="36"
+            step="0.1"
+            value="8.5"
+            class="mt-1.5 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+          />
+        </div>
+        <div>
+          <label for="emi-years" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Loan Tenure (Years)
+          </label>
+          <input
+            id="emi-years"
+            type="number"
+            min="1"
+            max="35"
+            step="1"
+            value="20"
+            class="mt-1.5 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+          />
+        </div>
+      </div>
+
+      <div class="border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11] sm:p-5">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Monthly EMI
+            </div>
+            <div id="emi-out-monthly" class="mt-1 break-words font-mono text-base font-bold text-[#0F5132] dark:text-emerald-400 sm:text-lg">
+              ₹0
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Total Interest
+            </div>
+            <div id="emi-out-interest" class="mt-1 break-words font-mono text-base font-bold text-[#0F172A] dark:text-white sm:text-lg">
+              ₹0
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Total Payment
+            </div>
+            <div id="emi-out-total" class="mt-1 break-words font-mono text-base font-bold text-[#0F172A] dark:text-white sm:text-lg">
+              ₹0
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <div class="flex h-2.5 w-full overflow-hidden rounded-sm bg-slate-200 dark:bg-slate-800">
+            <div id="emi-bar-principal" class="bg-[#0F5132] transition-all duration-300 dark:bg-emerald-400" style="width: 50%"></div>
+            <div id="emi-bar-interest" class="bg-slate-500 transition-all duration-300" style="width: 50%"></div>
+          </div>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            <span id="emi-share-principal">Principal: 0%</span>
+            <span id="emi-share-interest">Interest: 0%</span>
+          </div>
+        </div>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+          Standard reducing-balance EMI formula: P × r × (1 + r)^n ÷ ((1 + r)^n − 1). Excludes processing fees and prepayment charges.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator 4: FD Maturity & CAGR Return Calculator -->
+  <section
+    id="cagr"
+    aria-labelledby="cagr-calc-title"
+    class="min-w-0 scroll-mt-24 border border-[#E5E7EB] bg-white p-4 dark:border-[#222733] dark:bg-[#12151C] sm:p-6"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+      <div class="min-w-0">
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+          Fixed Income &amp; Returns
+        </span>
+        <h2 id="cagr-calc-title" class="mt-1 font-serif text-xl font-semibold text-[#0F172A] dark:text-white sm:text-2xl">
+          FD &amp; CAGR Return Calculator
+        </h2>
+      </div>
+      <span class="shrink-0 border border-[#E5E7EB] bg-[#FAFAF8] px-2.5 py-1 font-mono text-[11px] text-slate-600 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300">
+        Quarterly FD + CAGR
+      </span>
+    </div>
+
+    <div class="mt-6 space-y-5">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div>
+          <label for="fd-principal" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Deposit / Initial Value (₹)
+          </label>
+          <input
+            id="fd-principal"
+            type="number"
+            min="1000"
+            step="10000"
+            value="500000"
+            class="mt-1.5 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+          />
+        </div>
+        <div>
+          <label for="fd-rate" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            FD Interest Rate (% p.a.)
+          </label>
+          <input
+            id="fd-rate"
+            type="number"
+            min="0.5"
+            max="20"
+            step="0.1"
+            value="7.2"
+            class="mt-1.5 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+          />
+        </div>
+        <div>
+          <label for="fd-years" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Period (Years)
+          </label>
+          <input
+            id="fd-years"
+            type="number"
+            min="1"
+            max="30"
+            step="1"
+            value="5"
+            class="mt-1.5 min-h-[44px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+          />
+        </div>
+      </div>
+
+      <div class="border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11] sm:p-5">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              FD Maturity Value
+            </div>
+            <div id="fd-out-maturity" class="mt-1 break-words font-mono text-base font-bold text-[#0F172A] dark:text-white sm:text-lg">
+              ₹0
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Interest Earned
+            </div>
+            <div id="fd-out-interest" class="mt-1 break-words font-mono text-base font-bold text-[#0F5132] dark:text-emerald-400 sm:text-lg">
+              ₹0
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Effective Yield (CAGR)
+            </div>
+            <div id="fd-out-yield" class="mt-1 break-words font-mono text-base font-bold text-[#0F172A] dark:text-white sm:text-lg">
+              0.00%
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct CAGR Converter -->
+      <div class="border-t border-[#E5E7EB] pt-4 dark:border-[#222733]">
+        <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          Direct CAGR Check (Final vs. Initial Value)
+        </div>
+        <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div>
+            <label for="cagr-start" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+              Initial Value (₹)
+            </label>
+            <input
+              id="cagr-start"
+              type="number"
+              min="1"
+              step="10000"
+              value="200000"
+              class="mt-1 min-h-[42px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1.5 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+            />
+          </div>
+          <div>
+            <label for="cagr-end" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+              Final Value (₹)
+            </label>
+            <input
+              id="cagr-end"
+              type="number"
+              min="1"
+              step="10000"
+              value="360000"
+              class="mt-1 min-h-[42px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1.5 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+            />
+          </div>
+          <div>
+            <label for="cagr-years" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+              Duration (Years)
+            </label>
+            <input
+              id="cagr-years"
+              type="number"
+              min="1"
+              max="50"
+              step="0.5"
+              value="5"
+              class="mt-1 min-h-[42px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1.5 font-mono text-sm text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-100 dark:focus:border-emerald-400"
+            />
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border border-[#0F5132]/25 bg-[#F2F7F4] px-4 py-2.5 font-mono text-xs dark:border-emerald-400/20 dark:bg-[#0F1F18]">
+          <span class="text-slate-600 dark:text-slate-300">Annualized CAGR</span>
+          <span id="cagr-out-rate" class="text-sm font-bold text-[#0F5132] dark:text-emerald-400">
+            0.00% p.a.
+          </span>
+        </div>
+        <p class="mt-2.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+          FD maturity uses standard Indian bank quarterly compounding: P × (1 + r ÷ 4)^(4 × t). Pre-TDS / pre-tax return.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  (function () {
+    const inrFmt = new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0,
+    });
+
+    function formatCompactINR(val) {
+      if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
+      if (val >= 100000) return `₹${(val / 100000).toFixed(2)} L`;
+      return inrFmt.format(Math.round(val));
+    }
+
+    // 1. SIP Calculator
+    const sipRange = document.getElementById('sip-monthly');
+    const sipNum = document.getElementById('sip-monthly-num');
+    const sipValLabel = document.getElementById('sip-monthly-val');
+    const sipRate = document.getElementById('sip-rate');
+    const sipYears = document.getElementById('sip-years');
+    const sipStepUp = document.getElementById('sip-stepup');
+    const sipReset = document.getElementById('sip-reset');
+
+    function computeSIP() {
+      const baseMonthly = Math.max(0, Number(sipNum.value) || 0);
+      const annualRate = Math.max(0, Number(sipRate.value) || 0) / 100;
+      const years = Math.max(1, Math.min(50, Number(sipYears.value) || 1));
+      const stepUp = Math.max(0, Number(sipStepUp.value) || 0) / 100;
+
+      const monthlyRate = annualRate / 12;
+      let totalInvested = 0;
+      let corpus = 0;
+      let currentMonthly = baseMonthly;
+
+      for (let y = 0; y < years; y++) {
+        for (let m = 0; m < 12; m++) {
+          totalInvested += currentMonthly;
+          corpus = (corpus + currentMonthly) * (1 + monthlyRate);
+        }
+        currentMonthly = currentMonthly * (1 + stepUp);
+      }
+
+      const estReturns = Math.max(0, corpus - totalInvested);
+      const investedPct = corpus > 0 ? Math.round((totalInvested / corpus) * 100) : 50;
+      const returnsPct = 100 - investedPct;
+      const mult = totalInvested > 0 ? (corpus / totalInvested).toFixed(2) : '0.00';
+
+      sipValLabel.textContent = inrFmt.format(baseMonthly);
+      document.getElementById('sip-out-invested').textContent = formatCompactINR(totalInvested);
+      document.getElementById('sip-out-returns').textContent = formatCompactINR(estReturns);
+      document.getElementById('sip-out-total').textContent = formatCompactINR(corpus);
+      document.getElementById('sip-bar-invested').style.width = `${investedPct}%`;
+      document.getElementById('sip-bar-returns').style.width = `${returnsPct}%`;
+      document.getElementById('sip-multiplier').textContent = `${mult}x wealth`;
+    }
+
+    sipRange.addEventListener('input', () => {
+      sipNum.value = sipRange.value;
+      computeSIP();
+    });
+    sipNum.addEventListener('input', () => {
+      sipRange.value = String(Math.min(200000, Math.max(500, Number(sipNum.value) || 500)));
+      computeSIP();
+    });
+    [sipRate, sipYears, sipStepUp].forEach((el) => el.addEventListener('input', computeSIP));
+    sipReset.addEventListener('click', () => {
+      sipRange.value = '15000';
+      sipNum.value = '15000';
+      sipRate.value = '12';
+      sipYears.value = '15';
+      sipStepUp.value = '10';
+      computeSIP();
+    });
+    computeSIP();
+
+    // 2. Tax Regime Calculator
+    const taxIncome = document.getElementById('tax-income');
+    const taxStdNew = document.getElementById('tax-std-new');
+    const taxOldDed = document.getElementById('tax-old-ded');
+
+    function computeSlabs(taxable, slabs) {
+      let tax = 0;
+      let prev = 0;
+      for (const [limit, rate] of slabs) {
+        if (taxable <= prev) break;
+        const slice = Math.min(taxable, limit) - prev;
+        if (slice > 0) tax += slice * rate;
+        prev = limit;
+      }
+      return tax;
+    }
+
+    function computeTax() {
+      const gross = Math.max(0, Number(taxIncome.value) || 0);
+      const stdNew = Math.max(0, Number(taxStdNew.value) || 0);
+      const oldExtraDed = Math.max(0, Number(taxOldDed.value) || 0);
+
+      const taxableNew = Math.max(0, gross - stdNew);
+      let newBaseTax = computeSlabs(taxableNew, [
+        [400000, 0.0],
+        [800000, 0.05],
+        [1200000, 0.1],
+        [1600000, 0.15],
+        [2000000, 0.2],
+        [2400000, 0.25],
+        [Infinity, 0.3],
+      ]);
+      if (taxableNew <= 1200000) {
+        newBaseTax = 0;
+      } else if (newBaseTax > taxableNew - 1200000) {
+        newBaseTax = taxableNew - 1200000;
+      }
+      const totalNewTax = Math.round(newBaseTax * 1.04);
+
+      const taxableOld = Math.max(0, gross - 50000 - oldExtraDed);
+      let oldBaseTax = computeSlabs(taxableOld, [
+        [250000, 0.0],
+        [500000, 0.05],
+        [1000000, 0.2],
+        [Infinity, 0.3],
+      ]);
+      if (taxableOld <= 500000) {
+        oldBaseTax = 0;
+      }
+      const totalOldTax = Math.round(oldBaseTax * 1.04);
+
+      const effNew = gross > 0 ? ((totalNewTax / gross) * 100).toFixed(1) : '0.0';
+      const effOld = gross > 0 ? ((totalOldTax / gross) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('tax-out-new').textContent = inrFmt.format(totalNewTax);
+      document.getElementById('tax-rate-new').textContent = `Effective: ${effNew}% (Taxable: ${formatCompactINR(taxableNew)})`;
+      document.getElementById('tax-out-old').textContent = inrFmt.format(totalOldTax);
+      document.getElementById('tax-rate-old').textContent = `Effective: ${effOld}% (Taxable: ${formatCompactINR(taxableOld)})`;
+
+      const recEl = document.getElementById('tax-recommendation');
+      const diff = Math.abs(totalOldTax - totalNewTax);
+      if (totalNewTax < totalOldTax) {
+        recEl.textContent = `Recommendation: New Regime saves ${inrFmt.format(diff)} per year with zero lock-in investments.`;
+      } else if (totalOldTax < totalNewTax) {
+        recEl.textContent = `Recommendation: Old Regime saves ${inrFmt.format(diff)} per year given your current deductions.`;
+      } else {
+        recEl.textContent = 'Both regimes result in identical tax liability at this income and deduction level.';
+      }
+    }
+
+    [taxIncome, taxStdNew, taxOldDed].forEach((el) => el.addEventListener('input', computeTax));
+    computeTax();
+
+    // 3. Loan & Home EMI Calculator
+    const emiPrincipal = document.getElementById('emi-principal');
+    const emiPrincipalVal = document.getElementById('emi-principal-val');
+    const emiRate = document.getElementById('emi-rate');
+    const emiYears = document.getElementById('emi-years');
+    const emiReset = document.getElementById('emi-reset');
+
+    function computeEMI() {
+      const principal = Math.max(0, Number(emiPrincipal.value) || 0);
+      const annualRate = Math.max(0.01, Number(emiRate.value) || 0.01);
+      const months = Math.max(1, Math.round((Number(emiYears.value) || 1) * 12));
+      const r = annualRate / 12 / 100;
+
+      const factor = Math.pow(1 + r, months);
+      const emi = principal > 0 ? (principal * r * factor) / (factor - 1) : 0;
+      const totalPayment = emi * months;
+      const totalInterest = Math.max(0, totalPayment - principal);
+      const principalPct = totalPayment > 0 ? Math.round((principal / totalPayment) * 100) : 100;
+      const interestPct = 100 - principalPct;
+
+      emiPrincipalVal.textContent = inrFmt.format(principal);
+      document.getElementById('emi-out-monthly').textContent = inrFmt.format(Math.round(emi));
+      document.getElementById('emi-out-interest').textContent = formatCompactINR(totalInterest);
+      document.getElementById('emi-out-total').textContent = formatCompactINR(totalPayment);
+      document.getElementById('emi-bar-principal').style.width = `${principalPct}%`;
+      document.getElementById('emi-bar-interest').style.width = `${interestPct}%`;
+      document.getElementById('emi-share-principal').textContent = `Principal: ${principalPct}%`;
+      document.getElementById('emi-share-interest').textContent = `Interest: ${interestPct}%`;
+    }
+
+    [emiPrincipal, emiRate, emiYears].forEach((el) => el.addEventListener('input', computeEMI));
+    emiReset.addEventListener('click', () => {
+      emiPrincipal.value = '5000000';
+      emiRate.value = '8.5';
+      emiYears.value = '20';
+      computeEMI();
+    });
+    computeEMI();
+
+    // 4. FD & CAGR Calculator
+    const fdPrincipal = document.getElementById('fd-principal');
+    const fdRate = document.getElementById('fd-rate');
+    const fdYears = document.getElementById('fd-years');
+
+    function computeFD() {
+      const p = Math.max(0, Number(fdPrincipal.value) || 0);
+      const r = Math.max(0, Number(fdRate.value) || 0) / 100;
+      const t = Math.max(0.25, Number(fdYears.value) || 1);
+      const maturity = p * Math.pow(1 + r / 4, 4 * t);
+      const interest = Math.max(0, maturity - p);
+      const effYield = (Math.pow(1 + r / 4, 4) - 1) * 100;
+
+      document.getElementById('fd-out-maturity').textContent = formatCompactINR(maturity);
+      document.getElementById('fd-out-interest').textContent = formatCompactINR(interest);
+      document.getElementById('fd-out-yield').textContent = `${effYield.toFixed(2)}% p.a.`;
+    }
+
+    [fdPrincipal, fdRate, fdYears].forEach((el) => el.addEventListener('input', computeFD));
+    computeFD();
+
+    const cagrStart = document.getElementById('cagr-start');
+    const cagrEnd = document.getElementById('cagr-end');
+    const cagrYears = document.getElementById('cagr-years');
+
+    function computeCAGR() {
+      const start = Math.max(1, Number(cagrStart.value) || 1);
+      const end = Math.max(0, Number(cagrEnd.value) || 0);
+      const years = Math.max(0.25, Number(cagrYears.value) || 1);
+      const rate = (Math.pow(end / start, 1 / years) - 1) * 100;
+      document.getElementById('cagr-out-rate').textContent = `${rate.toFixed(2)}% p.a.`;
+    }
+
+    [cagrStart, cagrEnd, cagrYears].forEach((el) => el.addEventListener('input', computeCAGR));
+    computeCAGR();
+  })();
+</script>
