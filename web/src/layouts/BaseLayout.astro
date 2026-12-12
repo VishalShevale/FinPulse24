@@ -10,7 +10,6 @@ interface Props {
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   hideFooter?: boolean;
-  showFooterNewsletter?: boolean;
 }
 
 const {
@@ -20,28 +19,10 @@ const {
   ogType = 'website',
   jsonLd,
   hideFooter = false,
-  showFooterNewsletter = true,
 } = Astro.props;
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
-const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
-const canonicalUrl = `${siteBase}${normalizedPath}`;
-
-const orgSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'FinPulse24',
-  url: siteBase,
-  email: 'editorial@finpulse24.com',
-  description:
-    'Independent Indian financial intelligence and personal money publication across 24 specialized beats.',
-};
-
-const schemas = jsonLd
-  ? Array.isArray(jsonLd)
-    ? [orgSchema, ...jsonLd]
-    : [orgSchema, jsonLd]
-  : [orgSchema];
+const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
 ---
 
 <!doctype html>
@@ -60,7 +41,7 @@ const schemas = jsonLd
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="FinPulse24" />
 
-    <!-- Twitter / X -->
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -90,15 +71,15 @@ const schemas = jsonLd
       })();
     </script>
 
-    {schemas.map((schema) => (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    ))}
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
   </head>
   <body class="min-h-screen flex flex-col">
     <Navbar />
     <main class="flex-1 min-w-0">
       <slot />
     </main>
-    {!hideFooter && <Footer showNewsletter={showFooterNewsletter} />}
+    {!hideFooter && <Footer />}
   </body>
 </html>

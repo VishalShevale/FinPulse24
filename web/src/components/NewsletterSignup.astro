@@ -1,7 +1,7 @@
 ---
 interface Props {
   compact?: boolean;
-  placement?: 'home' | 'article' | 'category' | 'footer';
+  placement?: 'article' | 'category' | 'footer';
   interest?: string;
 }
 
@@ -9,13 +9,13 @@ const { compact = false, placement = 'footer', interest = 'General' } = Astro.pr
 ---
 
 <section
-  aria-label="FinPulse24 weekly newsletter signup"
+  aria-label="FinPulse24 newsletter signup"
   class={`rounded-[10px] border border-[#0F5132]/20 bg-[#0F5132]/[0.04] dark:border-emerald-400/20 dark:bg-emerald-400/[0.05] ${
     compact ? 'p-5' : 'p-6 sm:p-7'
   }`}
 >
   <h2 class="font-serif text-xl font-semibold tracking-tight text-[#0F172A] dark:text-white sm:text-2xl">
-    Your weekly market and money recap from FinPulse24
+    Catch up on markets and money with FinPulse24
   </h2>
   <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
     We send you one short, free email every week with the market and money news that actually matters to you.
@@ -52,7 +52,7 @@ const { compact = false, placement = 'footer', interest = 'General' } = Astro.pr
         data-newsletter-submit
         class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[#0F5132] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-emerald-500 dark:text-slate-950"
       >
-        Subscribe free →
+        Subscribe
       </button>
     </div>
 
@@ -120,7 +120,7 @@ const { compact = false, placement = 'footer', interest = 'General' } = Astro.pr
           return;
         }
 
-        const originalLabel = submitBtn.textContent || 'Subscribe free →';
+        const originalLabel = submitBtn.textContent || 'Subscribe';
         submitBtn.disabled = true;
         submitBtn.textContent = 'Subscribing...';
         setStatus('loading', 'Submitting your request...');

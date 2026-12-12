@@ -75,9 +75,8 @@ STORIES_PER_RUN = 2
 
 AUTO_APPROVAL_TURN2_PROMPT = (
     "Outline approved. Start writing the complete article. Hard maximum: 800 words "
-    "(aim for 750–790 words). Ensure all headings and subheadings (H1, H2, and H3) are "
-    "SEO-based and search-intent-driven, using 4 auto-generated, news-specific H2 headings "
-    "with clean kebab-case anchor ids, no separate conclusion, and no automatic FAQ. "
+    "(aim for 750–790 words). Use 4 auto-generated, news-specific H2 headings with clean "
+    "kebab-case anchor ids, no separate conclusion, and no automatic FAQ. "
     "Return valid JSON matching the ArticleSchema."
 )
 
