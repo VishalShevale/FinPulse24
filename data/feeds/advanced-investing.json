@@ -4,61 +4,62 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Valuation multiples, DCF & forensic accounting, F&O positioning, institutional blocks, and macro-factor models.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
   "article_count": 4,
   "articles": [
     {
-      "title": "RBI and Fed rate hikes pressure Nifty; analysts see upside above 26,000",
+      "title": "Whistleblower Flags Data Privacy Risks in ₹176 Cr PNB SMS Deal Routing Alerts via Truecaller",
       "tldr": [
-        "RBI and US Federal Reserve delivered back‑to‑back rate hikes, triggering a “double‑rate shock” to equities.",
-        "Nifty has repeatedly failed to stay above the 26,000 level, hovering near 25,900.",
-        "Analysts cite sustained foreign inflows and falling crude oil prices as catalysts for a possible year‑end rally."
+        "Punjab National Bank transactional alerts were allegedly routed via Truecaller instead of traditional telecom SMS channels.",
+        "The ₹176 Cr messaging contract involved subsidiaries of Tanla Platforms, raising serious questions regarding data privacy compliance.",
+        "The arrangement allegedly bypassed standard regulatory and contractual protocols for bulk financial messaging."
       ],
-      "wallet_impact": "Retail investors may experience short‑term volatility but could benefit if foreign inflows and lower oil prices push Nifty past the 26,000 threshold.",
-      "sentiment": "Neutral",
-      "source_name": "Expert Views",
-      "source_url": "https://economictimes.indiatimes.com/markets/expert-view/santa-claus-rally-still-on-despite-double-rate-shock-vatsal-bhuva-on-nifty-outlook-and-3-stocks-to-buy/articleshow/136676664.cms",
-      "published_at": "2026-12-12T09:08:40Z"
-    },
-    {
-      "title": "PNB’s ₹176 crore SMS alerts routed via Truecaller, raising data‑privacy concerns",
-      "tldr": [
-        "A whistleblower alleges PNB’s bulk alerts were sent through Truecaller Business Chat, bypassing traditional SMS.",
-        "The arrangement is valued at roughly ₹176 crore and involved Tanla Platforms’ Karix Mobile and ValueFirst.",
-        "Telecom operators warn of potential revenue loss and regulators may scrutinise the contract’s compliance."
-      ],
-      "wallet_impact": "PNB customers’ privacy is at risk, while the ₹176 crore deal could impact telecom revenues, though it does not directly affect individual wallets.",
-      "sentiment": "Policy Shift",
+      "wallet_impact": "As a bank customer, your personal transaction metadata and phone numbers may be exposed to third-party messaging applications without explicit consent.",
+      "sentiment": "Actionable",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/companies/news/pnb-customers-banking-alerts-routed-through-truecaller-whistleblower-flags-data-privacy-risks-in-176-crore-sms-deal-11797057074459.html",
       "published_at": "2026-12-12T06:49:23Z"
     },
     {
-      "title": "US probe into Singapore’s Megaspeed chip‑smuggling network stalls; Nvidia not blacklisted",
+      "title": "SEBI Deepens Investigation into SpiceJet Over Financial Irregularities and Disclosure Violations",
       "tldr": [
-        "US Commerce officials investigated a chip‑smuggling ring linking Singapore’s Megaspeed and former exec Alice Huang.",
-        "Despite red‑flag alerts, the firm was not placed on the US trade blacklist, delaying enforcement.",
-        "The probe highlights ongoing concerns over illicit AI‑chip exports to China."
+        "SEBI has initiated a preliminary probe into SpiceJet's accounts, financial results, and fund utilization.",
+        "The cash-strapped airline is under severe regulatory pressure for repeatedly failing to make timely disclosures to investors.",
+        "The investigation highlights ongoing governance and solvency risks surrounding the distressed carrier."
       ],
-      "wallet_impact": "The stalled US action on the chip‑smuggling network adds regulatory uncertainty for tech stocks, with limited immediate effect on Indian retail portfolios.",
-      "sentiment": "Bearish",
-      "source_name": "mint",
-      "source_url": "https://www.livemint.com/companies/news/nvidia-scandal-how-alice-huang-and-megaspeed-stayed-off-the-us-blacklist-despite-red-flags-11797047803532.html",
-      "published_at": "2026-12-12T05:54:14Z"
-    },
-    {
-      "title": "SEBI launches preliminary probe into SpiceJet for alleged disclosure violations",
-      "tldr": [
-        "SEBI is examining SpiceJet’s accounts for possible disclosure violations and misuse of funds.",
-        "The airline, already cash‑strapped, faces heightened regulatory pressure as the probe is in its early stage.",
-        "No formal findings have been released, but the investigation could affect future financing and investor confidence."
-      ],
-      "wallet_impact": "SpiceJet’s SEBI probe heightens the risk of further losses for shareholders, prompting investors to reassess exposure.",
+      "wallet_impact": "Retail investors holding shares in the airline face heightened volatility and capital erosion risks due to mounting regulatory actions.",
       "sentiment": "Bearish",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/companies/death-knell-for-spicejet-sebi-deepens-probe-as-airline-fights-for-survival-over-disclosure-violation-says-report-11797052529318.html",
       "published_at": "2026-12-12T05:42:58Z"
+    },
+    {
+      "title": "Dalal Street Eyes Santa Claus Rally as Foreign Inflows and Falling Crude Prices Offset Rate Shocks",
+      "tldr": [
+        "Domestic equity markets remain resilient despite a double rate shock delivered by both the RBI and the US Federal Reserve.",
+        "Nifty continues to consolidate near the 26,000 threshold with analysts pointing to sustained institutional inflows as a key support.",
+        "Falling global crude oil prices are expected to provide a tailwind for a year-end market rally."
+      ],
+      "wallet_impact": "Equity investors can look toward selective large-cap and mid-cap opportunities as year-end market consolidation builds a base for future gains.",
+      "sentiment": "Bullish",
+      "source_name": "Expert Views",
+      "source_url": "https://economictimes.indiatimes.com/markets/expert-view/santa-claus-rally-still-on-despite-double-rate-shock-vatsal-bhuva-on-nifty-outlook-and-3-stocks-to-buy/articleshow/136676664.cms",
+      "published_at": "2026-12-12T09:08:40Z"
+    },
+    {
+      "title": "Axis AMC Outlines Financial Services and Manufacturing as Core Investment Themes for 2027",
+      "tldr": [
+        "Axis AMC highlights financial services, manufacturing, and digital platforms as the top three structural investment themes for the next 3 to 5 years.",
+        "Largecaps offer relative valuation comfort, while midcaps remain attractive for earnings-driven growth.",
+        "Investors are advised to exercise strict risk discipline when navigating the smallcap segment amid fluctuating valuations."
+      ],
+      "wallet_impact": "Long-term investors should realign their portfolio allocations toward high-earnings-visibility sectors while tapering aggressive smallcap exposure.",
+      "sentiment": "Neutral",
+      "source_name": "Expert Views",
+      "source_url": "https://economictimes.indiatimes.com/markets/expert-view/how-to-invest-in-2027-axis-amcs-naveen-kulkarni-on-3-big-investment-themes-and-smallcap-risks/articleshow/136672588.cms",
+      "published_at": "2026-12-12T04:54:40Z"
     }
   ]
 }

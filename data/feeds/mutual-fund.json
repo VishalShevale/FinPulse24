@@ -4,22 +4,62 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "SEBI mutual fund circulars, AMFI inflow data, NFOs, index funds, flexi-cap, and debt fund shifts.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
-  "article_count": 1,
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 4,
   "articles": [
     {
-      "title": "₹100 monthly SIP since 2012 could have grown to a sizable corpus by 2026",
+      "title": "Supreme Court Directs Banks to Revise Pension Rates Using RBI Staff Formula",
       "tldr": [
-        "A systematic investment plan of ₹100 per month started in 2012 coincides with the release of the first Avengers film.",
-        "Over roughly 14 years, the total contribution amounts to about ₹16,800.",
-        "The story illustrates how regular, modest SIPs in mutual funds can compound into a meaningful retirement nest egg."
+        "The Supreme Court ruled that bank retirees must have their pensions revised using the formula applicable to Reserve Bank of India staff.",
+        "The bench emphasized that institutional mindsets must change, stating retirees cannot be treated as a spent force.",
+        "The directive applies to member banks under the Indian Banks' Association, impacting long-term financial security for retired employees."
       ],
-      "wallet_impact": "Starting a ₹100 monthly SIP today can harness compounding to build a substantial corpus for retirement or long‑term goals.",
-      "sentiment": "Bullish",
+      "wallet_impact": "Retired bank employees can expect revised pension payouts and potential arrears once banks implement the Supreme Court's mandated formula.",
+      "sentiment": "Policy Shift",
       "source_name": "mint",
-      "source_url": "https://www.livemint.com/money/personal-finance/from-the-first-avengers-movie-to-doomsday-how-your-money-would-have-grown-today-if-you-had-started-100-sip-in-2012-11797062664144.html",
-      "published_at": "2026-12-12T09:27:55Z"
+      "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
+      "published_at": "2026-12-12T08:41:44Z"
+    },
+    {
+      "title": "Consumer Commission Penalizes Bank ₹75,000 for Failed UPI Transaction",
+      "tldr": [
+        "A consumer commission in Malappuram ordered Keralam Gramin Bank to pay ₹75,000 in total compensation and refunds.",
+        "The penalty includes a refund of a ₹50,000 failed UPI transfer along with 7% annual interest.",
+        "An additional ₹25,000 was awarded to the customer to cover compensation and litigation expenses for deficiency in service."
+      ],
+      "wallet_impact": "Bank customers facing unresolved technical failures on digital rails have clear judicial precedent to claim financial compensation and interest.",
+      "sentiment": "Actionable",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
+      "published_at": "2026-12-12T09:34:55Z"
+    },
+    {
+      "title": "Moody's Warns Falling Gold Prices May Tighten Loan Approvals and Lift Defaults",
+      "tldr": [
+        "A Moody's Ratings report highlights that declining gold prices threaten borrowing capacities and raise default risks for gold-backed lenders.",
+        "Gold loan portfolios across NBFCs have expanded rapidly over the past three years at a CAGR of 45.3%.",
+        "While lenders currently maintain adequate capital buffers, further price corrections could restrict new loan disbursements."
+      ],
+      "wallet_impact": "Borrowers looking to pledge gold for liquidity may face stricter loan-to-value limits and harder approval terms if bullion prices remain depressed.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/gold-loan-approvals-to-become-more-difficult-drop-in-gold-prices-increases-in-defaults-will-weigh-on-lenders-11797065115578.html",
+      "published_at": "2026-12-12T09:16:34Z"
+    },
+    {
+      "title": "Railways Ordered to Pay ₹22,245 to Passenger Over Missed Connecting Train",
+      "tldr": [
+        "The Patna District Consumer Disputes Redressal Commission directed the Railways to pay ₹22,245 to a stranded passenger.",
+        "The compensation was awarded due to a severe deficiency in service after a delayed train caused the commuter to miss a connection.",
+        "The ruling includes provisions for financial loss, mental discomfort, inconvenience, and applicable interest costs."
+      ],
+      "wallet_impact": "Rail passengers who miss connections due to official delays can legally claim compensation for financial losses and personal inconvenience.",
+      "sentiment": "Actionable",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/train-delay-case-consumer-commission-orders-railways-to-pay-rs-22-245-to-a-passenger-who-missed-his-connecting-train-11797066301645.html",
+      "published_at": "2026-12-12T09:22:46Z"
     }
   ]
 }

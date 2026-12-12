@@ -4,19 +4,20 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "EPFO interest rates, NPS PFRDA reforms, UPS/OPS updates, annuity yields, and FIRE corpus planning.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "article_count": 1,
   "articles": [
     {
-      "title": "Supreme Court Directs Banks to Revise Retiree Pensions Using RBI Staff Formula",
+      "title": "Supreme Court Directs Banks to Revise Retiree Pensions Using RBI Formula",
       "tldr": [
-        "The Supreme Court mandated that member banks of the Indian Banks' Association must revise and update pensions for retirees.",
-        "The revision must follow the same formula used to calculate pensions for Reserve Bank of India (RBI) staff.",
-        "The bench emphasized that retirees deserve equal institutional fairness and dignity rather than being treated as spent forces."
+        "The Supreme Court mandated that banks must revise and update pensions for retired employees using the formula applicable to Reserve Bank of India (RBI) staff.",
+        "The bench emphasized that retirees deserve institutional fairness, dignity, and cannot be treated as a spent force after superannuation.",
+        "The directive applies to member banks under the umbrella of the Indian Banks' Association, impacting legacy and future retirement payouts."
       ],
-      "wallet_impact": "Retired bank employees stand to receive revised pension payouts, directly increasing their regular post-retirement cash flow.",
-      "sentiment": "Bullish",
+      "wallet_impact": "Retired bank employees stand to see enhanced pension payouts and arrears following the alignment with the RBI staff pension structure.",
+      "sentiment": "Policy Shift",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
       "published_at": "2026-12-12T08:41:44Z"

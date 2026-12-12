@@ -4,61 +4,62 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "AI in wealth management, Account Aggregator, ONDC credit, T+0 settlement, green bonds, and fractional ownership.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
-  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
   "article_count": 4,
   "articles": [
     {
-      "title": "Nvidia Shifts to AI Chip Rentals Over Outright Sales to Curb Export Risks",
+      "title": "Nvidia to rent AI chips to overseas cloud providers, retaining ownership",
       "tldr": [
-        "Nvidia announced plans to rent AI computer systems directly to overseas cloud providers instead of selling them outright.",
-        "The strategic shift helps enforce export-control compliance by preventing cloud buyers from reselling systems.",
-        "The model replaces upfront hardware sales with recurring subscription revenue while exposing Nvidia to equipment depreciation risks."
+        "Nvidia will shift from selling AI GPUs to leasing them to foreign cloud operators, converting upfront sales into recurring rental fees.",
+        "The company will keep hardware on its books, exposing it to depreciation but aiming to curb chip smuggling to China.",
+        "CEO Jensen Huang said the model will be ready before market open on Dec 20, targeting long‑term revenue stability."
       ],
-      "wallet_impact": "Retail tech investors should note that this shift from upfront revenue to a recurring rental model will alter Nvidia's earnings trajectory and balance sheet risk profile.",
-      "sentiment": "Neutral",
+      "wallet_impact": "Retail investors may see steadier Nvidia earnings from rental fees, while fintech firms could face higher subscription costs for AI compute.",
+      "sentiment": "Actionable",
       "source_name": "Tech",
       "source_url": "https://economictimes.indiatimes.com/tech/technology/nvidia-trades-chip-sales-for-rentals-taking-on-risks-of-aging-hardware/articleshow/136672084.cms",
       "published_at": "2026-12-12T04:20:52Z"
     },
     {
-      "title": "Anthropic Set to Join Nasdaq 100 Index on December 21",
+      "title": "Anthropic added to Nasdaq‑100 index effective Dec 21 2026",
       "tldr": [
-        "Exchange operator Nasdaq confirmed that artificial intelligence pioneer Anthropic will be added to the Nasdaq 100 index.",
-        "The rebalancing will become effective prior to the market open on December 21, 2026.",
-        "Anthropic joins other incoming firms including General Motors and Hilton Worldwide, replacing companies like CoreWeave and Microchip Technology."
+        "Nasdaq announced AI firm Anthropic will join the Nasdaq‑100 on Dec 21, replacing CoreWeave and others.",
+        "The move follows Anthropic’s post‑IPO volatility but signals growing weight of generative‑AI firms in major indices.",
+        "Inclusion may boost the company’s visibility and attract index‑fund inflows."
       ],
-      "wallet_impact": "Index fund investors and retail shareholders holding Nasdaq 100 tracking products will see mandatory portfolio rebalancing into Anthropic shares ahead of December 21.",
+      "wallet_impact": "Investors holding Anthropic shares could benefit from index‑fund buying, potentially lifting the stock price.",
       "sentiment": "Bullish",
       "source_name": "Tech",
       "source_url": "https://economictimes.indiatimes.com/tech/technology/anthropic-to-join-tech-heavyweights-in-nasdaq-100-on-december-21/articleshow/136672188.cms",
       "published_at": "2026-12-12T04:29:54Z"
     },
     {
-      "title": "OpenAI Establishes First Mainland China Subsidiary to Manage Supply Chain Operations",
+      "title": "Instinct AI agent expands to Android, Signal and Telegram, launches revenue‑share deals",
       "tldr": [
-        "OpenAI set up a new unit named Aolian (Shanghai) Supply Chain Management Co Ltd in mainland China.",
-        "The subsidiary is designed to support supply chain operations and source specialized hardware components.",
-        "OpenAI has previously engaged Chinese manufacturers like Luxshare and Goertek for hardware assembly and component sourcing."
+        "Instinct, a free AI chat agent, now works on Android and within Signal and Telegram messaging apps.",
+        "CEO Noah Shinn said operating costs will become “nearly negligible” within 12‑18 months as user volume rises.",
+        "The startup has begun revenue‑share agreements with commerce partners that can embed transactions inside the chat."
       ],
-      "wallet_impact": "Global tech investors must monitor how expanding physical supply chain footprints in China influence compliance and geopolitical risk for major AI developers.",
-      "sentiment": "Neutral",
-      "source_name": "Tech",
-      "source_url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-sets-up-first-mainland-china-subsidiary/articleshow/136672709.cms",
-      "published_at": "2026-12-12T04:53:44Z"
-    },
-    {
-      "title": "AI Agent Startup Instinct Expands Platform Reach and Commerce Partnerships",
-      "tldr": [
-        "AI assistant startup Instinct is expanding availability from iMessage to Android, Signal, Telegram, and a dedicated app.",
-        "The company reported a dramatic drop in operational cost-to-serve as user adoption scales into the millions.",
-        "Instinct is rolling out new revenue-share models with integrated commerce partners operating inside the assistant."
-      ],
-      "wallet_impact": "Investors tracking consumer AI applications should watch how agentic commerce models unlock sustainable monetization channels without charging end users subscription fees.",
+      "wallet_impact": "Consumers can use Instinct’s free AI assistant across platforms for budgeting or payments, while merchants gain a new sales channel without upfront fees.",
       "sentiment": "Bullish",
       "source_name": "Tech",
       "source_url": "https://economictimes.indiatimes.com/tech/startups/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app/articleshow/136674190.cms",
       "published_at": "2026-12-12T06:29:52Z"
+    },
+    {
+      "title": "OpenAI establishes Shanghai subsidiary to manage China supply chain for AI devices",
+      "tldr": [
+        "OpenAI created Aolian (Shanghai) Supply Chain Management Co Ltd to oversee component sourcing and assembly in China.",
+        "The unit is partnering with Luxshare to build a pocket‑sized AI device and is in talks with Goertek for additional parts.",
+        "The move follows a $6.5 billion acquisition of a hardware startup founded by former Apple design chief Jony Ive."
+      ],
+      "wallet_impact": "The new Chinese unit could accelerate rollout of consumer AI hardware, offering Indian tech‑savvy buyers early access to affordable AI gadgets.",
+      "sentiment": "Neutral",
+      "source_name": "Tech",
+      "source_url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-sets-up-first-mainland-china-subsidiary/articleshow/136672709.cms",
+      "published_at": "2026-12-12T04:53:44Z"
     }
   ]
 }

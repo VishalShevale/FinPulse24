@@ -4,61 +4,62 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
   "article_count": 4,
   "articles": [
     {
-      "title": "PNB routes banking alerts through Truecaller in ₹176 cr deal, raising data‑privacy concerns",
+      "title": "PNB Faces Data Privacy Scrutiny Over ₹176-Crore SMS Routing Controversy via Truecaller",
       "tldr": [
-        "PNB allegedly used Truecaller Business Chat to send bulk alerts, bypassing traditional SMS channels.",
-        "The arrangement involved a ₹176 cr contract with messaging platform subsidiaries of Tanla Platforms.",
-        "Whistleblower warns of potential data‑privacy breaches and revenue loss for telecom operators."
+        "A whistleblower revealed that Punjab National Bank routed transactional alerts through Truecaller Business Chat instead of standard telecom channels.",
+        "The disputed SMS contract is valued at ₹176-Crore and managed via vendors Karix Mobile and ValueFirst Digital Media.",
+        "The alternative routing was allegedly executed without proper approval, triggering intense data privacy and regulatory concerns."
       ],
-      "wallet_impact": "Retail investors in PNB may see heightened scrutiny of the bank’s data practices, while telecom operators could face reduced SMS revenue of up to ₹176 cr.",
-      "sentiment": "Policy Shift",
+      "wallet_impact": "As a bank customer, your transactional alerts may have been routed through alternative messaging apps without explicit consent, raising privacy concerns regarding personal data handling.",
+      "sentiment": "Bearish",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/companies/news/pnb-customers-banking-alerts-routed-through-truecaller-whistleblower-flags-data-privacy-risks-in-176-crore-sms-deal-11797057074459.html",
       "published_at": "2026-12-12T06:49:23Z"
     },
     {
-      "title": "Third‑party risk costs firms ~5% of revenue annually, ACFE 2026 report finds",
+      "title": "SEBI Launches Investigation Into SpiceJet Over Disclosure Violations and Financial Irregularities",
       "tldr": [
-        "ACFE 2026 report estimates global firms lose about 5% of revenue each year to fraud.",
-        "Expanding third‑party ecosystems increase exposure to fraud and operational risk.",
-        "Continuous intelligence and monitoring are recommended to protect profitability."
+        "The Securities and Exchange Board of India has initiated a preliminary probe into SpiceJet's financial accounts and results.",
+        "The investigation focuses on potential disclosure violations and the alleged improper use of company funds.",
+        "This regulatory scrutiny adds mounting pressure on the cash-strapped airline as it struggles for financial survival."
       ],
-      "wallet_impact": "Businesses should allocate resources to continuous third‑party monitoring to avoid potential 5% revenue erosion from fraud.",
-      "sentiment": "Actionable",
-      "source_name": "SME",
-      "source_url": "https://economictimes.indiatimes.com/small-biz/security-tech/security/beyond-due-diligence-why-third-party-risk-management-needs-continuous-intelligence/articleshow/136673461.cms",
-      "published_at": "2026-12-12T05:48:26Z"
-    },
-    {
-      "title": "SEBI probes SpiceJet for alleged disclosure violations, adding pressure on cash‑strapped airline",
-      "tldr": [
-        "SEBI has opened a preliminary investigation into SpiceJet’s financial disclosures and fund usage.",
-        "The airline has repeatedly missed filing deadlines, raising transparency concerns for investors.",
-        "The probe adds to existing cash‑flow strain as the carrier seeks fresh capital."
-      ],
-      "wallet_impact": "SpiceJet shareholders risk further dilution or loss if the SEBI probe uncovers violations, potentially affecting the airline’s ability to raise fresh capital.",
+      "wallet_impact": "Investors holding shares in SpiceJet face heightened volatility and severe downside risks as regulatory probes threaten the carrier's ongoing survival.",
       "sentiment": "Bearish",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/companies/death-knell-for-spicejet-sebi-deepens-probe-as-airline-fights-for-survival-over-disclosure-violation-says-report-11797052529318.html",
       "published_at": "2026-12-12T05:42:58Z"
     },
     {
-      "title": "Manufacturing’s ripple effect boosts MSME ecosystem, driving India’s growth",
+      "title": "Lulu Group Expands Indian Footprint With 85,000 Sq. Ft. Outlet in Bengaluru Worth Jobs Boost",
       "tldr": [
-        "Manufacturing growth creates downstream demand for component makers and tool suppliers, expanding MSME activity.",
-        "Increased auto‑plant production triggers job creation and skill development across the supply chain.",
-        "The sector’s multiplier effect supports broader economic expansion, enhancing credit opportunities for MSMEs."
+        "Lulu Group India launched its eighth Bengaluru outlet in Electronic City, marking its 25th nationwide store.",
+        "The sprawling 85,000 square foot hypermarket offers daily essentials, fashion, and family entertainment options.",
+        "The new retail launch is projected to create 1,500 direct and indirect jobs for the local community."
       ],
-      "wallet_impact": "MSME owners can benefit from increased demand in manufacturing supply chains, improving sales prospects and access to working‑capital loans.",
+      "wallet_impact": "Local retail consumers gain expanded shopping options, while regional employment opportunities receive a positive boost in the Electronic City corridor.",
       "sentiment": "Bullish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/companies/news/lulu-group-india-opens-8th-bengaluru-outlet-in-electronic-city-check-list-of-stores-in-city-nationwide-tally-11797063858091.html",
+      "published_at": "2026-12-12T08:42:51Z"
+    },
+    {
+      "title": "Corporate Fraud Costs Companies 5% of Revenue Annually, Driving Demand for Continuous Third-Party Risk Intelligence",
+      "tldr": [
+        "Global organizations reportedly lose approximately 5% of their total annual revenue to fraud, according to recent ACFE data.",
+        "Third-party vendors, suppliers, and subcontractors heavily contribute to operational risks outside direct management control.",
+        "Experts emphasize that standard due diligence must evolve into continuous real-time risk intelligence to protect corporate profitability."
+      ],
+      "wallet_impact": "Business owners and entrepreneurs must allocate working capital toward robust third-party auditing to mitigate hidden supply chain fraud and operational leakages.",
+      "sentiment": "Actionable",
       "source_name": "SME",
-      "source_url": "https://economictimes.indiatimes.com/small-biz/sme-sector/why-is-manufacturing-becoming-central-to-indias-economic-growth-story/articleshow/136673305.cms",
-      "published_at": "2026-12-12T05:39:16Z"
+      "source_url": "https://economictimes.indiatimes.com/small-biz/security-tech/security/beyond-due-diligence-why-third-party-risk-management-needs-continuous-intelligence/articleshow/136673461.cms",
+      "published_at": "2026-12-12T05:48:26Z"
     }
   ]
 }

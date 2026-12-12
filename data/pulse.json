@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "generated_at": "2026-12-12T10:44:51Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 72,
-  "headline": "RBI rate hikes push repo rate to 6% as markets target Nifty upside and Supreme Court mandates bank pension revisions.",
+  "total_articles": 76,
+  "headline": "RBI Repo Rate Hike to 6.0% and Supreme Court Pension Mandate Dominate Macro Landscape as Precious Metals Correct",
   "key_metrics": [
     {
-      "label": "Nifty 50 Target",
-      "value": "30,000",
-      "delta": "ICICI Forecast 2027"
-    },
-    {
-      "label": "Policy Repo Rate",
-      "value": "6%",
-      "delta": "+50 bps"
+      "label": "Repo Rate",
+      "value": "6.0%",
+      "delta": "+75 bps"
     },
     {
       "label": "Home Loan Rates",
-      "value": "8.35%–8.85%",
+      "value": "8.35% - 8.85%",
       "delta": "Steady"
     },
     {
-      "label": "Monthly SIP",
-      "value": "₹100",
-      "delta": "Long-term Compounding"
+      "label": "MCX Gold",
+      "value": "Down 2%",
+      "delta": "-2% weekly"
+    },
+    {
+      "label": "Silver Drop",
+      "value": "Down 5%",
+      "delta": "-5%"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Hikes Repo Rate to 6% Amid Banking Liquidity Operations",
-      "summary": "The Reserve Bank of India raised the policy repo rate by 50 bps to 6% and scheduled a ₹50,000 crore variable rate repo auction. This tightening cycle will increase loan EMIs for retail borrowers while prompting banks to manage short-term liquidity.",
+      "title": "RBI Enacts Cumulative 75 Basis Point Repo Rate Hike to 6.0% Amid Inflation Pressures",
+      "summary": "The central bank has raised the repo rate to 6.0% to combat persistent inflation trends. Borrowers must prepare for higher interest outgoes across home, auto, and personal loan segments as lenders pass on transmission costs.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Supreme Court Mandates Bank Pension Revisions Using RBI Staff Formula",
-      "summary": "In a major relief for retirees, the Supreme Court directed banks to revise pension rates using the RBI staff formula. This legal mandate will directly boost monthly pension disbursements and improve post-retirement cash flow for beneficiaries.",
+      "title": "Supreme Court Directs Banks to Revise Retiree Pensions Using RBI Staff Formula",
+      "summary": "In a major relief for bank retirees, the Supreme Court has mandated the alignment of pension calculations with the RBI staff formula. Beneficiaries can look forward to enhanced monthly payouts and potential arrears.",
       "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Brokers Turn Bullish on Indian Equities as Nifty Eyes 30,000",
-      "summary": "ICICI Direct forecasts the Nifty 50 to reach 30,000 by 2027 while Jefferies raised its MSCI India EPS forecast and went overweight on equities. Analysts highlight selective stocks offering strong potential upside despite near-term volatility.",
+      "title": "Precious Metals Face Pressure as MCX Gold Drops 2% and Silver Plunges 5%",
+      "summary": "Global rate hike signals from the US Federal Reserve and a stronger dollar have triggered sharp corrections in bullion. Retail investors should anticipate near-term volatility and reassess safe-haven allocations.",
       "desk": "Markets Desk",
-      "sentiment": "Bullish"
+      "sentiment": "Bearish"
     }
   ]
 }

@@ -4,61 +4,62 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
   "provider_used": "groq:openai/gpt-oss-120b",
   "article_count": 4,
   "articles": [
     {
-      "title": "Jefferies raises MSCI India EPS forecast by 1% and goes overweight on Indian equities",
+      "title": "BofA cuts PI Industries target to ₹1,520, downgrades to Underperform",
       "tldr": [
-        "India is on track for its third earnings‑upgrade year since FY09, according to Jefferies.",
-        "The broker lifted MSCI India EPS estimates for FY27 by roughly 1%.",
-        "Strategist Christopher Wood increased the fund's weightage on Indian equities."
+        "BofA Securities lowers target price by 37% to ₹1,520 from ₹2,400.",
+        "Rating downgraded from Buy to Underperform amid farmer economics strain and pricing pressure.",
+        "Shares slipped to a fresh 52‑week low following the downgrade."
       ],
-      "wallet_impact": "Higher earnings expectations could lift Indian stock prices, offering retail investors potential upside on equity holdings.",
-      "sentiment": "Bullish",
-      "source_name": "Stocks",
-      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/gold-bitcoin-nvidia-amp-more-what-jefferies-chris-wood-said-in-his-latest-greed-amp-fear-report/slideshow/136676067.cms",
-      "published_at": "2026-12-12T08:14:26Z"
+      "wallet_impact": "Retail investors holding PI Industries may face further price decline, so reviewing or reducing exposure is advisable.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/stock-market-news/after-58-wealth-erosion-in-2026-ytd-bofa-securities-downgrades-pi-industries-check-share-price-target-rationale-11797065692369.html",
+      "published_at": "2026-12-12T10:10:04Z"
     },
     {
-      "title": "ICICI Direct sees Nifty 50 heading to 30,000 by 2027, flags nine stocks with up to 27% upside",
+      "title": "Motilal Oswal study names top 10 wealth creators 2021‑2026",
       "tldr": [
-        "ICICI Direct projects the Nifty 50 to reach 30,000 by calendar year 2027, implying about 16% upside from current levels.",
-        "The brokerage highlights nine stocks across banking, IT, capital goods, hotels, defence, pharma, autos and chemicals.",
-        "Selected picks are expected to deliver up to 27% gains over the next 12 months."
+        "Bharti Airtel, SBI, L&T, Sun Pharma, ONGC, NTPC, Mahindra & Mahindra, Coal India and Bharat Electronics led total‑return outperformance over the period.",
+        "Rankings based on total returns versus the Nifty 50 Total Return Index and metrics like RoE and earnings growth.",
+        "The top ten delivered returns well above the Nifty benchmark, cementing them as long‑term wealth generators."
       ],
-      "wallet_impact": "Investors who add the recommended stocks could capture up to 27% returns, boosting portfolio growth.",
+      "wallet_impact": "Investing in these proven performers could enhance portfolio returns relative to the broader market.",
+      "sentiment": "Bullish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/stock-market-news/airtel-sbi-icici-bank-l-t-to-sun-pharma-10-stocks-that-turned-into-biggest-wealth-creators-over-five-years-11797067185531.html",
+      "published_at": "2026-12-12T09:46:42Z"
+    },
+    {
+      "title": "Seven BSE 500 stocks post 5‑day winning streak, delivering up to 10% gains",
+      "tldr": [
+        "From Dec 7‑11, seven stocks in the BSE 500 rose each day, achieving cumulative returns between 1% and 10%.",
+        "The Sensex climbed 0.91% (765.42 points) to close at 84,605 during the same period.",
+        "Momentum suggests short‑term buying interest in these lagging‑behind stocks."
+      ],
+      "wallet_impact": "Retail traders could capture modest short‑term profits by buying the listed gainers before a potential pull‑back.",
+      "sentiment": "Bullish",
+      "source_name": "Stocks",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/concurrent-gainers-7-stocks-that-gain-for-5-days-in-a-row/slideshow/136676617.cms",
+      "published_at": "2026-12-12T08:48:25Z"
+    },
+    {
+      "title": "ICICI Direct forecasts Nifty 30,000 by 2027, recommends nine stocks with up to 27% upside",
+      "tldr": [
+        "Nifty 50 target of 30,000 implies ~16% upside from current levels, according to ICICI Direct’s 2027 outlook.",
+        "The brokerage highlights nine picks across sectors, each projected to deliver up to 27% gain over the next 12 months.",
+        "Recommendations include State Bank of India and other large‑cap names, aligning with expected macro‑economic recovery."
+      ],
+      "wallet_impact": "Retail investors can consider adding the suggested stocks to benefit from the anticipated market rally and individual upside.",
       "sentiment": "Actionable",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/market/stock-market-news/stocks-to-buy-sudarshan-chemical-itc-hotels-sbi-more-icici-direct-picks-9-shares-with-up-to-27-potential-gains-11797063159094.html",
       "published_at": "2026-12-12T08:31:00Z"
-    },
-    {
-      "title": "2026 IPOs average 13.5% listing gain; five lagging debuts later surged up to 187%",
-      "tldr": [
-        "In 2026, 120 mainboard IPOs were launched; 96 opened above issue price and 24 below.",
-        "The average listing gain on debut was 13.54%.",
-        "Five companies that opened with weak pricing later rallied between double‑digit and 187% gains."
-      ],
-      "wallet_impact": "Holding or buying dips in weak IPOs can generate substantial returns, as seen with post‑listing rallies of up to 187%.",
-      "sentiment": "Bullish",
-      "source_name": "Stocks",
-      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/omnitech-engineering-shadowfax-technologies-among-top-5-stocks-to-rally-up-to-187-after-weak-ipo-listings-in-2026/slideshow/136675905.cms",
-      "published_at": "2026-12-12T07:58:53Z"
-    },
-    {
-      "title": "Vedanta Iron & Steel to merge three subsidiaries, creating integrated mining‑steel entity",
-      "tldr": [
-        "Vedanta Iron & Steel approved the amalgamation of ESL Steel, Sesa Resources and Sesa Mining.",
-        "The merger aims to unify ore exploration, mining, logistics and steel production under one management.",
-        "A share‑exchange arrangement will be offered to ESL shareholders as part of the consolidation."
-      ],
-      "wallet_impact": "Shareholders will receive new shares in a larger, more diversified entity, potentially enhancing long‑term value.",
-      "sentiment": "Policy Shift",
-      "source_name": "mint",
-      "source_url": "https://www.livemint.com/market/stock-market-news/big-vedanta-group-restructuring-vedanta-iron-and-steel-approves-merger-of-3-subsidiaries-10-key-things-to-know-11797056541265.html",
-      "published_at": "2026-12-12T06:56:37Z"
     }
   ]
 }

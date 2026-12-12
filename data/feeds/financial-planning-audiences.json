@@ -4,57 +4,58 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Tailored strategies for NRIs, Gen Z earners, women investors, senior citizens, doctors, and dual-income families.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "article_count": 4,
   "articles": [
     {
-      "title": "Supreme Court Orders Banks to Revise Pension Rates for Retirees Using RBI Staff Formula",
+      "title": "Supreme Court Directs Banks to Revise Pension Rates for Retirees Using RBI Staff Formula",
       "tldr": [
-        "The Supreme Court directed banks to update and revise pension payouts for retirees following the formula used for Reserve Bank of India staff.",
-        "The bench emphasized that retired individuals deserve equal institutional fairness, dignity, and must not be treated as a spent force.",
-        "The directive applies broadly to member institutions under the umbrella of the Indian Banks' Association."
+        "The Supreme Court mandated that banks revise and update pension payouts for retired employees using the formula applied to Reserve Bank of India staff.",
+        "The bench emphasized that institutional mindsets must change to treat retirees with dignity rather than as a spent force.",
+        "The ruling applies to member banks represented by the Indian Banks' Association."
       ],
-      "wallet_impact": "Bank retirees can expect a positive revision in their pension amounts, directly boosting their monthly retirement income.",
+      "wallet_impact": "Retired bank employees can expect a positive revision in their pension amounts, improving their fixed monthly cash flows.",
       "sentiment": "Policy Shift",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
       "published_at": "2026-12-12T08:41:44Z"
     },
     {
+      "title": "Falling Gold Prices Threaten Household Borrowing Capacity After Triple Expansion in Gold Loans",
+      "tldr": [
+        "Gold loan outstanding balances expanded at a three-year CAGR of 45.3%, tripling since September 2023.",
+        "Recent corrections in gold prices from record highs are putting heavy pressure on gold-backed borrowing capacities.",
+        "Lower valuations of pledged jewellery reduce the maximum loan amounts households can secure against their gold assets."
+      ],
+      "wallet_impact": "Borrowers relying on gold loans may face reduced credit limits or margin calls if gold prices remain depressed.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/gold-loan-book-triples-in-3-years-but-falling-gold-prices-are-threatening-borrowing-capacity-what-lies-ahead-in-2027-11797068173591.html",
+      "published_at": "2026-12-12T10:31:46Z"
+    },
+    {
       "title": "Consumer Commission Fines Keralam Gramin Bank ₹75,000 Over Failed UPI Transaction",
       "tldr": [
-        "The Malappuram consumer commission penalised Keralam Gramin Bank with a ₹75,000 compensation order for a failed digital payment.",
-        "The penalty includes a full refund of the ₹50,000 stuck during a 2024 UPI transfer along with 7% annual interest.",
-        "An additional ₹25,000 was awarded to the complainant to cover litigation expenses and mental harassment."
+        "A consumer commission ordered Keralam Gramin Bank to pay ₹75,000 for a failed UPI transaction after money was debited but never credited.",
+        "The total compensation includes a refund of ₹50,000 with 7% annual interest alongside ₹25,000 for litigation expenses.",
+        "The ruling reinforces bank accountability in handling digital payment failures and service deficiencies."
       ],
-      "wallet_impact": "This ruling sets a strong precedent for bank accountability, ensuring bank customers have legal recourse for unresolved failed digital transfers.",
+      "wallet_impact": "Bank customers facing unaddressed digital transaction failures can successfully claim statutory compensation through consumer forums.",
       "sentiment": "Actionable",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
       "published_at": "2026-12-12T09:34:55Z"
     },
     {
-      "title": "Supreme Court Upholds Revocation of Property Gift Deed Given to Son by 86-Year-Old Father",
+      "title": "Avoid Dynamic Currency Conversion Traps on Credit Cards During Overseas Travel",
       "tldr": [
-        "The Supreme Court dismissed a son's appeal, upholding the revocation of an 86-year-old man's registered gift deed for a Mumbai flat.",
-        "The senior citizen was forced to live in an old-age home after transferring ownership because the son failed to provide basic maintenance.",
-        "The court ordered the son to immediately vacate the flat, reinforcing elder protection laws regarding property transfers."
+        "Opting to pay in Indian Rupees at foreign merchant card machines can trigger hidden currency conversion markups.",
+        "Using foreign currency billing helps avoid unnecessary conversion charges that silently bloat international travel expenses.",
+        "Travelers should carefully review Point of Sale terminal prompts to select local foreign currency over home currency."
       ],
-      "wallet_impact": "Senior citizens planning estate transfers should note that property gift deeds can be legally revoked if heirs fail to provide financial care and maintenance.",
-      "sentiment": "Actionable",
-      "source_name": "mint",
-      "source_url": "https://www.livemint.com/money/left-in-senior-home-with-no-resources-supreme-court-upholds-revocation-of-86-year-old-man-gift-deed-mumbai-flat-to-son-11797060748324.html",
-      "published_at": "2026-12-12T08:14:56Z"
-    },
-    {
-      "title": "Avoid Dynamic Currency Conversion Traps When Using Credit Cards for Overseas Travel",
-      "tldr": [
-        "International travellers are cautioned against selecting Indian Rupees at foreign point-of-sale terminals.",
-        "Choosing dynamic currency conversion often subjects transactions to exorbitant exchange rates and hidden conversion markups.",
-        "Using the local currency of the destination country helps international travelers avoid unnecessary extra charges."
-      ],
-      "wallet_impact": "Credit card users travelling abroad can save significantly on foreign exchange markups simply by always choosing to pay in the local currency.",
+      "wallet_impact": "International travelers and credit card users can avoid high hidden conversion fees by always choosing local currency when paying abroad.",
       "sentiment": "Actionable",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",

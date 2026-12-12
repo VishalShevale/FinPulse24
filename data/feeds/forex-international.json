@@ -4,48 +4,23 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "USD/INR exchange rate, India forex reserves, LRS remittance TCS, GIFT City IFSC, and global treasury yields.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 3,
+  "article_count": 1,
   "articles": [
     {
-      "title": "MCX Gold Drops 2% and Silver Plunges 5% on US Rate Hike Pressures",
+      "title": "MCX Gold Drops 2% and Silver Plunges 5% on US Federal Reserve Rate Hike Signals and Stronger Dollar",
       "tldr": [
-        "MCX gold registered a weekly decline of around 2% following aggressive macroeconomic tightening.",
-        "Silver prices suffered a steeper correction, plunging over 5% due to a stronger US dollar index.",
-        "The US Federal Reserve hiked interest rates by 25 basis points while signaling further policy tightening."
+        "MCX gold declined by roughly 2% over the week while silver plunged over 5% due to aggressive US policy tightening.",
+        "The US Federal Reserve raised interest rates by 25 basis points and signaled additional policy tightening for the upcoming year.",
+        "Elevated global treasury yields and a stronger US dollar added continuous downward pressure on precious metal valuations."
       ],
-      "wallet_impact": "Retail investors holding precious metals should expect continued near-term volatility as elevated global bond yields constrain bullion upside.",
+      "wallet_impact": "Retail investors holding precious metals should anticipate near-term volatility and higher opportunity costs as elevated global yields support the US dollar.",
       "sentiment": "Bearish",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/market/commodities/gold-silver-rates-today-12-december-2026-mcx-gold-falls-2-silver-tanks-5-this-week-where-are-prices-headed-11797051830263.html",
       "published_at": "2026-12-12T05:21:03Z"
-    },
-    {
-      "title": "Bitcoin Extends Decline Below $47,000 Amid Rising Security Concerns",
-      "tldr": [
-        "The world's largest cryptocurrency fell for the second consecutive session to trade near $47,511.",
-        "Prices briefly dipped below the $46,000 threshold, hitting $45,643 before a slight intraday recovery.",
-        "Broader risk appetite remained subdued due to growing cybersecurity worries surrounding AI and quantum computing."
-      ],
-      "wallet_impact": "Crypto investors face heightened risk profiles as institutional risk-off sentiment and technology security fears weigh on digital assets.",
-      "sentiment": "Bearish",
-      "source_name": "mint",
-      "source_url": "https://www.livemint.com/market/cryptocurrency/bitcoin-down-for-second-straight-day-at-47-511-key-things-to-watch-for-amid-ai-and-security-concerns-11797052486575.html",
-      "published_at": "2026-12-12T07:05:07Z"
-    },
-    {
-      "title": "Jefferies Picks Gold Over Bitcoin as Yellow Metal Nears Bottom",
-      "tldr": [
-        "Jefferies strategist Christopher Wood expects spot gold to form a solid price floor around $3,500 an ounce.",
-        "Spot gold recovered 1.2% in international trade to reach $3,726.90 after sliding to a low of $3,641.",
-        "Year-to-date, gold has retreated 12% while silver has dropped 36% from prior record highs."
-      ],
-      "wallet_impact": "Long-term investors looking to allocate capital to safe-haven assets may find current correction levels attractive for phased accumulation.",
-      "sentiment": "Bullish",
-      "source_name": "mint",
-      "source_url": "https://www.livemint.com/market/commodities/greed-and-fear-report-chris-wood-of-jefferies-prefers-gold-over-bitcoin-sees-yellow-metal-bottoming-out-soon-11797048868665.html",
-      "published_at": "2026-12-12T04:30:05Z"
     }
   ]
 }

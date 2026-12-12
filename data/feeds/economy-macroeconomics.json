@@ -4,48 +4,62 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI MPC repo decisions, CPI inflation, GDP growth, GST collections, fiscal deficit, and US Fed rate trajectory.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
-  "article_count": 3,
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 4,
   "articles": [
     {
-      "title": "RBI hikes policy repo rate by 50 bps to 6% on Dec 4 2026",
+      "title": "RBI Delivers Cumulative 75 Basis Point Repo Rate Hike to 6.0% Amid Inflation Pressures",
       "tldr": [
-        "RBI MPC increased the policy repo rate by 50 basis points to 6% on Dec 4 2026, following a 25 bp hike in October, totaling 75 bps of tightening this cycle.",
-        "The move targets persistent CPI inflation that remains above the RBI’s 4% medium‑term goal.",
-        "Higher rates raise borrowing costs, adding roughly ₹1,500–₹2,000 per month on a ₹10 Lakh home loan."
+        "The Reserve Bank of India raised the policy repo rate by 50 basis points to 6.00% in December 2026.",
+        "This follows an earlier 25-basis-point hike in October, bringing the current tightening cycle's total increase to 75 basis points.",
+        "Analysts note that while higher rates anchor inflation expectations, they pose a balancing act against rural demand and recovery."
       ],
-      "wallet_impact": "Retail borrowers will see loan EMIs rise as the repo rate reaches 6%, increasing monthly payments by about ₹1,500–₹2,000 on a ₹10 Lakh mortgage.",
+      "wallet_impact": "Borrowers should expect higher interest rates on home, auto, and personal loans as banks pass on the RBI's repo rate hike.",
       "sentiment": "Policy Shift",
       "source_name": "Telangana Today",
       "source_url": "https://telanganatoday.com/opinion-rate-hike-vs-rural-reality-rbis-difficult-balancing-act",
       "published_at": "2026-12-11T18:53:56Z"
     },
     {
-      "title": "RBI Governor reviews 2025‑26 cycle: 125 bps of repo cuts, growth slows to 5.4% in Q2 FY25",
+      "title": "India and Canada Advance Comprehensive Economic Partnership Agreement Targeting $70 Billion Trade by 2030",
       "tldr": [
-        "RBI cut the repo rate by 125 basis points in 2025, from 6.5% to 5.25%, before the recent hike.",
-        "Economic growth decelerated to 5.4% YoY in Q2 FY25, prompting a shift back to tightening.",
-        "Earlier cuts lowered loan interest, trimming about ₹1,200 per month on a ₹10 Lakh home loan."
+        "Prime Minister Narendra Modi and Canadian leaders are finalizing a Comprehensive Economic Partnership Agreement (CEPA).",
+        "The pact aims to expand bilateral trade to ₹5,80,000 Cr ($70 billion) by 2030 across sectors like energy, critical minerals, and AI.",
+        "The agreement follows swift diplomatic negotiations over the past year to build stronger cross-border market access."
       ],
-      "wallet_impact": "The earlier repo cuts had reduced loan interest costs, but the latest hike erases much of that benefit, raising monthly payments for borrowers again.",
-      "sentiment": "Policy Shift",
-      "source_name": "Observer Voice",
-      "source_url": "https://observervoice.com/rbi-governors-third-year-achievements-and-ongoing-challenges-256877/",
-      "published_at": "2026-12-12T02:09:34Z"
+      "wallet_impact": "Investors in export-oriented sectors, energy, and technology stands to benefit as new bilateral trade channels open up.",
+      "sentiment": "Bullish",
+      "source_name": "Economy",
+      "source_url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/70-billion-india-canada-trade-target-by-2030-says-pm-modi-during-toronto-address/articleshow/136671060.cms",
+      "published_at": "2026-12-12T02:41:49Z"
     },
     {
-      "title": "India Q3 FY25 GDP expands 7.9% YoY while inflation stays above RBI’s 4% target",
+      "title": "India Records 7.9% GDP Growth in July-September Quarter as FII Inflows Hit Record Highs",
       "tldr": [
-        "GDP grew 7.9% YoY in the July‑September quarter, outpacing most forecasts.",
-        "CPI inflation remains above the RBI’s 4% ceiling, keeping pressure for tighter policy.",
-        "Foreign inflows of $136 billion are expected between 2029‑31, but productivity growth remains flat."
+        "India's economy expanded by 7.9% during the July to September quarter.",
+        "Foreign investors injected record sums into Indian equities during November, reflecting sustained market confidence.",
+        "Economists warn that managing upcoming dollar inflows and inflation crossing central bank thresholds remain key medium-term challenges."
       ],
-      "wallet_impact": "Robust GDP growth could lift equity returns for investors, yet sustained inflation may keep interest rates high, limiting returns on savings and fixed‑income assets.",
+      "wallet_impact": "Retail equity investors can expect strong market liquidity backed by robust macroeconomic growth prints and high foreign institutional inflows.",
       "sentiment": "Bullish",
       "source_name": "Swarajya",
       "source_url": "https://swarajyamag.com/economy/prof-prasanna-tantri-on-borrowed-dollars-inflation-and-productivity",
       "published_at": "2026-12-11T12:45:07Z"
+    },
+    {
+      "title": "Banking Sector Eyes Net Interest Margin Recovery as Economists Anticipate Further Monetary Tightening",
+      "tldr": [
+        "Commercial banks are positioning for a margin recovery following the recent consecutive repo rate hikes by the RBI.",
+        "Economists project continued monetary tightening measures if core inflation indicators remain elevated.",
+        "Lending institutions are adjusting deposit and lending rates upward to safeguard asset-liability yields."
+      ],
+      "wallet_impact": "Bank depositors will likely see higher interest rates on fixed deposits, while credit consumers face a more expensive borrowing environment.",
+      "sentiment": "Actionable",
+      "source_name": "Business Standard",
+      "source_url": "https://www.business-standard.com/industry/banking/rbi-repo-rate-terminal-rate-6-5-per-cent-mpc-monetary-tightening-bank-margins-deposit-rates-126121101002_1.html",
+      "published_at": "2026-12-11T12:57:56Z"
     }
   ]
 }

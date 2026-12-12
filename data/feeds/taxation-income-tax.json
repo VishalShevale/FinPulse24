@@ -4,18 +4,19 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "CBDT notifications, New vs Old Tax Regime updates, capital gains, TDS/TCS rules, and ITR compliance.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
   "article_count": 1,
   "articles": [
     {
-      "title": "Supreme Court directs banks to align retiree pensions with RBI staff formula",
+      "title": "Supreme Court Directs Banks to Revise Pensions Using RBI Staff Formula",
       "tldr": [
-        "The Supreme Court ordered all banks to revise retirees' pension calculations to match the formula used for RBI staff.",
-        "The bench stressed that retirees deserve the same fairness as active employees and should not be treated as a “spent force.”",
-        "Banks, as members of the Indian Banks' Association, must implement the revised pension scheme promptly."
+        "The Supreme Court mandated that banks must update and revise pension payouts for retirees following the formula used for Reserve Bank of India staff.",
+        "The bench emphasized that retirees deserve institutional fairness, dignity, and must not be treated as a spent force after superannuation.",
+        "The directive applies to member banks under the umbrella of the Indian Banks Association."
       ],
-      "wallet_impact": "Retirees can expect higher pension payouts, improving their monthly cash flow and financial security.",
+      "wallet_impact": "Retired bank employees can expect an upward revision in their regular pension disbursements once banks fully implement the Supreme Court directive.",
       "sentiment": "Policy Shift",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",

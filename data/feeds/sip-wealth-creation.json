@@ -4,18 +4,19 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Systematic investment plans, step-up SIP trends, long-term compounding, and retail investor flows.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "article_count": 1,
   "articles": [
     {
-      "title": "Historical compounding power: How a modest ₹100 monthly SIP since 2012 demonstrates long-term wealth creation",
+      "title": "Long-Term Wealth Compounding: How Small Monthly SIPs Grow Over Decades",
       "tldr": [
-        "Analyzing long-term equity mutual fund performance highlights the compounding benefits of starting early through Systematic Investment Plans.",
-        "Even a nominal monthly commitment of ₹100 initiated during the release of The Avengers in 2012 would have grown substantially by 2026.",
-        "Retail investors are continually encouraged to utilize step-up SIPs to outpace inflation and build sizable long-term corpora."
+        "Analyzing historical mutual fund returns highlights the power of starting small systematic investment plans early.",
+        "While entertainment events like movie premieres involve short-term discretionary spending of up to ₹10,000, disciplined investing builds substantial corpus over time.",
+        "Consistent long-term investing protects retail savers from inflation and leverages market compounding effectively."
       ],
-      "wallet_impact": "Regularly investing small amounts through systematic plans builds a substantial financial cushion over the long term, protecting your portfolio from short-term market volatility.",
+      "wallet_impact": "Starting a small monthly SIP instead of spending on short-term luxuries helps build a substantial long-term wealth corpus through the power of compounding.",
       "sentiment": "Bullish",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/personal-finance/from-the-first-avengers-movie-to-doomsday-how-your-money-would-have-grown-today-if-you-had-started-100-sip-in-2012-11797062664144.html",

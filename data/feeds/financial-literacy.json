@@ -4,57 +4,58 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "SEBI/RBI investor awareness drives, finfluencer regulations, scam alerts, and foundational money frameworks.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "article_count": 4,
   "articles": [
     {
-      "title": "Consumer Commission Orders Bank to Pay ₹75,000 for Failed UPI Transaction",
+      "title": "Consumer Court Fines Keralam Gramin Bank ₹75,000 for Failed UPI Transaction",
       "tldr": [
-        "A consumer commission directed Keralam Gramin Bank to pay ₹75,000 in compensation and refunds for a failed UPI transfer.",
-        "The penalty includes a refund of the original ₹50,000 failed transaction amount along with a 7% annual interest rate.",
-        "An additional ₹25,000 was awarded to the aggrieved customer for overall inconvenience and litigation expenses."
+        "A Malappuram consumer commission ordered Keralam Gramin Bank to pay ₹75,000 in total compensation to a customer.",
+        "The payout includes a refund of ₹50,000 lost in a failed UPI transfer along with 7% annual interest.",
+        "The remaining ₹25,000 covers direct compensation and litigation expenses for deficiency in service."
       ],
-      "wallet_impact": "This ruling strengthens retail accountability for payment failures, assuring users that banks must compensate financial losses resulting from delayed or failed UPI transfers.",
+      "wallet_impact": "This ruling protects bank customers by ensuring that financial institutions are legally penalized and held accountable for failed UPI transfers.",
       "sentiment": "Actionable",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
       "published_at": "2026-12-12T09:34:55Z"
     },
     {
-      "title": "Moody's Warns Gold Loan Approvals May Tighten Amid Price Drops and Rising Defaults",
+      "title": "Falling Gold Prices Threaten Borrower Capacity as Gold Loan Books Triple",
       "tldr": [
-        "Moody's Ratings indicated that further drops in gold prices could lead to tighter gold loan approvals by non-banking financial companies.",
-        "Lenders currently possess adequate capital buffers to absorb market pressures despite rising defaults and lower recoveries.",
-        "A prolonged slump in gold prices risks severely hampering the valuation headroom available for fresh gold-backed borrowings."
+        "Gold loan outstanding balances expanded at a three-year CAGR of 45.3%, tripling since September 2023 according to Axis Capital.",
+        "Recent corrections in record-high gold prices have started putting immediate pressure on gold-backed borrowing capacity.",
+        "A sustained price drop risks reducing the value of pledged jewellery and increasing overall loan default concerns."
       ],
-      "wallet_impact": "Borrowers relying on gold loans may face stricter LTV ratios and harder eligibility checks if gold prices continue to remain volatile or drop further.",
+      "wallet_impact": "Gold borrowers face reduced loan eligibility and potential margin calls if precious metal prices continue to correct downwards.",
       "sentiment": "Bearish",
       "source_name": "mint",
-      "source_url": "https://www.livemint.com/money/gold-loan-approvals-to-become-more-difficult-drop-in-gold-prices-increases-in-defaults-will-weigh-on-lenders-11797065115578.html",
-      "published_at": "2026-12-12T09:16:34Z"
+      "source_url": "https://www.livemint.com/money/personal-finance/gold-loan-book-triples-in-3-years-but-falling-gold-prices-are-threatening-borrowing-capacity-what-lies-ahead-in-2027-11797068173591.html",
+      "published_at": "2026-12-12T10:31:46Z"
     },
     {
-      "title": "Supreme Court Directs Banks to Revise Pensions Using RBI Staff Formula",
+      "title": "Supreme Court Directs Banks to Revise Retiree Pensions Using RBI Staff Formula",
       "tldr": [
-        "The Supreme Court mandated that banks update and revise pensions for retirees in line with the formula used for Reserve Bank of India staff.",
-        "The bench emphasized that retirees deserve equal institutional dignity and fairness compared to active employees.",
-        "The ruling applies broadly to member banks operating under the umbrella of the Indian Banks' Association."
+        "The Supreme Court ordered banks to update and revise pensions for retirees matching the formula used for Reserve Bank of India staff.",
+        "The bench emphasized that institutional mindsets must change and retirees deserve the same fairness and dignity as active employees.",
+        "The ruling applies to banks that are members of the Indian Banks' Association."
       ],
-      "wallet_impact": "Retired bank employees stand to benefit from a significant upward revision in their pension payouts matching central banking standards.",
+      "wallet_impact": "Retired bank employees stand to benefit from a significant upward revision in their regular pension payouts.",
       "sentiment": "Policy Shift",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
       "published_at": "2026-12-12T08:41:44Z"
     },
     {
-      "title": "Avoid Paying in Indian Rupees on Overseas Card Machines to Save on Hidden Charges",
+      "title": "Avoid Dynamic Currency Conversion Fees When Using Credit Cards Abroad",
       "tldr": [
-        "International travelers using credit cards abroad are warned against selecting Indian Rupees at foreign merchant card terminals.",
-        "Dynamic currency conversion at foreign points of sale often levies hidden markups and unfavorable exchange rates.",
-        "Opting to pay in the local foreign currency helps bypass these unnecessary conversion fees during overseas shopping."
+        "Choosing to pay in Indian Rupees at foreign merchant POS terminals can quietly inflate international holiday expenses.",
+        "Dynamic Currency Conversion introduces hidden markups and unfavorable exchange rates compared to paying in local foreign currency.",
+        "Travelers should carefully select local currency billing on credit card machines to avoid unnecessary conversion charges."
       ],
-      "wallet_impact": "International cardholders can prevent stealthy markup charges on foreign vacations by always choosing local currency billing at checkout terminals.",
+      "wallet_impact": "International travelers and credit card users can save substantial money on foreign exchange markups by always opting to pay in the local currency.",
       "sentiment": "Actionable",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",

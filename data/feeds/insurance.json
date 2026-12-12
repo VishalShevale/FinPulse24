@@ -4,22 +4,23 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "IRDAI regulations, term life & health insurance claim ratios, cashless hospitalization, and ULIP/annuity updates.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
-  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
   "article_count": 1,
   "articles": [
     {
-      "title": "Moody's Warns Falling Gold Prices And Rising Defaults Could Make Gold Loans Harder To Secure",
+      "title": "Supreme Court directs banks to align retirees' pensions with RBI staff formula",
       "tldr": [
-        "Moody's Ratings indicated that further drops in gold prices and rising defaults may tighten gold loan approvals for NBFCs.",
-        "Current earnings and capital buffers are deemed sufficient by lenders to absorb near-term pressure.",
-        "Prolonged depression in gold prices risks lower recoveries and stricter lending norms for borrowers."
+        "The Supreme Court ordered all banks to revise retirees' pension calculations to match the formula used for RBI staff.",
+        "The bench emphasized that retirees should not be treated as a “spent force” and must receive fair pension benefits.",
+        "The directive applies to banks that are members of the Indian Banks' Association, mandating immediate implementation."
       ],
-      "wallet_impact": "Borrowers seeking gold loans should anticipate stricter valuations and tighter approval criteria if gold prices remain volatile.",
-      "sentiment": "Bearish",
+      "wallet_impact": "Retirees will likely receive higher pension payouts as banks adjust calculations to the RBI staff formula, boosting their monthly cash flow.",
+      "sentiment": "Policy Shift",
       "source_name": "mint",
-      "source_url": "https://www.livemint.com/money/gold-loan-approvals-to-become-more-difficult-drop-in-gold-prices-increases-in-defaults-will-weigh-on-lenders-11797065115578.html",
-      "published_at": "2026-12-12T09:16:34Z"
+      "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
+      "published_at": "2026-12-12T08:41:44Z"
     }
   ]
 }

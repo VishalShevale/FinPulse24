@@ -4,22 +4,62 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Salary hikes, CTC structuring, Section 44ADA freelance taxation, ESOPs, and creator/consulting income streams.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 1,
+  "article_count": 4,
   "articles": [
     {
-      "title": "Supreme Court Directs Banks to Revise Pension Rates for Retirees Using RBI Staff Formula",
+      "title": "Supreme Court Orders Banks to Revise Pension Structure for Retirees Using RBI Formula",
       "tldr": [
-        "The Supreme Court mandated that banks must revise pension payouts for retired employees using the formula applicable to Reserve Bank of India staff.",
-        "The bench emphasized that institutional mindsets must change and retirees deserve dignity and fairness equal to active service employees.",
-        "The directive applies to member banks of the Indian Banks' Association that had resisted pension updates."
+        "The Supreme Court mandated that banks must revise and update pension payouts for retirees in line with the formula used for Reserve Bank of India staff.",
+        "The bench emphasized that institutional mindsets must change to treat retirees with dignity rather than as a spent force.",
+        "The directive applies to member banks under the Indian Banks' Association framework."
       ],
-      "wallet_impact": "Retired bank employees can expect revised and potentially higher pension disbursements following the Supreme Court's mandate.",
+      "wallet_impact": "Bank retirees can expect an upward revision in their pension amounts once banks implement the Supreme Court's mandated RBI formula.",
       "sentiment": "Policy Shift",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
       "published_at": "2026-12-12T08:41:44Z"
+    },
+    {
+      "title": "Consumer Commission Fines Keralam Gramin Bank ₹75,000 for Failed UPI Transaction",
+      "tldr": [
+        "The Malappuram consumer commission penalized Keralam Gramin Bank ₹75,000 following a complaint over a failed digital transfer.",
+        "The order includes a refund of ₹50,000 for the stuck UPI transaction alongside 7% annual interest.",
+        "An additional ₹25,000 was awarded as compensation and litigation expenses for service deficiency."
+      ],
+      "wallet_impact": "Bank customers facing unfair financial losses due to unresolved failed digital transactions have judicial backing to claim strict compensation.",
+      "sentiment": "Actionable",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
+      "published_at": "2026-12-12T09:34:55Z"
+    },
+    {
+      "title": "Falling Gold Prices Threaten Household Borrowing Capacity After 3-Year Lending Boom",
+      "tldr": [
+        "Gold loan outstanding balances expanded at a robust three-year CAGR of 45.3%, tripling since September 2023.",
+        "Recent declines in gold prices from record highs are putting immediate pressure on household borrowing capacity.",
+        "Sustained price corrections reduce the pledged value of jewellery, raising concerns for active borrowers."
+      ],
+      "wallet_impact": "Borrowers relying on gold loans may see their eligible loan limits shrink and face margin calls if gold prices remain depressed.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/gold-loan-book-triples-in-3-years-but-falling-gold-prices-are-threatening-borrowing-capacity-what-lies-ahead-in-2027-11797068173591.html",
+      "published_at": "2026-12-12T10:31:46Z"
+    },
+    {
+      "title": "Consumer Court Directs Railways to Pay ₹22,245 for Train Delay Causing Missed Connection",
+      "tldr": [
+        "The Patna District Consumer Disputes Redressal Commission ordered Railways to pay ₹22,245 to an affected passenger.",
+        "The penalty was levied due to a service deficiency after the Rajendra Nagar-Howrah Express arrived late, causing the passenger to miss a connecting train.",
+        "The compensation covers financial loss, discomfort, and applicable interest costs."
+      ],
+      "wallet_impact": "Train passengers who suffer financial loss and missed connections due to severe delays can successfully claim compensation through consumer forums.",
+      "sentiment": "Actionable",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/train-delay-case-consumer-commission-orders-railways-to-pay-rs-22-245-to-a-passenger-who-missed-his-connecting-train-11797066301645.html",
+      "published_at": "2026-12-12T09:22:46Z"
     }
   ]
 }

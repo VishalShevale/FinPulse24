@@ -4,18 +4,19 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "Reward point devaluations, lounge access rule changes, RuPay UPI credit cards, forex markups, and cashback offers.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
   "article_count": 1,
   "articles": [
     {
-      "title": "Choosing Indian rupee payment on foreign merchants adds hidden fees to credit card bills",
+      "title": "Avoid Dynamic Currency Conversion Traps on Credit Cards During Foreign Travel",
       "tldr": [
-        "Selecting INR on a foreign card terminal triggers dynamic currency conversion, adding extra fees beyond the merchant’s base price.",
-        "Hidden markup on the conversion raises the total credit‑card bill without the user’s awareness.",
-        "Opting for the card’s default foreign currency avoids the unnecessary increase in overseas spending."
+        "Choosing to pay in Indian Rupees at foreign merchant terminals can trigger steep hidden conversion markups.",
+        "Always opt to be billed in the local foreign currency of the destination country to minimize extra fees.",
+        "Credit card holders should review their card's foreign exchange markup structure before heading abroad."
       ],
-      "wallet_impact": "Paying in Indian rupees abroad can inflate your credit‑card bill by a few percent, reducing the purchasing power of your ₹ savings.",
+      "wallet_impact": "Credit card users travelling overseas can prevent unexpected currency conversion charges by always choosing local currency billing at point-of-sale terminals.",
       "sentiment": "Actionable",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",

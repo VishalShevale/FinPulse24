@@ -4,57 +4,58 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
   "article_count": 4,
   "articles": [
     {
-      "title": "Supreme Court directs banks to align retirees' pensions with RBI staff formula",
+      "title": "Consumer Commission Fines Bank ₹75,000 for Failed UPI Transaction",
       "tldr": [
-        "SC ordered all banks to recalculate retirees' pension using the RBI staff formula.",
-        "The directive applies to banks under the Indian Banks' Association.",
-        "Aim is to ensure parity with active RBI employees, potentially raising pension payouts."
+        "A consumer commission in Malappuram ordered Keralam Gramin Bank to pay ₹75,000 in total compensation to a customer.",
+        "The payout includes a refund of ₹50,000 for a failed UPI transaction carrying a 7% annual interest rate.",
+        "An additional ₹25,000 was awarded to cover litigation expenses and overall consumer compensation."
       ],
-      "wallet_impact": "Retirees can expect higher monthly pension payouts as banks adjust amounts to match the RBI staff formula, boosting their disposable income.",
+      "wallet_impact": "This ruling protects digital payments users by confirming that banks are financially liable for unresolved failed UPI transfers.",
+      "sentiment": "Actionable",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
+      "published_at": "2026-12-12T09:34:55Z"
+    },
+    {
+      "title": "Falling Gold Prices Threaten Household Borrowing Capacity on Gold Loans",
+      "tldr": [
+        "Gold loan outstanding balances expanded rapidly at a three-year CAGR of 45.3%, tripling since September 2023.",
+        "Recent declines in record gold prices are reducing the value of pledged jewellery for retail borrowers.",
+        "Moody's notes that lenders retain capital buffers, but persistent price drops risk tighter approvals and higher defaults."
+      ],
+      "wallet_impact": "Borrowers relying on gold loans must monitor falling valuations, which can unexpectedly lower their maximum borrowing limits or trigger margin calls.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/gold-loan-book-triples-in-3-years-but-falling-gold-prices-are-threatening-borrowing-capacity-what-lies-ahead-in-2027-11797068173591.html",
+      "published_at": "2026-12-12T10:31:46Z"
+    },
+    {
+      "title": "Supreme Court Directs Banks to Revise Retiree Pensions Using RBI Formula",
+      "tldr": [
+        "The Supreme Court directed banks to update and revise pension payouts for retirees following the RBI staff formula.",
+        "The bench emphasized that retired individuals deserve institutional fairness and dignity matching active employees.",
+        "The mandate applies broadly to member banks functioning under the umbrella of the Indian Banks' Association."
+      ],
+      "wallet_impact": "Bank retirees can anticipate prospective pension revisions and potential arrears aligned with the updated calculation standard.",
       "sentiment": "Policy Shift",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
       "published_at": "2026-12-12T08:41:44Z"
     },
     {
-      "title": "Gold loan approvals likely to tighten as gold prices fall and defaults rise",
+      "title": "Foreign Travelers Warned Against DCC Credit Card Charges on International Trips",
       "tldr": [
-        "Moody's warns that a further drop in gold prices could make gold loan approvals stricter.",
-        "Rising defaults and lower recoveries may pressure gold‑focused NBFCs.",
-        "Current earnings and capital buffers are adequate, but a prolonged price slump could strain lenders."
+        "Using credit cards abroad can introduce hidden costs if merchants use Dynamic Currency Conversion.",
+        "Opting to pay in Indian Rupees at foreign terminals incurs steep conversion markups and unfavorable exchange rates.",
+        "Travelers are advised to always settle bills in the local foreign currency to minimize international transaction fees."
       ],
-      "wallet_impact": "Borrowers seeking gold loans may face stricter eligibility and lower loan amounts, limiting immediate cash access.",
-      "sentiment": "Bearish",
-      "source_name": "mint",
-      "source_url": "https://www.livemint.com/money/gold-loan-approvals-to-become-more-difficult-drop-in-gold-prices-increases-in-defaults-will-weigh-on-lenders-11797065115578.html",
-      "published_at": "2026-12-12T09:16:34Z"
-    },
-    {
-      "title": "Consumer commission orders ₹22,245 compensation for passenger delayed by train",
-      "tldr": [
-        "Passenger Vishal Anand awarded ₹22,245 for missing a connecting train after a delay.",
-        "Commission cited deficiency in service by Railways as the cause.",
-        "Order includes interest on the compensation amount as per the commission's directive."
-      ],
-      "wallet_impact": "Travelers can claim up to ₹22,245 in compensation for train delays, helping recover lost expenses.",
-      "sentiment": "Actionable",
-      "source_name": "mint",
-      "source_url": "https://www.livemint.com/money/personal-finance/train-delay-case-consumer-commission-orders-railways-to-pay-rs-22-245-to-a-passenger-who-missed-his-connecting-train-11797066301645.html",
-      "published_at": "2026-12-12T09:22:46Z"
-    },
-    {
-      "title": "Choosing INR at foreign merchants can add hidden fees to credit card bills",
-      "tldr": [
-        "Selecting INR at overseas POS triggers dynamic currency conversion, adding hidden fees.",
-        "Paying in the merchant’s foreign currency usually results in lower overall cost.",
-        "Travelers should opt for the foreign currency option to avoid extra conversion charges."
-      ],
-      "wallet_impact": "Choosing the foreign currency option on overseas card terminals can save travelers the hidden conversion fees, preserving their travel budget.",
+      "wallet_impact": "International travelers can save substantial sums on foreign exchange fees by declining Dynamic Currency Conversion at overseas card terminals.",
       "sentiment": "Actionable",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",

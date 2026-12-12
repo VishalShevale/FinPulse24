@@ -4,57 +4,58 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Updates to tax calculators, EPF/NPS estimators, EMI amortization, XIRR tracking, and wealth-tech platforms.",
-  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "updated_at": "2026-12-12T10:44:51Z",
+  "generated_at": "2026-12-12T10:44:51Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "article_count": 4,
   "articles": [
     {
-      "title": "Consumer Commission Fines Keralam Gramin Bank ₹75,000 for Failed UPI Transaction",
+      "title": "Falling gold prices pressure household borrowing capacity as gold loans triple in three years",
       "tldr": [
-        "The Malappuram consumer commission penalized Keralam Gramin Bank ₹75,000 for a failed UPI transaction.",
-        "The penalty includes a refund of ₹50,000 with 7 percent annual interest for the uncredited transfer made in February 2024.",
-        "An additional ₹25,000 was awarded to the complainant for mental agony and litigation expenses."
+        "Gold loan outstanding balances expanded at a three-year CAGR of 45.3%, tripling since September 2023.",
+        "Recent declines from 2026 record high gold prices are putting pressure on gold-backed borrowing limits.",
+        "A sustained correction in pledged jewellery valuation reduces the maximum credit available to retail borrowers."
       ],
-      "wallet_impact": "Bank customers facing unresolved failed UPI transactions can seek legal recourse and financial compensation through consumer forums for banking deficiencies.",
+      "wallet_impact": "Retail borrowers relying on gold pledges should re-evaluate their loan-to-value ratios as falling gold prices restrict maximum borrowing limits and risk margin calls.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/gold-loan-book-triples-in-3-years-but-falling-gold-prices-are-threatening-borrowing-capacity-what-lies-ahead-in-2027-11797068173591.html",
+      "published_at": "2026-12-12T10:31:46Z"
+    },
+    {
+      "title": "Consumer commission penalizes Keralam Gramin Bank ₹75,000 for failed UPI transaction",
+      "tldr": [
+        "The Malappuram consumer commission ordered Keralam Gramin Bank to pay ₹75,000 in total compensation.",
+        "The penalty includes a ₹50,000 refund for an uncredited UPI transfer along with 7% annual interest.",
+        "An additional ₹25,000 was awarded to the complainant to cover litigation expenses and financial distress."
+      ],
+      "wallet_impact": "Bank customers facing uncredited funds from failed digital transfers can legally claim financial compensation and interest for service deficiencies.",
       "sentiment": "Actionable",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
       "published_at": "2026-12-12T09:34:55Z"
     },
     {
-      "title": "Supreme Court Directs Banks to Revise Pensions Using RBI Staff Formula",
+      "title": "Supreme Court directs banks to revise retiree pensions aligning with RBI staff formula",
       "tldr": [
-        "The Supreme Court mandated banks to update and revise pension payouts for retirees in line with the Reserve Bank of India staff formula.",
-        "The bench emphasized that retirees deserve equal fairness and dignity, directing the Indian Banks' Association members to comply.",
-        "This ruling overrides previous stagnation in pension revisions for legacy bank retirees across member institutions."
+        "The Supreme Court mandated member banks of the Indian Banks' Association to update retiree pensions.",
+        "The revision must follow the exact pension calculation formula applicable to Reserve Bank of India staff.",
+        "The bench emphasized that institutional frameworks must treat superannuated individuals with financial fairness and dignity."
       ],
-      "wallet_impact": "Retired bank employees can anticipate a positive revision in their monthly pension amounts following the implementation of the Supreme Court directive.",
+      "wallet_impact": "Retired bank employees can expect revised pension payouts and potential arrears once financial institutions implement the updated calculation formula.",
       "sentiment": "Policy Shift",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
       "published_at": "2026-12-12T08:41:44Z"
     },
     {
-      "title": "Moody's Warns of Tighter Gold Loan Approvals Amid Falling Prices and Defaults",
+      "title": "Avoid dynamic currency conversion traps on credit cards to prevent inflated foreign holiday bills",
       "tldr": [
-        "Moody's Ratings reports that plunging gold prices and climbing default rates could make gold loan approvals significantly stricter.",
-        "Despite potential recovery pressures on NBFCs, sector lenders currently maintain adequate earnings and capital buffers.",
-        "Extended periods of depressed gold valuations threaten to increase downside risks for gold-focused financial institutions."
+        "International travellers using credit cards abroad should carefully select transaction currencies at merchant terminals.",
+        "Choosing to pay in Indian Rupees at foreign point-of-sale machines incurs hidden conversion markups.",
+        "Selecting the local destination currency helps avoid exorbitant exchange rate charges during overseas shopping."
       ],
-      "wallet_impact": "Borrowers pledging gold for instant liquidity may face tighter loan-to-value ratios and stricter appraisal standards if precious metal prices continue to drop.",
-      "sentiment": "Bearish",
-      "source_name": "mint",
-      "source_url": "https://www.livemint.com/money/gold-loan-approvals-to-become-more-difficult-drop-in-gold-prices-increases-in-defaults-will-weigh-on-lenders-11797065115578.html",
-      "published_at": "2026-12-12T09:16:34Z"
-    },
-    {
-      "title": "Avoid Dynamic Currency Conversion Traps on International Credit Card Spends",
-      "tldr": [
-        "Travelers utilizing international credit cards are advised to carefully select payment currencies at foreign merchant point-of-sale terminals.",
-        "Choosing to pay in Indian rupees at foreign terminals triggers unfavorable conversion rates and hidden dynamic currency conversion markups.",
-        "Opting for local destination currency avoids unnecessary transaction charges and minimizes foreign holiday expenditure."
-      ],
-      "wallet_impact": "International travelers and credit card users can bypass steep foreign exchange markup fees by consistently choosing local currencies over Indian rupees abroad.",
+      "wallet_impact": "International cardholders must always opt to pay in the local foreign currency rather than Indian Rupees to avoid expensive dynamic currency conversion fees.",
       "sentiment": "Actionable",
       "source_name": "mint",
       "source_url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",
