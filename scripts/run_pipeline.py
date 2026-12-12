@@ -3,8 +3,9 @@
 Fetches RSS feeds across 24 finance categories, decodes Google News RSS links
 to exact live publisher URLs, extracts clean article text via trafilatura
 (with RSS summary fallback), curates top 4 high-signal items per category via
-Gemini 2.5 Flash (with Groq fallback) using deterministic article_id URL
-mapping, and synthesizes a cross-category 12-Hour Macro Pulse into data/pulse.json.
+Gemini 3.5 Flash-Lite (with Groq openai/gpt-oss-120b fallback) using
+deterministic article_id URL mapping, and synthesizes a cross-category
+12-Hour Macro Pulse into data/pulse.json.
 """
 
 from __future__ import annotations
@@ -46,14 +47,17 @@ FEEDS_DIR = DATA_DIR / "feeds"
 CATEGORIES_PATH = DATA_DIR / "categories.json"
 PULSE_PATH = DATA_DIR / "pulse.json"
 
-GEMINI_MODEL = "gemini-2.5-flash"
-GROQ_MODELS = ("llama-3.3-70b-versatile", "openai/gpt-oss-120b")
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GROQ_MODEL = "openai/gpt-oss-120b"
 
 REQUEST_TIMEOUT_SECONDS = 5.0
-MAX_RAW_ARTICLES_PER_CATEGORY = 12
+MAX_RAW_ARTICLES_PER_CATEGORY = 8
+MAX_ARTICLE_CHARS = 600
+MAX_CATEGORY_PROMPT_CHARS = 14000
 PRIMARY_LOOKBACK_HOURS = 24
 FALLBACK_LOOKBACK_HOURS = 48
-DEFAULT_RATE_LIMIT_DELAY = 2.0
+DEFAULT_RATE_LIMIT_DELAY = 2.5
+GROQ_RATE_LIMIT_DELAY = 5.0
 USER_AGENT = (
     "Mozilla/5.0 (compatible; FinPulse24Bot/1.0; +https://github.com/VishalShevale/FinPulse24)"
 )
@@ -164,9 +168,9 @@ def infer_source_name(entry: Any, feed_title: str, raw_url: str, live_url: str) 
 
 
 def extract_clean_text(http_client: httpx.Client, url: str, fallback_summary: str) -> str:
-    """Fetch article HTML with a 5s timeout and extract text via trafilatura."""
+    """Fetch article HTML with a 5s timeout and extract text capped at 600 chars."""
     if not url:
-        return fallback_summary[:1800]
+        return fallback_summary[:MAX_ARTICLE_CHARS]
     try:
         response = http_client.get(url, timeout=REQUEST_TIMEOUT_SECONDS, follow_redirects=True)
         if response.status_code == 200 and response.text:
@@ -177,10 +181,10 @@ def extract_clean_text(http_client: httpx.Client, url: str, fallback_summary: st
                 no_fallback=False,
             )
             if extracted and len(extracted.strip()) >= 120:
-                return extracted.strip()[:2200]
+                return extracted.strip()[:MAX_ARTICLE_CHARS]
     except Exception as exc:
         logger.debug("Extraction fallback for %s (%s)", url, exc)
-    return fallback_summary[:1800]
+    return fallback_summary[:MAX_ARTICLE_CHARS]
 
 
 def fetch_category_articles(
@@ -188,7 +192,7 @@ def fetch_category_articles(
     http_client: httpx.Client,
     now_utc: datetime,
 ) -> tuple[list[dict[str, Any]], dict[int, dict[str, str]]]:
-    """Fetch up to 12 recent articles and return (prompt_articles, raw_articles_by_id)."""
+    """Fetch up to 8 recent articles and return (prompt_articles, raw_articles_by_id)."""
     feeds: list[str] = category.get("feeds", [])
     primary_cutoff = now_utc - timedelta(hours=PRIMARY_LOOKBACK_HOURS)
     fallback_cutoff = now_utc - timedelta(hours=FALLBACK_LOOKBACK_HOURS)
@@ -292,14 +296,29 @@ def fetch_category_articles(
     return prompt_articles, raw_articles_by_id
 
 
+def is_non_retryable_404(exc: Exception) -> bool:
+    """Return True if an exception represents an HTTP 404 / missing model error."""
+    status_code = getattr(exc, "status_code", None) or getattr(exc, "code", None)
+    if status_code == 404:
+        return True
+    msg = str(exc).lower()
+    return any(
+        token in msg
+        for token in ("404", "not_found", "model_not_found", "is not found for api version")
+    )
+
+
 def call_with_retries(fn: Callable[[], T], label: str, max_attempts: int = 2) -> T:
-    """Run an LLM call with exponential backoff retries."""
+    """Run an LLM call with exponential backoff retries, failing fast on 404s."""
     last_error: Optional[Exception] = None
     for attempt in range(1, max_attempts + 1):
         try:
             return fn()
         except Exception as exc:
             last_error = exc
+            if is_non_retryable_404(exc):
+                logger.warning("%s returned 404/NOT_FOUND (%s); failing fast.", label, exc)
+                raise
             wait_s = 2**attempt
             logger.warning(
                 "%s attempt %d/%d failed: %s. Retrying in %ds...",
@@ -350,41 +369,36 @@ def generate_structured_groq(
     user_prompt: str,
     schema_cls: type[T],
 ) -> tuple[T, str]:
-    """Generate validated structured output using Groq fallback models."""
+    """Generate validated structured output using Groq openai/gpt-oss-120b fallback."""
     client = Groq(api_key=api_key)
-    schema_hint = json.dumps(schema_cls.model_json_schema(), indent=2)
+    schema_hint = json.dumps(schema_cls.model_json_schema(), separators=(",", ":"))
     augmented_system = (
         f"{system_prompt}\n\n"
-        "You MUST respond with a single valid JSON object strictly matching this JSON Schema:\n"
+        "Respond with a single valid JSON object strictly matching this JSON Schema:\n"
         f"{schema_hint}"
     )
 
-    last_exc: Optional[Exception] = None
-    for model_name in GROQ_MODELS:
-        try:
-            def _invoke(model: str = model_name) -> T:
-                completion = client.chat.completions.create(
-                    model=model,
-                    temperature=0.2,
-                    response_format={"type": "json_object"},
-                    messages=[
-                        {"role": "system", "content": augmented_system},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                )
-                content = completion.choices[0].message.content
-                if not content:
-                    raise ValueError(f"Empty response from Groq {model}")
-                return schema_cls.model_validate_json(content)
+    def _invoke() -> T:
+        completion = client.chat.completions.create(
+            model=GROQ_MODEL,
+            temperature=0.2,
+            response_format={"type": "json_object"},
+            messages=[
+                {"role": "system", "content": augmented_system},
+                {"role": "user", "content": user_prompt},
+            ],
+        )
+        content = completion.choices[0].message.content
+        if not content:
+            raise ValueError(f"Empty response from Groq {GROQ_MODEL}")
+        return schema_cls.model_validate_json(content)
 
-            parsed = call_with_retries(_invoke, f"Groq({model_name})")
-            return parsed, f"groq:{model_name}"
-        except (Exception, ValidationError) as exc:
-            last_exc = exc
-            logger.warning("Groq model %s failed: %s", model_name, exc)
-
-    assert last_exc is not None
-    raise last_exc
+    try:
+        parsed = call_with_retries(_invoke, f"Groq({GROQ_MODEL})")
+        return parsed, f"groq:{GROQ_MODEL}"
+    except (Exception, ValidationError) as exc:
+        logger.warning("Groq model %s failed: %s", GROQ_MODEL, exc)
+        raise
 
 
 def run_llm_structured(
@@ -432,11 +446,31 @@ def curate_category(
         "9. STRICT CURRENCY RULE: Always format Indian Rupee amounts using the ₹ symbol "
         "(e.g., ₹25,600 Cr, ₹2 Lakh, ₹1.25 Lakh). NEVER write 'Rs' or 'Rs.'."
     )
-    user_prompt = (
-        f"Category: {category['name']} (Desk: {category['desk']})\n"
-        f"Scope: {category['description']}\n\n"
-        f"Raw Articles JSON:\n{json.dumps(prompt_articles, ensure_ascii=False)}"
-    )
+    trimmed_articles = list(prompt_articles)
+
+    def _build_user_prompt(items: list[dict[str, Any]]) -> str:
+        return (
+            f"Category: {category['name']} (Desk: {category['desk']})\n"
+            f"Scope: {category['description']}\n\n"
+            f"Raw Articles JSON:\n{json.dumps(items, ensure_ascii=False, separators=(',', ':'))}"
+        )
+
+    user_prompt = _build_user_prompt(trimmed_articles)
+    while (
+        len(system_prompt) + len(user_prompt) > MAX_CATEGORY_PROMPT_CHARS
+        and len(trimmed_articles) > 1
+    ):
+        trimmed_articles.pop()
+        user_prompt = _build_user_prompt(trimmed_articles)
+
+    if len(trimmed_articles) < len(prompt_articles):
+        logger.info(
+            "Trimmed %s payload from %d to %d articles (%d chars) to stay within token budget.",
+            category["slug"],
+            len(prompt_articles),
+            len(trimmed_articles),
+            len(user_prompt),
+        )
     llm_resp, provider_used = run_llm_structured(
         gemini_key=gemini_key,
         groq_key=groq_key,
@@ -494,15 +528,9 @@ def synthesize_macro_pulse(
         {
             "category": feed.name,
             "desk": feed.desk,
-            "stories": [
-                {
-                    "title": art.title,
-                    "tldr": art.tldr,
-                    "sentiment": art.sentiment.value,
-                    "wallet_impact": art.wallet_impact,
-                }
-                for art in feed.articles[:2]
-            ],
+            "headline": feed.articles[0].title,
+            "sentiment": feed.articles[0].sentiment.value,
+            "wallet_impact": feed.articles[0].wallet_impact,
         }
         for feed in category_feeds
         if feed.articles
@@ -517,7 +545,10 @@ def synthesize_macro_pulse(
         "- Produce exactly 3 cross-category key_takeaways (title, crisp 2-line summary, desk, sentiment).\n"
         "- STRICT CURRENCY RULE: Always use ₹ for Indian Rupees (never 'Rs' or 'Rs.')."
     )
-    user_prompt = f"Curated Category Digest:\n{json.dumps(digest, ensure_ascii=False)}"
+    user_prompt = (
+        "Curated Category Digest (Top Story per Beat):\n"
+        f"{json.dumps(digest, ensure_ascii=False, separators=(',', ':'))}"
+    )
     return run_llm_structured(
         gemini_key=gemini_key,
         groq_key=groq_key,
@@ -551,7 +582,7 @@ def main() -> int:
         "--delay",
         type=float,
         default=DEFAULT_RATE_LIMIT_DELAY,
-        help="Seconds to sleep between category LLM calls (default: 2.0).",
+        help="Seconds to sleep between Gemini category LLM calls (default: 2.5; Groq uses min 5.0s).",
     )
     args = parser.parse_args()
 
@@ -575,9 +606,11 @@ def main() -> int:
     headers = {"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/html"}
 
     with httpx.Client(headers=headers, timeout=REQUEST_TIMEOUT_SECONDS) as http_client:
+        last_provider_used = ""
         for idx, category in enumerate(categories, start=1):
             slug = category["slug"]
             logger.info("[%d/%d] Processing category: %s", idx, len(categories), slug)
+            provider_used = ""
             try:
                 prompt_articles, raw_articles_by_id = fetch_category_articles(
                     category, http_client, now_utc
@@ -593,6 +626,7 @@ def main() -> int:
                     gemini_key=gemini_key,
                     groq_key=groq_key,
                 )
+                last_provider_used = provider_used
                 if not curated_articles:
                     logger.warning(
                         "No articles passed URL/ID validation for %s; keeping existing feed.", slug
@@ -622,8 +656,17 @@ def main() -> int:
             except Exception as exc:
                 logger.error("Category %s failed and was skipped: %s", slug, exc)
 
-            if idx < len(categories) and args.delay > 0:
-                time.sleep(args.delay)
+            if idx < len(categories):
+                sleep_seconds = (
+                    max(args.delay, GROQ_RATE_LIMIT_DELAY)
+                    if provider_used.startswith("groq:")
+                    else args.delay
+                )
+                if sleep_seconds > 0:
+                    time.sleep(sleep_seconds)
+
+        if last_provider_used.startswith("groq:"):
+            time.sleep(GROQ_RATE_LIMIT_DELAY)
 
     all_feeds = load_existing_feeds()
     pulse_source_feeds = all_feeds if all_feeds else updated_feeds
