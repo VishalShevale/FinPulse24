@@ -4,48 +4,61 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 4,
   "articles": [
     {
-      "title": "RBI Nudges Banks to Bridge Deposit-Credit Gap as CD Ratios Hover Near 80%",
+      "title": "RBI to launch ₹50,000 crore 14‑day Variable Rate Repo auction on Dec 14",
       "tldr": [
-        "Systemic credit growth at 12.1% YoY continues to outpace deposit accretion at 11.2%.",
-        "Private banks increased reliance on certificates of deposit (CDs), keeping short-term funding costs elevated.",
-        "CASA ratios across major banks slipped 120 bps YoY as savers migrated toward higher-yielding FDs and equities."
+        "RBI scheduled a Variable Rate Repo auction of ₹50,000 crore under the LAF on 14 Dec, 14‑day tenor, bidding window 09:30‑10:00 IST.",
+        "The VRR replaces fixed‑rate repo, letting banks obtain short‑term funds at market‑driven rates to ease near‑term liquidity stress.",
+        "Funds will be reversed on 28 Dec, providing a two‑week funding window for participants."
       ],
-      "wallet_impact": "Competitive deposit mobilization keeps bank FD rates attractive for depositors even as net interest margins face mild pressure.",
+      "wallet_impact": "Banks can secure short‑term funding at market rates, helping maintain deposit interest stability for retail savers.",
       "sentiment": "Policy Shift",
-      "source_name": "RBI",
-      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
-      "published_at": "2026-12-06T12:05:00Z"
+      "source_name": "PRESS RELEASES FROM RBI",
+      "source_url": "http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64189",
+      "published_at": "2026-12-11T19:10:00Z"
     },
     {
-      "title": "Public Sector Banks Report Record H1 Profitability with Gross NPAs Below 2.8%",
+      "title": "Niti Aayog unveils Quantum Risk Assessment Framework for banks and insurers",
       "tldr": [
-        "Clean corporate balance sheets and higher recoveries pushed PSU bank asset quality to decadal highs.",
-        "Provision coverage ratios across top PSU lenders exceed 76%, strengthening capital adequacy.",
-        "Treasury gains from softening sovereign bond yields provided an added earnings tailwind."
+        "Niti Aayog launched a Quantum Risk Assessment Framework to gauge banks’ and insurers’ exposure to future quantum‑computing cyber threats.",
+        "The body will press RBI, SEBI and TRAI to mandate the framework for all regulated entities.",
+        "Early adoption aims to prevent massive cyber‑risk losses as quantum decryption capabilities emerge."
       ],
-      "wallet_impact": "Bank depositors and PSU bank shareholders benefit from stronger balance-sheet resilience and lower systemic credit-loss risk.",
+      "wallet_impact": "Enhanced quantum‑risk safeguards lower the chance of large‑scale data breaches, protecting customers’ financial information and confidence.",
+      "sentiment": "Policy Shift",
+      "source_name": "Banking",
+      "source_url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/help-at-hand-for-banks-insurers-to-prepare-early-for-attack-framework-to-assess-quantum-risks-unveiled/articleshow/136665415.cms",
+      "published_at": "2026-12-11T18:40:28Z"
+    },
+    {
+      "title": "ED alleges Yes Bank facilitated ₹600 crore stressed loan transfer to Suraksha ARC in 2017",
+      "tldr": [
+        "The Enforcement Directorate alleges Yes Bank arranged a ₹600 crore stressed loan transfer to Suraksha ARC without genuine risk transfer.",
+        "Discussions on the YETL account began in May 2017, months before the formal December 2017 deal.",
+        "The alleged structuring points to governance lapses that could attract regulatory penalties."
+      ],
+      "wallet_impact": "Negative news may trigger volatility in Yes Bank shares, potentially eroding retail investors’ holdings.",
+      "sentiment": "Bearish",
+      "source_name": "Banking",
+      "source_url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/yamuna-expressway-tolling-case-rana-kapoor-sudhir-valia-began-talks-months-before-deal-says-ed/articleshow/136666000.cms",
+      "published_at": "2026-12-11T19:07:15Z"
+    },
+    {
+      "title": "State governments to auction ₹30,475 crore of securities, led by Karnataka and Maharashtra",
+      "tldr": [
+        "Eight state governments will auction sovereign bonds worth ₹30,475 crore, with tenors ranging from 7 to 14 years.",
+        "Karnataka and Maharashtra lead with ₹2,000 crore each, followed by Andhra Pradesh, Gujarat, Madhya Pradesh and others.",
+        "The issuance expands banks’ investment options and could push yields on state debt higher than Treasury bills."
+      ],
+      "wallet_impact": "Retail investors can diversify into higher‑yielding state bonds, offering better returns than standard government securities.",
       "sentiment": "Bullish",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/industry/banking/finance/banking",
-      "published_at": "2026-12-06T09:15:00Z"
-    },
-    {
-      "title": "RBI Mandates Beneficiary Account Name Verification for All RTGS and NEFT Transfers",
-      "tldr": [
-        "Like UPI and IMPS, RTGS and NEFT portals must display verified beneficiary names before final debit.",
-        "Phased rollout reduces misdirected high-value transfers and invoice fraud.",
-        "Zero extra transaction fees apply for retail online NEFT/RTGS usage."
-      ],
-      "wallet_impact": "Retail and business remitters gain an extra safety check against typos or impersonation scams during large bank transfers.",
-      "sentiment": "Actionable",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/industry/banking",
-      "published_at": "2026-12-06T07:05:00Z"
+      "source_name": "PRESS RELEASES FROM RBI",
+      "source_url": "http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64188",
+      "published_at": "2026-12-11T18:40:00Z"
     }
   ]
 }

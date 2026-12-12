@@ -4,61 +4,61 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
   "article_count": 4,
   "articles": [
     {
-      "title": "Nifty 50 Reclaims 24,850 as Private Banks and IT Lead Broad Rally",
+      "title": "Jefferies raises MSCI India EPS forecast by 1% and goes overweight on Indian equities",
       "tldr": [
-        "Nifty 50 gained 0.92% to close at 24,854 while Sensex rose 710 points on heavy institutional buying.",
-        "FIIs turned net buyers with ₹2,840 Cr inflows alongside ₹1,920 Cr from DIIs.",
-        "Nifty Bank and Nifty IT rose 1.4% and 1.1% respectively, offsetting mild profit-booking in PSU utilities."
+        "India is on track for its third earnings‑upgrade year since FY09, according to Jefferies.",
+        "The broker lifted MSCI India EPS estimates for FY27 by roughly 1%.",
+        "Strategist Christopher Wood increased the fund's weightage on Indian equities."
       ],
-      "wallet_impact": "Large-cap equity and index fund investors see near-term portfolio gains supported by renewed foreign institutional inflows.",
+      "wallet_impact": "Higher earnings expectations could lift Indian stock prices, offering retail investors potential upside on equity holdings.",
       "sentiment": "Bullish",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news",
-      "published_at": "2026-12-06T11:45:00Z"
+      "source_name": "Stocks",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/gold-bitcoin-nvidia-amp-more-what-jefferies-chris-wood-said-in-his-latest-greed-amp-fear-report/slideshow/136676067.cms",
+      "published_at": "2026-12-12T08:14:26Z"
     },
     {
-      "title": "SEBI Tightens SME IPO Allocation and Lock-In Norms to Curb Speculation",
+      "title": "ICICI Direct sees Nifty 50 heading to 30,000 by 2027, flags nine stocks with up to 27% upside",
       "tldr": [
-        "Minimum application size for SME IPO retail tranches raised to ₹2 Lakh to deter uninformed leverage.",
-        "Promoter holding above 20% post-issue faces phased 2-year lock-in release instead of 1-year cliff.",
-        "Profitability track record requirement tightened to positive operating profit in 2 of the last 3 years."
+        "ICICI Direct projects the Nifty 50 to reach 30,000 by calendar year 2027, implying about 16% upside from current levels.",
+        "The brokerage highlights nine stocks across banking, IT, capital goods, hotels, defence, pharma, autos and chemicals.",
+        "Selected picks are expected to deliver up to 27% gains over the next 12 months."
       ],
-      "wallet_impact": "Retail IPO applicants face higher capital thresholds in SME issues but gain stronger governance safeguards against post-listing dumps.",
+      "wallet_impact": "Investors who add the recommended stocks could capture up to 27% returns, boosting portfolio growth.",
+      "sentiment": "Actionable",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/stock-market-news/stocks-to-buy-sudarshan-chemical-itc-hotels-sbi-more-icici-direct-picks-9-shares-with-up-to-27-potential-gains-11797063159094.html",
+      "published_at": "2026-12-12T08:31:00Z"
+    },
+    {
+      "title": "2026 IPOs average 13.5% listing gain; five lagging debuts later surged up to 187%",
+      "tldr": [
+        "In 2026, 120 mainboard IPOs were launched; 96 opened above issue price and 24 below.",
+        "The average listing gain on debut was 13.54%.",
+        "Five companies that opened with weak pricing later rallied between double‑digit and 187% gains."
+      ],
+      "wallet_impact": "Holding or buying dips in weak IPOs can generate substantial returns, as seen with post‑listing rallies of up to 187%.",
+      "sentiment": "Bullish",
+      "source_name": "Stocks",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/omnitech-engineering-shadowfax-technologies-among-top-5-stocks-to-rally-up-to-187-after-weak-ipo-listings-in-2026/slideshow/136675905.cms",
+      "published_at": "2026-12-12T07:58:53Z"
+    },
+    {
+      "title": "Vedanta Iron & Steel to merge three subsidiaries, creating integrated mining‑steel entity",
+      "tldr": [
+        "Vedanta Iron & Steel approved the amalgamation of ESL Steel, Sesa Resources and Sesa Mining.",
+        "The merger aims to unify ore exploration, mining, logistics and steel production under one management.",
+        "A share‑exchange arrangement will be offered to ESL shareholders as part of the consolidation."
+      ],
+      "wallet_impact": "Shareholders will receive new shares in a larger, more diversified entity, potentially enhancing long‑term value.",
       "sentiment": "Policy Shift",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/market/ipo",
-      "published_at": "2026-12-06T10:20:00Z"
-    },
-    {
-      "title": "Q3 Auto Sales Print Shows 11% YoY SUV Growth While Entry Two-Wheelers Lag",
-      "tldr": [
-        "Passenger vehicle dispatches grew 8.4% YoY driven by SUVs crossing 54% of total industry mix.",
-        "Rural entry-level motorcycle demand grew just 2.1% YoY amid delayed post-harvest cashflows.",
-        "Auto OEM operating margins remain cushioned by stable steel and aluminum input prices."
-      ],
-      "wallet_impact": "Equity investors holding passenger vehicle and premium component makers benefit from stronger margin visibility than mass two-wheeler plays.",
-      "sentiment": "Neutral",
-      "source_name": "Moneycontrol",
-      "source_url": "https://www.moneycontrol.com/news/business/markets/",
-      "published_at": "2026-12-06T08:50:00Z"
-    },
-    {
-      "title": "Midcap Valuation Premiums Stretch 32% Above 10-Year Historical Median",
-      "tldr": [
-        "Nifty Midcap 150 trades at 31.4x forward earnings compared with its 10-year average of 23.8x.",
-        "Earnings downgrades outnumbered upgrades 1.4-to-1 across industrial and capital goods midcaps.",
-        "Brokerages recommend rotating incremental capital toward quality large-caps with free cashflow yield."
-      ],
-      "wallet_impact": "Retail investors heavily overweight midcap stocks should rebalance excess gains toward large-cap or hybrid allocations to manage drawdown risk.",
-      "sentiment": "Bearish",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/market/stock-market-news",
-      "published_at": "2026-12-06T06:15:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/stock-market-news/big-vedanta-group-restructuring-vedanta-iron-and-steel-approves-merger-of-3-subsidiaries-10-key-things-to-know-11797056541265.html",
+      "published_at": "2026-12-12T06:56:37Z"
     }
   ]
 }

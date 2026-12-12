@@ -4,48 +4,61 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "Housing price indices, RERA rulings, stamp duty changes, commercial leasing, REIT yields, and home affordability.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 4,
   "articles": [
     {
-      "title": "Top-7 City Residential Prices Rise 9% YoY as Luxury Supply Outpaces Affordable Housing",
+      "title": "Karnataka RERA Rules Builder Settlements Do Not Bar Post-Possession Defect Claims",
       "tldr": [
-        "Units priced above ₹1.5 Cr accounted for 44% of new launches in Mumbai, NCR, and Bengaluru.",
-        "Unsold inventory overhang improved to 14 months—the lowest level in a decade.",
-        "Affordable housing launches below ₹50 Lakh declined 16% YoY due to rising land costs."
+        "The Karnataka Real Estate Appellate Tribunal ruled that initial settlement agreements signed by buyers do not prevent them from suing for construction defects found later.",
+        "The ruling came in a case where homebuyers who paid ₹1.68 Cr faced delayed possession and subsequent structural flaws.",
+        "This judgment strengthens consumer protection rights against real estate developers handing over faulty properties."
       ],
-      "wallet_impact": "First-time homebuyers face tighter affordable inventory and should factor total stamp duty, GST, and registration (~8%–10%) into down payments.",
-      "sentiment": "Neutral",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/wealth/real-estate",
-      "published_at": "2026-12-06T11:10:00Z"
-    },
-    {
-      "title": "RERA Appellate Tribunals Enforce Mandatory Delay Interest Compensation on Builders",
-      "tldr": [
-        "Homebuyers facing possession delays beyond RERA timelines are entitled to MCLR + 2% annual interest.",
-        "Escrow rules mandating 70% of buyer collections stay locked for project construction remain strictly policed.",
-        "Verifying RERA registration ID and quarterly progress reports online prevents stalled-project traps."
-      ],
-      "wallet_impact": "Under-construction buyers have enforceable legal recourse for delayed handovers through state RERA portals.",
-      "sentiment": "Policy Shift",
-      "source_name": "Moneycontrol",
-      "source_url": "https://www.moneycontrol.com/news/business/real-estate/",
-      "published_at": "2026-12-06T08:05:00Z"
-    },
-    {
-      "title": "Gross Residential Rental Yields Edge Up to 3.8%–4.5% in Tech Corridors",
-      "tldr": [
-        "Return-to-office mandates pushed 2BHK and 3BHK rents up 11% YoY in Bengaluru East and Hyderabad West.",
-        "Comparing 8.5% mortgage cost against 4% rental yield still favors renting when horizon is under 6 years.",
-        "Section 24(b) ₹2 Lakh interest deduction applies only under the Old Tax Regime for self-occupied homes."
-      ],
-      "wallet_impact": "Young professionals relocating frequently build higher net worth by renting and investing the EMI-vs-rent surplus in index SIPs.",
+      "wallet_impact": "Homebuyers can legally pursue builders for structural and construction defects even after accepting delayed possession or signing a preliminary settlement.",
       "sentiment": "Actionable",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/money/personal-finance",
-      "published_at": "2026-12-06T05:55:00Z"
+      "source_name": "The Times of India",
+      "source_url": "https://timesofindia.indiatimes.com/business/india-business/bengaluru-couple-pay-rs-1-68-crore-for-flat-to-begin-with-but-allege-delayed-possession-they-accept-rs-7-5-lakh-under-settlement-deed-with-builder-only-to-discover-construction-defects-after-moving-in-karnataka-real-estate-appellate-tribunal-upholds-rs-6-lakh-compensation/articleshow/136649245.cms",
+      "published_at": "2026-12-12T09:22:00Z"
+    },
+    {
+      "title": "Prestige Estates Launches Phase 1 of Falcon City in Thane With ₹2,500 Cr GDV",
+      "tldr": [
+        "Prestige Estates launched Phase 1 of Falcon City in Thane, part of a larger ₹6,000 Cr development project.",
+        "The initial phase features 1,229 premium residences spread across four high-rise towers.",
+        "Homes in the project start at a baseline price of ₹1.62 Cr with carpet areas going up to 1,525 sq. ft."
+      ],
+      "wallet_impact": "Investors looking at Mumbai's suburban micro-markets have a new high-value luxury option with starting prices at ₹1.62 Cr.",
+      "sentiment": "Neutral",
+      "source_name": "scanx.trade",
+      "source_url": "https://scanx.trade/stock-market-news/companies/prestige-estates-launches-phase-1-falcon-city-2-500-crore-gdv/58598542",
+      "published_at": "2026-12-12T05:26:18Z"
+    },
+    {
+      "title": "L&T Realty Enters Gurugram Housing Market With Luxury Project Aravista",
+      "tldr": [
+        "L&T Realty expanded into the Gurugram residential market with the launch of luxury housing project Aravista in Sector 86.",
+        "The development offers 3, 4, and 5 BHK residences across high-rise residential towers.",
+        "Possession of the first registered phase of the 20-acre project is proposed by March 2033."
+      ],
+      "wallet_impact": "Luxury homebuyers in the Delhi-NCR region gain access to a major new institutional-backed supply spanning large configuration units.",
+      "sentiment": "Neutral",
+      "source_name": "The Realty Today",
+      "source_url": "https://therealtytoday.com/news/residential/lt-realty-enters-gurugram-housing-market-with-20-acre-luxury-project-aravista",
+      "published_at": "2026-12-12T08:55:15Z"
+    },
+    {
+      "title": "China Vanke Bondholders Reject Three-Year Repayment Extension",
+      "tldr": [
+        "Bondholders of China Vanke rejected a proposal to extend the repayment of an onshore bond due December 15 by three years.",
+        "The rejected proposal marked the developer's second attempt to restructure an outstanding amount of 1.2 billion yuan.",
+        "Vanke planned to repay only 5% of the principal upfront while deferring the remainder amid persistent financial strain."
+      ],
+      "wallet_impact": "Ongoing debt defaults and restructuring struggles in China's property sector could trigger broader contagion risks for global emerging market debt.",
+      "sentiment": "Bearish",
+      "source_name": "ET Realty",
+      "source_url": "https://realty.economictimes.indiatimes.com/news/international/china-vanke-bondholders-reject-three-year-repayment-delay-approve-new-grace-period/136672018",
+      "published_at": "2026-12-12T04:27:17Z"
     }
   ]
 }

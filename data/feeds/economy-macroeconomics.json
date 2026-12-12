@@ -4,48 +4,48 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI MPC repo decisions, CPI inflation, GDP growth, GST collections, fiscal deficit, and US Fed rate trajectory.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
   "article_count": 3,
   "articles": [
     {
-      "title": "RBI MPC Maintains Stance Watchful on Food Inflation While Liquidity Surplus Normalizes",
+      "title": "RBI hikes policy repo rate by 50 bps to 6% on Dec 4 2026",
       "tldr": [
-        "Headline CPI volatility driven by vegetable prices keeps monetary policy cautious despite softening core inflation (~3.6%).",
-        "RBI reiterated commitment to durable 4% CPI alignment while supporting 6.6%–7.0% real GDP growth.",
-        "System liquidity moved into mild surplus following variable rate repo and CRR calibration."
+        "RBI MPC increased the policy repo rate by 50 basis points to 6% on Dec 4 2026, following a 25 bp hike in October, totaling 75 bps of tightening this cycle.",
+        "The move targets persistent CPI inflation that remains above the RBI’s 4% medium‑term goal.",
+        "Higher rates raise borrowing costs, adding roughly ₹1,500–₹2,000 per month on a ₹10 Lakh home loan."
       ],
-      "wallet_impact": "Loan EMIs and FD rates remain in a holding pattern until vegetable inflation cools decisively toward the RBI's 4% target.",
+      "wallet_impact": "Retail borrowers will see loan EMIs rise as the repo rate reaches 6%, increasing monthly payments by about ₹1,500–₹2,000 on a ₹10 Lakh mortgage.",
       "sentiment": "Policy Shift",
-      "source_name": "RBI",
-      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
-      "published_at": "2026-12-06T12:30:00Z"
+      "source_name": "Telangana Today",
+      "source_url": "https://telanganatoday.com/opinion-rate-hike-vs-rural-reality-rbis-difficult-balancing-act",
+      "published_at": "2026-12-11T18:53:56Z"
     },
     {
-      "title": "Gross GST Collections Cross ₹1.82 Lakh Crore, Signaling Resilient Formal Activity",
+      "title": "RBI Governor reviews 2025‑26 cycle: 125 bps of repo cuts, growth slows to 5.4% in Q2 FY25",
       "tldr": [
-        "Monthly GST revenue grew 8.5% YoY supported by festive domestic consumption and import IGST.",
-        "Direct tax and GST buoyancy keeps central fiscal deficit firmly on track toward the 4.5% GDP glide path.",
-        "Steady government capex outlays continue crowding in private manufacturing investment."
+        "RBI cut the repo rate by 125 basis points in 2025, from 6.5% to 5.25%, before the recent hike.",
+        "Economic growth decelerated to 5.4% YoY in Q2 FY25, prompting a shift back to tightening.",
+        "Earlier cuts lowered loan interest, trimming about ₹1,200 per month on a ₹10 Lakh home loan."
       ],
-      "wallet_impact": "Controlled fiscal deficits keep sovereign bond yields stable, curbing upward pressure on long-term borrowing costs.",
+      "wallet_impact": "The earlier repo cuts had reduced loan interest costs, but the latest hike erases much of that benefit, raising monthly payments for borrowers again.",
+      "sentiment": "Policy Shift",
+      "source_name": "Observer Voice",
+      "source_url": "https://observervoice.com/rbi-governors-third-year-achievements-and-ongoing-challenges-256877/",
+      "published_at": "2026-12-12T02:09:34Z"
+    },
+    {
+      "title": "India Q3 FY25 GDP expands 7.9% YoY while inflation stays above RBI’s 4% target",
+      "tldr": [
+        "GDP grew 7.9% YoY in the July‑September quarter, outpacing most forecasts.",
+        "CPI inflation remains above the RBI’s 4% ceiling, keeping pressure for tighter policy.",
+        "Foreign inflows of $136 billion are expected between 2029‑31, but productivity growth remains flat."
+      ],
+      "wallet_impact": "Robust GDP growth could lift equity returns for investors, yet sustained inflation may keep interest rates high, limiting returns on savings and fixed‑income assets.",
       "sentiment": "Bullish",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/news/economy",
-      "published_at": "2026-12-06T09:40:00Z"
-    },
-    {
-      "title": "India Services PMI Expands at 58.4 on Strong Global Tech and Consulting Exports",
-      "tldr": [
-        "Services export orders recorded their 14th straight month of expansion.",
-        "Global capability center hiring helped offset subdued merchandise exports in Europe.",
-        "Crude oil holding near $72–$75/bbl supports India's current account deficit below 1.2% of GDP."
-      ],
-      "wallet_impact": "Benign crude prices and strong services exports help contain imported inflation and stabilize household fuel and transport costs.",
-      "sentiment": "Neutral",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/economy",
-      "published_at": "2026-12-06T06:50:00Z"
+      "source_name": "Swarajya",
+      "source_url": "https://swarajyamag.com/economy/prof-prasanna-tantri-on-borrowed-dollars-inflation-and-productivity",
+      "published_at": "2026-12-11T12:45:07Z"
     }
   ]
 }

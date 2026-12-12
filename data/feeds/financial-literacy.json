@@ -4,48 +4,61 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "SEBI/RBI investor awareness drives, finfluencer regulations, scam alerts, and foundational money frameworks.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 4,
   "articles": [
     {
-      "title": "SEBI Bars Unregulated Finfluencers From Using Live Market Data in Paid Courses",
+      "title": "Consumer Commission Orders Bank to Pay ₹75,000 for Failed UPI Transaction",
       "tldr": [
-        "Registered intermediaries are prohibited from associating with unregistered financial influencers.",
-        "Educational content may only use lagged 3-month-old price data without stock-specific buy/sell calls.",
-        "Investors can verify advisor credentials directly on SEBI's registered RIA/RA portal."
+        "A consumer commission directed Keralam Gramin Bank to pay ₹75,000 in compensation and refunds for a failed UPI transfer.",
+        "The penalty includes a refund of the original ₹50,000 failed transaction amount along with a 7% annual interest rate.",
+        "An additional ₹25,000 was awarded to the aggrieved customer for overall inconvenience and litigation expenses."
       ],
-      "wallet_impact": "Retail learners are better protected against pump-and-dump WhatsApp/Telegram groups masquerading as financial education.",
-      "sentiment": "Policy Shift",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/wealth/plan",
-      "published_at": "2026-12-06T11:00:00Z"
-    },
-    {
-      "title": "RBI Launches 'Digital Arrest' and Fake-IPO App Fraud Awareness Drive Across Telecoms",
-      "tldr": [
-        "Cyber frauds involving cloned institutional trading apps and fake block-deal allocations surged this year.",
-        "Regulators never conduct video-call arrests or demand escrow verification deposits.",
-        "Victims should immediately dial 1930 or report on cybercrime.gov.in within the golden hour to freeze funds."
-      ],
-      "wallet_impact": "Never install APK trading apps from social links or transfer money to personal bank accounts promising institutional IPO allotment.",
-      "sentiment": "Bearish",
-      "source_name": "RBI",
-      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
-      "published_at": "2026-12-06T08:20:00Z"
-    },
-    {
-      "title": "Three Behavioral Biases Costing First-Time Investors 3.1% in Annualized Returns",
-      "tldr": [
-        "Recency bias, panic selling during 10% corrections, and disposition effect drive poor timing.",
-        "Writing an Investment Policy Statement (IPS) anchors asset-allocation decisions during market noise.",
-        "Checking long-term portfolios quarterly instead of daily sharply lowers impulsive trades."
-      ],
-      "wallet_impact": "Simple rule-based rebalancing once a year outperforms emotional market timing for 90% of retail portfolios.",
+      "wallet_impact": "This ruling strengthens retail accountability for payment failures, assuring users that banks must compensate financial losses resulting from delayed or failed UPI transfers.",
       "sentiment": "Actionable",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/money/personal-finance",
-      "published_at": "2026-12-06T06:05:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
+      "published_at": "2026-12-12T09:34:55Z"
+    },
+    {
+      "title": "Moody's Warns Gold Loan Approvals May Tighten Amid Price Drops and Rising Defaults",
+      "tldr": [
+        "Moody's Ratings indicated that further drops in gold prices could lead to tighter gold loan approvals by non-banking financial companies.",
+        "Lenders currently possess adequate capital buffers to absorb market pressures despite rising defaults and lower recoveries.",
+        "A prolonged slump in gold prices risks severely hampering the valuation headroom available for fresh gold-backed borrowings."
+      ],
+      "wallet_impact": "Borrowers relying on gold loans may face stricter LTV ratios and harder eligibility checks if gold prices continue to remain volatile or drop further.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/gold-loan-approvals-to-become-more-difficult-drop-in-gold-prices-increases-in-defaults-will-weigh-on-lenders-11797065115578.html",
+      "published_at": "2026-12-12T09:16:34Z"
+    },
+    {
+      "title": "Supreme Court Directs Banks to Revise Pensions Using RBI Staff Formula",
+      "tldr": [
+        "The Supreme Court mandated that banks update and revise pensions for retirees in line with the formula used for Reserve Bank of India staff.",
+        "The bench emphasized that retirees deserve equal institutional dignity and fairness compared to active employees.",
+        "The ruling applies broadly to member banks operating under the umbrella of the Indian Banks' Association."
+      ],
+      "wallet_impact": "Retired bank employees stand to benefit from a significant upward revision in their pension payouts matching central banking standards.",
+      "sentiment": "Policy Shift",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
+      "published_at": "2026-12-12T08:41:44Z"
+    },
+    {
+      "title": "Avoid Paying in Indian Rupees on Overseas Card Machines to Save on Hidden Charges",
+      "tldr": [
+        "International travelers using credit cards abroad are warned against selecting Indian Rupees at foreign merchant card terminals.",
+        "Dynamic currency conversion at foreign points of sale often levies hidden markups and unfavorable exchange rates.",
+        "Opting to pay in the local foreign currency helps bypass these unnecessary conversion fees during overseas shopping."
+      ],
+      "wallet_impact": "International cardholders can prevent stealthy markup charges on foreign vacations by always choosing local currency billing at checkout terminals.",
+      "sentiment": "Actionable",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",
+      "published_at": "2026-12-12T08:16:47Z"
     }
   ]
 }

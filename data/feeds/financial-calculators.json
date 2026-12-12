@@ -4,48 +4,61 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Updates to tax calculators, EPF/NPS estimators, EMI amortization, XIRR tracking, and wealth-tech platforms.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 4,
   "articles": [
     {
-      "title": "Why XIRR Beats Absolute Returns When Auditing Staggered SIP and Lumpsum Portfolios",
+      "title": "Consumer Commission Fines Keralam Gramin Bank ₹75,000 for Failed UPI Transaction",
       "tldr": [
-        "CAGR misleads whenever cashflows occur across multiple dates via SIPs, top-ups, or partial redemptions.",
-        "XIRR annualizes every dated cashflow accurately—benchmarking your real portfolio return against Nifty 50 TRI.",
-        "CAS consolidated statements and Excel XIRR formulas reveal hidden fee drag in regular-plan funds."
+        "The Malappuram consumer commission penalized Keralam Gramin Bank ₹75,000 for a failed UPI transaction.",
+        "The penalty includes a refund of ₹50,000 with 7 percent annual interest for the uncredited transfer made in February 2024.",
+        "An additional ₹25,000 was awarded to the complainant for mental agony and litigation expenses."
       ],
-      "wallet_impact": "Checking your portfolio's XIRR annually reveals whether active funds or endowment policies are truly beating inflation and index funds.",
+      "wallet_impact": "Bank customers facing unresolved failed UPI transactions can seek legal recourse and financial compensation through consumer forums for banking deficiencies.",
       "sentiment": "Actionable",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/wealth/calculators",
-      "published_at": "2026-12-06T10:05:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
+      "published_at": "2026-12-12T09:34:55Z"
     },
     {
-      "title": "Using Loan Amortization Math to Decide Between Home Loan Prepayment and Equity SIP",
+      "title": "Supreme Court Directs Banks to Revise Pensions Using RBI Staff Formula",
       "tldr": [
-        "Prepaying ₹2 Lakh in Year 2 of an 8.5% 20-year loan saves ~₹6.8 Lakh in cumulative interest.",
-        "If post-tax expected equity return (~10.5% after LTCG) exceeds 8.5% loan rate, SIPs create higher net wealth over 12+ years.",
-        "Splitting surplus 50/50 balances guaranteed debt freedom with compounding upside."
+        "The Supreme Court mandated banks to update and revise pension payouts for retirees in line with the Reserve Bank of India staff formula.",
+        "The bench emphasized that retirees deserve equal fairness and dignity, directing the Indian Banks' Association members to comply.",
+        "This ruling overrides previous stagnation in pension revisions for legacy bank retirees across member institutions."
       ],
-      "wallet_impact": "Borrowers in the early years of a mortgage gain outsized interest savings from small prepayments compared to late-tenure prepayments.",
-      "sentiment": "Neutral",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/money/personal-finance",
-      "published_at": "2026-12-06T07:15:00Z"
+      "wallet_impact": "Retired bank employees can anticipate a positive revision in their monthly pension amounts following the implementation of the Supreme Court directive.",
+      "sentiment": "Policy Shift",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
+      "published_at": "2026-12-12T08:41:44Z"
     },
     {
-      "title": "New vs Old Tax Regime Calculators Updated for Revised ₹75,000 Standard Deduction",
+      "title": "Moody's Warns of Tighter Gold Loan Approvals Amid Falling Prices and Defaults",
       "tldr": [
-        "Updated FY26–27 tax brackets reduce effective tax by up to ₹17,500 under the New Regime.",
-        "Interactive side-by-side estimators prevent unnecessary last-minute March 80C policy lock-ins.",
-        "Remember to include 4% Health & Education Cess in final net take-home estimates."
+        "Moody's Ratings reports that plunging gold prices and climbing default rates could make gold loan approvals significantly stricter.",
+        "Despite potential recovery pressures on NBFCs, sector lenders currently maintain adequate earnings and capital buffers.",
+        "Extended periods of depressed gold valuations threaten to increase downside risks for gold-focused financial institutions."
       ],
-      "wallet_impact": "Run a 2-minute New vs Old Regime calculation before buying tax-saving products solely for Section 80C deductions.",
+      "wallet_impact": "Borrowers pledging gold for instant liquidity may face tighter loan-to-value ratios and stricter appraisal standards if precious metal prices continue to drop.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/gold-loan-approvals-to-become-more-difficult-drop-in-gold-prices-increases-in-defaults-will-weigh-on-lenders-11797065115578.html",
+      "published_at": "2026-12-12T09:16:34Z"
+    },
+    {
+      "title": "Avoid Dynamic Currency Conversion Traps on International Credit Card Spends",
+      "tldr": [
+        "Travelers utilizing international credit cards are advised to carefully select payment currencies at foreign merchant point-of-sale terminals.",
+        "Choosing to pay in Indian rupees at foreign terminals triggers unfavorable conversion rates and hidden dynamic currency conversion markups.",
+        "Opting for local destination currency avoids unnecessary transaction charges and minimizes foreign holiday expenditure."
+      ],
+      "wallet_impact": "International travelers and credit card users can bypass steep foreign exchange markup fees by consistently choosing local currencies over Indian rupees abroad.",
       "sentiment": "Actionable",
-      "source_name": "Moneycontrol",
-      "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",
-      "published_at": "2026-12-06T05:00:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",
+      "published_at": "2026-12-12T08:16:47Z"
     }
   ]
 }

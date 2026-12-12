@@ -4,48 +4,61 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 4,
   "articles": [
     {
-      "title": "NPCI Raises UPI AutoPay and Merchant Mandate Thresholds for Recurring Financial Bills",
+      "title": "Supreme Court directs banks to align retirees' pensions with RBI staff formula",
       "tldr": [
-        "UPI Lite wallet cap increased to ₹5,000 with ₹1,000 per offline PIN-less transaction.",
-        "Recurring SIP, insurance premium, and credit-card e-mandate limits streamlined for faster execution.",
-        "UPI monthly volume surpassed 16.5 billion transactions with zero MDR on P2M merchant flows."
+        "SC ordered all banks to recalculate retirees' pension using the RBI staff formula.",
+        "The directive applies to banks under the Indian Banks' Association.",
+        "Aim is to ensure parity with active RBI employees, potentially raising pension payouts."
       ],
-      "wallet_impact": "Everyday users get smoother offline UPI Lite payments for small spends and fewer failed AutoPay debits on SIPs and bills.",
-      "sentiment": "Actionable",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/money/personal-finance",
-      "published_at": "2026-12-06T11:30:00Z"
+      "wallet_impact": "Retirees can expect higher monthly pension payouts as banks adjust amounts to match the RBI staff formula, boosting their disposable income.",
+      "sentiment": "Policy Shift",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
+      "published_at": "2026-12-12T08:41:44Z"
     },
     {
-      "title": "RBI Report Flags Household Net Financial Savings Dipping Amid Unsecured Credit Growth",
+      "title": "Gold loan approvals likely to tighten as gold prices fall and defaults rise",
       "tldr": [
-        "Household financial liabilities rose faster than gross deposits over the past four quarters.",
-        "Consumer durable BNPL and personal loans accounted for a growing share of urban EMI outgo.",
-        "Planners urge maintaining 6 months of living expenses in liquid sweeps before discretionary borrowing."
+        "Moody's warns that a further drop in gold prices could make gold loan approvals stricter.",
+        "Rising defaults and lower recoveries may pressure gold‑focused NBFCs.",
+        "Current earnings and capital buffers are adequate, but a prolonged price slump could strain lenders."
       ],
-      "wallet_impact": "Households carrying high-interest EMI obligations should prioritize debt reduction and rebuild a 6-month emergency buffer.",
+      "wallet_impact": "Borrowers seeking gold loans may face stricter eligibility and lower loan amounts, limiting immediate cash access.",
       "sentiment": "Bearish",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/wealth/personal-finance-news",
-      "published_at": "2026-12-06T08:30:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/gold-loan-approvals-to-become-more-difficult-drop-in-gold-prices-increases-in-defaults-will-weigh-on-lenders-11797065115578.html",
+      "published_at": "2026-12-12T09:16:34Z"
     },
     {
-      "title": "The 50-30-20 Budget Rule Needs a 2026 Urban Rent Adjustment in Tier-1 Cities",
+      "title": "Consumer commission orders ₹22,245 compensation for passenger delayed by train",
       "tldr": [
-        "Housing and childcare costs now consume 35%–42% of take-home pay for young metro households.",
-        "Advisors recommend a 55-20-25 split—trimming discretionary wants to preserve a 25% savings rate.",
-        "Automating salary-day transfers to separate investment accounts cuts lifestyle creep by 40%."
+        "Passenger Vishal Anand awarded ₹22,245 for missing a connecting train after a delay.",
+        "Commission cited deficiency in service by Railways as the cause.",
+        "Order includes interest on the compensation amount as per the commission's directive."
       ],
-      "wallet_impact": "Young earners in metros should automate savings on payday rather than waiting to invest whatever remains at month-end.",
-      "sentiment": "Neutral",
-      "source_name": "Moneycontrol",
-      "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",
-      "published_at": "2026-12-06T06:00:00Z"
+      "wallet_impact": "Travelers can claim up to ₹22,245 in compensation for train delays, helping recover lost expenses.",
+      "sentiment": "Actionable",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/train-delay-case-consumer-commission-orders-railways-to-pay-rs-22-245-to-a-passenger-who-missed-his-connecting-train-11797066301645.html",
+      "published_at": "2026-12-12T09:22:46Z"
+    },
+    {
+      "title": "Choosing INR at foreign merchants can add hidden fees to credit card bills",
+      "tldr": [
+        "Selecting INR at overseas POS triggers dynamic currency conversion, adding hidden fees.",
+        "Paying in the merchant’s foreign currency usually results in lower overall cost.",
+        "Travelers should opt for the foreign currency option to avoid extra conversion charges."
+      ],
+      "wallet_impact": "Choosing the foreign currency option on overseas card terminals can save travelers the hidden conversion fees, preserving their travel budget.",
+      "sentiment": "Actionable",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",
+      "published_at": "2026-12-12T08:16:47Z"
     }
   ]
 }

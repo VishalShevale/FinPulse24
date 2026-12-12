@@ -4,48 +4,22 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "IRDAI regulations, term life & health insurance claim ratios, cashless hospitalization, and ULIP/annuity updates.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 1,
   "articles": [
     {
-      "title": "IRDAI Mandates 3-Hour Cashless Discharge Approval and Bans Arbitrary Claim Deductions",
+      "title": "Moody's Warns Falling Gold Prices And Rising Defaults Could Make Gold Loans Harder To Secure",
       "tldr": [
-        "Insurers must decide on final cashless hospital discharge authorization within 3 hours of request.",
-        "Moratorium period after which non-disclosure claims cannot be contested stands reduced to 5 continuous years.",
-        "100% cashless anywhere network expansion reduces out-of-pocket reimbursement delays."
+        "Moody's Ratings indicated that further drops in gold prices and rising defaults may tighten gold loan approvals for NBFCs.",
+        "Current earnings and capital buffers are deemed sufficient by lenders to absorb near-term pressure.",
+        "Prolonged depression in gold prices risks lower recoveries and stricter lending norms for borrowers."
       ],
-      "wallet_impact": "Health policyholders experience faster hospital discharges and stronger protection against technical claim rejections after 5 years.",
-      "sentiment": "Policy Shift",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/wealth/insure",
-      "published_at": "2026-12-06T11:40:00Z"
-    },
-    {
-      "title": "Medical Inflation at 14% Prompts Upgrade to Super Top-Up Health Plans",
-      "tldr": [
-        "Average metro hospitalization costs for cardiac and orthopedic procedures rose 13%–15% YoY.",
-        "A ₹25 Lakh super top-up over a ₹5 Lakh base policy costs 60% less than buying a standalone ₹30 Lakh base cover.",
-        "Buyers should check room-rent sub-limit waivers to avoid proportionate deductions."
-      ],
-      "wallet_impact": "Families with older ₹5–10 Lakh health covers can affordably double protection using a deductible-matched super top-up plan.",
-      "sentiment": "Actionable",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/insurance",
-      "published_at": "2026-12-06T08:25:00Z"
-    },
-    {
-      "title": "Pure Term Life Premiums Stabilize as Claim Settlement Ratios Cross 99% at Top Insurers",
-      "tldr": [
-        "Online pure term plan pricing stabilized after post-pandemic mortality repricing.",
-        "Separating term insurance from investment ULIPs yields 3x higher coverage at one-tenth the premium.",
-        "Selecting MWP Act endorsement protects family claim proceeds from creditor claims."
-      ],
-      "wallet_impact": "Earning members with dependents can lock in 15x–20x annual income cover via pure term plans without mixing high-fee savings policies.",
-      "sentiment": "Neutral",
-      "source_name": "Moneycontrol",
-      "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",
-      "published_at": "2026-12-06T05:30:00Z"
+      "wallet_impact": "Borrowers seeking gold loans should anticipate stricter valuations and tighter approval criteria if gold prices remain volatile.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/gold-loan-approvals-to-become-more-difficult-drop-in-gold-prices-increases-in-defaults-will-weigh-on-lenders-11797065115578.html",
+      "published_at": "2026-12-12T09:16:34Z"
     }
   ]
 }

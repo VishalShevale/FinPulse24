@@ -4,48 +4,61 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "PPF, Sukanya Samriddhi, SCSS, RBI Floating Rate Bonds, G-Secs, corporate FDs, and small savings interest rates.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 4,
   "articles": [
     {
-      "title": "Finance Ministry Keeps PPF at 7.1% and Sukanya Samriddhi at 8.2% for Q3 FY27",
+      "title": "Supreme Court Directs Banks to Revise Pension Rates Using RBI Staff Formula",
       "tldr": [
-        "Small savings rates left unchanged across PPF (7.1%), SSY (8.2%), SCSS (8.2%), and NSC (7.7%).",
-        "SSY and SCSS continue to deliver a 100–140 bps spread over top bank fixed deposits.",
-        "Depositing PPF lumpsums before the 5th of each month maximizes monthly interest calculation."
+        "The Supreme Court ruled that bank retirees must have their pensions revised using the formula applicable to Reserve Bank of India staff.",
+        "The bench emphasized that retirees deserve the same institutional fairness and dignity as active employees.",
+        "Banks under the Indian Banks' Association are mandated to comply with the revised pension calculation directive."
       ],
-      "wallet_impact": "Conservative savers and senior citizens retain attractive sovereign-backed yields before anticipated central bank rate cuts trim FD rates.",
+      "wallet_impact": "Retired bank employees can expect higher pension payouts following the Supreme Court mandated revision aligned with the RBI formula.",
       "sentiment": "Policy Shift",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/wealth/save",
-      "published_at": "2026-12-06T11:15:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
+      "published_at": "2026-12-12T08:41:44Z"
     },
     {
-      "title": "RBI Floating Rate Savings Bonds Continue Paying 8.05% Reset Linked to NSC Spread",
+      "title": "Moody's Warns Falling Gold Prices and Rising Defaults Could Tighten Gold Loan Approvals",
       "tldr": [
-        "FRSB 2020 (Taxable) resets semi-annually at NSC rate + 35 bps, currently yielding 8.05%.",
-        "Interest is taxable at slab rate, making it best suited for lower-slab retirees.",
-        "Seven-year lock-in includes premature exit windows for senior citizens aged 60+."
+        "Moody's Ratings indicated that further drops in gold prices and rising default rates could make gold loan approvals more stringent.",
+        "Current sector buffers and capital reserves among NBFCs remain sufficient to absorb near-term pressure.",
+        "Lenders may face lower recoveries if gold prices remain depressed for an extended period."
       ],
-      "wallet_impact": "Senior citizens in the 0%–20% tax brackets can lock in sovereign 8.05% payouts through RBI Retail Direct or bank branches.",
+      "wallet_impact": "Borrowers looking for gold loans may experience stricter credit appraisals and lower loan-to-value amounts if precious metal prices continue to decline.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/gold-loan-approvals-to-become-more-difficult-drop-in-gold-prices-increases-in-defaults-will-weigh-on-lenders-11797065115578.html",
+      "published_at": "2026-12-12T09:16:34Z"
+    },
+    {
+      "title": "Consumer Commission Fines Keralam Gramin Bank ₹75,000 Over Failed UPI Transaction",
+      "tldr": [
+        "The Malappuram consumer commission penalized Keralam Gramin Bank ₹75,000 for a failed UPI transaction dispute.",
+        "The penalty includes a refund of ₹50,000 with 7% annual interest alongside ₹25,000 for compensation and legal expenses.",
+        "The complaint arose after a funds transfer debited the user's account but failed to credit the beneficiary."
+      ],
+      "wallet_impact": "Bank customers facing unaddressed digital transaction failures can successfully claim financial compensation and statutory interest through consumer forums.",
       "sentiment": "Actionable",
-      "source_name": "RBI",
-      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
-      "published_at": "2026-12-06T08:45:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/consumer-commission-orders-keralam-gramin-bank-to-pay-75-000-compensation-for-failed-upi-transaction-details-11797065039950.html",
+      "published_at": "2026-12-12T09:34:55Z"
     },
     {
-      "title": "Peak Bank FD Cycle Nears Inflection Point; Laddering 2–5 Year Deposits Gains Traction",
+      "title": "Gold Investors Brace for Volatility in 2027 Amid Fed Rates and US Dollar Shifts",
       "tldr": [
-        "Major private and PSU banks hold 18–36 month special FD slabs at 7.25%–7.75% (8.0%+ for seniors).",
-        "Forward rate expectations suggest FD rates could soften 50–75 bps over the next 12 months.",
-        "Laddering deposits across 1, 3, and 5-year buckets balances liquidity and rate lock-in."
+        "Gold recorded a 16% decline by late November, marking its worst annual performance in over a decade.",
+        "Realized volatility for the precious metal climbed to 29% amid shifting macroeconomic conditions.",
+        "Future returns will depend heavily on US Federal Reserve interest rates, US dollar strength, and central bank buying patterns."
       ],
-      "wallet_impact": "Savers holding excess cash in savings accounts can lock in peak multi-year FD rates now before policy easing compresses yields.",
+      "wallet_impact": "Retail investors holding gold should prepare for continued price swings and factor macroeconomic interest rate trends into their asset allocation strategy.",
       "sentiment": "Neutral",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/money/personal-finance",
-      "published_at": "2026-12-06T06:55:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/gold-price-forecast-2027-how-stronger-dollar-us-fed-rates-geopolitical-risks-and-inflation-could-shape-your-returns-11797056354090.html",
+      "published_at": "2026-12-12T08:01:51Z"
     }
   ]
 }

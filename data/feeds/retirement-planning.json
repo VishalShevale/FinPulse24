@@ -4,48 +4,22 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "EPFO interest rates, NPS PFRDA reforms, UPS/OPS updates, annuity yields, and FIRE corpus planning.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 1,
   "articles": [
     {
-      "title": "EPFO Digital Passbook and Auto-Settlement Limit Raised to ₹1 Lakh for Faster Claims",
+      "title": "Supreme Court Directs Banks to Revise Retiree Pensions Using RBI Staff Formula",
       "tldr": [
-        "Auto-mode claim settlement for medical, housing, and education advances expanded up to ₹1 Lakh.",
-        "EPF interest rate remains among the highest sovereign EEE fixed-income yields for salaried staff.",
-        "Checking UAN-Aadhaar seeding prevents transfer delays during job switches."
+        "The Supreme Court mandated that member banks of the Indian Banks' Association must revise and update pensions for retirees.",
+        "The revision must follow the same formula used to calculate pensions for Reserve Bank of India (RBI) staff.",
+        "The bench emphasized that retirees deserve equal institutional fairness and dignity rather than being treated as spent forces."
       ],
-      "wallet_impact": "Salaried employees get faster digital access to EPF advances during emergencies while preserving tax-free compounding.",
+      "wallet_impact": "Retired bank employees stand to receive revised pension payouts, directly increasing their regular post-retirement cash flow.",
       "sentiment": "Bullish",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/wealth/plan",
-      "published_at": "2026-12-06T10:50:00Z"
-    },
-    {
-      "title": "NPS Vatsalya and Balanced Life-Cycle Funds Offer Higher Equity Runway Up to Age 45",
-      "tldr": [
-        "PFRDA's Balanced Life Cycle (BLC) fund keeps equity allocation at 50% until age 45 before tapering.",
-        "Tier-I NPS allows 75% active equity choice for aggressive long-horizon investors.",
-        "Corporate NPS under 80CCD(2) offers tax savings even under the New Tax Regime."
-      ],
-      "wallet_impact": "Long-term retirement savers can boost post-inflation corpus growth by reviewing default conservative NPS auto-choice caps.",
-      "sentiment": "Actionable",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/money/personal-finance",
-      "published_at": "2026-12-06T08:00:00Z"
-    },
-    {
-      "title": "Why a 4% Safe Withdrawal Rate Needs Adjustment to 3.2%–3.5% for Early Indian Retirees",
-      "tldr": [
-        "Higher Indian CPI and healthcare inflation (6%–12%) stress-test traditional US 4% withdrawal math.",
-        "Holding a 3-year cash/debt bucket shields equity corpus from sequence-of-returns crashes.",
-        "Combining SWP from balanced advantage funds with annuity ladders smooths retirement cashflow."
-      ],
-      "wallet_impact": "Aspiring early retirees should target 30x–33x annual expenses rather than 25x to guard against healthcare inflation shocks.",
-      "sentiment": "Neutral",
-      "source_name": "Moneycontrol",
-      "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",
-      "published_at": "2026-12-06T06:20:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
+      "published_at": "2026-12-12T08:41:44Z"
     }
   ]
 }

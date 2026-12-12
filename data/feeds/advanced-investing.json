@@ -4,48 +4,61 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Valuation multiples, DCF & forensic accounting, F&O positioning, institutional blocks, and macro-factor models.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 4,
   "articles": [
     {
-      "title": "SEBI's Weekly F&O Expiry Consolidation Cuts Retail Index Option Volumes by 22%",
+      "title": "RBI and Fed rate hikes pressure Nifty; analysts see upside above 26,000",
       "tldr": [
-        "Higher contract sizes and single-benchmark weekly expiry norms curbed ultra-short-term retail churn.",
-        "SEBI study previously noted 93% of individual F&O traders incurred net losses over a 3-year span.",
-        "Institutional hedging shifted smoothly to monthly index futures and longer-dated options."
+        "RBI and US Federal Reserve delivered back‑to‑back rate hikes, triggering a “double‑rate shock” to equities.",
+        "Nifty has repeatedly failed to stay above the 26,000 level, hovering near 25,900.",
+        "Analysts cite sustained foreign inflows and falling crude oil prices as catalysts for a possible year‑end rally."
       ],
-      "wallet_impact": "Active traders face higher margin requirements per lot, reducing over-leveraging while encouraging disciplined positional strategies.",
+      "wallet_impact": "Retail investors may experience short‑term volatility but could benefit if foreign inflows and lower oil prices push Nifty past the 26,000 threshold.",
+      "sentiment": "Neutral",
+      "source_name": "Expert Views",
+      "source_url": "https://economictimes.indiatimes.com/markets/expert-view/santa-claus-rally-still-on-despite-double-rate-shock-vatsal-bhuva-on-nifty-outlook-and-3-stocks-to-buy/articleshow/136676664.cms",
+      "published_at": "2026-12-12T09:08:40Z"
+    },
+    {
+      "title": "PNB’s ₹176 crore SMS alerts routed via Truecaller, raising data‑privacy concerns",
+      "tldr": [
+        "A whistleblower alleges PNB’s bulk alerts were sent through Truecaller Business Chat, bypassing traditional SMS.",
+        "The arrangement is valued at roughly ₹176 crore and involved Tanla Platforms’ Karix Mobile and ValueFirst.",
+        "Telecom operators warn of potential revenue loss and regulators may scrutinise the contract’s compliance."
+      ],
+      "wallet_impact": "PNB customers’ privacy is at risk, while the ₹176 crore deal could impact telecom revenues, though it does not directly affect individual wallets.",
       "sentiment": "Policy Shift",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/markets/expert-view",
-      "published_at": "2026-12-06T11:55:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/companies/news/pnb-customers-banking-alerts-routed-through-truecaller-whistleblower-flags-data-privacy-risks-in-176-crore-sms-deal-11797057074459.html",
+      "published_at": "2026-12-12T06:49:23Z"
     },
     {
-      "title": "Forensic Screen Flags Rising Working-Capital Days in Mid-Tier EPC Contractors",
+      "title": "US probe into Singapore’s Megaspeed chip‑smuggling network stalls; Nvidia not blacklisted",
       "tldr": [
-        "Receivable days expanded by 24 days YoY across 18 listed infrastructure subcontractors.",
-        "Operating cashflow-to-EBITDA conversion dropped below 45% despite 20% headline revenue growth.",
-        "Institutional analysts emphasize Free Cash Flow (FCF) yield over order-book-to-bill multiples."
+        "US Commerce officials investigated a chip‑smuggling ring linking Singapore’s Megaspeed and former exec Alice Huang.",
+        "Despite red‑flag alerts, the firm was not placed on the US trade blacklist, delaying enforcement.",
+        "The probe highlights ongoing concerns over illicit AI‑chip exports to China."
       ],
-      "wallet_impact": "Fundamental stock pickers should verify cashflow conversion ratios before buying high-growth EPC names on headline P/E alone.",
+      "wallet_impact": "The stalled US action on the chip‑smuggling network adds regulatory uncertainty for tech stocks, with limited immediate effect on Indian retail portfolios.",
       "sentiment": "Bearish",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/companies",
-      "published_at": "2026-12-06T08:40:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/companies/news/nvidia-scandal-how-alice-huang-and-megaspeed-stayed-off-the-us-blacklist-despite-red-flags-11797047803532.html",
+      "published_at": "2026-12-12T05:54:14Z"
     },
     {
-      "title": "Momentum and Quality Factor Indices Outperform Broad Market Over Rolling 3 Years",
+      "title": "SEBI launches preliminary probe into SpiceJet for alleged disclosure violations",
       "tldr": [
-        "Nifty 200 Quality 30 delivered superior downside capture during recent 8% market pullbacks.",
-        "Low-volatility factor allocations trimmed portfolio standard deviation by 280 bps annually.",
-        "Combining Quality + Momentum smart-beta funds reduces single-factor cyclicality."
+        "SEBI is examining SpiceJet’s accounts for possible disclosure violations and misuse of funds.",
+        "The airline, already cash‑strapped, faces heightened regulatory pressure as the probe is in its early stage.",
+        "No formal findings have been released, but the investigation could affect future financing and investor confidence."
       ],
-      "wallet_impact": "Factor-aware investors can blend Quality and Momentum index funds to improve risk-adjusted returns over pure market-cap benchmarks.",
-      "sentiment": "Actionable",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news",
-      "published_at": "2026-12-06T06:40:00Z"
+      "wallet_impact": "SpiceJet’s SEBI probe heightens the risk of further losses for shareholders, prompting investors to reassess exposure.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/companies/death-knell-for-spicejet-sebi-deepens-probe-as-airline-fights-for-survival-over-disclosure-violation-says-report-11797052529318.html",
+      "published_at": "2026-12-12T05:42:58Z"
     }
   ]
 }

@@ -4,48 +4,22 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "SEBI mutual fund circulars, AMFI inflow data, NFOs, index funds, flexi-cap, and debt fund shifts.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 1,
   "articles": [
     {
-      "title": "AMFI Data Shows Equity Mutual Fund Inflows Cross ₹34,200 Crore in November",
+      "title": "₹100 monthly SIP since 2012 could have grown to a sizable corpus by 2026",
       "tldr": [
-        "Flexi-cap and multi-cap categories captured 42% of net equity inflows as investors sought diversified mandates.",
-        "Small-cap net inflows moderated 14% MoM following stress-test liquidity disclosures.",
-        "Total industry AUM reached a record ₹68.4 Lakh Cr backed by steady retail folios."
+        "A systematic investment plan of ₹100 per month started in 2012 coincides with the release of the first Avengers film.",
+        "Over roughly 14 years, the total contribution amounts to about ₹16,800.",
+        "The story illustrates how regular, modest SIPs in mutual funds can compound into a meaningful retirement nest egg."
       ],
-      "wallet_impact": "Continued domestic fund inflows create a structural liquidity cushion for Indian equities even during temporary foreign selling bouts.",
+      "wallet_impact": "Starting a ₹100 monthly SIP today can harness compounding to build a substantial corpus for retirement or long‑term goals.",
       "sentiment": "Bullish",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/mf/mf-news",
-      "published_at": "2026-12-06T12:10:00Z"
-    },
-    {
-      "title": "SEBI Mandates Standardized Risk-o-Meter Disclosures for Overnight and Liquid Debt Funds",
-      "tldr": [
-        "AMCs must disclose Macaulay duration and credit-quality bucket shifts on a fortnightly basis.",
-        "Debt schemes holding >15% in AA-rated paper require explicit liquidity buffer reporting.",
-        "New rules take effect next quarter with zero exit-load window for dissenting unitholders."
-      ],
-      "wallet_impact": "Conservative investors parking emergency cash in liquid or short-term debt funds get clearer visibility into hidden credit risk.",
-      "sentiment": "Policy Shift",
-      "source_name": "Moneycontrol",
-      "source_url": "https://www.moneycontrol.com/mutualfundindia/",
-      "published_at": "2026-12-06T09:30:00Z"
-    },
-    {
-      "title": "Passive Index Fund and ETF Share Climbs to 18.2% of Total Industry Assets",
-      "tldr": [
-        "Low-cost Nifty 50 and Nifty Next 50 index funds added 19 Lakh new retail folios over 6 months.",
-        "Direct-plan index expense ratios compressed to 0.12%–0.20%, undercutting active large-cap TERs by 65 bps.",
-        "62% of active large-cap funds trailed their TRI benchmark over the trailing 5-year window."
-      ],
-      "wallet_impact": "Core large-cap mutual fund investors can save ~0.6% annually in fees by shifting underperforming active funds into direct Nifty 50 index funds.",
-      "sentiment": "Actionable",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/mutual-fund",
-      "published_at": "2026-12-06T07:45:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/from-the-first-avengers-movie-to-doomsday-how-your-money-would-have-grown-today-if-you-had-started-100-sip-in-2012-11797062664144.html",
+      "published_at": "2026-12-12T09:27:55Z"
     }
   ]
 }

@@ -4,48 +4,48 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "USD/INR exchange rate, India forex reserves, LRS remittance TCS, GIFT City IFSC, and global treasury yields.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
   "article_count": 3,
   "articles": [
     {
-      "title": "INR Holds Tight Range Near 84.45/USD Backed by $660B+ RBI Forex Reserves",
+      "title": "MCX Gold Drops 2% and Silver Plunges 5% on US Rate Hike Pressures",
       "tldr": [
-        "RBI FX reserves remain among the world's largest, giving central bank ample buffer against dollar spikes.",
-        "Foreign bond index inflows into Indian FAR G-Secs cushioned FII equity outflows.",
-        "US Treasury 10-year yields near 4.2% keep emerging-market currencies watchful ahead of Fed commentary."
+        "MCX gold registered a weekly decline of around 2% following aggressive macroeconomic tightening.",
+        "Silver prices suffered a steeper correction, plunging over 5% due to a stronger US dollar index.",
+        "The US Federal Reserve hiked interest rates by 25 basis points while signaling further policy tightening."
       ],
-      "wallet_impact": "Parents funding overseas education and travelers face predictable USD/INR conversion costs without sharp currency shocks.",
-      "sentiment": "Neutral",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/markets/forex",
-      "published_at": "2026-12-06T11:50:00Z"
+      "wallet_impact": "Retail investors holding precious metals should expect continued near-term volatility as elevated global bond yields constrain bullion upside.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/commodities/gold-silver-rates-today-12-december-2026-mcx-gold-falls-2-silver-tanks-5-this-week-where-are-prices-headed-11797051830263.html",
+      "published_at": "2026-12-12T05:21:03Z"
     },
     {
-      "title": "LRS Remittance Rules: Zero TCS Up to ₹7 Lakh Annually, 5% for Overseas Education",
+      "title": "Bitcoin Extends Decline Below $47,000 Amid Rising Security Concerns",
       "tldr": [
-        "Liberalised Remittance Scheme allows resident Indians to remit up to $250,000 per FY.",
-        "Education remittances funded via approved bank loans attract only 0.5% TCS above ₹7 Lakh.",
-        "Any TCS deducted is fully claimable as credit or refund against annual income tax liability."
+        "The world's largest cryptocurrency fell for the second consecutive session to trade near $47,511.",
+        "Prices briefly dipped below the $46,000 threshold, hitting $45,643 before a slight intraday recovery.",
+        "Broader risk appetite remained subdued due to growing cybersecurity worries surrounding AI and quantum computing."
       ],
-      "wallet_impact": "Families sending money abroad for tuition or global investing can stay below the ₹7 Lakh annual threshold per PAN to avoid upfront 20% TCS blockage.",
-      "sentiment": "Actionable",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/money/personal-finance",
-      "published_at": "2026-12-06T08:35:00Z"
+      "wallet_impact": "Crypto investors face heightened risk profiles as institutional risk-off sentiment and technology security fears weigh on digital assets.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/cryptocurrency/bitcoin-down-for-second-straight-day-at-47-511-key-things-to-watch-for-amid-ai-and-security-concerns-11797052486575.html",
+      "published_at": "2026-12-12T07:05:07Z"
     },
     {
-      "title": "GIFT City IFSC Attracts Over $15B in Retail & NRI Global Mutual Fund Feeder Flows",
+      "title": "Jefferies Picks Gold Over Bitcoin as Yellow Metal Nears Bottom",
       "tldr": [
-        "GIFT City funds allow NRIs and resident LRS investors simplified access to S&P 500 and global tech equities.",
-        "Tax neutrality for non-resident investors reduces multi-jurisdiction withholding friction.",
-        "SEBI mutual fund overseas investment cap constraints have boosted GIFT City feeder adoption."
+        "Jefferies strategist Christopher Wood expects spot gold to form a solid price floor around $3,500 an ounce.",
+        "Spot gold recovered 1.2% in international trade to reach $3,726.90 after sliding to a low of $3,641.",
+        "Year-to-date, gold has retreated 12% while silver has dropped 36% from prior record highs."
       ],
-      "wallet_impact": "NRIs and affluent Indian investors seeking USD geographic diversification gain a regulated domestic IFSC gateway.",
+      "wallet_impact": "Long-term investors looking to allocate capital to safe-haven assets may find current correction levels attractive for phased accumulation.",
       "sentiment": "Bullish",
-      "source_name": "RBI",
-      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
-      "published_at": "2026-12-06T06:10:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/commodities/greed-and-fear-report-chris-wood-of-jefferies-prefers-gold-over-bitcoin-sees-yellow-metal-bottoming-out-soon-11797048868665.html",
+      "published_at": "2026-12-12T04:30:05Z"
     }
   ]
 }

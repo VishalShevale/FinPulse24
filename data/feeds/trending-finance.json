@@ -4,48 +4,61 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "AI in wealth management, Account Aggregator, ONDC credit, T+0 settlement, green bonds, and fractional ownership.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 4,
   "articles": [
     {
-      "title": "Account Aggregator Network Crosses 100 Million Consented Financial Data Shares",
+      "title": "Nvidia Shifts to AI Chip Rentals Over Outright Sales to Curb Export Risks",
       "tldr": [
-        "RBI-licensed Account Aggregators let borrowers share verified bank and MF statements in under 60 seconds.",
-        "MSME and personal loan underwriting turnaround times dropped from 5 days to under 20 minutes.",
-        "Encrypted consent architecture ensures users can revoke third-party data access anytime."
+        "Nvidia announced plans to rent AI computer systems directly to overseas cloud providers instead of selling them outright.",
+        "The strategic shift helps enforce export-control compliance by preventing cloud buyers from reselling systems.",
+        "The model replaces upfront hardware sales with recurring subscription revenue while exposing Nvidia to equipment depreciation risks."
       ],
-      "wallet_impact": "Borrowers and wealth-app users get faster loan approvals and unified net-worth tracking without uploading PDF bank statements.",
-      "sentiment": "Bullish",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/tech/technology",
-      "published_at": "2026-12-06T11:35:00Z"
-    },
-    {
-      "title": "SEBI Expands Optional T+0 Instant Equity Settlement to Top 500 Listed Stocks",
-      "tldr": [
-        "Brokers participating in the optional same-day settlement rail release sale proceeds within hours.",
-        "Faster settlement reduces counterparty clearing margin lockups across retail brokers.",
-        "Full adoption remains voluntary alongside standard T+1 settlement cycles."
-      ],
-      "wallet_impact": "Active equity investors selling shares on T+0-enabled brokers can access settled cash the same afternoon instead of waiting 24 hours.",
-      "sentiment": "Policy Shift",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/technology",
-      "published_at": "2026-12-06T08:55:00Z"
-    },
-    {
-      "title": "ONDC Financial Services Rail Scales Digital Pre-Approved Credit and Micro-Insurance",
-      "tldr": [
-        "Open-network protocols enable kirana merchants and gig workers to compare loan offers across multiple NBFCs.",
-        "Standardized sachet health and transit insurance policies launch at sub-₹500 annual tickets.",
-        "Unbundling distribution lowers customer acquisition costs passed back as lower APRs."
-      ],
-      "wallet_impact": "Small merchants and gig workers gain transparent multi-lender credit quotes on a single open interface.",
+      "wallet_impact": "Retail tech investors should note that this shift from upfront revenue to a recurring rental model will alter Nvidia's earnings trajectory and balance sheet risk profile.",
       "sentiment": "Neutral",
-      "source_name": "Moneycontrol",
-      "source_url": "https://www.moneycontrol.com/news/technology/",
-      "published_at": "2026-12-06T06:25:00Z"
+      "source_name": "Tech",
+      "source_url": "https://economictimes.indiatimes.com/tech/technology/nvidia-trades-chip-sales-for-rentals-taking-on-risks-of-aging-hardware/articleshow/136672084.cms",
+      "published_at": "2026-12-12T04:20:52Z"
+    },
+    {
+      "title": "Anthropic Set to Join Nasdaq 100 Index on December 21",
+      "tldr": [
+        "Exchange operator Nasdaq confirmed that artificial intelligence pioneer Anthropic will be added to the Nasdaq 100 index.",
+        "The rebalancing will become effective prior to the market open on December 21, 2026.",
+        "Anthropic joins other incoming firms including General Motors and Hilton Worldwide, replacing companies like CoreWeave and Microchip Technology."
+      ],
+      "wallet_impact": "Index fund investors and retail shareholders holding Nasdaq 100 tracking products will see mandatory portfolio rebalancing into Anthropic shares ahead of December 21.",
+      "sentiment": "Bullish",
+      "source_name": "Tech",
+      "source_url": "https://economictimes.indiatimes.com/tech/technology/anthropic-to-join-tech-heavyweights-in-nasdaq-100-on-december-21/articleshow/136672188.cms",
+      "published_at": "2026-12-12T04:29:54Z"
+    },
+    {
+      "title": "OpenAI Establishes First Mainland China Subsidiary to Manage Supply Chain Operations",
+      "tldr": [
+        "OpenAI set up a new unit named Aolian (Shanghai) Supply Chain Management Co Ltd in mainland China.",
+        "The subsidiary is designed to support supply chain operations and source specialized hardware components.",
+        "OpenAI has previously engaged Chinese manufacturers like Luxshare and Goertek for hardware assembly and component sourcing."
+      ],
+      "wallet_impact": "Global tech investors must monitor how expanding physical supply chain footprints in China influence compliance and geopolitical risk for major AI developers.",
+      "sentiment": "Neutral",
+      "source_name": "Tech",
+      "source_url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-sets-up-first-mainland-china-subsidiary/articleshow/136672709.cms",
+      "published_at": "2026-12-12T04:53:44Z"
+    },
+    {
+      "title": "AI Agent Startup Instinct Expands Platform Reach and Commerce Partnerships",
+      "tldr": [
+        "AI assistant startup Instinct is expanding availability from iMessage to Android, Signal, Telegram, and a dedicated app.",
+        "The company reported a dramatic drop in operational cost-to-serve as user adoption scales into the millions.",
+        "Instinct is rolling out new revenue-share models with integrated commerce partners operating inside the assistant."
+      ],
+      "wallet_impact": "Investors tracking consumer AI applications should watch how agentic commerce models unlock sustainable monetization channels without charging end users subscription fees.",
+      "sentiment": "Bullish",
+      "source_name": "Tech",
+      "source_url": "https://economictimes.indiatimes.com/tech/startups/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app/articleshow/136674190.cms",
+      "published_at": "2026-12-12T06:29:52Z"
     }
   ]
 }

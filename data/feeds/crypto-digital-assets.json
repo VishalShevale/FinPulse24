@@ -4,48 +4,61 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Bitcoin, Ethereum, spot ETFs, FIU-IND compliance, VDA taxation, CBDC e-Rupee, and global crypto regulation.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 4,
   "articles": [
     {
-      "title": "Bitcoin Consolidates Near $98,400 as Spot ETF Institutional Inflows Top $1.2B This Week",
+      "title": "Hardware Wallet Provider Ledger Expands App Security Updates Following Taproot Flaw",
       "tldr": [
-        "US spot Bitcoin ETFs recorded five consecutive sessions of net inflows led by pension and RIA allocations.",
-        "Exchange BTC balances fell to a 6-year low, tightening liquid sell-side supply.",
-        "Options open interest shows heavy call positioning around the $105,000–$110,000 strike zone."
+        "Ledger identified a private key vulnerability affecting seven additional crypto applications.",
+        "The security issue stems from a random value generation flaw in specific digital signatures.",
+        "Hardware wallet users are strongly advised to update device firmware and transfer assets to secure accounts."
       ],
-      "wallet_impact": "Global digital asset holders face elevated short-term volatility around key $100k resistance while institutional custody tightens supply.",
-      "sentiment": "Bullish",
-      "source_name": "CoinDesk",
-      "source_url": "https://www.coindesk.com/markets/",
-      "published_at": "2026-12-06T12:40:00Z"
+      "wallet_impact": "Crypto holders using hardware wallets must immediately update their device software and consider moving funds to mitigate private key theft risks.",
+      "sentiment": "Actionable",
+      "source_name": "Cointelegraph.com News",
+      "source_url": "https://cointelegraph.com/news/ledger-finds-seven-apps-affected-private-key-vulnerability-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "2026-12-11T19:59:39Z"
     },
     {
-      "title": "FIU-IND Enforces Strict VDA Reporting and Travel Rule Checks Across Domestic Exchanges",
+      "title": "European Central Bank Explores Quantum-Safe Design and Cryptoagility for Digital Euro",
       "tldr": [
-        "Offshore crypto platforms without FIU-IND registration remain geo-blocked and subject to AML enforcement.",
-        "Indian VDA investors remain subject to flat 30% tax on gains plus 1% TDS on transactions above threshold.",
-        "Losses from one crypto token cannot be set off against gains in another under Section 115BBH."
+        "The European Central Bank is planning a quantum-secure architecture for its upcoming digital euro.",
+        "Officials are integrating cryptoagility features to enable frequent cryptographic algorithm updates.",
+        "The initiative aims to future-proof the Central Bank Digital Currency against evolving cyber threats and AI-driven attacks."
       ],
-      "wallet_impact": "Indian crypto users must trade only on FIU-registered exchanges and maintain exact transaction logs for 30% VDA tax filing.",
-      "sentiment": "Policy Shift",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/markets/cryptocurrency",
-      "published_at": "2026-12-06T09:50:00Z"
-    },
-    {
-      "title": "RBI Expands Programmable e-Rupee CBDC Pilots for Offline Rural and Supply-Chain Flows",
-      "tldr": [
-        "Central Bank Digital Currency (CBDC) retail wallets crossed 55 Lakh users across 17 partner banks.",
-        "Programmable features allow direct-benefit subsidies and corporate expense caps on CBDC tokens.",
-        "Interoperability with existing UPI QR codes lifted merchant acceptance without new hardware."
-      ],
-      "wallet_impact": "Retail users can transact via e-Rupee at any standard UPI QR code with instant settlement and zero bank intermediary lag.",
+      "wallet_impact": "Retail citizens in the Eurozone can expect future digital currency infrastructure built with advanced, adaptable defenses against quantum computing threats.",
       "sentiment": "Neutral",
-      "source_name": "Cointelegraph",
-      "source_url": "https://cointelegraph.com/news",
-      "published_at": "2026-12-06T07:10:00Z"
+      "source_name": "Cointelegraph.com News",
+      "source_url": "https://cointelegraph.com/news/ecb-considering-adaptable-digital-euro-protected-by-cryptoagility-report-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "2026-12-12T06:44:00Z"
+    },
+    {
+      "title": "Bitcoin Tests Support Near $45,000 Amid Broader Equity Recovery and Falling Oil Prices",
+      "tldr": [
+        "Bitcoin hovered near the crucial $45,000 support level during Wall Street opening sessions.",
+        "The cryptocurrency's price action mirrored a rebound in US tech stocks and the Nasdaq Composite Index.",
+        "Crude oil prices tumbled to their lowest levels since early August, influencing broader macro market sentiment."
+      ],
+      "wallet_impact": "Crypto investors should monitor macroeconomic correlations between digital assets and equity market bounces before deploying capital.",
+      "sentiment": "Neutral",
+      "source_name": "Cointelegraph.com News",
+      "source_url": "https://cointelegraph.com/markets/bitcoin-45k-oil-tumbles-tech-stocks-rebound?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "2026-12-11T17:43:44Z"
+    },
+    {
+      "title": "Goldman Sachs Withdraws Filing for Proposed Bitcoin Income Exchange-Traded Fund",
+      "tldr": [
+        "Goldman Sachs officially scrapped its registration filing for a planned Bitcoin income ETF.",
+        "The withdrawal occurred just eight days after the bank completed its acquisition of NEOS.",
+        "Newly acquired crypto funds have faced shrinking assets and lower distribution payouts recently."
+      ],
+      "wallet_impact": "Retail investors looking for institutional income-generating crypto products will have fewer regulated options available from major Wall Street banks.",
+      "sentiment": "Bearish",
+      "source_name": "Cointelegraph.com News",
+      "source_url": "https://cointelegraph.com/news/goldman-sachs-withdraws-bitcoin-income-etf-after-acquisitions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "2026-12-11T17:05:44Z"
     }
   ]
 }

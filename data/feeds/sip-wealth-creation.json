@@ -4,48 +4,22 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Systematic investment plans, step-up SIP trends, long-term compounding, and retail investor flows.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 1,
   "articles": [
     {
-      "title": "Monthly SIP Book Hits All-Time High of ₹25,600 Crore with 9.8 Crore Active Accounts",
+      "title": "Historical compounding power: How a modest ₹100 monthly SIP since 2012 demonstrates long-term wealth creation",
       "tldr": [
-        "Gross SIP contributions rose 28% YoY, crossing ₹25,600 Cr per month for the first time.",
-        "SIP stoppage ratio ticked down to 51% from 56% earlier this year, signaling stronger investor stickiness.",
-        "Average SIP ticket size increased to ₹2,610 led by metro and Tier-2 salaried cohorts."
+        "Analyzing long-term equity mutual fund performance highlights the compounding benefits of starting early through Systematic Investment Plans.",
+        "Even a nominal monthly commitment of ₹100 initiated during the release of The Avengers in 2012 would have grown substantially by 2026.",
+        "Retail investors are continually encouraged to utilize step-up SIPs to outpace inflation and build sizable long-term corpora."
       ],
-      "wallet_impact": "Disciplined SIP investors who stay invested through volatility benefit from rupee-cost averaging and steady market depth.",
+      "wallet_impact": "Regularly investing small amounts through systematic plans builds a substantial financial cushion over the long term, protecting your portfolio from short-term market volatility.",
       "sentiment": "Bullish",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/mf/analysis",
-      "published_at": "2026-12-06T11:20:00Z"
-    },
-    {
-      "title": "Adding a 10% Annual Step-Up Doubles 15-Year SIP Corpus Compared to Flat Contributions",
-      "tldr": [
-        "A ₹15,000/month flat SIP at 12% CAGR builds ~₹75.6 Lakh in 15 years versus ₹1.41 Cr with a 10% step-up.",
-        "Automating step-ups in April aligns investment growth with annual salary appraisals.",
-        "Only 14% of active retail SIP mandates currently use automated annual top-up triggers."
-      ],
-      "wallet_impact": "Salaried earners can nearly double long-term wealth without straining current budgets by enabling an annual 10% SIP step-up.",
-      "sentiment": "Actionable",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/money/personal-finance",
-      "published_at": "2026-12-06T08:15:00Z"
-    },
-    {
-      "title": "Why 7-Year Rolling Returns Beat 1-Year Chasing in Wealth Creation Portfolios",
-      "tldr": [
-        "Nifty 500 7-year rolling SIP returns delivered >10% CAGR in 94% of observed periods since 2005.",
-        "Investors switching funds after 1-year underperformance forfeited an average 2.3% annual XIRR.",
-        "Staying aligned to asset allocation matters more than picking last year's top-decile scheme."
-      ],
-      "wallet_impact": "Avoiding frequent fund churn saves exit loads, capital gains taxes, and preserves compounding momentum over 7+ year horizons.",
-      "sentiment": "Neutral",
-      "source_name": "Moneycontrol",
-      "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",
-      "published_at": "2026-12-06T05:50:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/from-the-first-avengers-movie-to-doomsday-how-your-money-would-have-grown-today-if-you-had-started-100-sip-in-2012-11797062664144.html",
+      "published_at": "2026-12-12T09:27:55Z"
     }
   ]
 }

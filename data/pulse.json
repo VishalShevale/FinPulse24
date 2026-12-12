@@ -1,54 +1,49 @@
 {
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 73,
-  "headline": "Domestic SIP inflows hit a record ₹25,600 Cr as RBI watches food CPI and SEBI tightens retail safeguards.",
+  "total_articles": 72,
+  "headline": "RBI rate hikes push repo rate to 6% as markets target Nifty upside and Supreme Court mandates bank pension revisions.",
   "key_metrics": [
     {
-      "label": "Nifty 50",
-      "value": "24,854",
-      "delta": "+0.92%"
+      "label": "Nifty 50 Target",
+      "value": "30,000",
+      "delta": "ICICI Forecast 2027"
+    },
+    {
+      "label": "Policy Repo Rate",
+      "value": "6%",
+      "delta": "+50 bps"
+    },
+    {
+      "label": "Home Loan Rates",
+      "value": "8.35%–8.85%",
+      "delta": "Steady"
     },
     {
       "label": "Monthly SIP",
-      "value": "₹25,600 Cr",
-      "delta": "+28% YoY"
-    },
-    {
-      "label": "USD / INR",
-      "value": "84.45",
-      "delta": "Stable"
-    },
-    {
-      "label": "PPF Rate",
-      "value": "7.1%",
-      "delta": "Unchanged"
-    },
-    {
-      "label": "India CPI Core",
-      "value": "~3.6%",
-      "delta": "Softening"
+      "value": "₹100",
+      "delta": "Long-term Compounding"
     }
   ],
   "key_takeaways": [
     {
-      "title": "Domestic Flows Anchor Equities Despite Midcap Stretch",
-      "summary": "Monthly SIPs hit ₹25,600 Cr alongside ₹34,200 Cr equity inflows, lifting Nifty 50 past 24,850 while midcaps trade at a 32% valuation premium.",
-      "desk": "Markets Desk",
-      "sentiment": "Bullish"
+      "title": "RBI Hikes Repo Rate to 6% Amid Banking Liquidity Operations",
+      "summary": "The Reserve Bank of India raised the policy repo rate by 50 bps to 6% and scheduled a ₹50,000 crore variable rate repo auction. This tightening cycle will increase loan EMIs for retail borrowers while prompting banks to manage short-term liquidity.",
+      "desk": "Macro & Banking Desk",
+      "sentiment": "Policy Shift"
     },
     {
-      "title": "New Rules Shield Policyholders & SME IPO Retailers",
-      "summary": "IRDAI mandated 3-hour cashless discharges, RBI required RTGS/NEFT name checks, and SEBI raised SME IPO minimums to ₹2 Lakh.",
+      "title": "Supreme Court Mandates Bank Pension Revisions Using RBI Staff Formula",
+      "summary": "In a major relief for retirees, the Supreme Court directed banks to revise pension rates using the RBI staff formula. This legal mandate will directly boost monthly pension disbursements and improve post-retirement cash flow for beneficiaries.",
       "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Peak Deposit Rates & Tax Breakevens Favor Rebalancing",
-      "summary": "With 72% choosing the New Tax Regime and FDs near peak cycle, laddering 2–5 year yields and harvesting ₹1.25 Lakh LTCG stand out.",
-      "desk": "Macro & Banking Desk",
-      "sentiment": "Actionable"
+      "title": "Brokers Turn Bullish on Indian Equities as Nifty Eyes 30,000",
+      "summary": "ICICI Direct forecasts the Nifty 50 to reach 30,000 by 2027 while Jefferies raised its MSCI India EPS forecast and went overweight on equities. Analysts highlight selective stocks offering strong potential upside despite near-term volatility.",
+      "desk": "Markets Desk",
+      "sentiment": "Bullish"
     }
   ]
 }

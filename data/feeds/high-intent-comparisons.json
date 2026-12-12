@@ -4,48 +4,61 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Head-to-head breakdowns: Old vs New Tax Regime, FD vs Debt Fund, Index vs Active MF, Term vs Endowment, and Buy vs Rent.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 4,
   "articles": [
     {
-      "title": "Arbitrage Funds vs Bank FDs: Post-Tax Return Edge Widens for 30% Slab Investors",
+      "title": "Gold Loan Approvals May Face Strict Scrutiny Amid Declining Metal Prices and Rising Defaults",
       "tldr": [
-        "Arbitrage funds deliver ~7.0%–7.4% annualized yields taxed as equity (12.5% LTCG / 20% STCG).",
-        "Bank FD interest is taxed at full marginal slab rate (31.2% including cess for top earners).",
-        "For holding periods over 12 months, arbitrage funds beat a 7.5% FD by ~125 bps post-tax."
+        "Moody's Ratings warns that falling gold prices and rising default rates could make gold loan approvals significantly harder.",
+        "Despite potential recovery pressures, gold-focused NBFCs currently retain sufficient earnings and capital buffers to absorb short-term stress.",
+        "Lenders face heightened credit risks if metal prices remain depressed or experience sharp drops over a sustained period."
       ],
-      "wallet_impact": "Investors in the 30% tax bracket parking 1–3 year surplus cash keep significantly more post-tax yield in arbitrage funds than FDs.",
-      "sentiment": "Actionable",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/money/personal-finance",
-      "published_at": "2026-12-06T11:05:00Z"
+      "wallet_impact": "Borrowers seeking gold loans should anticipate tighter valuation norms, lower loan-to-value ratios, and stricter eligibility checks from NBFCs.",
+      "sentiment": "Bearish",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/gold-loan-approvals-to-become-more-difficult-drop-in-gold-prices-increases-in-defaults-will-weigh-on-lenders-11797065115578.html",
+      "published_at": "2026-12-12T09:16:34Z"
     },
     {
-      "title": "Direct vs Regular Mutual Funds: How a 1% Trail Fee Erodes ₹28 Lakh Over 20 Years",
+      "title": "Supreme Court Directs Banks to Revise Retiree Pensions Using RBI Staff Formula",
       "tldr": [
-        "A ₹20,000/month SIP for 20 years at 12% Direct vs 11% Regular yields ₹1.98 Cr vs ₹1.70 Cr.",
-        "DIY investors comfortable with index or core flexi-cap funds save ~1% annually via Direct plans.",
-        "Fee-only SEBI RIAs offer conflict-free advice without recurring percentage AUM trail commissions."
+        "The Supreme Court mandated that commercial banks revise and update pensions for retirees in line with the Reserve Bank of India staff formula.",
+        "The bench emphasized that institutional mindsets must change and retirees deserve the same financial dignity as active employees.",
+        "The directive applies broadly to member institutions under the Indian Banks' Association framework."
       ],
-      "wallet_impact": "Self-directed investors should verify their mutual fund folios say 'Direct'—not 'Regular'—to avoid losing ~15% of long-term wealth to commissions.",
-      "sentiment": "Actionable",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/wealth/personal-finance-news",
-      "published_at": "2026-12-06T08:12:00Z"
+      "wallet_impact": "Bank retirees can expect potential upward revisions in their monthly pension payouts once institutions implement the Supreme Court directive.",
+      "sentiment": "Policy Shift",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/retirees-cant-be-treated-as-spent-force-supreme-court-orders-banks-iba-revise-pension-rbi-staff-employees-formula-11797063405267.html",
+      "published_at": "2026-12-12T08:41:44Z"
     },
     {
-      "title": "Old vs New Tax Regime at ₹18 Lakh Salary: Exact Breakeven Deduction Math",
+      "title": "Foreign Travelers Warned Against DCC Credit Card Mistakes During International Spending",
       "tldr": [
-        "At ₹18 Lakh gross salary, New Regime tax liability is ~₹2.21 Lakh with zero extra investments needed.",
-        "Old Regime matches this only if combined 80C, 80D, HRA, and home-loan interest deductions exceed ₹4.35 Lakh.",
-        "Remember New Regime still permits employer NPS 80CCD(2) deductions up to 14% of basic."
+        "Choosing to pay in Indian currency (INR) at foreign merchant terminals triggers Dynamic Currency Conversion charges that inflate bills.",
+        "Travelers are advised to always select the local foreign currency when prompted on card payment machines abroad.",
+        "Avoiding hidden DCC markups helps retail spenders save substantial amounts on international holiday expenses."
       ],
-      "wallet_impact": "Taxpayers without a large home loan or metro HRA exemption usually save both cashflow and tax under the New Regime.",
+      "wallet_impact": "International travelers and credit card holders can prevent unnecessary conversion fees by opting to pay in local currencies rather than rupees.",
+      "sentiment": "Actionable",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",
+      "published_at": "2026-12-12T08:16:47Z"
+    },
+    {
+      "title": "Gold Price Forecast for 2027 Points to Continued Volatility Driven by Dollar and Fed Rates",
+      "tldr": [
+        "Gold recorded a 16% decline by the end of November, marking its worst annual performance in over a decade.",
+        "Realized volatility for the yellow metal surged to 29% as macroeconomic factors shifted across global markets.",
+        "A stronger US dollar and higher bond yields may trigger further corrections, while geopolitical risks support safe-haven appeal."
+      ],
+      "wallet_impact": "Retail investors should diversify portfolios cautiously, accounting for elevated gold volatility and shifting global interest rate trajectories.",
       "sentiment": "Neutral",
-      "source_name": "Moneycontrol",
-      "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",
-      "published_at": "2026-12-06T05:35:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/gold-price-forecast-2027-how-stronger-dollar-us-fed-rates-geopolitical-risks-and-inflation-could-shape-your-returns-11797056354090.html",
+      "published_at": "2026-12-12T08:01:51Z"
     }
   ]
 }

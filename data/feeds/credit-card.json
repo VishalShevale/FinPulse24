@@ -4,48 +4,22 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "Reward point devaluations, lounge access rule changes, RuPay UPI credit cards, forex markups, and cashback offers.",
-  "generated_at": "2026-12-06T13:30:00Z",
-  "provider_used": "seed:initial-snapshot",
-  "article_count": 3,
+  "generated_at": "2026-12-12T09:35:56.504914Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 1,
   "articles": [
     {
-      "title": "Major Issuers Link Airport Lounge Access to ₹50,000–₹75,000 Quarterly Spend",
+      "title": "Choosing Indian rupee payment on foreign merchants adds hidden fees to credit card bills",
       "tldr": [
-        "Multiple mid-tier cards replaced unconditional complimentary lounge visits with spend-based milestones.",
-        "Rent, education, and wallet-load spends now attract 1% surcharge or earn zero reward points across top issuers.",
-        "Travel-focused cards with direct airline/hotel mile transfers retain highest value per point."
+        "Selecting INR on a foreign card terminal triggers dynamic currency conversion, adding extra fees beyond the merchant’s base price.",
+        "Hidden markup on the conversion raises the total credit‑card bill without the user’s awareness.",
+        "Opting for the card’s default foreign currency avoids the unnecessary increase in overseas spending."
       ],
-      "wallet_impact": "Cardholders should review updated lounge and rent-payment exclusions before swiping to avoid surprise 1% fees and missed perks.",
-      "sentiment": "Bearish",
-      "source_name": "Economic Times",
-      "source_url": "https://economictimes.indiatimes.com/wealth/spend",
-      "published_at": "2026-12-06T10:40:00Z"
-    },
-    {
-      "title": "RuPay Credit Cards on UPI Capture 38% of New Card Issuances Across Tier-1 and Tier-2",
-      "tldr": [
-        "Merchant scan-and-pay transactions under ₹2,000 carry zero fee for customers on RuPay credit lines.",
-        "Flat 1%–1.5% cashback RuPay cards boost everyday grocery and utility reward yields.",
-        "Linking credit cards to UPI does not alter your 45-day interest-free billing cycle."
-      ],
-      "wallet_impact": "Everyday spenders can earn rewards on small merchant UPI payments by linking a no-annual-fee RuPay credit card.",
-      "sentiment": "Bullish",
-      "source_name": "Mint",
-      "source_url": "https://www.livemint.com/money/personal-finance",
-      "published_at": "2026-12-06T07:50:00Z"
-    },
-    {
-      "title": "Zero-Forex Markup Credit Cards Cut International Travel Costs by Up to 3.5%",
-      "tldr": [
-        "Standard credit cards charge 3.5% forex markup plus 18% GST on the markup (~4.13% total).",
-        "Zero-forex travel cards and Niyo/Scapia-style variants eliminate cross-currency fees entirely.",
-        "Always choose local currency billing at overseas POS terminals to avoid dynamic currency conversion."
-      ],
-      "wallet_impact": "International travelers save roughly ₹4,130 per ₹1 Lakh spent abroad by switching to a zero-forex markup card.",
+      "wallet_impact": "Paying in Indian rupees abroad can inflate your credit‑card bill by a few percent, reducing the purchasing power of your ₹ savings.",
       "sentiment": "Actionable",
-      "source_name": "Moneycontrol",
-      "source_url": "https://www.moneycontrol.com/news/business/personal-finance/",
-      "published_at": "2026-12-06T05:15:00Z"
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/foreign-holiday-expenses-avoid-this-credit-card-payment-mistake-that-could-make-your-overseas-shopping-costlier-11797062035255.html",
+      "published_at": "2026-12-12T08:16:47Z"
     }
   ]
 }
