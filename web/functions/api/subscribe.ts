@@ -63,6 +63,18 @@ function sanitizeField(value: unknown, fallback: string, maxLen = 160): string {
   return cleaned || fallback;
 }
 
+function normalizeEntryKey(raw?: string): string {
+  const key = (raw || '').trim();
+  if (!key) return '';
+  return key.startsWith('entry.') ? key : `entry.${key}`;
+}
+
+function normalizeFormUrl(raw?: string): string {
+  const url = (raw || '').trim();
+  if (!url) return '';
+  return url.replace(/\/viewform(\?.*)?$/i, '/formResponse');
+}
+
 export async function onRequestPost(context: PagesContext): Promise<Response> {
   const { request, env } = context;
   const clientIp =
@@ -94,25 +106,27 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     return jsonResponse({ ok: false, error: 'Please enter a valid email address.' }, 400);
   }
 
-  const {
-    GOOGLE_FORM_URL,
-    GOOGLE_FORM_ENTRY_EMAIL,
-    GOOGLE_FORM_ENTRY_SOURCE,
-    GOOGLE_FORM_ENTRY_INTEREST,
-    GOOGLE_FORM_ENTRY_PLACEMENT,
-    GOOGLE_FORM_ENTRY_CONSENT,
-  } = env;
+  const formUrl = normalizeFormUrl(env.GOOGLE_FORM_URL);
+  const emailKey = normalizeEntryKey(env.GOOGLE_FORM_ENTRY_EMAIL);
+  const sourceKey = normalizeEntryKey(env.GOOGLE_FORM_ENTRY_SOURCE);
+  const interestKey = normalizeEntryKey(env.GOOGLE_FORM_ENTRY_INTEREST);
+  const placementKey = normalizeEntryKey(env.GOOGLE_FORM_ENTRY_PLACEMENT);
+  const consentKey = normalizeEntryKey(env.GOOGLE_FORM_ENTRY_CONSENT);
 
-  if (
-    !GOOGLE_FORM_URL ||
-    !GOOGLE_FORM_ENTRY_EMAIL ||
-    !GOOGLE_FORM_ENTRY_SOURCE ||
-    !GOOGLE_FORM_ENTRY_INTEREST ||
-    !GOOGLE_FORM_ENTRY_PLACEMENT ||
-    !GOOGLE_FORM_ENTRY_CONSENT
-  ) {
+  const missing: string[] = [];
+  if (!formUrl) missing.push('GOOGLE_FORM_URL');
+  if (!emailKey) missing.push('GOOGLE_FORM_ENTRY_EMAIL');
+  if (!sourceKey) missing.push('GOOGLE_FORM_ENTRY_SOURCE');
+  if (!interestKey) missing.push('GOOGLE_FORM_ENTRY_INTEREST');
+  if (!placementKey) missing.push('GOOGLE_FORM_ENTRY_PLACEMENT');
+  if (!consentKey) missing.push('GOOGLE_FORM_ENTRY_CONSENT');
+
+  if (missing.length > 0) {
     return jsonResponse(
-      { ok: false, error: 'Newsletter form configuration is incomplete on the server.' },
+      {
+        ok: false,
+        error: `Google Form environment variables missing: ${missing.join(', ')}.`,
+      },
       503
     );
   }
@@ -127,14 +141,14 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const consent = sanitizeField(body.consent, 'Agreed', 32);
 
   const params = new URLSearchParams();
-  params.set(GOOGLE_FORM_ENTRY_EMAIL, email);
-  params.set(GOOGLE_FORM_ENTRY_SOURCE, sourcePage);
-  params.set(GOOGLE_FORM_ENTRY_INTEREST, interest);
-  params.set(GOOGLE_FORM_ENTRY_PLACEMENT, placement);
-  params.set(GOOGLE_FORM_ENTRY_CONSENT, consent);
+  params.set(emailKey, email);
+  params.set(sourceKey, sourcePage);
+  params.set(interestKey, interest);
+  params.set(placementKey, placement);
+  params.set(consentKey, consent);
 
   try {
-    const formResp = await fetch(GOOGLE_FORM_URL, {
+    const formResp = await fetch(formUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
