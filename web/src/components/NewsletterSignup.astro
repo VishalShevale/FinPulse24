@@ -1,9 +1,11 @@
 ---
 interface Props {
   compact?: boolean;
+  placement?: 'article' | 'category' | 'footer';
+  interest?: string;
 }
 
-const { compact = false } = Astro.props;
+const { compact = false, placement = 'footer', interest = 'General' } = Astro.props;
 ---
 
 <section
@@ -19,7 +21,13 @@ const { compact = false } = Astro.props;
     The day's key market and money stories, twice daily at 07:00 and 19:00 IST. Short, clear and free.
   </p>
 
-  <form data-newsletter-form novalidate class="mt-4">
+  <form
+    data-newsletter-form
+    data-placement={placement}
+    data-interest={interest}
+    novalidate
+    class="mt-4"
+  >
     <!-- Hidden honeypot field -->
     <div class="sr-only" aria-hidden="true">
       <label>
@@ -78,6 +86,8 @@ const { compact = false } = Astro.props;
       const hpInput = form.querySelector('input[name="website_hp"]');
       const submitBtn = form.querySelector('[data-newsletter-submit]');
       const statusEl = form.querySelector('[data-newsletter-status]');
+      const placement = form.getAttribute('data-placement') || 'footer';
+      const interest = form.getAttribute('data-interest') || 'General';
 
       function setStatus(state, message) {
         if (!statusEl) return;
@@ -121,6 +131,10 @@ const { compact = false } = Astro.props;
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               email: email,
+              sourcePage: window.location.pathname || '/',
+              interest: interest,
+              placement: placement,
+              consent: 'Agreed',
               website_hp: hpInput ? hpInput.value : '',
             }),
           });
@@ -137,7 +151,7 @@ const { compact = false } = Astro.props;
           }
 
           emailInput.value = '';
-          setStatus('success', payload.message || 'Check your inbox to confirm.');
+          setStatus('success', "You're subscribed to the FinPulse24 brief.");
         } catch (_err) {
           setStatus('error', 'Network error while subscribing. Please try again.');
         } finally {
