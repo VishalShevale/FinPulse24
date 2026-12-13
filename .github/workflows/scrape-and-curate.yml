@@ -50,15 +50,6 @@ jobs:
             echo "No changes in data/ to commit."
             exit 0
           fi
-          git commit -m "chore(data): 12h curated pulse update [skip ci]"
-          git push
-
-      - name: Trigger Cloudflare Pages Rebuild
-        env:
-          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
-        run: |
-          if [ -n "$CLOUDFLARE_DEPLOY_HOOK" ]; then
-            curl -fsS -X POST "$CLOUDFLARE_DEPLOY_HOOK"
-          else
-            echo "CLOUDFLARE_DEPLOY_HOOK secret not set; skipping deploy hook."
-          fi
+          git commit -m "chore(data): 12h curated pulse update"
+          git pull --rebase origin main
+          git push origin main
