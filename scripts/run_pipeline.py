@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Callable, Optional, TypeVar
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from zoneinfo import ZoneInfo
 
 import feedparser
@@ -169,9 +169,35 @@ def compute_reading_time(intro: str, sections: list[ArticleSection]) -> int:
     return max(1, math.ceil(words / 200))
 
 
+def canonicalize_source_url(url: str) -> str:
+    """Normalize article URLs by stripping tracking query params, fragments, and trailing slashes."""
+    if not url or not isinstance(url, str):
+        return ""
+    try:
+        parsed = urlparse(url.strip())
+    except Exception:
+        return url.strip()
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return url.strip()
+    clean_query = urlencode(
+        [
+            (k, v)
+            for k, v in parse_qsl(parsed.query, keep_blank_values=False)
+            if not k.lower().startswith(("utm_", "fbclid", "gclid", "ocid", "ref", "mc_"))
+            and k.lower() != "amp"
+        ]
+    )
+    clean_path = parsed.path.rstrip("/") or "/"
+    return urlunparse((parsed.scheme.lower(), parsed.netloc.lower(), clean_path, "", clean_query, ""))
+
+
 def headline_tokens(text: str) -> set[str]:
     """Extract normalized non-stopword tokens for duplicate event detection."""
-    stop = {"the", "a", "an", "in", "on", "of", "to", "for", "and", "or", "with", "as", "by", "at"}
+    stop = {
+        "the", "a", "an", "in", "on", "of", "to", "for", "and", "or", "with",
+        "as", "by", "at", "from", "into", "over", "after", "rs", "india",
+        "indian", "says", "report", "new", "amid", "ahead",
+    }
     tokens = set(re.findall(r"[a-z0-9]+", text.lower()))
     return tokens - stop
 
@@ -182,12 +208,14 @@ def is_near_duplicate_headline(candidate: str, existing_list: list[str]) -> bool
     cand_tok = headline_tokens(candidate)
     for ex in existing_list:
         norm_ex = re.sub(r"[^a-z0-9]+", "", ex.lower())
-        if norm_cand == norm_ex:
+        if norm_cand and norm_cand == norm_ex:
             return True
         ex_tok = headline_tokens(ex)
         if cand_tok and ex_tok:
-            overlap = len(cand_tok & ex_tok) / min(len(cand_tok), len(ex_tok))
-            if overlap >= 0.72:
+            min_len = min(len(cand_tok), len(ex_tok))
+            overlap = len(cand_tok & ex_tok) / min_len
+            threshold = 0.60 if min_len >= 4 else 0.75
+            if overlap >= threshold:
                 return True
     return False
 
@@ -574,7 +602,7 @@ def select_best_story_for_category(
     fresh_items = [
         item
         for item in prompt_articles
-        if raw_articles_by_id[item["article_id"]]["url"] not in existing_urls
+        if canonicalize_source_url(raw_articles_by_id[item["article_id"]]["url"]) not in existing_urls
         and not is_near_duplicate_headline(item["raw_title"], existing_headlines)
     ]
     if not fresh_items:
@@ -724,7 +752,7 @@ def load_category_archive(slug: str) -> list[dict[str, Any]]:
 
 
 def collect_global_seen(categories: list[dict[str, Any]]) -> tuple[list[str], set[str]]:
-    """Collect existing headlines and source URLs across all 24 feeds to prevent duplicates."""
+    """Collect existing headlines, meta titles, and canonical URLs across all 24 feeds."""
     headlines: list[str] = []
     urls: set[str] = set()
     for cat in categories:
@@ -732,11 +760,14 @@ def collect_global_seen(categories: list[dict[str, Any]]) -> tuple[list[str], se
             hl = art.get("headline") or art.get("title")
             if hl:
                 headlines.append(str(hl))
+            mt = art.get("meta_title")
+            if mt:
+                headlines.append(str(mt))
             if art.get("source_url"):
-                urls.add(str(art["source_url"]))
+                urls.add(canonicalize_source_url(str(art["source_url"])))
             for add in art.get("additional_sources") or []:
                 if isinstance(add, dict) and add.get("url"):
-                    urls.add(str(add["url"]))
+                    urls.add(canonicalize_source_url(str(add["url"])))
     return headlines, urls
 
 
@@ -902,6 +933,10 @@ def main() -> int:
                 primary_meta = raw_articles_by_id.get(selection.primary_article_id)
                 if not primary_meta or not is_valid_article_url(primary_meta["url"]):
                     continue
+                canonical_primary_url = canonicalize_source_url(primary_meta["url"])
+                if canonical_primary_url in existing_urls:
+                    logger.info("Skipping globally duplicate source URL in %s: %s", slug, primary_meta["url"])
+                    continue
 
                 source_bundle = [
                     item
@@ -931,12 +966,12 @@ def main() -> int:
 
                 existing_archive = load_category_archive(slug)
                 existing_slugs = {str(a.get("slug", "")) for a in existing_archive}
-                cat_headlines = [
-                    str(a.get("headline") or a.get("title") or "") for a in existing_archive
-                ]
 
-                if is_near_duplicate_headline(draft.headline, cat_headlines):
-                    logger.info("Skipping duplicate event in %s: %s", slug, draft.headline)
+                if (
+                    is_near_duplicate_headline(draft.headline, existing_headlines)
+                    or is_near_duplicate_headline(draft.meta_title, existing_headlines)
+                ):
+                    logger.info("Skipping globally duplicate event in %s: %s", slug, draft.headline)
                     continue
 
                 article_slug = make_permanent_article_slug(draft.headline, now_utc)
@@ -985,7 +1020,10 @@ def main() -> int:
                 updated_feed_paths.append(out_path)
 
                 existing_headlines.append(final_article.headline)
-                existing_urls.add(final_article.source_url)
+                existing_headlines.append(final_article.meta_title)
+                existing_urls.add(canonical_primary_url)
+                for add_src in additional_sources:
+                    existing_urls.add(canonicalize_source_url(add_src.url))
                 published_desks.add(category["desk_id"])
                 published_count += 1
                 logger.info(

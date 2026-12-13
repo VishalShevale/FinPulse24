@@ -11,7 +11,8 @@ const webAppJsonLd = {
   name: 'Lumpsum & CAGR Calculator — FinPulse24',
   url: pageUrl,
   applicationCategory: 'FinanceApplication',
-  operatingSystem: 'All',
+  isAccessibleForFree: true,
+  operatingSystem: 'Any',
   browserRequirements: 'Requires JavaScript',
   offers: {
     '@type': 'Offer',
@@ -535,7 +536,7 @@ const faqJsonLd = {
     </p>
   </div>
 
-  <script is:inline>
+  <script>
     (function () {
       const inrFmt = new Intl.NumberFormat('en-IN', {
         style: 'currency',

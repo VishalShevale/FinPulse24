@@ -2,29 +2,96 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import {
-  loadCategoriesConfig,
-  loadCategoryFeed,
+  loadAllCategoryFeeds,
   formatTimeIST,
   isValidSourceUrl,
   type CategoryConfig,
   type CuratedArticle,
 } from '../../lib/data';
 
+interface RelatedBriefLink {
+  headline: string;
+  href: string;
+  categoryName: string;
+}
+
+interface RelatedCalcLink {
+  name: string;
+  href: string;
+}
+
 export function getStaticPaths() {
-  const { categories } = loadCategoriesConfig();
+  const DESK_CALCULATOR_LINKS: Record<string, RelatedCalcLink[]> = {
+    'markets-desk': [
+      { name: 'SIP & Step-Up SIP Calculator', href: '/calculators/sip-calculator/' },
+      { name: 'Lumpsum & CAGR Calculator', href: '/calculators/cagr-calculator/' },
+      { name: 'Equity LTCG & STCG Tax Estimator', href: '/calculators/capital-gains-calculator/' },
+    ],
+    'tax-wealth-desk': [
+      { name: 'Income Tax Calculator (Old vs. New)', href: '/calculators/income-tax-calculator/' },
+      { name: 'PPF & NPS Retirement Estimator', href: '/calculators/ppf-nps-calculator/' },
+      { name: 'Emergency Fund & Term Cover Tool', href: '/calculators/emergency-fund-term-cover/' },
+    ],
+    'macro-banking-desk': [
+      { name: 'Home Loan & EMI Calculator', href: '/calculators/emi-calculator/' },
+      { name: 'FD & RD Calculator', href: '/calculators/fd-rd-calculator/' },
+      { name: 'Credit Card Payoff Planner', href: '/calculators/credit-card-payoff-calculator/' },
+    ],
+    'tools-desk': [
+      { name: 'Financial Calculators Hub', href: '/calculators/' },
+      { name: 'Inflation-Adjusted Retirement Planner', href: '/calculators/retirement-calculator/' },
+      { name: 'HRA Tax Exemption Calculator', href: '/calculators/hra-calculator/' },
+    ],
+  };
+
+  const allFeeds = loadAllCategoryFeeds();
+  const canonicalPool = allFeeds.flatMap(({ category, feed }) =>
+    feed.articles
+      .filter((art) => art.is_canonical)
+      .map((art) => ({ category, article: art }))
+  );
+
   const paths: Array<{
     params: { category: string; newsSlug: string };
-    props: { category: CategoryConfig; article: CuratedArticle };
+    props: {
+      category: CategoryConfig;
+      article: CuratedArticle;
+      relatedBriefs: RelatedBriefLink[];
+      relatedCalcs: RelatedCalcLink[];
+    };
   }> = [];
 
-  for (const category of categories) {
-    const feed = loadCategoryFeed(category);
-    for (const article of feed.articles) {
-      paths.push({
-        params: { category: category.slug, newsSlug: article.slug },
-        props: { category, article },
-      });
-    }
+  for (const { category, article } of canonicalPool) {
+    const sameCategory = canonicalPool.filter(
+      (item) => item.category.slug === category.slug && item.article.canonical_path !== article.canonical_path
+    );
+    const sameDesk = canonicalPool.filter(
+      (item) =>
+        item.category.slug !== category.slug &&
+        item.category.desk_id === category.desk_id &&
+        item.article.canonical_path !== article.canonical_path
+    );
+    const fallbackOther = canonicalPool.filter(
+      (item) =>
+        item.category.desk_id !== category.desk_id &&
+        item.article.canonical_path !== article.canonical_path
+    );
+
+    const relatedBriefs: RelatedBriefLink[] = [...sameCategory, ...sameDesk, ...fallbackOther]
+      .slice(0, 3)
+      .map((item) => ({
+        headline: item.article.headline,
+        href: item.article.canonical_path,
+        categoryName: item.category.name,
+      }));
+
+    const relatedCalcs =
+      DESK_CALCULATOR_LINKS[category.desk_id] || DESK_CALCULATOR_LINKS['markets-desk'];
+
+    paths.push({
+      params: { category: category.slug, newsSlug: article.slug },
+      props: { category, article, relatedBriefs, relatedCalcs },
+    });
   }
 
   return paths;
@@ -33,9 +100,11 @@ export function getStaticPaths() {
 interface Props {
   category: CategoryConfig;
   article: CuratedArticle;
+  relatedBriefs: RelatedBriefLink[];
+  relatedCalcs: RelatedCalcLink[];
 }
 
-const { category, article } = Astro.props;
+const { category, article, relatedBriefs, relatedCalcs } = Astro.props;
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
 const canonicalPath = `/${category.slug}/${article.slug}/`;
 const pageUrl = `${siteBase}${canonicalPath}`;
@@ -67,7 +136,7 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title={article.meta_title}
+  title={article.page_title}
   description={article.meta_description}
   canonicalPath={canonicalPath}
   ogType="article"
@@ -257,6 +326,47 @@ const jsonLd = {
           ))}
         </div>
 
+        <!-- Related Briefs & Calculators (Internal Links) -->
+        <section
+          aria-label="Related Briefs and Calculators"
+          class="mt-10 border-t border-[#E5E7EB] pt-7 dark:border-[#222733]"
+        >
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Related Briefs &amp; Calculators
+          </h2>
+
+          {relatedBriefs.length > 0 && (
+            <ul class="mt-3 divide-y divide-[#E5E7EB] border border-[#E5E7EB] bg-white dark:divide-[#222733] dark:border-[#222733] dark:bg-[#12151C]">
+              {relatedBriefs.map((brief) => (
+                <li>
+                  <a
+                    href={brief.href}
+                    class="group flex items-baseline justify-between gap-3 px-4 py-3 text-sm transition hover:bg-[#FAFAF8] dark:hover:bg-[#161a24]"
+                  >
+                    <span class="min-w-0 font-medium text-[#0F172A] group-hover:text-[#0F5132] group-hover:underline dark:text-slate-100 dark:group-hover:text-emerald-300">
+                      {brief.headline}
+                    </span>
+                    <span class="shrink-0 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                      {brief.categoryName} →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            {relatedCalcs.map((calc) => (
+              <a
+                href={calc.href}
+                class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-white px-3 py-1.5 font-mono text-xs font-medium text-slate-700 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+              >
+                {calc.name} →
+              </a>
+            ))}
+          </div>
+        </section>
+
         <!-- Element 6: Newsletter Section (Not in Contents) -->
         <div class="mt-12">
           <NewsletterSignup placement="article" interest={category.name} />
@@ -270,7 +380,7 @@ const jsonLd = {
     </div>
   </article>
 
-  <script is:inline>
+  <script>
     (function () {
       const links = Array.from(document.querySelectorAll('[data-toc-link]'));
       const sections = Array.from(document.querySelectorAll('[data-article-section]'));

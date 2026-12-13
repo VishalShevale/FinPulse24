@@ -11,7 +11,8 @@ const webAppJsonLd = {
   name: 'SWP (Systematic Withdrawal Plan) Planner — FinPulse24',
   url: pageUrl,
   applicationCategory: 'FinanceApplication',
-  operatingSystem: 'All',
+  isAccessibleForFree: true,
+  operatingSystem: 'Any',
   browserRequirements: 'Requires JavaScript',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
   description:
@@ -537,7 +538,7 @@ const faqJsonLd = {
     </p>
   </div>
 
-  <script is:inline>
+  <script>
     (function () {
       const inrFmt = new Intl.NumberFormat('en-IN', {
         style: 'currency',

@@ -67,11 +67,14 @@ export interface RawArticleRecord {
 export interface CuratedArticle {
   slug: string;
   category_slug: string;
+  canonical_path: string;
+  is_canonical: boolean;
   edition: string;
   headline: string;
   /** Alias preserved for homepage compatibility without modifying index.astro. */
   title: string;
   meta_title: string;
+  page_title: string;
   meta_description: string;
   primary_keyword: string;
   source_name: string;
@@ -201,10 +204,80 @@ function trimMetaTitle(title: string): string {
   return sliced.length >= 16 ? `${sliced}...` : clean.slice(0, 56);
 }
 
-function normalizeArticle(raw: RawArticleRecord, category: CategoryConfig): CuratedArticle {
+const SPECIFIC_CATEGORY_ORDER = [
+  'credit-card',
+  'insurance',
+  'retirement-planning',
+  'taxation-income-tax',
+  'loans-borrowing',
+  'banking',
+  'stock-market',
+  'mutual-fund',
+  'sip-wealth-creation',
+  'crypto-digital-assets',
+  'real-estate-finance',
+  'forex-international',
+  'investment',
+  'advanced-investing',
+  'economy-macroeconomics',
+  'business-finance',
+  'govt-savings-fixed-income',
+  'salary-side-hustles',
+  'personal-finance',
+  'trending-finance',
+  'financial-literacy',
+  'financial-planning-audiences',
+  'financial-calculators',
+  'high-intent-comparisons',
+];
+
+function normalizeSourceUrl(url?: string): string {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed || trimmed === '#') return '';
+  try {
+    const parsed = new URL(trimmed);
+    const cleanParams = new URLSearchParams();
+    for (const [k, v] of parsed.searchParams.entries()) {
+      const lower = k.toLowerCase();
+      if (
+        !lower.startsWith('utm_') &&
+        lower !== 'fbclid' &&
+        lower !== 'gclid' &&
+        lower !== 'ocid' &&
+        lower !== 'ref' &&
+        lower !== 'mc_cid' &&
+        lower !== 'mc_eid' &&
+        lower !== 'amp'
+      ) {
+        cleanParams.append(k, v);
+      }
+    }
+    const qs = cleanParams.toString();
+    const cleanPath = parsed.pathname.replace(/\/+$/, '') || '/';
+    return `${parsed.protocol.toLowerCase()}//${parsed.host.toLowerCase()}${cleanPath}${qs ? `?${qs}` : ''}`;
+  } catch {
+    return trimmed;
+  }
+}
+
+function formatUniqueArticleTitle(rawMetaTitle: string, headline: string): string {
+  const base = (rawMetaTitle || headline).replace(/\s+/g, ' ').trim();
+  if (/finpulse24/i.test(base)) {
+    return base;
+  }
+  return `${base} | FinPulse24`;
+}
+
+function normalizeArticle(
+  raw: RawArticleRecord,
+  category: CategoryConfig
+): CuratedArticle & { _hasExplicitSlug: boolean } {
   const headline = (raw.headline || raw.title || 'Untitled Brief').trim();
   const tldr = Array.isArray(raw.tldr) ? raw.tldr.filter(Boolean) : [];
+  const hasExplicitSlug = Boolean(raw.slug && raw.slug.trim());
   const slug = (raw.slug || makeFallbackSlug(headline, raw.published_at)).trim();
+  const categorySlug = raw.category_slug || category.slug;
   const edition = (raw.edition || makeEditionString(raw.published_at)).trim();
 
   const rawSections = Array.isArray(raw.sections) ? raw.sections : [];
@@ -256,13 +329,17 @@ function normalizeArticle(raw: RawArticleRecord, category: CategoryConfig): Cura
       0
     );
 
+  const metaTitle = trimMetaTitle(raw.meta_title || headline);
   return {
     slug,
-    category_slug: raw.category_slug || category.slug,
+    category_slug: categorySlug,
+    canonical_path: `/${categorySlug}/${slug}/`,
+    is_canonical: true,
     edition,
     headline,
     title: headline,
-    meta_title: trimMetaTitle(raw.meta_title || headline),
+    meta_title: metaTitle,
+    page_title: formatUniqueArticleTitle(metaTitle, headline),
     meta_description: (raw.meta_description || tldr[0] || headline).trim(),
     primary_keyword: (raw.primary_keyword || category.name).trim(),
     source_name: raw.source_name || 'Financial Wire',
@@ -275,6 +352,7 @@ function normalizeArticle(raw: RawArticleRecord, category: CategoryConfig): Cura
     wallet_impact: raw.wallet_impact || undefined,
     intro,
     sections,
+    _hasExplicitSlug: hasExplicitSlug,
   };
 }
 
@@ -353,7 +431,11 @@ export function loadMacroPulse(): MacroPulse {
   };
 }
 
-export function loadCategoryFeed(category: CategoryConfig): CategoryFeed {
+let cachedResolvedFeeds: Array<{ category: CategoryConfig; feed: CategoryFeed }> | null = null;
+
+function loadRawCategoryFeed(
+  category: CategoryConfig
+): Omit<CategoryFeed, 'articles'> & { articles: Array<CuratedArticle & { _hasExplicitSlug: boolean }> } {
   const filePath = path.join(DATA_ROOT, 'feeds', `${category.slug}.json`);
   if (fs.existsSync(filePath)) {
     const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as {
@@ -392,12 +474,115 @@ export function loadCategoryFeed(category: CategoryConfig): CategoryFeed {
   };
 }
 
+function isSameStoryCluster(
+  a: CuratedArticle,
+  b: CuratedArticle,
+  aNormUrl: string,
+  bNormUrl: string
+): boolean {
+  if (aNormUrl && bNormUrl && aNormUrl === bNormUrl) return true;
+  if (`/${a.category_slug}/${a.slug}/` === `/${b.category_slug}/${b.slug}/`) return true;
+
+  const normA = a.headline.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const normB = b.headline.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  if (normA && normA === normB) return true;
+
+  const tokA = tokenizeHeadline(a.headline);
+  const tokB = tokenizeHeadline(b.headline);
+  if (tokA.size >= 4 && tokB.size >= 4) {
+    let intersection = 0;
+    for (const t of tokA) {
+      if (tokB.has(t)) intersection += 1;
+    }
+    const overlap = intersection / Math.min(tokA.size, tokB.size);
+    if (overlap >= 0.65) return true;
+  }
+  return false;
+}
+
 export function loadAllCategoryFeeds(): Array<{ category: CategoryConfig; feed: CategoryFeed }> {
+  if (cachedResolvedFeeds) return cachedResolvedFeeds;
+
   const { categories } = loadCategoriesConfig();
-  return categories.map((category) => ({
+  const entries = categories.map((category) => ({
     category,
-    feed: loadCategoryFeed(category),
+    feed: loadRawCategoryFeed(category),
   }));
+
+  type CandidateRef = {
+    category: CategoryConfig;
+    article: CuratedArticle & { _hasExplicitSlug: boolean };
+    normUrl: string;
+    priorityRank: number;
+    indexInFeed: number;
+  };
+
+  const candidates: CandidateRef[] = [];
+  for (const { category, feed } of entries) {
+    const specificityIdx = SPECIFIC_CATEGORY_ORDER.indexOf(category.slug);
+    const priorityRank = specificityIdx >= 0 ? specificityIdx : 999;
+    feed.articles.forEach((article, idx) => {
+      candidates.push({
+        category,
+        article,
+        normUrl: normalizeSourceUrl(article.source_url),
+        priorityRank,
+        indexInFeed: idx,
+      });
+    });
+  }
+
+  // Deterministic owner ordering: explicit standalone articles first, then category specificity, then order.
+  candidates.sort((a, b) => {
+    if (a.article._hasExplicitSlug !== b.article._hasExplicitSlug) {
+      return a.article._hasExplicitSlug ? -1 : 1;
+    }
+    if (a.priorityRank !== b.priorityRank) {
+      return a.priorityRank - b.priorityRank;
+    }
+    return a.indexInFeed - b.indexInFeed;
+  });
+
+  const canonicalWinners: Array<{ article: CuratedArticle; normUrl: string }> = [];
+  const usedTitles = new Set<string>();
+
+  for (const cand of candidates) {
+    const match = canonicalWinners.find((w) =>
+      isSameStoryCluster(cand.article, w.article, cand.normUrl, w.normUrl)
+    );
+    if (match) {
+      cand.article.is_canonical = false;
+      cand.article.canonical_path = match.article.canonical_path;
+      cand.article.page_title = match.article.page_title;
+    } else {
+      cand.article.is_canonical = true;
+      cand.article.canonical_path = `/${cand.article.category_slug}/${cand.article.slug}/`;
+
+      let uniqueTitle = cand.article.page_title;
+      if (usedTitles.has(uniqueTitle.toLowerCase())) {
+        const base = cand.article.meta_title.replace(/\s*\|\s*FinPulse24$/i, '').trim();
+        uniqueTitle = `${base} (${cand.category.name}) | FinPulse24`;
+      }
+      let counter = 2;
+      while (usedTitles.has(uniqueTitle.toLowerCase())) {
+        const base = cand.article.meta_title.replace(/\s*\|\s*FinPulse24$/i, '').trim();
+        uniqueTitle = `${base} (${cand.category.name} #${counter}) | FinPulse24`;
+        counter += 1;
+      }
+      usedTitles.add(uniqueTitle.toLowerCase());
+      cand.article.page_title = uniqueTitle;
+
+      canonicalWinners.push({ article: cand.article, normUrl: cand.normUrl });
+    }
+  }
+
+  cachedResolvedFeeds = entries;
+  return entries;
+}
+
+export function loadCategoryFeed(category: CategoryConfig): CategoryFeed {
+  const found = loadAllCategoryFeeds().find((e) => e.category.slug === category.slug);
+  return found ? found.feed : loadRawCategoryFeed(category);
 }
 
 export function groupArticlesByEdition(

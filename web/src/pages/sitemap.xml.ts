@@ -50,8 +50,9 @@ export const GET: APIRoute = ({ site }) => {
     }
 
     for (const article of feed.articles) {
+      if (!article.is_canonical) continue;
       entries.push({
-        loc: `${baseUrl}/${category.slug}/${article.slug}/`,
+        loc: `${baseUrl}${article.canonical_path}`,
         lastmod: (article.published_at || lastMod).slice(0, 10),
         changefreq: 'monthly',
         priority: '0.8',

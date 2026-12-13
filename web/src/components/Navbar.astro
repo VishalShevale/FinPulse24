@@ -258,7 +258,7 @@ const { desks } = loadCategoriesConfig();
   </div>
 </header>
 
-<script is:inline>
+<script>
   (function () {
     // Theme toggle (desktop + mobile)
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
@@ -281,7 +281,7 @@ const { desks } = loadCategoriesConfig();
         menuBtn.setAttribute('aria-expanded', String(!isOpen));
       });
       document.addEventListener('click', function (e) {
-        if (!menuRoot.contains(e.target)) {
+        if (e.target instanceof Node && !menuRoot.contains(e.target)) {
           menuPanel.classList.add('hidden');
           menuBtn.setAttribute('aria-expanded', 'false');
         }

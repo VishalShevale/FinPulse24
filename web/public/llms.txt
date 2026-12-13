@@ -1,0 +1,53 @@
+# FinPulse24
+
+> Independent Indian financial news, 12-hour market briefs, and free interactive personal finance calculators.
+
+## Core Pages
+
+- [FinPulse24 Terminal](https://finpulse24.pages.dev/): Twice-daily 12-hour macro pulse and curated intelligence across 24 Indian finance beats.
+- [Financial Calculators Hub](https://finpulse24.pages.dev/calculators/): Complete suite of 12 browser-side Indian personal finance, tax, loan, and retirement calculators.
+- [About & Methodology](https://finpulse24.pages.dev/about/): Editorial cadence, multi-source verification workflow, and desk coverage overview.
+- [Editorial Disclaimer](https://finpulse24.pages.dev/disclaimer/): Regulatory disclosure confirming independent financial journalism rather than SEBI-registered advisory.
+- [Privacy Policy](https://finpulse24.pages.dev/privacy/): Data handling practices for site browsing, local theme preferences, and newsletter subscriptions.
+
+## Financial Calculators
+
+- [SIP & Step-Up SIP Calculator](https://finpulse24.pages.dev/calculators/sip-calculator/): Models mutual fund SIP wealth with fixed or annual step-up contributions using effective monthly compounding.
+- [Lumpsum & CAGR Calculator](https://finpulse24.pages.dev/calculators/cagr-calculator/): Projects future value of one-time investments and computes Compound Annual Growth Rate (CAGR).
+- [SWP Planner](https://finpulse24.pages.dev/calculators/swp-calculator/): Estimates mutual fund corpus longevity under fixed or inflation-adjusted systematic monthly withdrawals.
+- [Income Tax Calculator (Old vs. New Regime)](https://finpulse24.pages.dev/calculators/income-tax-calculator/): Compares FY 2026-27 tax liability under India's New and Old Regimes with Section 87A rebate and marginal relief.
+- [HRA Tax Exemption Calculator](https://finpulse24.pages.dev/calculators/hra-calculator/): Computes exempt and taxable House Rent Allowance under Section 10(13A) for FY 2026-27 across 8 metro cities.
+- [Equity LTCG & STCG Tax Estimator](https://finpulse24.pages.dev/calculators/capital-gains-calculator/): Estimates 12.5% LTCG (above ₹1.25 lakh) and 20% STCG capital gains tax on Indian listed equities and mutual funds.
+- [Home Loan & EMI Calculator](https://finpulse24.pages.dev/calculators/emi-calculator/): Computes monthly reducing-balance EMIs, total interest cost, and full amortization schedules in INR.
+- [FD & RD Calculator](https://finpulse24.pages.dev/calculators/fd-rd-calculator/): Projects quarterly compounded Fixed Deposit and Recurring Deposit maturity amounts across tenures.
+- [Credit Card Interest & Payoff Planner](https://finpulse24.pages.dev/calculators/credit-card-payoff-calculator/): Calculates debt-free timelines, revolving interest with 18% GST, and savings vs. Minimum Amount Due.
+- [PPF & NPS Retirement Corpus Estimator](https://finpulse24.pages.dev/calculators/ppf-nps-calculator/): Projects 15-to-40-year PPF maturity, NPS Tier 1 corpus, lump-sum withdrawal, and monthly annuity pension.
+- [Inflation-Adjusted Retirement Planner](https://finpulse24.pages.dev/calculators/retirement-calculator/): Sizes post-retirement expenses, required retirement corpus, and monthly SIP targets adjusted for inflation.
+- [Emergency Fund & Term Cover Sizing Tool](https://finpulse24.pages.dev/calculators/emergency-fund-term-cover/): Calculates 6-to-12-month liquid reserve needs and pure term life insurance cover from income and liabilities.
+
+## Market Desks
+
+- [Stock Market](https://finpulse24.pages.dev/stock-market/): Curated briefs on Nifty 50, Sensex, institutional flows, corporate earnings, and IPOs.
+- [Mutual Fund](https://finpulse24.pages.dev/mutual-fund/): AMC flows, SEBI mutual fund regulations, NFOs, and category performance tracking.
+- [SIP & Wealth Creation](https://finpulse24.pages.dev/sip-wealth-creation/): Retail systematic investing trends, rupee-cost averaging, and long-horizon compounding.
+- [Investment](https://finpulse24.pages.dev/investment/): Equity, gold, commodities, asset allocation, and dividend briefs.
+- [Advanced Investing](https://finpulse24.pages.dev/advanced-investing/): Institutional governance, valuation frameworks, and fundamental analysis.
+- [Crypto & Digital Assets](https://finpulse24.pages.dev/crypto-digital-assets/): Global digital asset regulations, ETFs, custody, and on-chain policy shifts.
+- [Personal Finance](https://finpulse24.pages.dev/personal-finance/): Household budgeting, consumer banking rulings, UPI rules, and everyday money decisions.
+- [Taxation & Income Tax](https://finpulse24.pages.dev/taxation-income-tax/): CBDT updates, ITR deadlines, GST policy, and income tax compliance.
+- [Insurance](https://finpulse24.pages.dev/insurance/): IRDAI policy updates, health claims, and term protection coverage.
+- [Retirement Planning](https://finpulse24.pages.dev/retirement-planning/): EPFO, NPS, pension rulings, and post-retirement income planning.
+- [Govt Savings & Fixed Income](https://finpulse24.pages.dev/govt-savings-fixed-income/): PPF, Sukanya Samriddhi, RBI bonds, and small savings interest rates.
+- [Salary, Income & Side Hustles](https://finpulse24.pages.dev/salary-side-hustles/): Compensation trends, gig economy taxation, and income optimization.
+- [Banking](https://finpulse24.pages.dev/banking/): RBI banking circulars, digital payments, KYC norms, and PSU/private bank updates.
+- [Loans & Borrowing](https://finpulse24.pages.dev/loans-borrowing/): Home loan, personal loan, and gold loan underwriting and MCLR/EBLR shifts.
+- [Credit Cards](https://finpulse24.pages.dev/credit-card/): Card network policy changes, reward devaluations, and forex markup fees.
+- [Real Estate & Property Finance](https://finpulse24.pages.dev/real-estate-finance/): Housing affordability, RERA compliance, REITs, and homebuyer tax rules.
+- [Economy & Macroeconomics](https://finpulse24.pages.dev/economy-macroeconomics/): RBI MPC policy rates, CPI inflation, GDP print, and fiscal deficit updates.
+- [Forex & International Finance](https://finpulse24.pages.dev/forex-international/): USD/INR exchange rate, RBI forex reserves, and US Federal Reserve decisions.
+- [Business Finance](https://finpulse24.pages.dev/business-finance/): MSME credit, corporate governance, startup funding, and regulatory filings.
+- [Financial Calculators News](https://finpulse24.pages.dev/financial-calculators/): Consumer finance case studies, borrowing math, and rate comparisons.
+- [Financial Literacy](https://finpulse24.pages.dev/financial-literacy/): Foundational investor protection, fraud awareness, and personal finance education.
+- [Financial Planning for Specific Audiences](https://finpulse24.pages.dev/financial-planning-audiences/): Household finance guidance for salaried families, NRIs, retirees, and founders.
+- [Trending Finance Topics](https://finpulse24.pages.dev/trending-finance/): Emerging AI, fintech, and global market structure developments.
+- [High-Intent Comparisons](https://finpulse24.pages.dev/high-intent-comparisons/): Side-by-side financial product comparisons, fees, and regulatory decisions.

@@ -158,7 +158,7 @@ const jsonLd = {
     </section>
 
     <!-- Desk Tabs (Single-Row Scrollable on Mobile) + Stacked Search Bar -->
-    <section id="desks" class="mt-7 scroll-mt-20">
+    <section id="desks" data-default-desk={defaultDeskId} class="mt-7 scroll-mt-20">
       <div class="flex flex-col gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733] lg:flex-row lg:items-center lg:justify-between">
         <div class="relative min-w-0">
           <div
@@ -303,14 +303,15 @@ const jsonLd = {
     </section>
   </div>
 
-  <script is:inline define:vars={{ defaultDeskId }}>
+  <script>
     (function () {
-      const searchInput = document.getElementById('category-search');
+      const searchInput = document.getElementById('category-search') as HTMLInputElement | null;
       const cards = Array.from(document.querySelectorAll('[data-category-card]'));
       const sections = Array.from(document.querySelectorAll('[data-desk-section]'));
       const deskButtons = Array.from(document.querySelectorAll('.desk-tab-btn'));
       const deskNavLinks = Array.from(document.querySelectorAll('[data-desk-nav]'));
       const desksContainer = document.getElementById('desks');
+      const defaultDeskId = desksContainer?.getAttribute('data-default-desk') || 'markets-desk';
       const menuPanel = document.getElementById('desks-menu-panel');
       const menuBtn = document.getElementById('desks-menu-btn');
       const mobilePanel = document.getElementById('mobile-menu-panel');
