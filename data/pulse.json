@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-12T12:56:19Z",
+  "generated_at": "2026-12-13T05:20:15Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 82,
-  "headline": "Nifty 50 Reclaims 24,850 Amid FII/DII Inflows, While RBI Repo Rate Sits at 6.0% and MSME TReDS Surpasses ₹1.6 Lakh Cr Run Rate",
+  "total_articles": 84,
+  "headline": "Nifty 50 Reclaims 24,850 Amid Strong Institutional Inflows, While Supreme Court Orders Pension Revision Using RBI Formula",
   "key_metrics": [
     {
       "label": "Nifty 50",
@@ -11,39 +11,39 @@
       "delta": "+0.92%"
     },
     {
+      "label": "Institutional Inflows",
+      "value": "₹4,760 Cr",
+      "delta": "FII & DII"
+    },
+    {
       "label": "Repo Rate",
       "value": "6.0%",
       "delta": "+75 bps"
     },
     {
-      "label": "TReDS Run Rate",
-      "value": "₹1.6 Lakh Cr",
-      "delta": null
-    },
-    {
-      "label": "FII & DII Inflows",
-      "value": "₹4,760 Cr",
-      "delta": null
+      "label": "Standard Deduction",
+      "value": "₹75,000",
+      "delta": "New Tax Regime"
     }
   ],
   "key_takeaways": [
     {
       "title": "Nifty 50 Reclaims 24,850 on Institutional Inflows",
-      "summary": "Nifty 50 rose 0.92% to close at 24,854 alongside a 710-point Sensex surge, supported by robust ₹4,760 Cr combined buying from FIIs and DIIs in large-cap banking and IT stocks.",
+      "summary": "The Nifty 50 rose 0.92% to close at 24,854 and Sensex gained 710 points driven by a combined ₹4,760 crore in FII and DII buying across large-cap banks and IT stocks.",
       "desk": "Markets Desk",
       "sentiment": "Bullish"
     },
     {
-      "title": "MSME TReDS Invoice Discounting Crosses ₹1.6 Lakh Cr Run Rate",
-      "summary": "MSME invoice discounting on TReDS portals surpassed a ₹1.6 Lakh Cr annual run rate, driven by strict 45-day payment rules and increased onboarding of large corporate buyers.",
-      "desk": "Tools Desk",
-      "sentiment": "Bullish"
-    },
-    {
-      "title": "Supreme Court Orders Pension Revision for Bank Retirees",
-      "summary": "The Supreme Court directed IBA member banks to revise retiree pensions and calculate payouts using the official RBI staff formula, bringing enhanced cash flows and arrears.",
+      "title": "Supreme Court Directs Banks to Revise Pension Rates Using RBI Formula",
+      "summary": "The Supreme Court has ordered IBA member banks to revise pension calculations and payouts for retirees using the structured RBI staff formula, boosting long-term cash flows.",
       "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
+    },
+    {
+      "title": "Precious Metals Face Sell-Off as Federal Reserve Signals Rate Hikes",
+      "summary": "MCX gold dropped 2% and silver plunged 5% due to US Federal Reserve rate hike signals and a stronger dollar, presenting short-term volatility for retail investors.",
+      "desk": "Macro & Banking Desk",
+      "sentiment": "Bearish"
     }
   ]
 }

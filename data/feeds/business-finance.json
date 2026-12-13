@@ -4,11 +4,99 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
-  "updated_at": "2026-12-12T12:15:00Z",
-  "generated_at": "2026-12-12T12:15:00Z",
+  "updated_at": "2026-12-13T05:20:15Z",
+  "generated_at": "2026-12-13T05:20:15Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 5,
+  "article_count": 6,
   "articles": [
+    {
+      "slug": "coreweave-s-nasdaq-100-exit-and-65-billion-market-value-2026-12-13",
+      "category_slug": "business-finance",
+      "edition": "Morning, 13 Dec 2026",
+      "headline": "CoreWeave's Nasdaq-100 Exit and $65 Billion Market Value Wipeout: What Went Wrong?",
+      "meta_title": "CoreWeave Nasdaq-100 Exit & $65B Market Wipeout Explained",
+      "meta_description": "CoreWeave is facing a massive $65 billion market capitalization wipeout, falling from over $88 billion to $22.6 billion according to Biggo Finance data.",
+      "primary_keyword": "CoreWeave Nasdaq-100 exit",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/companies/news/coreweaves-nasdaq-100-exit-65-billion-market-value-wipeout-whats-going-wrong-at-the-ai-cloud-firm-11797127318407.html",
+      "published_at": "2026-12-13T02:30:38Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 3,
+      "tldr": [
+        "CoreWeave is facing a massive $65 billion market capitalization wipeout, falling from over $88 billion to $22.6 billion according to Biggo Finance data.",
+        "The AI cloud infrastructure firm is scheduled for removal from the Nasdaq-100 benchmark on December 21 and will be replaced by AI developer Anthropic.",
+        "Despite reaching new highs in revenue and contracted backlogs, the company is strained by surging interest payments reaching $846 million."
+      ],
+      "intro": "CoreWeave Inc. is facing intense market pressure as it prepares to exit the Nasdaq-100 index on December 21. The AI cloud infrastructure provider has experienced a dramatic market value wipeout exceeding $65 billion, even as its revenue and contracted backlogs reach new highs. Currently trading near its weakest level since April 2025, the company's stock is approaching its all-time low of $33.18 recorded earlier this year. This financial news explainer examines the compounding pressures behind CoreWeave's valuation collapse, the mechanical impact of its index removal, and the stark paradox between its robust operational demand and tightening financial obligations.",
+      "sections": [
+        {
+          "id": "scale-of-coreweave-market-value-collapse",
+          "heading": "The Scale of CoreWeave's Market Value Collapse",
+          "paragraphs": [
+            "CoreWeave's financial trajectory has shifted sharply downward over the past year, reflecting severe investor caution regarding capital-intensive AI infrastructure firms. According to Biggo Finance data, CoreWeave's market capitalization has plummeted from more than $88 billion down to $22.6 billion, representing a loss of over $65 billion in shareholder value.",
+            "Technical indicators suggest the possibility of further declines as the stock trades near its weakest level since April 2025. The equity is currently hovering uncomfortably close to its all-time low of $33.18, a price point recorded earlier this year that sits roughly 18% below its current trading levels. This prolonged downward pressure highlights mounting skepticism among market participants regarding the company's near-term valuation stability."
+          ],
+          "bullets": [
+            "Market capitalization drop: From over $88 billion to $22.6 billion.",
+            "Total value wipeout: More than $65 billion erased.",
+            "Stock proximity to floor: Trading approximately 18% above its all-time low of $33.18.",
+            "Trading position: Weakest level since April 2025 with bearish technical indicators."
+          ]
+        },
+        {
+          "id": "nasdaq-100-removal-and-passive-selling-pressure",
+          "heading": "Nasdaq-100 Removal and Passive Selling Pressure",
+          "paragraphs": [
+            "Adding to its operational headwinds, CoreWeave is scheduled to be dropped from the Nasdaq-100 benchmark on December 21. The company will be replaced within the prominent index by Anthropic, the artificial intelligence developer behind the Claude model. Several other major enterprises, including General Motors, Medline, Kimberly-Clark, and Hilton Worldwide, are also joining the benchmark during the upcoming reshuffle.",
+            "The index exclusion is expected to trigger forced selling by passive funds tracking the Nasdaq-100, which must systematically offload their CoreWeave holdings. Although the stock accounts for only around 0.10% of the Invesco QQQ Trust (QQQ), this scheduled reshuffle introduces an additional wave of selling pressure on an equity already struggling with negative investor sentiment."
+          ]
+        },
+        {
+          "id": "surging-debt-and-financial-obligations",
+          "heading": "Surging Debt and Financial Obligations",
+          "paragraphs": [
+            "Beyond equity market sentiment and index rebalancing, CoreWeave's heavy financial obligations represent a core source of ongoing concern for analysts and investors. Building and scaling advanced AI cloud infrastructure requires immense upfront capital, often financed through significant debt instruments.",
+            "As a result of its extensive capital expenditure and financing structure, CoreWeave's interest payments climbed steeply to $846 million. These escalating debt-servicing costs exert continuous pressure on the firm's cash flows, creating a challenging financial environment even as the company generates high revenue figures."
+          ]
+        },
+        {
+          "id": "the-paradox-of-record-backlogs-versus-valuation-declines",
+          "heading": "The Paradox of Record Backlogs Versus Valuation Declines",
+          "paragraphs": [
+            "CoreWeave's current market position highlights a striking disconnect between operational milestones and financial realities. While the AI cloud infrastructure provider continues to report new highs in both revenue and contracted backlogs, these positive business fundamentals have failed to insulate the stock from sharp valuation losses and pessimistic technical indicators.",
+            "This contrast underscores the unique financial pressures facing high-growth AI infrastructure providers, where strong enterprise demand and expanding contracts can be overshadowed by heavy interest burdens, capital intensity, and adverse index rebalancing events."
+          ],
+          "table": {
+            "headers": [
+              "Operational Metric / Pressure",
+              "Current Status & Details"
+            ],
+            "rows": [
+              [
+                "Market Capitalization",
+                "Fallen to $22.6 billion from over $88 billion ($65B+ wipeout)"
+              ],
+              [
+                "Nasdaq-100 Status",
+                "Scheduled exit on December 21; replaced by Anthropic"
+              ],
+              [
+                "Financial Obligations",
+                "Interest payments climbed to $846 million"
+              ],
+              [
+                "Operational Backlog",
+                "Revenue and contracted backlogs reaching new highs"
+              ],
+              [
+                "Stock Performance",
+                "Trading near weakest level since April 2025; near $33.18 all-time low"
+              ]
+            ]
+          }
+        }
+      ]
+    },
     {
       "slug": "msme-treds-invoice-discounting-45-day-mandate-2026-12-12",
       "category_slug": "business-finance",
