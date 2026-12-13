@@ -1,0 +1,900 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath = '/tools/sip-calculator/';
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'SIP & Step-Up SIP Calculator — FinPulse24',
+  url: pageUrl,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  browserRequirements: 'Requires JavaScript',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'INR',
+  },
+  description:
+    'Interactive Indian mutual fund SIP and Step-Up SIP calculator using exact effective monthly compounding across 1 to 40 years.',
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${siteBase}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Tools',
+      item: `${siteBase}/tools/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'SIP & Step-Up SIP Calculator',
+      item: pageUrl,
+    },
+  ],
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Why does FinPulse24 use effective monthly compounding instead of dividing the annual return by 12?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Mutual fund CAGR returns are quoted on an annualized basis. Computing monthlyRate = (1 + annualRate / 100)^(1/12) - 1 ensures that 12 months of compounding equals your exact expected annual return, avoiding the overstatement produced by simple nominal division (annualRate / 12).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does a Step-Up SIP work?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A Step-Up (or Top-Up) SIP automatically increases your monthly investment by a fixed percentage every 12 months. Aligning SIP increments with annual salary hikes substantially accelerates long-term corpus growth without straining initial cash flow.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Are mutual fund expense ratios and capital gains taxes deducted in this SIP projection?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. Results show pre-tax corpus projections based on your chosen net expected return rate. In India, realized gains on equity mutual funds are subject to applicable STCG and LTCG taxes upon redemption.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="SIP & Step-Up SIP Calculator (India) — FinPulse24"
+  description="Calculate Standard SIP and annual Step-Up SIP wealth accumulation in ₹ with exact effective monthly compounding, year-by-year schedule, and growth breakdown."
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppJsonLd, breadcrumbJsonLd, faqJsonLd]}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Breadcrumb & Header -->
+    <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">
+          Home
+        </a>
+        <span>/</span>
+        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">
+          Tools
+        </a>
+        <span>/</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
+          SIP &amp; Step-Up SIP Calculator
+        </span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl min-w-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Investment Tool · Effective Monthly Compounding
+          </div>
+          <h1 class="mt-2 break-words font-serif text-3xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+            SIP &amp; Step-Up SIP Calculator
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Model your mutual fund Systematic Investment Plan (SIP) with optional annual step-ups using exact annualized-to-monthly compounding. Adjust any parameter for instant results.
+          </p>
+        </div>
+
+        <a
+          href="/tools/"
+          class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
+          ← All Financial Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Calculator Workspace -->
+    <section aria-label="Interactive SIP Calculator" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            SIP Parameters
+          </span>
+          <button
+            id="sip-reset-btn"
+            type="button"
+            class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+          >
+            Reset defaults
+          </button>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="mt-5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Investment Mode
+          </span>
+          <div
+            role="group"
+            aria-label="SIP calculation mode"
+            class="mt-2 grid grid-cols-2 gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAF8] p-1 dark:border-[#222733] dark:bg-[#0B0D11]"
+          >
+            <button
+              id="mode-standard-btn"
+              type="button"
+              data-sip-mode="standard"
+              aria-pressed="true"
+              class="min-h-[42px] rounded px-3 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              Standard SIP
+            </button>
+            <button
+              id="mode-stepup-btn"
+              type="button"
+              data-sip-mode="step-up"
+              aria-pressed="false"
+              class="min-h-[42px] rounded px-3 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              Step-Up SIP
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-6">
+          <!-- Monthly Investment -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="sip-amount-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Monthly Investment
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  ₹
+                </span>
+                <input
+                  id="sip-amount-input"
+                  type="number"
+                  min="500"
+                  max="500000"
+                  step="500"
+                  value="10000"
+                  inputmode="numeric"
+                  aria-label="Monthly Investment in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="sip-amount-range"
+              type="range"
+              min="500"
+              max="500000"
+              step="500"
+              value="10000"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>₹500</span>
+              <span>₹2,50,000</span>
+              <span>₹5,00,000</span>
+            </div>
+          </div>
+
+          <!-- Annual Step-Up (Active in Step-Up mode) -->
+          <div id="stepup-control-wrapper" class="rounded-md border border-[#E5E7EB] bg-[#FAFAF8] p-3.5 transition-opacity dark:border-[#222733] dark:bg-[#0B0D11]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <label for="sip-stepup-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                  Annual Step-Up
+                </label>
+                <p id="stepup-mode-note" class="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  Inactive in Standard SIP (0%)
+                </p>
+              </div>
+              <div class="relative flex items-center">
+                <input
+                  id="sip-stepup-input"
+                  type="number"
+                  min="1"
+                  max="50"
+                  step="1"
+                  value="10"
+                  disabled
+                  inputmode="numeric"
+                  aria-label="Annual Step-Up Percentage"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-white py-1.5 pl-2.5 pr-7 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#222733] dark:bg-[#12151C] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  %
+                </span>
+              </div>
+            </div>
+            <input
+              id="sip-stepup-range"
+              type="range"
+              min="1"
+              max="50"
+              step="1"
+              value="10"
+              disabled
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] disabled:cursor-not-allowed disabled:opacity-50 dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>1% / yr</span>
+              <span>25% / yr</span>
+              <span>50% / yr</span>
+            </div>
+          </div>
+
+          <!-- Expected Annual Return -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="sip-return-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Expected Annual Return
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="sip-return-input"
+                  type="number"
+                  min="1"
+                  max="30"
+                  step="0.5"
+                  value="12"
+                  inputmode="decimal"
+                  aria-label="Expected Annual Return Percentage"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-7 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  %
+                </span>
+              </div>
+            </div>
+            <input
+              id="sip-return-range"
+              type="range"
+              min="1"
+              max="30"
+              step="0.5"
+              value="12"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>1% p.a.</span>
+              <span>15% p.a.</span>
+              <span>30% p.a.</span>
+            </div>
+          </div>
+
+          <!-- Investment Period -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="sip-years-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Investment Period
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="sip-years-input"
+                  type="number"
+                  min="1"
+                  max="40"
+                  step="1"
+                  value="10"
+                  inputmode="numeric"
+                  aria-label="Investment Period in Years"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-9 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Yrs
+                </span>
+              </div>
+            </div>
+            <input
+              id="sip-years-range"
+              type="range"
+              min="1"
+              max="40"
+              step="1"
+              value="10"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>1 yr</span>
+              <span>20 yrs</span>
+              <span>40 yrs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Outputs & Chart (7 cols) -->
+      <div class="min-w-0 space-y-6 lg:col-span-7">
+        <!-- Key Result Cards -->
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 dark:border-[#222733]">
+            <span id="sip-result-badge" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Standard SIP Projection
+            </span>
+            <span id="sip-effective-rate" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              Effective monthly rate: 0.9489%
+            </span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Total Invested
+              </div>
+              <div id="out-total-invested" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                ₹12,00,000
+              </div>
+              <div id="out-total-invested-compact" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                ₹12.00 Lakh
+              </div>
+            </div>
+
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Est. Wealth Gains
+              </div>
+              <div id="out-est-returns" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F5132] dark:text-emerald-400">
+                ₹10,40,359
+              </div>
+              <div id="out-est-returns-pct" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                46.4% of corpus
+              </div>
+            </div>
+
+            <div class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                Projected Value
+              </div>
+              <div id="out-total-value" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                ₹22,40,359
+              </div>
+              <div id="out-wealth-multiple" class="mt-0.5 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                1.87x invested capital
+              </div>
+            </div>
+          </div>
+
+          <!-- Principal vs Gains Stacked Bar -->
+          <div class="mt-5">
+            <div class="flex h-3 w-full overflow-hidden rounded bg-slate-200 dark:bg-slate-800">
+              <div id="bar-invested" class="bg-slate-500 transition-all duration-200 dark:bg-slate-500" style="width: 54%"></div>
+              <div id="bar-gains" class="bg-[#0F5132] transition-all duration-200 dark:bg-emerald-400" style="width: 46%"></div>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-sm bg-slate-500"></span>
+                Invested Capital (<span id="legend-invested-pct">53.6%</span>)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-sm bg-[#0F5132] dark:bg-emerald-400"></span>
+                Compounded Gains (<span id="legend-gains-pct">46.4%</span>)
+              </span>
+            </div>
+          </div>
+
+          <!-- Step-Up Comparison Callout -->
+          <div
+            id="stepup-comparison-box"
+            class="mt-5 flex flex-col gap-2 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-4 py-3 text-xs leading-relaxed text-slate-700 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span id="stepup-comparison-text" class="min-w-0"></span>
+            <button
+              id="stepup-quick-switch"
+              type="button"
+              class="shrink-0 self-start font-mono text-xs font-semibold text-[#0F5132] hover:underline dark:text-emerald-400 sm:self-center"
+            >
+              Try Step-Up SIP →
+            </button>
+          </div>
+        </div>
+
+        <!-- Year-by-Year Stacked Column Chart -->
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+                Year-by-Year Corpus Trajectory
+              </h2>
+              <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Cumulative invested capital vs. compounded market gains across your holding period.
+              </p>
+            </div>
+            <span id="chart-final-sip-label" class="font-mono text-xs text-slate-500 dark:text-slate-400">
+              Final SIP: ₹10,000/mo
+            </span>
+          </div>
+
+          <div class="mt-4 w-full">
+            <svg
+              id="sip-growth-chart"
+              viewBox="0 0 640 240"
+              role="img"
+              aria-label="Year-by-year SIP invested principal and gains stacked bar chart"
+              class="h-auto w-full overflow-visible"
+            ></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Year-by-Year Amortization / Growth Table -->
+    <section aria-labelledby="schedule-heading" class="mt-8 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+        <div>
+          <h2 id="schedule-heading" class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            Annual SIP Growth Schedule
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            End-of-year balances calculated using monthly contributions invested at the start of each month.
+          </p>
+        </div>
+        <button
+          id="toggle-schedule-btn"
+          type="button"
+          class="hidden min-h-[36px] rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs font-medium text-slate-700 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+        >
+          Show all years
+        </button>
+      </div>
+
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[620px] border-collapse text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">
+              <th class="px-3 py-2.5">Year</th>
+              <th class="px-3 py-2.5 text-right">Monthly SIP</th>
+              <th class="px-3 py-2.5 text-right">Annual Deposit</th>
+              <th class="px-3 py-2.5 text-right">Total Invested</th>
+              <th class="px-3 py-2.5 text-right">Total Gains</th>
+              <th class="px-3 py-2.5 text-right">Year-End Value</th>
+            </tr>
+          </thead>
+          <tbody id="sip-schedule-body" class="divide-y divide-[#E5E7EB] font-mono text-xs dark:divide-[#222733] sm:text-[13px]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Formula, Assumptions & FAQ (Editorial AEO) -->
+    <section class="mt-10 grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Calculation Methodology &amp; Assumptions
+        </h2>
+        <div class="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <p>
+            Unlike basic calculators that approximate monthly yield as <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">annualRate / 12</code>, FinPulse24 converts your expected annual return into its exact effective monthly equivalent:
+          </p>
+          <div class="overflow-x-auto rounded border border-[#E5E7EB] bg-white px-4 py-3 font-mono text-xs text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-emerald-300">
+            monthlyRate = (1 + annualRate / 100)^(1 / 12) - 1
+          </div>
+          <p>
+            Each monthly SIP installment is compounded from the start of the month across <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">years × 12</code> months. In Step-Up mode, the monthly contribution increases by your chosen percentage at the start of every new investment year.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Frequently Asked Questions
+        </h2>
+        <dl class="mt-3 space-y-4 text-sm">
+          <div>
+            <dt class="font-semibold text-[#0F172A] dark:text-white">
+              What is the advantage of a Step-Up SIP?
+            </dt>
+            <dd class="mt-1 leading-relaxed text-slate-600 dark:text-slate-300">
+              Increasing your SIP by 10% annually keeps your savings rate aligned with income growth and helps offset inflation, dramatically expanding final wealth over 10–30 year horizons.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-[#0F172A] dark:text-white">
+              Does this reflect post-tax mutual fund returns?
+            </dt>
+            <dd class="mt-1 leading-relaxed text-slate-600 dark:text-slate-300">
+              No. Displayed figures are pre-tax wealth estimates. Equity mutual fund redemptions in India attract applicable STCG or LTCG capital gains tax based on holding period and statutory exemption limits.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+      FinPulse24 is independent financial intelligence and not a SEBI-registered advisor. Calculator outputs are educational estimates and not investment advice or guaranteed returns.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatCompactINR(val) {
+        if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
+        if (val >= 100000) return `₹${(val / 100000).toFixed(2)} Lakh`;
+        return inrFmt.format(Math.round(val));
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      // Elements
+      const modeStandardBtn = document.getElementById('mode-standard-btn');
+      const modeStepUpBtn = document.getElementById('mode-stepup-btn');
+      const resetBtn = document.getElementById('sip-reset-btn');
+      const quickSwitchBtn = document.getElementById('stepup-quick-switch');
+
+      const amountRange = document.getElementById('sip-amount-range');
+      const amountInput = document.getElementById('sip-amount-input');
+
+      const stepUpWrapper = document.getElementById('stepup-control-wrapper');
+      const stepUpNote = document.getElementById('stepup-mode-note');
+      const stepUpRange = document.getElementById('sip-stepup-range');
+      const stepUpInput = document.getElementById('sip-stepup-input');
+
+      const returnRange = document.getElementById('sip-return-range');
+      const returnInput = document.getElementById('sip-return-input');
+
+      const yearsRange = document.getElementById('sip-years-range');
+      const yearsInput = document.getElementById('sip-years-input');
+
+      const toggleScheduleBtn = document.getElementById('toggle-schedule-btn');
+      const scheduleBody = document.getElementById('sip-schedule-body');
+      const chartSvg = document.getElementById('sip-growth-chart');
+
+      let mode = 'standard'; // 'standard' | 'step-up'
+      let showAllRows = false;
+
+      // Exact Effective Monthly Compounding simulation
+      function simulateSIP(monthlyStart, annualRatePct, years, stepUpPct) {
+        const monthlyRate = Math.pow(1 + annualRatePct / 100, 1 / 12) - 1;
+        let totalInvested = 0;
+        let corpus = 0;
+        const schedule = [];
+
+        for (let y = 1; y <= years; y++) {
+          const currentMonthly = monthlyStart * Math.pow(1 + stepUpPct / 100, y - 1);
+          let yearlyInvested = 0;
+
+          for (let m = 0; m < 12; m++) {
+            totalInvested += currentMonthly;
+            yearlyInvested += currentMonthly;
+            corpus = (corpus + currentMonthly) * (1 + monthlyRate);
+          }
+
+          schedule.push({
+            year: y,
+            monthlySIP: currentMonthly,
+            yearlyInvested,
+            cumulativeInvested: totalInvested,
+            totalGain: Math.max(0, corpus - totalInvested),
+            corpus,
+          });
+        }
+
+        return {
+          monthlyRate,
+          totalInvested,
+          corpus,
+          totalGain: Math.max(0, corpus - totalInvested),
+          finalMonthlySIP: schedule.length ? schedule[schedule.length - 1].monthlySIP : monthlyStart,
+          schedule,
+        };
+      }
+
+      function applyModeUI() {
+        const isStepUp = mode === 'step-up';
+
+        modeStandardBtn.setAttribute('aria-pressed', String(!isStepUp));
+        modeStepUpBtn.setAttribute('aria-pressed', String(isStepUp));
+
+        if (!isStepUp) {
+          modeStandardBtn.className =
+            'min-h-[42px] rounded bg-[#0F5132] px-3 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950 sm:text-sm';
+          modeStepUpBtn.className =
+            'min-h-[42px] rounded px-3 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white sm:text-sm';
+          stepUpInput.disabled = true;
+          stepUpRange.disabled = true;
+          stepUpNote.textContent = 'Inactive in Standard SIP (0%)';
+          stepUpWrapper.classList.add('opacity-75');
+        } else {
+          modeStepUpBtn.className =
+            'min-h-[42px] rounded bg-[#0F5132] px-3 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950 sm:text-sm';
+          modeStandardBtn.className =
+            'min-h-[42px] rounded px-3 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white sm:text-sm';
+          stepUpInput.disabled = false;
+          stepUpRange.disabled = false;
+          stepUpNote.textContent = 'Applied annually on your monthly SIP';
+          stepUpWrapper.classList.remove('opacity-75');
+        }
+      }
+
+      function renderChart(schedule) {
+        if (!chartSvg || !schedule.length) return;
+        const W = 640;
+        const H = 240;
+        const padLeft = 56;
+        const padRight = 12;
+        const padTop = 14;
+        const padBottom = 28;
+        const plotW = W - padLeft - padRight;
+        const plotH = H - padTop - padBottom;
+
+        const maxVal = Math.max(schedule[schedule.length - 1].corpus, 1);
+        const step = plotW / schedule.length;
+        const barW = Math.max(4, Math.min(26, step * 0.68));
+
+        const parts = [];
+
+        // Horizontal gridlines (4 levels)
+        for (let i = 0; i <= 3; i++) {
+          const frac = i / 3;
+          const y = padTop + plotH - frac * plotH;
+          const val = maxVal * frac;
+          parts.push(
+            `<line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${W - padRight}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />`
+          );
+          if (i > 0) {
+            parts.push(
+              `<text x="${padLeft - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="10">${formatCompactINR(val).replace(' Lakh', 'L')}</text>`
+            );
+          }
+        }
+
+        // Baseline
+        parts.push(
+          `<line x1="${padLeft}" y1="${padTop + plotH}" x2="${W - padRight}" y2="${padTop + plotH}" stroke="currentColor" stroke-opacity="0.22" />`
+        );
+
+        const labelEvery = schedule.length <= 10 ? 1 : schedule.length <= 20 ? 2 : 5;
+
+        schedule.forEach(function (row, idx) {
+          const cx = padLeft + idx * step + step / 2;
+          const x = cx - barW / 2;
+          const totalH = (row.corpus / maxVal) * plotH;
+          const invH = (row.cumulativeInvested / maxVal) * plotH;
+          const gainH = Math.max(0, totalH - invH);
+
+          const invY = padTop + plotH - invH;
+          const gainY = invY - gainH;
+
+          parts.push('<g>');
+          parts.push(
+            `<title>Year ${row.year}: Invested ${inrFmt.format(Math.round(row.cumulativeInvested))} | Gains ${inrFmt.format(Math.round(row.totalGain))} | Total ${inrFmt.format(Math.round(row.corpus))}</title>`
+          );
+          parts.push(
+            `<rect x="${x.toFixed(1)}" y="${invY.toFixed(1)}" width="${barW.toFixed(1)}" height="${invH.toFixed(1)}" fill="#64748b" fill-opacity="0.72" />`
+          );
+          parts.push(
+            `<rect x="${x.toFixed(1)}" y="${gainY.toFixed(1)}" width="${barW.toFixed(1)}" height="${gainH.toFixed(1)}" class="fill-[#0F5132] dark:fill-emerald-400" />`
+          );
+          parts.push('</g>');
+
+          if (row.year === 1 || row.year === schedule.length || row.year % labelEvery === 0) {
+            parts.push(
+              `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="currentColor" fill-opacity="0.6" font-family="JetBrains Mono, monospace" font-size="10">Y${row.year}</text>`
+            );
+          }
+        });
+
+        chartSvg.innerHTML = parts.join('');
+      }
+
+      function renderScheduleTable(schedule) {
+        if (!scheduleBody) return;
+        const needsCollapse = schedule.length > 10;
+        if (toggleScheduleBtn) {
+          toggleScheduleBtn.classList.toggle('hidden', !needsCollapse);
+          toggleScheduleBtn.textContent = showAllRows
+            ? 'Show compact view'
+            : `Show all ${schedule.length} years`;
+        }
+
+        const visibleRows =
+          !needsCollapse || showAllRows
+            ? schedule
+            : schedule.filter(function (row) {
+                return row.year <= 5 || row.year === schedule.length || row.year % 5 === 0;
+              });
+
+        scheduleBody.innerHTML = visibleRows
+          .map(function (row) {
+            return (
+              '<tr class="hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]">' +
+              `<td class="px-3 py-2.5 font-semibold text-[#0F172A] dark:text-white">Year ${row.year}</td>` +
+              `<td class="px-3 py-2.5 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(row.monthlySIP))}</td>` +
+              `<td class="px-3 py-2.5 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(row.yearlyInvested))}</td>` +
+              `<td class="px-3 py-2.5 text-right text-[#0F172A] dark:text-slate-200">${inrFmt.format(Math.round(row.cumulativeInvested))}</td>` +
+              `<td class="px-3 py-2.5 text-right font-semibold text-[#0F5132] dark:text-emerald-400">${inrFmt.format(Math.round(row.totalGain))}</td>` +
+              `<td class="px-3 py-2.5 text-right font-bold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(row.corpus))}</td>` +
+              '</tr>'
+            );
+          })
+          .join('');
+      }
+
+      function update() {
+        const monthly = clamp(Number(amountInput.value), 500, 500000);
+        const stepUp = clamp(Number(stepUpInput.value), 1, 50);
+        const annualReturn = clamp(Number(returnInput.value), 1, 30);
+        const years = Math.round(clamp(Number(yearsInput.value), 1, 40));
+
+        const activeStepUp = mode === 'step-up' ? stepUp : 0;
+        const active = simulateSIP(monthly, annualReturn, years, activeStepUp);
+        const flat = simulateSIP(monthly, annualReturn, years, 0);
+        const stepped = simulateSIP(monthly, annualReturn, years, stepUp);
+
+        const investedPct = active.corpus > 0 ? (active.totalInvested / active.corpus) * 100 : 0;
+        const gainsPct = Math.max(0, 100 - investedPct);
+        const multiple = active.totalInvested > 0 ? active.corpus / active.totalInvested : 0;
+
+        document.getElementById('sip-result-badge').textContent =
+          mode === 'step-up'
+            ? `Step-Up SIP Projection (+${stepUp}%/yr)`
+            : 'Standard SIP Projection';
+
+        document.getElementById('sip-effective-rate').textContent =
+          `Effective monthly rate: ${(active.monthlyRate * 100).toFixed(4)}%`;
+
+        document.getElementById('out-total-invested').textContent = inrFmt.format(
+          Math.round(active.totalInvested)
+        );
+        document.getElementById('out-total-invested-compact').textContent = formatCompactINR(
+          active.totalInvested
+        );
+
+        document.getElementById('out-est-returns').textContent = inrFmt.format(
+          Math.round(active.totalGain)
+        );
+        document.getElementById('out-est-returns-pct').textContent =
+          `${gainsPct.toFixed(1)}% of corpus`;
+
+        document.getElementById('out-total-value').textContent = inrFmt.format(
+          Math.round(active.corpus)
+        );
+        document.getElementById('out-wealth-multiple').textContent =
+          `${multiple.toFixed(2)}x invested capital`;
+
+        document.getElementById('bar-invested').style.width = `${investedPct.toFixed(1)}%`;
+        document.getElementById('bar-gains').style.width = `${gainsPct.toFixed(1)}%`;
+        document.getElementById('legend-invested-pct').textContent = `${investedPct.toFixed(1)}%`;
+        document.getElementById('legend-gains-pct').textContent = `${gainsPct.toFixed(1)}%`;
+
+        document.getElementById('chart-final-sip-label').textContent =
+          `Year ${years} SIP: ${inrFmt.format(Math.round(active.finalMonthlySIP))}/mo`;
+
+        const extraWealth = Math.max(0, stepped.corpus - flat.corpus);
+        const compText = document.getElementById('stepup-comparison-text');
+        if (mode === 'standard') {
+          compText.innerHTML = `Adding a <strong>${stepUp}% annual Step-Up</strong> lifts your ${years}-year corpus to <strong>${formatCompactINR(stepped.corpus)}</strong> (+${formatCompactINR(extraWealth)} extra wealth).`;
+          quickSwitchBtn.textContent = 'Switch to Step-Up SIP →';
+        } else {
+          compText.innerHTML = `Your <strong>${stepUp}% Step-Up</strong> generates <strong>${formatCompactINR(extraWealth)}</strong> more wealth than a flat ${inrFmt.format(monthly)}/mo Standard SIP (${formatCompactINR(flat.corpus)}).`;
+          quickSwitchBtn.textContent = 'Compare Standard SIP →';
+        }
+
+        renderChart(active.schedule);
+        renderScheduleTable(active.schedule);
+      }
+
+      function bindSyncedPair(rangeEl, inputEl, min, max, integerOnly) {
+        rangeEl.addEventListener('input', function () {
+          inputEl.value = rangeEl.value;
+          update();
+        });
+
+        inputEl.addEventListener('input', function () {
+          const num = Number(inputEl.value);
+          if (Number.isFinite(num) && num >= min && num <= max) {
+            rangeEl.value = String(integerOnly ? Math.round(num) : num);
+            update();
+          }
+        });
+
+        inputEl.addEventListener('blur', function () {
+          let num = clamp(Number(inputEl.value), min, max);
+          if (integerOnly) num = Math.round(num);
+          inputEl.value = String(num);
+          rangeEl.value = String(num);
+          update();
+        });
+      }
+
+      bindSyncedPair(amountRange, amountInput, 500, 500000, true);
+      bindSyncedPair(stepUpRange, stepUpInput, 1, 50, true);
+      bindSyncedPair(returnRange, returnInput, 1, 30, false);
+      bindSyncedPair(yearsRange, yearsInput, 1, 40, true);
+
+      modeStandardBtn.addEventListener('click', function () {
+        mode = 'standard';
+        applyModeUI();
+        update();
+      });
+
+      modeStepUpBtn.addEventListener('click', function () {
+        mode = 'step-up';
+        applyModeUI();
+        update();
+      });
+
+      quickSwitchBtn.addEventListener('click', function () {
+        mode = mode === 'standard' ? 'step-up' : 'standard';
+        applyModeUI();
+        update();
+      });
+
+      if (toggleScheduleBtn) {
+        toggleScheduleBtn.addEventListener('click', function () {
+          showAllRows = !showAllRows;
+          update();
+        });
+      }
+
+      resetBtn.addEventListener('click', function () {
+        mode = 'standard';
+        amountRange.value = '10000';
+        amountInput.value = '10000';
+        stepUpRange.value = '10';
+        stepUpInput.value = '10';
+        returnRange.value = '12';
+        returnInput.value = '12';
+        yearsRange.value = '10';
+        yearsInput.value = '10';
+        showAllRows = false;
+        applyModeUI();
+        update();
+      });
+
+      // Allow deep-link ?mode=step-up
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'step-up') {
+        mode = 'step-up';
+      }
+
+      applyModeUI();
+      update();
+    })();
+  </script>
+</BaseLayout>

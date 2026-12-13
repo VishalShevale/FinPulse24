@@ -13,7 +13,9 @@ export const GET: APIRoute = ({ site }) => {
 
   const entries: Array<{ loc: string; lastmod: string; changefreq: string; priority: string }> = [
     { loc: `${baseUrl}/`, lastmod: lastMod, changefreq: 'hourly', priority: '1.0' },
-    { loc: `${baseUrl}/calculators/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/tools/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/tools/sip-calculator/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/calculators/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.8' },
     { loc: `${baseUrl}/about/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.6' },
     { loc: `${baseUrl}/disclaimer/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.6' },
     { loc: `${baseUrl}/privacy/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.6' },
