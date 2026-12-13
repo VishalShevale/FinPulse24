@@ -1,0 +1,1005 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { formatTimeIST, loadAllCategoryFeeds } from '../../lib/data';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath = '/tools/capital-gains-calculator/';
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+// Pull up to 3 real Tax & Wealth stories (deduplicated)
+const allFeeds = loadAllCategoryFeeds();
+const taxWealthFeeds = allFeeds
+  .filter(({ category }) => category.desk_id === 'tax-wealth-desk')
+  .sort((a, b) => {
+    if (a.category.slug === 'taxation-income-tax') return -1;
+    if (b.category.slug === 'taxation-income-tax') return 1;
+    return 0;
+  });
+
+const seenHeadlines = new Set<string>();
+const relatedStories: Array<{
+  slug: string;
+  categorySlug: string;
+  categoryName: string;
+  headline: string;
+  sourceName: string;
+  publishedAt: string;
+}> = [];
+
+for (const { category, feed } of taxWealthFeeds) {
+  for (const art of feed.articles) {
+    const key = art.headline.trim().toLowerCase();
+    if (seenHeadlines.has(key)) continue;
+    seenHeadlines.add(key);
+    relatedStories.push({
+      slug: art.slug,
+      categorySlug: category.slug,
+      categoryName: category.name,
+      headline: art.headline,
+      sourceName: art.source_name,
+      publishedAt: art.published_at,
+    });
+    if (relatedStories.length >= 3) break;
+  }
+  if (relatedStories.length >= 3) break;
+}
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Equity LTCG & STCG Tax Estimator (FY 2026–27) — FinPulse24',
+  url: pageUrl,
+  applicationCategory: 'FinanceApplication',
+  isAccessibleForFree: true,
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  description:
+    'Calculate LTCG (12.5% above ₹1.25 lakh) and STCG (20%) tax on Indian listed stocks and equity mutual funds for FY 2026–27, including 4% cess.',
+};
+
+const howToJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Use the Equity LTCG & STCG Tax Estimator',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Choose Holding Period',
+      text: 'Select Long-Term (> 12 months) or Short-Term (≤ 12 months) based on your holding period.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Enter Purchase, Sale, and Expenses',
+      text: 'Enter your purchase value, sale value, and any brokerage, transfer expenses, or eligible capital loss set-off.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Review Taxable Gain and Net Profit',
+      text: 'View your taxable gain, ₹1.25 lakh annual exemption (for LTCG), base tax, 4% cess, and net post-tax profit instantly.',
+    },
+  ],
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${siteBase}/tools/` },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Equity LTCG & STCG Tax Estimator',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Equity LTCG & STCG Tax Calculator India (FY 2026–27) | FinPulse24"
+  description="Calculate LTCG (12.5% above ₹1.25 lakh) and STCG (20%) tax on Indian listed stocks and equity mutual funds for FY 2026–27, including 4% cess."
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppJsonLd, howToJsonLd, breadcrumbJsonLd]}
+  showFooterNewsletter={false}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Breadcrumb & Header -->
+    <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
+        <span>›</span>
+        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Tools</a>
+        <span>›</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
+          Equity LTCG &amp; STCG Tax Estimator
+        </span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl min-w-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Tax Tool · Listed Equity &amp; Equity Mutual Funds
+          </div>
+          <h1 class="mt-2 break-words font-serif text-3xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+            Equity LTCG &amp; STCG Tax Estimator (FY 2026–27)
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Calculate tax on listed Indian equity shares and equity mutual funds under FY 2026–27 capital gains rules (Section 196 / 198, formerly 111A / 112A).
+          </p>
+        </div>
+
+        <a
+          href="/tools/"
+          class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
+          ← All Financial Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Calculator Workspace -->
+    <section aria-label="Interactive Equity Capital Gains Tax Estimator" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Transaction Details
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              id="cg-share-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Copy Share Link
+            </button>
+            <button
+              id="cg-reset-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Holding Period Toggle -->
+        <div class="mt-5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Holding Period
+          </span>
+          <div
+            role="group"
+            aria-label="Equity holding period"
+            class="mt-2 grid grid-cols-1 gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAF8] p-1 sm:grid-cols-2 dark:border-[#222733] dark:bg-[#0B0D11]"
+          >
+            <button
+              id="mode-ltcg-btn"
+              type="button"
+              data-cg-type="ltcg"
+              aria-pressed="true"
+              class="min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold transition"
+            >
+              Long-Term (&gt; 12m — LTCG)
+            </button>
+            <button
+              id="mode-stcg-btn"
+              type="button"
+              data-cg-type="stcg"
+              aria-pressed="false"
+              class="min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold transition"
+            >
+              Short-Term (≤ 12m — STCG)
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-5">
+          <!-- Purchase Value -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="cg-buy-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Purchase Value (Cost)
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="cg-buy-input"
+                  type="number"
+                  min="1000"
+                  max="100000000"
+                  step="1000"
+                  value="500000"
+                  inputmode="numeric"
+                  aria-label="Purchase Value in Rupees"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="cg-buy-range"
+              type="range"
+              min="1000"
+              max="100000000"
+              step="1000"
+              value="500000"
+              aria-label="Purchase Value slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Sale Value -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="cg-sell-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Sale / Redemption Value
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="cg-sell-input"
+                  type="number"
+                  min="1000"
+                  max="200000000"
+                  step="1000"
+                  value="800000"
+                  inputmode="numeric"
+                  aria-label="Sale Value in Rupees"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="cg-sell-range"
+              type="range"
+              min="1000"
+              max="200000000"
+              step="1000"
+              value="800000"
+              aria-label="Sale Value slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Transfer Expenses / Brokerage -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="cg-exp-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Brokerage &amp; Transfer Expenses
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="cg-exp-input"
+                  type="number"
+                  min="0"
+                  max="500000"
+                  step="500"
+                  value="0"
+                  inputmode="numeric"
+                  aria-label="Transfer Expenses in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="cg-exp-range"
+              type="range"
+              min="0"
+              max="500000"
+              step="500"
+              value="0"
+              aria-label="Transfer Expenses slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Eligible Capital Loss Set-Off -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="cg-loss-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Eligible Capital Loss Set-Off
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="cg-loss-input"
+                  type="number"
+                  min="0"
+                  max="5000000"
+                  step="1000"
+                  value="0"
+                  inputmode="numeric"
+                  aria-label="Eligible Capital Loss Set-Off in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="cg-loss-range"
+              type="range"
+              min="0"
+              max="5000000"
+              step="1000"
+              value="0"
+              aria-label="Eligible Capital Loss Set-Off slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- LTCG Exemption Already Used (Visible & active ONLY in LTCG mode) -->
+          <div
+            id="cg-exemption-group"
+            class="rounded-md border border-[#0F5132]/25 bg-[#0F5132]/[0.04] p-3.5 dark:border-emerald-400/25 dark:bg-emerald-400/[0.05]"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <label for="cg-used-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                  LTCG Exemption Already Used
+                </label>
+                <p class="mt-0.5 font-mono text-[11px] text-[#0F5132] dark:text-emerald-400">
+                  Out of ₹1,25,000 FY limit
+                </p>
+              </div>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="cg-used-input"
+                  type="number"
+                  min="0"
+                  max="125000"
+                  step="5000"
+                  value="0"
+                  inputmode="numeric"
+                  aria-label="LTCG Exemption Already Used This Financial Year"
+                  class="min-h-[40px] w-32 rounded border border-[#E5E7EB] bg-white py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#12151C] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="cg-used-range"
+              type="range"
+              min="0"
+              max="125000"
+              step="5000"
+              value="0"
+              aria-label="LTCG Exemption Used slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Outputs, Donut Chart & Tax Breakdown (7 cols) -->
+      <div class="min-w-0 space-y-6 lg:col-span-7">
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 dark:border-[#222733]">
+            <span id="cg-result-badge" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              LTCG Tax Breakdown (12.5% + 4% Cess)
+            </span>
+            <span id="cg-eff-rate-pill" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              Effective tax rate: 7.58%
+            </span>
+          </div>
+
+          <!-- Conditional Capital Loss Carry-Forward Banner -->
+          <div
+            id="cg-loss-banner"
+            class="mt-4 hidden rounded-md border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs font-semibold leading-relaxed text-rose-800 dark:border-rose-400/30 dark:bg-rose-400/10 dark:text-rose-300"
+          >
+            Capital loss banner
+          </div>
+
+          <!-- Primary Outputs + Inline SVG Donut Chart -->
+          <div class="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_170px]">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Total Tax Payable
+                </div>
+                <div id="out-cg-tax" class="mt-1.5 break-words font-mono text-2xl font-bold text-[#0F172A] dark:text-white">
+                  ₹22,750
+                </div>
+                <div id="out-cg-tax-sub" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  ₹22,750 · Incl. 4% cess
+                </div>
+              </div>
+
+              <div id="out-cg-profit-card" class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+                <div id="out-cg-profit-label" class="font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                  Net Post-Tax Profit
+                </div>
+                <div id="out-cg-profit" class="mt-1.5 break-words font-mono text-2xl font-bold text-[#0F5132] dark:text-emerald-400">
+                  ₹2,77,250
+                </div>
+                <div id="out-cg-gain-sub" class="mt-0.5 font-mono text-xs text-slate-600 dark:text-slate-300">
+                  Total Gain: ₹3,00,000
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline SVG Donut Chart -->
+            <div class="flex flex-col items-center justify-center">
+              <svg
+                id="cg-donut-svg"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-label="Donut chart comparing Net Post-Tax Profit versus Total Tax Payable"
+                class="h-32 w-32"
+              >
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  class="stroke-slate-200 dark:stroke-slate-800"
+                ></circle>
+                <circle
+                  id="cg-donut-profit"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  stroke-dasharray="255.5 276.46"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 60 60)"
+                  class="stroke-[#0F5132] transition-all duration-300 dark:stroke-emerald-400"
+                ></circle>
+                <text
+                  id="cg-donut-pct"
+                  x="60"
+                  y="57"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="15"
+                  font-weight="700"
+                >
+                  92.4%
+                </text>
+                <text
+                  id="cg-donut-sublabel"
+                  x="60"
+                  y="72"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  fill-opacity="0.6"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="8.5"
+                >
+                  KEPT PROFIT
+                </text>
+              </svg>
+              <div class="mt-1.5 flex items-center gap-3 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1">
+                  <span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Net Profit
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> Tax
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Tax Breakdown Table -->
+          <div class="mt-6 border-t border-[#E5E7EB] pt-5 dark:border-[#222733]">
+            <h2 class="font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+              Step-by-Step Capital Gains Tax Breakdown
+            </h2>
+
+            <div class="mt-3 overflow-x-auto">
+              <table class="w-full min-w-[440px] border-collapse text-left text-xs sm:text-sm">
+                <tbody id="cg-breakdown-body" class="divide-y divide-[#E5E7EB] font-mono text-xs dark:divide-[#222733] sm:text-[13px]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Educational Content (SEO-Based H2 Headings) -->
+    <section class="mt-12 space-y-8 border-t border-[#E5E7EB] pt-8 dark:border-[#222733]">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            How to Use the Equity LTCG &amp; STCG Tax Estimator
+          </h2>
+          <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              Select Long-Term (&gt; 12 months) or Short-Term (≤ 12 months) based on your holding period.
+            </li>
+            <li>
+              Enter your purchase value, sale value, and any brokerage, transfer expenses, or eligible capital loss set-off.
+            </li>
+            <li>
+              View your taxable gain, ₹1.25 lakh annual exemption (for LTCG), base tax, 4% cess, and net post-tax profit instantly.
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            Equity Capital Gains Tax Rules &amp; Formula (FY 2026–27)
+          </h2>
+          <div class="mt-3 space-y-2 rounded border border-[#E5E7EB] bg-white px-3.5 py-2.5 font-mono text-xs text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-emerald-300">
+            <div>LTCG (&gt; 12m): Tax = 12.5% × MAX(0, Net LTCG − ₹1,25,000) + 4% Cess</div>
+            <div>STCG (≤ 12m): Tax = 20% × Net STCG + 4% Cess</div>
+          </div>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              <strong>Same Across Both Regimes:</strong> Listed equity LTCG (12.5%) and STCG (20%) rates apply identically under both Old and New Tax Regimes (Section 198 / 196 of the Income-tax Act, 2025; formerly 112A / 111A).
+            </li>
+            <li>
+              <strong>Single Annual Exemption:</strong> The ₹1,25,000 LTCG exemption is per taxpayer per financial year across all listed shares and equity mutual funds combined.
+            </li>
+            <li>
+              <strong>Exclusions:</strong> Excludes surcharge (applicable on high total income, capped at 15% on equity capital gains), STT, and pre-2018 grandfathering adjustments.
+            </li>
+          </ul>
+          <p class="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            <em>Rates verified for FY 2026–27 (Tax Year 2026–27 under the Income-tax Act, 2025: 12.5% LTCG above ₹1.25 lakh under Section 198 / formerly 112A, and 20% STCG under Section 196 / formerly 111A, plus 4% cess).</em>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Key Capital Gains Terms Explained
+        </h2>
+        <div class="mt-3 overflow-x-auto border border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
+          <table class="w-full min-w-[540px] border-collapse text-left text-sm">
+            <tbody class="divide-y divide-[#E5E7EB] dark:divide-[#222733]">
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  LTCG (Long-Term Capital Gain)
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  Profit from selling STT-paid listed equity shares or equity mutual funds held for more than 12 months.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  STCG (Short-Term Capital Gain)
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  Profit from selling listed equity shares or equity mutual funds held for 12 months or less.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Tax Gain Harvesting
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  Booking up to ₹1,25,000 in LTCG each financial year to utilize the annual tax-free limit and step up your purchase cost.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Capital Loss Set-Off
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  Adjusting short-term or long-term capital losses against eligible capital gains to lower your net taxable gain.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Related Tools & Related Tax Stories -->
+      <div class="grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
+        <div>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Related Tools
+          </span>
+          <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <a
+              href="/tools/sip-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              SIP &amp; Step-Up SIP Calculator →
+            </a>
+            <a
+              href="/tools/cagr-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Lumpsum &amp; CAGR Calculator →
+            </a>
+            <a
+              href="/tools/swp-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              SWP Withdrawal Planner →
+            </a>
+            <a
+              href="/tools/hra-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              HRA Exemption Calculator →
+            </a>
+          </div>
+        </div>
+
+        {relatedStories.length > 0 && (
+          <div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Related Tax &amp; Wealth Stories
+            </span>
+            <ul class="mt-3 divide-y divide-[#E5E7EB] rounded border border-[#E5E7EB] bg-white dark:divide-[#222733] dark:border-[#222733] dark:bg-[#12151C]">
+              {relatedStories.map((story) => (
+                <li class="min-w-0">
+                  <a
+                    href={`/${story.categorySlug}/${story.slug}/`}
+                    class="group block px-4 py-3 transition hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]"
+                  >
+                    <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                      {story.categoryName} · {story.sourceName} · {formatTimeIST(story.publishedAt)}
+                    </div>
+                    <div class="mt-1 font-serif text-sm font-semibold leading-snug text-[#0F172A] group-hover:text-[#0F5132] dark:text-slate-100 dark:group-hover:text-emerald-400">
+                      {story.headline}
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Weekly Newsletter -->
+    <div class="mt-10">
+      <NewsletterSignup placement="tool" interest="Capital Gains Calculator" />
+    </div>
+
+    <!-- Disclaimer -->
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+      FinPulse24 is independent financial intelligence and not a SEBI-registered advisor. Tax estimates are illustrative and not professional tax advice.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatSignedINR(val) {
+        const rounded = Math.round(val);
+        if (rounded < 0) return `-${inrFmt.format(Math.abs(rounded))}`;
+        return inrFmt.format(rounded);
+      }
+
+      function formatCompactINR(val) {
+        const abs = Math.abs(val);
+        const sign = val < 0 ? '-' : '';
+        if (abs >= 10000000) return `${sign}₹${(abs / 10000000).toFixed(2)} Cr`;
+        if (abs >= 100000) return `${sign}₹${(abs / 100000).toFixed(2)} L`;
+        return `${sign}${inrFmt.format(Math.round(abs))}`;
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      const ltcgBtn = document.getElementById('mode-ltcg-btn');
+      const stcgBtn = document.getElementById('mode-stcg-btn');
+      const exemptionGroup = document.getElementById('cg-exemption-group');
+      const resetBtn = document.getElementById('cg-reset-btn');
+      const shareBtn = document.getElementById('cg-share-btn');
+
+      const buyRange = document.getElementById('cg-buy-range');
+      const buyInput = document.getElementById('cg-buy-input');
+      const sellRange = document.getElementById('cg-sell-range');
+      const sellInput = document.getElementById('cg-sell-input');
+      const expRange = document.getElementById('cg-exp-range');
+      const expInput = document.getElementById('cg-exp-input');
+      const lossRange = document.getElementById('cg-loss-range');
+      const lossInput = document.getElementById('cg-loss-input');
+      const usedRange = document.getElementById('cg-used-range');
+      const usedInput = document.getElementById('cg-used-input');
+
+      let type = 'ltcg'; // 'ltcg' | 'stcg'
+
+      function applyTypeUI() {
+        const isLtcg = type === 'ltcg';
+        ltcgBtn.setAttribute('aria-pressed', String(isLtcg));
+        stcgBtn.setAttribute('aria-pressed', String(!isLtcg));
+
+        ltcgBtn.className = isLtcg
+          ? 'min-h-[42px] rounded bg-[#0F5132] px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950'
+          : 'min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white';
+        stcgBtn.className = !isLtcg
+          ? 'min-h-[42px] rounded bg-[#0F5132] px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950'
+          : 'min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white';
+
+        exemptionGroup.classList.toggle('hidden', !isLtcg);
+      }
+
+      function calculateCapitalGains(purchaseValue, saleValue, transferExpenses, lossSetOff, exemptionUsed, holdingType) {
+        const grossGain = saleValue - purchaseValue - transferExpenses;
+
+        if (grossGain <= 0) {
+          return {
+            isLoss: true,
+            grossGain,
+            lossApplied: 0,
+            exemptionApplied: 0,
+            taxableGain: 0,
+            baseTax: 0,
+            cess: 0,
+            totalTax: 0,
+            netPostTaxProfit: grossGain,
+            netPostTaxProceeds: saleValue - transferExpenses,
+            effectiveTaxRate: 0,
+          };
+        }
+
+        const lossApplied = Math.min(grossGain, Math.max(0, lossSetOff));
+        const netGainAfterLoss = Math.max(0, grossGain - lossSetOff);
+
+        let exemptionApplied = 0;
+        let taxableGain = netGainAfterLoss;
+        let baseTax = 0;
+
+        if (holdingType === 'ltcg') {
+          const remainingExemption = Math.max(0, 125000 - exemptionUsed);
+          exemptionApplied = Math.min(netGainAfterLoss, remainingExemption);
+          taxableGain = Math.max(0, netGainAfterLoss - exemptionApplied);
+          baseTax = taxableGain * 0.125;
+        } else {
+          exemptionApplied = 0;
+          taxableGain = netGainAfterLoss;
+          baseTax = taxableGain * 0.2;
+        }
+
+        const cess = baseTax * 0.04;
+        const totalTax = baseTax + cess;
+        const netPostTaxProfit = grossGain - totalTax;
+        const effectiveTaxRate = grossGain > 0 ? (totalTax / grossGain) * 100 : 0;
+
+        return {
+          isLoss: false,
+          grossGain,
+          lossApplied,
+          exemptionApplied,
+          taxableGain,
+          baseTax,
+          cess,
+          totalTax,
+          netPostTaxProfit,
+          netPostTaxProceeds: saleValue - transferExpenses - totalTax,
+          effectiveTaxRate,
+        };
+      }
+
+      function update() {
+        const buy = clamp(Number(buyInput.value), 1000, 100000000);
+        const sell = clamp(Number(sellInput.value), 1000, 200000000);
+        const exp = clamp(Number(expInput.value), 0, 500000);
+        const loss = clamp(Number(lossInput.value), 0, 5000000);
+        const used = clamp(Number(usedInput.value), 0, 125000);
+
+        const res = calculateCapitalGains(buy, sell, exp, loss, used, type);
+
+        document.getElementById('cg-result-badge').textContent =
+          type === 'ltcg'
+            ? 'LTCG Tax Breakdown (12.5% + 4% Cess)'
+            : 'STCG Tax Breakdown (20% + 4% Cess)';
+        document.getElementById('cg-eff-rate-pill').textContent =
+          `Effective tax rate: ${res.effectiveTaxRate.toFixed(2)}%`;
+
+        document.getElementById('out-cg-tax').textContent = inrFmt.format(Math.round(res.totalTax));
+        document.getElementById('out-cg-tax-sub').textContent =
+          `${formatCompactINR(res.totalTax)} · Incl. 4% cess`;
+
+        const lossBanner = document.getElementById('cg-loss-banner');
+        const profitCard = document.getElementById('out-cg-profit-card');
+        const profitLabel = document.getElementById('out-cg-profit-label');
+        const profitEl = document.getElementById('out-cg-profit');
+        const gainSubEl = document.getElementById('out-cg-gain-sub');
+
+        if (res.isLoss) {
+          lossBanner.classList.remove('hidden');
+          lossBanner.textContent = `Capital Loss of ${inrFmt.format(Math.round(Math.abs(res.grossGain)))} (${type.toUpperCase()}) — ₹0 tax payable. Eligible to carry forward for up to 8 assessment years if ITR is filed on time.`;
+          profitCard.className = 'min-w-0 rounded border border-rose-500/30 bg-rose-500/[0.05] p-4 dark:border-rose-400/30 dark:bg-rose-400/[0.06]';
+          profitLabel.className = 'font-mono text-[11px] uppercase tracking-wider text-rose-700 dark:text-rose-400';
+          profitLabel.textContent = 'Net Capital Loss';
+          profitEl.className = 'mt-1.5 break-words font-mono text-2xl font-bold text-rose-700 dark:text-rose-400';
+          profitEl.textContent = formatSignedINR(res.netPostTaxProfit);
+          gainSubEl.textContent = `Net Sale Proceeds: ${inrFmt.format(Math.round(res.netPostTaxProceeds))}`;
+        } else {
+          lossBanner.classList.add('hidden');
+          profitCard.className = 'min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]';
+          profitLabel.className = 'font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400';
+          profitLabel.textContent = 'Net Post-Tax Profit';
+          profitEl.className = 'mt-1.5 break-words font-mono text-2xl font-bold text-[#0F5132] dark:text-emerald-400';
+          profitEl.textContent = inrFmt.format(Math.round(res.netPostTaxProfit));
+          gainSubEl.textContent = `Total Gain: ${inrFmt.format(Math.round(res.grossGain))}`;
+        }
+
+        // Inline SVG Donut Chart
+        const circ = 2 * Math.PI * 44;
+        const donutCircle = document.getElementById('cg-donut-profit');
+        const donutPct = document.getElementById('cg-donut-pct');
+        const donutSub = document.getElementById('cg-donut-sublabel');
+
+        if (res.isLoss) {
+          donutCircle.setAttribute('stroke-dasharray', `0 ${circ.toFixed(2)}`);
+          donutCircle.setAttribute('class', 'stroke-rose-600 transition-all duration-300 dark:stroke-rose-400');
+          donutPct.textContent = 'LOSS';
+          donutSub.textContent = '₹0 TAX';
+        } else {
+          const keptRatio = res.grossGain > 0 ? Math.max(0, Math.min(1, res.netPostTaxProfit / res.grossGain)) : 1;
+          const keptArc = keptRatio * circ;
+          donutCircle.setAttribute('stroke-dasharray', `${keptArc.toFixed(2)} ${circ.toFixed(2)}`);
+          donutCircle.setAttribute('class', 'stroke-[#0F5132] transition-all duration-300 dark:stroke-emerald-400');
+          donutPct.textContent = `${(keptRatio * 100).toFixed(1)}%`;
+          donutSub.textContent = 'KEPT PROFIT';
+        }
+
+        // Step-by-Step Breakdown Table
+        const rows = [
+          {
+            label: 'Gross Capital Gain',
+            val: formatSignedINR(res.grossGain),
+            highlight: false,
+          },
+        ];
+        if (loss > 0 || res.lossApplied > 0) {
+          rows.push({
+            label: 'Less: Capital Loss Set-Off',
+            val: `-${inrFmt.format(Math.round(res.lossApplied))}`,
+            highlight: false,
+          });
+        }
+        if (type === 'ltcg') {
+          rows.push({
+            label: 'Less: ₹1.25L Annual LTCG Exemption',
+            val: `-${inrFmt.format(Math.round(res.exemptionApplied))}`,
+            highlight: false,
+          });
+        }
+        rows.push(
+          {
+            label: 'Taxable Capital Gain',
+            val: inrFmt.format(Math.round(res.taxableGain)),
+            highlight: false,
+          },
+          {
+            label: type === 'ltcg' ? 'Base Tax (12.5% LTCG)' : 'Base Tax (20% STCG)',
+            val: inrFmt.format(Math.round(res.baseTax)),
+            highlight: false,
+          },
+          {
+            label: 'Health & Education Cess (4%)',
+            val: inrFmt.format(Math.round(res.cess)),
+            highlight: false,
+          },
+          {
+            label: 'Total Tax Payable',
+            val: inrFmt.format(Math.round(res.totalTax)),
+            highlight: true,
+          }
+        );
+
+        const body = document.getElementById('cg-breakdown-body');
+        if (body) {
+          body.innerHTML = rows
+            .map(
+              (r) =>
+                `<tr class="${r.highlight ? 'bg-[#0F5132]/[0.05] font-bold dark:bg-emerald-400/[0.06]' : ''}">` +
+                `<td class="px-3 py-2.5 text-[#0F172A] dark:text-slate-200">${r.label}</td>` +
+                `<td class="px-3 py-2.5 text-right ${r.highlight ? 'text-[#0F5132] dark:text-emerald-400' : 'text-[#0F172A] dark:text-white'}">${r.val}</td>` +
+                '</tr>'
+            )
+            .join('');
+        }
+      }
+
+      function bindPair(rangeEl, inputEl, min, max) {
+        rangeEl.addEventListener('input', () => {
+          inputEl.value = rangeEl.value;
+          update();
+        });
+        inputEl.addEventListener('input', () => {
+          const val = Number(inputEl.value);
+          if (Number.isFinite(val) && val >= min && val <= max) {
+            rangeEl.value = String(Math.round(val));
+            update();
+          }
+        });
+        inputEl.addEventListener('blur', () => {
+          const val = Math.round(clamp(Number(inputEl.value), min, max));
+          inputEl.value = String(val);
+          rangeEl.value = String(val);
+          update();
+        });
+      }
+
+      bindPair(buyRange, buyInput, 1000, 100000000);
+      bindPair(sellRange, sellInput, 1000, 200000000);
+      bindPair(expRange, expInput, 0, 500000);
+      bindPair(lossRange, lossInput, 0, 5000000);
+      bindPair(usedRange, usedInput, 0, 125000);
+
+      ltcgBtn.addEventListener('click', () => {
+        type = 'ltcg';
+        applyTypeUI();
+        update();
+      });
+      stcgBtn.addEventListener('click', () => {
+        type = 'stcg';
+        applyTypeUI();
+        update();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        type = 'ltcg';
+        buyRange.value = buyInput.value = '500000';
+        sellRange.value = sellInput.value = '800000';
+        expRange.value = expInput.value = '0';
+        lossRange.value = lossInput.value = '0';
+        usedRange.value = usedInput.value = '0';
+        applyTypeUI();
+        update();
+      });
+
+      shareBtn.addEventListener('click', () => {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('type', type);
+        url.searchParams.set('buy', String(Math.round(clamp(Number(buyInput.value), 1000, 100000000))));
+        url.searchParams.set('sell', String(Math.round(clamp(Number(sellInput.value), 1000, 200000000))));
+        url.searchParams.set('exp', String(Math.round(clamp(Number(expInput.value), 0, 500000))));
+        url.searchParams.set('loss', String(Math.round(clamp(Number(lossInput.value), 0, 5000000))));
+        url.searchParams.set('used', String(Math.round(clamp(Number(usedInput.value), 0, 125000))));
+        window.history.replaceState(null, '', url.toString());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(url.toString())
+            .then(() => {
+              shareBtn.textContent = 'Copied!';
+              window.setTimeout(() => {
+                shareBtn.textContent = 'Copy Share Link';
+              }, 2000);
+            })
+            .catch(() => {});
+        }
+      });
+
+      // Restore URL query params on load
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('type') === 'stcg') type = 'stcg';
+      const paramPairs = [
+        ['buy', buyInput, buyRange, 1000, 100000000],
+        ['sell', sellInput, sellRange, 1000, 200000000],
+        ['exp', expInput, expRange, 0, 500000],
+        ['loss', lossInput, lossRange, 0, 5000000],
+        ['used', usedInput, usedRange, 0, 125000],
+      ];
+      paramPairs.forEach(([key, inp, rng, mn, mx]) => {
+        if (params.has(key)) {
+          const val = Math.round(clamp(Number(params.get(key)), mn, mx));
+          inp.value = rng.value = String(val);
+        }
+      });
+
+      applyTypeUI();
+      update();
+    })();
+  </script>
+</BaseLayout>

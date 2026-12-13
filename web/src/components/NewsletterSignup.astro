@@ -1,11 +1,15 @@
 ---
 interface Props {
   compact?: boolean;
-  placement?: 'article' | 'category' | 'footer';
+  placement?: 'article' | 'category' | 'footer' | 'tool';
   interest?: string;
 }
 
 const { compact = false, placement = 'footer', interest = 'General' } = Astro.props;
+const headingText =
+  placement === 'tool'
+    ? 'Wrap up your week in markets and money with FinPulse24'
+    : 'Catch up on markets and money with FinPulse24';
 ---
 
 <section
@@ -15,7 +19,7 @@ const { compact = false, placement = 'footer', interest = 'General' } = Astro.pr
   }`}
 >
   <h2 class="font-serif text-xl font-semibold tracking-tight text-[#0F172A] dark:text-white sm:text-2xl">
-    Catch up on markets and money with FinPulse24
+    {headingText}
   </h2>
   <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
     We send you one short, free email every week with the market and money news that actually matters to you.

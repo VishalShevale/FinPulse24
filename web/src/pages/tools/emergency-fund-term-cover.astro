@@ -1,0 +1,1229 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { formatTimeIST, loadAllCategoryFeeds } from '../../lib/data';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath = '/tools/emergency-fund-term-cover/';
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+// Pull up to 3 real Insurance / Personal Finance stories (deduplicated)
+const allFeeds = loadAllCategoryFeeds();
+const priorityOrder = [
+  'insurance',
+  'personal-finance',
+  'retirement-planning',
+  'govt-savings-fixed-income',
+];
+const relevantFeeds = allFeeds
+  .filter(({ category }) => category.desk_id === 'tax-wealth-desk')
+  .sort((a, b) => {
+    const idxA = priorityOrder.indexOf(a.category.slug);
+    const idxB = priorityOrder.indexOf(b.category.slug);
+    return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+  });
+
+const seenHeadlines = new Set<string>();
+const relatedStories: Array<{
+  slug: string;
+  categorySlug: string;
+  categoryName: string;
+  headline: string;
+  sourceName: string;
+  publishedAt: string;
+}> = [];
+
+for (const { category, feed } of relevantFeeds) {
+  for (const art of feed.articles) {
+    const key = art.headline.trim().toLowerCase();
+    if (seenHeadlines.has(key)) continue;
+    seenHeadlines.add(key);
+    relatedStories.push({
+      slug: art.slug,
+      categorySlug: category.slug,
+      categoryName: category.name,
+      headline: art.headline,
+      sourceName: art.source_name,
+      publishedAt: art.published_at,
+    });
+    if (relatedStories.length >= 3) break;
+  }
+  if (relatedStories.length >= 3) break;
+}
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Emergency Fund & Term Insurance Cover Calculator (India) — FinPulse24',
+  url: pageUrl,
+  applicationCategory: 'FinanceApplication',
+  isAccessibleForFree: true,
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  description:
+    'Calculate your ideal 6–12 month emergency fund and pure term life insurance cover in India based on expenses, EMIs, income, and liabilities.',
+};
+
+const howToJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Use the Emergency Fund & Term Cover Tool',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Choose Protection Mode',
+      text: 'Select Emergency Fund, Term Insurance Cover, or Combined Protection View.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Enter Household Outflows or Protection Inputs',
+      text: 'Enter your monthly essential expenses, EMIs, and liquid savings—or your annual income, outstanding loans, and future family goals.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Review Target Corpus and Policy Tier',
+      text: 'Review your exact target corpus, funding gap, and recommended pure term policy size instantly.',
+    },
+  ],
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${siteBase}/tools/` },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Emergency Fund & Term Cover Sizing Tool',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Emergency Fund & Term Insurance Cover Calculator India (2026) | FinPulse24"
+  description="Calculate your ideal 6–12 month emergency fund and pure term life insurance cover in India based on expenses, EMIs, income, and liabilities."
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppJsonLd, howToJsonLd, breadcrumbJsonLd]}
+  showFooterNewsletter={false}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Page Header & Breadcrumb -->
+    <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
+        <span>›</span>
+        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Tools</a>
+        <span>›</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
+          Emergency Fund &amp; Term Cover Sizing Tool
+        </span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl min-w-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Financial Planning · Household Risk Protection
+          </div>
+          <h1 class="mt-2 break-words font-serif text-3xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+            Emergency Fund &amp; Term Cover Sizing Tool (India)
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Calculate your target liquid emergency corpus and pure term life insurance cover to protect your household against income loss.
+          </p>
+        </div>
+
+        <a
+          href="/tools/"
+          class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
+          ← All Financial Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Calculator Workspace -->
+    <section aria-label="Interactive Emergency Fund and Term Cover Calculator" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Protection Parameters
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              id="ef-share-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Copy Share Link
+            </button>
+            <button
+              id="ef-reset-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Way Mode Toggle -->
+        <div class="mt-5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Protection Mode
+          </span>
+          <div
+            role="group"
+            aria-label="Emergency fund or Term cover mode"
+            class="mt-2 grid grid-cols-3 gap-1 rounded-md border border-[#E5E7EB] bg-[#FAFAF8] p-1 dark:border-[#222733] dark:bg-[#0B0D11]"
+          >
+            <button
+              id="mode-emergency-btn"
+              type="button"
+              data-ef-mode="emergency"
+              aria-pressed="true"
+              class="min-h-[40px] rounded px-1.5 py-1.5 text-xs font-semibold transition"
+            >
+              Emergency Fund
+            </button>
+            <button
+              id="mode-term-btn"
+              type="button"
+              data-ef-mode="term"
+              aria-pressed="false"
+              class="min-h-[40px] rounded px-1.5 py-1.5 text-xs font-semibold transition"
+            >
+              Term Cover
+            </button>
+            <button
+              id="mode-combined-btn"
+              type="button"
+              data-ef-mode="combined"
+              aria-pressed="false"
+              class="min-h-[40px] rounded px-1.5 py-1.5 text-xs font-semibold transition"
+            >
+              Combined
+            </button>
+          </div>
+        </div>
+
+        <!-- Emergency Fund Inputs -->
+        <div id="ef-inputs-panel" class="mt-6 space-y-5">
+          <div class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Emergency Fund Inputs
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="ef-exp-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Essential Living Expenses (/mo)
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="ef-exp-input"
+                  type="number"
+                  min="5000"
+                  max="500000"
+                  step="1000"
+                  value="40000"
+                  inputmode="numeric"
+                  aria-label="Monthly Essential Living Expenses"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="ef-exp-range"
+              type="range"
+              min="5000"
+              max="500000"
+              step="1000"
+              value="40000"
+              aria-label="Monthly Essential Expenses slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="ef-emi-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Monthly EMIs &amp; Fixed Bills
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="ef-emi-input"
+                  type="number"
+                  min="0"
+                  max="300000"
+                  step="1000"
+                  value="10000"
+                  inputmode="numeric"
+                  aria-label="Monthly EMIs and Fixed Obligations"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="ef-emi-range"
+              type="range"
+              min="0"
+              max="300000"
+              step="1000"
+              value="10000"
+              aria-label="Monthly EMIs slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <div>
+            <label for="ef-preset-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Income Stability Profile
+            </label>
+            <select
+              id="ef-preset-select"
+              class="mt-2 min-h-[42px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+            >
+              <option value="6" selected>Salaried — Stable / Dual Income (6 mos)</option>
+              <option value="9">Salaried — Single Earner (9 mos)</option>
+              <option value="12">Self-Employed / Freelancer / Variable (12 mos)</option>
+              <option value="custom">Custom Runway (Manual Months)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="ef-months-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Runway (Months)
+                </label>
+                <input
+                  id="ef-months-input"
+                  type="number"
+                  min="3"
+                  max="24"
+                  step="1"
+                  value="6"
+                  inputmode="numeric"
+                  aria-label="Target Emergency Runway in Months"
+                  class="min-h-[38px] w-20 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="ef-months-range"
+                type="range"
+                min="3"
+                max="24"
+                step="1"
+                value="6"
+                aria-label="Target Runway Months slider"
+                class="mt-2 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="ef-liquid-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Liquid Savings (₹)
+                </label>
+                <input
+                  id="ef-liquid-input"
+                  type="number"
+                  min="0"
+                  max="10000000"
+                  step="10000"
+                  value="100000"
+                  inputmode="numeric"
+                  aria-label="Existing Liquid Emergency Savings"
+                  class="min-h-[38px] w-28 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="ef-liquid-range"
+                type="range"
+                min="0"
+                max="10000000"
+                step="10000"
+                value="100000"
+                aria-label="Existing Liquid Savings slider"
+                class="mt-2 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Term Insurance Cover Inputs -->
+        <div id="term-inputs-panel" class="mt-6 hidden space-y-5 border-t border-[#E5E7EB] pt-5 dark:border-[#222733]">
+          <div class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Term Insurance Cover Inputs
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="term-inc-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Annual Post-Tax Income
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="term-inc-input"
+                  type="number"
+                  min="200000"
+                  max="50000000"
+                  step="50000"
+                  value="1200000"
+                  inputmode="numeric"
+                  aria-label="Annual Post-Tax Income in Rupees"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="term-inc-range"
+              type="range"
+              min="200000"
+              max="50000000"
+              step="50000"
+              value="1200000"
+              aria-label="Annual Income slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <label for="term-mult-input" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Income Replacement Multiple
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="term-mult-input"
+                  type="number"
+                  min="10"
+                  max="25"
+                  step="1"
+                  value="15"
+                  inputmode="numeric"
+                  aria-label="Income Replacement Multiple in Years"
+                  class="min-h-[38px] w-20 rounded border border-[#E5E7EB] bg-[#FAFAF8] pl-2 pr-6 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-xs font-semibold text-slate-500">×</span>
+              </div>
+            </div>
+            <input
+              id="term-mult-range"
+              type="range"
+              min="10"
+              max="25"
+              step="1"
+              value="15"
+              aria-label="Income Replacement Multiple slider"
+              class="mt-2 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="term-debt-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Outstanding Loans &amp; Liabilities
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="term-debt-input"
+                  type="number"
+                  min="0"
+                  max="100000000"
+                  step="100000"
+                  value="2500000"
+                  inputmode="numeric"
+                  aria-label="Outstanding Loans and Liabilities"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="term-debt-range"
+              type="range"
+              min="0"
+              max="100000000"
+              step="100000"
+              value="2500000"
+              aria-label="Outstanding Liabilities slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="term-goals-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Major Future Family Goals
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="term-goals-input"
+                  type="number"
+                  min="0"
+                  max="50000000"
+                  step="100000"
+                  value="2000000"
+                  inputmode="numeric"
+                  aria-label="Major Future Family Goals"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="term-goals-range"
+              type="range"
+              min="0"
+              max="50000000"
+              step="100000"
+              value="2000000"
+              aria-label="Future Family Goals slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="term-assets-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Existing Cover + Liquid Assets
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="term-assets-input"
+                  type="number"
+                  min="0"
+                  max="100000000"
+                  step="100000"
+                  value="1500000"
+                  inputmode="numeric"
+                  aria-label="Existing Term Cover and Liquid Investable Assets"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="term-assets-range"
+              type="range"
+              min="0"
+              max="100000000"
+              step="100000"
+              value="1500000"
+              aria-label="Existing Cover and Assets slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              Exclude your primary residence where your family lives.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Primary Outputs, Visual Chart & Breakdown (7 cols) -->
+      <div class="min-w-0 space-y-6 lg:col-span-7">
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 dark:border-[#222733]">
+            <span id="ef-result-badge" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Emergency Fund Readiness
+            </span>
+            <span id="ef-meta-pill" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              Core Outflow: ₹50,000/mo · 6 mos target
+            </span>
+          </div>
+
+          <!-- Status Banner (Fully Funded / Adequate Cover) -->
+          <div
+            id="ef-status-banner"
+            class="mt-4 hidden rounded-md border border-[#0F5132]/30 bg-[#0F5132]/10 px-4 py-3 text-xs font-semibold text-[#0F5132] dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300"
+          >
+            Fully Funded
+          </div>
+
+          <!-- Primary Cards + Inline SVG Donut Chart -->
+          <div class="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_170px]">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 sm:col-span-2 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+                <div id="ef-hero-label" class="font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                  Target Emergency Fund
+                </div>
+                <div id="out-ef-hero" class="mt-1.5 break-words font-mono text-2xl font-bold text-[#0F5132] dark:text-emerald-400 sm:text-3xl">
+                  ₹3,00,000
+                </div>
+                <div id="out-ef-hero-sub" class="mt-0.5 font-mono text-xs text-slate-600 dark:text-slate-300">
+                  ₹3.00 L · 6 months × ₹50,000 core outflow
+                </div>
+              </div>
+
+              <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+                <div id="ef-c2-label" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Shortfall to Build
+                </div>
+                <div id="out-ef-c2" class="mt-1.5 break-words font-mono text-lg font-bold text-[#0F172A] dark:text-white">
+                  ₹2,00,000
+                </div>
+                <div id="out-ef-c2-sub" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  ₹2.00 L remaining gap
+                </div>
+              </div>
+
+              <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+                <div id="ef-c3-label" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Current Runway
+                </div>
+                <div id="out-ef-c3" class="mt-1.5 break-words font-mono text-lg font-bold text-[#0F172A] dark:text-white">
+                  2.0 months
+                </div>
+                <div id="out-ef-c3-sub" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  33.3% funded
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline SVG Donut Chart -->
+            <div class="flex flex-col items-center justify-center">
+              <svg
+                id="ef-donut-svg"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-label="Donut chart visualizing protection readiness or cover split"
+                class="h-32 w-32"
+              >
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  class="stroke-slate-200 dark:stroke-slate-800"
+                ></circle>
+                <circle
+                  id="ef-donut-arc1"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  stroke-dasharray="92.1 276.46"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 60 60)"
+                  class="stroke-[#0F5132] transition-all duration-300 dark:stroke-emerald-400"
+                ></circle>
+                <circle
+                  id="ef-donut-arc2"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  stroke-dasharray="0 276.46"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 60 60)"
+                  class="stroke-amber-500 transition-all duration-300 dark:stroke-amber-400"
+                ></circle>
+                <text
+                  id="ef-donut-pct"
+                  x="60"
+                  y="57"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="14"
+                  font-weight="700"
+                >
+                  33.3%
+                </text>
+                <text
+                  id="ef-donut-sublabel"
+                  x="60"
+                  y="72"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  fill-opacity="0.6"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="8.5"
+                >
+                  FUNDED
+                </text>
+              </svg>
+              <div id="ef-donut-legend" class="mt-1.5 flex flex-wrap items-center justify-center gap-2 font-mono text-[10px] text-slate-500 dark:text-slate-400"></div>
+            </div>
+          </div>
+
+          <!-- Breakdown Card (Liquid Allocation Split in Emergency mode / Component table in Term & Combined) -->
+          <div class="mt-6 border-t border-[#E5E7EB] pt-5 dark:border-[#222733]">
+            <h2 id="ef-breakdown-heading" class="font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+              Recommended Liquid Allocation Split
+            </h2>
+            <div id="ef-breakdown-content" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Educational Content (SEO-Based H2 Headings) -->
+    <section class="mt-12 space-y-8 border-t border-[#E5E7EB] pt-8 dark:border-[#222733]">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            How to Use the Emergency Fund &amp; Term Cover Tool
+          </h2>
+          <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              Select Emergency Fund, Term Insurance Cover, or Combined Protection View.
+            </li>
+            <li>
+              Enter your monthly essential expenses, EMIs, and liquid savings—or your annual income, outstanding loans, and future family goals.
+            </li>
+            <li>
+              Review your exact target corpus, funding gap, and recommended pure term policy size instantly.
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            Emergency Fund &amp; Term Cover Formulas and Rules
+          </h2>
+          <div class="mt-3 space-y-1.5 rounded border border-[#E5E7EB] bg-white px-3.5 py-2.5 font-mono text-xs text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-emerald-300">
+            <div>Emergency Fund: Target = (Essential Expenses + EMIs) × Months</div>
+            <div>Term Cover: (Income × 15–20) + Liabilities + Goals − Existing Assets</div>
+          </div>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              <strong>Keep Emergency Cash Liquid:</strong> Park emergency funds in instant-access savings accounts, sweep-in FDs, or liquid mutual funds—never in equities or locked-in products.
+            </li>
+            <li>
+              <strong>Buy Pure Term Only:</strong> Avoid mixing insurance with investment (ULIPs/endowment plans); pure term cover offers maximum protection at the lowest premium.
+            </li>
+            <li>
+              <strong>Exclude Primary Home:</strong> Do not deduct the value of the house your family lives in when subtracting existing assets from your term cover need.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Key Protection Planning Terms Explained
+        </h2>
+        <div class="mt-3 overflow-x-auto border border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
+          <table class="w-full min-w-[540px] border-collapse text-left text-sm">
+            <tbody class="divide-y divide-[#E5E7EB] dark:divide-[#222733]">
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Emergency Runway
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  The number of months your household can cover essential expenses and EMIs using only liquid cash reserves.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Pure Term Insurance
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  A life insurance policy that pays a lump sum to nominees if the policyholder passes away during the policy term, with no maturity payout.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Human Life Value (HLV)
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  The present value of future income and financial obligations a breadwinner's family would lose in their absence.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Liquid Mutual Fund
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  A low-risk debt fund investing in short-term securities (up to 91 days) offering quick redemption for emergency reserves.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Related Tools & Stories -->
+      <div class="grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
+        <div>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Related Tools
+          </span>
+          <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <a
+              href="/tools/retirement-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Inflation-Adjusted Retirement Planner →
+            </a>
+            <a
+              href="/tools/ppf-nps-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              PPF &amp; NPS Estimator →
+            </a>
+            <a
+              href="/tools/sip-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              SIP &amp; Step-Up SIP Calculator →
+            </a>
+            <a
+              href="/tools/credit-card-payoff-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Credit Card Payoff Planner →
+            </a>
+          </div>
+        </div>
+
+        {relatedStories.length > 0 && (
+          <div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Related Insurance &amp; Personal Finance Stories
+            </span>
+            <ul class="mt-3 divide-y divide-[#E5E7EB] rounded border border-[#E5E7EB] bg-white dark:divide-[#222733] dark:border-[#222733] dark:bg-[#12151C]">
+              {relatedStories.map((story) => (
+                <li class="min-w-0">
+                  <a
+                    href={`/${story.categorySlug}/${story.slug}/`}
+                    class="group block px-4 py-3 transition hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]"
+                  >
+                    <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                      {story.categoryName} · {story.sourceName} · {formatTimeIST(story.publishedAt)}
+                    </div>
+                    <div class="mt-1 font-serif text-sm font-semibold leading-snug text-[#0F172A] group-hover:text-[#0F5132] dark:text-slate-100 dark:group-hover:text-emerald-400">
+                      {story.headline}
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Weekly Newsletter -->
+    <div class="mt-10">
+      <NewsletterSignup placement="tool" interest="Emergency Fund & Term Cover Tool" />
+    </div>
+
+    <!-- Disclaimer -->
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+      FinPulse24 is independent financial intelligence and not a SEBI-registered advisor or IRDAI-licensed insurance intermediary. Estimates are illustrative and not financial or insurance advice.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatCompactINR(val) {
+        if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
+        if (val >= 100000) return `₹${(val / 100000).toFixed(2)} L`;
+        return inrFmt.format(Math.round(val));
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      const modeEmergencyBtn = document.getElementById('mode-emergency-btn');
+      const modeTermBtn = document.getElementById('mode-term-btn');
+      const modeCombinedBtn = document.getElementById('mode-combined-btn');
+      const efPanel = document.getElementById('ef-inputs-panel');
+      const termPanel = document.getElementById('term-inputs-panel');
+      const resetBtn = document.getElementById('ef-reset-btn');
+      const shareBtn = document.getElementById('ef-share-btn');
+
+      const expRange = document.getElementById('ef-exp-range');
+      const expInput = document.getElementById('ef-exp-input');
+      const emiRange = document.getElementById('ef-emi-range');
+      const emiInput = document.getElementById('ef-emi-input');
+      const presetSelect = document.getElementById('ef-preset-select');
+      const monthsRange = document.getElementById('ef-months-range');
+      const monthsInput = document.getElementById('ef-months-input');
+      const liquidRange = document.getElementById('ef-liquid-range');
+      const liquidInput = document.getElementById('ef-liquid-input');
+
+      const incRange = document.getElementById('term-inc-range');
+      const incInput = document.getElementById('term-inc-input');
+      const multRange = document.getElementById('term-mult-range');
+      const multInput = document.getElementById('term-mult-input');
+      const debtRange = document.getElementById('term-debt-range');
+      const debtInput = document.getElementById('term-debt-input');
+      const goalsRange = document.getElementById('term-goals-range');
+      const goalsInput = document.getElementById('term-goals-input');
+      const assetsRange = document.getElementById('term-assets-range');
+      const assetsInput = document.getElementById('term-assets-input');
+
+      let mode = 'emergency'; // 'emergency' | 'term' | 'combined'
+
+      function applyModeUI() {
+        [
+          [modeEmergencyBtn, 'emergency'],
+          [modeTermBtn, 'term'],
+          [modeCombinedBtn, 'combined'],
+        ].forEach(([btn, key]) => {
+          const active = mode === key;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'min-h-[40px] rounded bg-[#0F5132] px-1.5 py-1.5 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950'
+            : 'min-h-[40px] rounded px-1.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white';
+        });
+
+        efPanel.classList.toggle('hidden', mode === 'term');
+        termPanel.classList.toggle('hidden', mode === 'emergency');
+        if (mode === 'term') {
+          termPanel.classList.remove('border-t', 'pt-5');
+        } else {
+          termPanel.classList.add('border-t', 'pt-5');
+        }
+      }
+
+      function syncPresetFromMonths(m) {
+        if (m === 6 || m === 9 || m === 12) {
+          presetSelect.value = String(m);
+        } else {
+          presetSelect.value = 'custom';
+        }
+      }
+
+      function update() {
+        const essentialExpenses = clamp(Number(expInput.value), 5000, 500000);
+        const monthlyEmis = clamp(Number(emiInput.value), 0, 300000);
+        const targetMonths = Math.round(clamp(Number(monthsInput.value), 3, 24));
+        const existingLiquidSavings = clamp(Number(liquidInput.value), 0, 10000000);
+
+        const annualIncome = clamp(Number(incInput.value), 200000, 50000000);
+        const replacementMultiple = Math.round(clamp(Number(multInput.value), 10, 25));
+        const totalLiabilities = clamp(Number(debtInput.value), 0, 100000000);
+        const futureGoals = clamp(Number(goalsInput.value), 0, 50000000);
+        const existingCoverAndAssets = clamp(Number(assetsInput.value), 0, 100000000);
+
+        // Emergency Fund Formulas
+        const monthlyCoreOutflow = essentialExpenses + monthlyEmis;
+        const targetEmergencyFund = monthlyCoreOutflow * targetMonths;
+        const emergencyShortfall = Math.max(0, targetEmergencyFund - existingLiquidSavings);
+        const monthsCoveredNow = monthlyCoreOutflow > 0 ? existingLiquidSavings / monthlyCoreOutflow : 0;
+        const fundingPct =
+          targetEmergencyFund > 0
+            ? Math.min(100, (existingLiquidSavings / targetEmergencyFund) * 100)
+            : 100;
+
+        // Term Cover Formulas
+        const incomeReplacementNeed = annualIncome * replacementMultiple;
+        const grossProtectionNeed = incomeReplacementNeed + totalLiabilities + futureGoals;
+        const recommendedTermCover = Math.max(0, grossProtectionNeed - existingCoverAndAssets);
+        const suggestedPolicyTier =
+          recommendedTermCover > 0 ? Math.ceil(recommendedTermCover / 2500000) * 2500000 : 0;
+
+        const badgeEl = document.getElementById('ef-result-badge');
+        const metaPill = document.getElementById('ef-meta-pill');
+        const statusBanner = document.getElementById('ef-status-banner');
+        const heroLabel = document.getElementById('ef-hero-label');
+        const heroVal = document.getElementById('out-ef-hero');
+        const heroSub = document.getElementById('out-ef-hero-sub');
+        const c2Label = document.getElementById('ef-c2-label');
+        const c2Val = document.getElementById('out-ef-c2');
+        const c2Sub = document.getElementById('out-ef-c2-sub');
+        const c3Label = document.getElementById('ef-c3-label');
+        const c3Val = document.getElementById('out-ef-c3');
+        const c3Sub = document.getElementById('out-ef-c3-sub');
+
+        const arc1 = document.getElementById('ef-donut-arc1');
+        const arc2 = document.getElementById('ef-donut-arc2');
+        const donutPct = document.getElementById('ef-donut-pct');
+        const donutSub = document.getElementById('ef-donut-sublabel');
+        const legend = document.getElementById('ef-donut-legend');
+        const breakdownHeading = document.getElementById('ef-breakdown-heading');
+        const breakdownContent = document.getElementById('ef-breakdown-content');
+
+        const circ = 2 * Math.PI * 44;
+
+        if (mode === 'emergency') {
+          badgeEl.textContent = 'Emergency Fund Readiness';
+          metaPill.textContent = `Core Outflow: ${inrFmt.format(Math.round(monthlyCoreOutflow))}/mo · ${targetMonths} mos target`;
+
+          if (emergencyShortfall === 0) {
+            statusBanner.classList.remove('hidden');
+            statusBanner.textContent = `Fully Funded — your liquid reserves cover ${monthsCoveredNow.toFixed(1)} months of essential expenses and EMIs.`;
+          } else {
+            statusBanner.classList.add('hidden');
+          }
+
+          heroLabel.textContent = 'Target Emergency Fund';
+          heroVal.textContent = inrFmt.format(Math.round(targetEmergencyFund));
+          heroSub.textContent = `${formatCompactINR(targetEmergencyFund)} · ${targetMonths} months × ${inrFmt.format(Math.round(monthlyCoreOutflow))} outflow`;
+
+          c2Label.textContent = 'Shortfall to Build';
+          c2Val.textContent = inrFmt.format(Math.round(emergencyShortfall));
+          c2Sub.textContent =
+            emergencyShortfall === 0 ? 'Target achieved' : `${formatCompactINR(emergencyShortfall)} remaining gap`;
+
+          c3Label.textContent = 'Current Runway';
+          c3Val.textContent = `${monthsCoveredNow.toFixed(1)} months`;
+          c3Sub.textContent = `${fundingPct.toFixed(1)}% funded`;
+
+          const fundedArc = (fundingPct / 100) * circ;
+          arc1.setAttribute('stroke-dasharray', `${fundedArc.toFixed(2)} ${circ.toFixed(2)}`);
+          arc2.setAttribute('stroke-dasharray', `0 ${circ.toFixed(2)}`);
+          donutPct.textContent = `${fundingPct.toFixed(1)}%`;
+          donutSub.textContent = 'FUNDED';
+          legend.innerHTML =
+            '<span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Funded</span>' +
+            '<span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> Shortfall</span>';
+
+          breakdownHeading.textContent = 'Suggested Liquid Allocation Split';
+          const savingsSlice = targetEmergencyFund * 0.25;
+          const liquidFundSlice = targetEmergencyFund * 0.75;
+          breakdownContent.innerHTML =
+            '<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">' +
+            `<div class="rounded border border-[#E5E7EB] bg-[#FAFAF8] p-3.5 dark:border-[#222733] dark:bg-[#0B0D11]"><div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">25% High-Yield Savings A/C</div><div class="mt-1 font-mono text-base font-bold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(savingsSlice))}</div><div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">Instant UPI / ATM access</div></div>` +
+            `<div class="rounded border border-[#E5E7EB] bg-[#FAFAF8] p-3.5 dark:border-[#222733] dark:bg-[#0B0D11]"><div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">75% Liquid Fund / Sweep-in FD</div><div class="mt-1 font-mono text-base font-bold text-[#0F5132] dark:text-emerald-400">${inrFmt.format(Math.round(liquidFundSlice))}</div><div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">Low-risk T+1 / instant redemption</div></div>` +
+            '</div>';
+        } else if (mode === 'term') {
+          badgeEl.textContent = 'Pure Term Cover Sizing';
+          metaPill.textContent = `${replacementMultiple}× income + liabilities + goals`;
+
+          if (recommendedTermCover === 0) {
+            statusBanner.classList.remove('hidden');
+            statusBanner.textContent = 'Adequately Covered — existing cover and liquid assets exceed your gross protection need.';
+          } else {
+            statusBanner.classList.add('hidden');
+          }
+
+          heroLabel.textContent = 'Recommended Term Cover';
+          heroVal.textContent = formatCompactINR(recommendedTermCover);
+          heroSub.textContent = `${inrFmt.format(Math.round(recommendedTermCover))} net protection gap`;
+
+          c2Label.textContent = 'Suggested Policy Tier';
+          c2Val.textContent = suggestedPolicyTier > 0 ? formatCompactINR(suggestedPolicyTier) : '₹0';
+          c2Sub.textContent =
+            suggestedPolicyTier > 0 ? 'Rounded up to ₹25L slab' : 'No additional cover needed';
+
+          c3Label.textContent = 'Gross Protection Need';
+          c3Val.textContent = formatCompactINR(grossProtectionNeed);
+          c3Sub.textContent = `Less ${formatCompactINR(existingCoverAndAssets)} existing`;
+
+          if (grossProtectionNeed > 0) {
+            const incArc = (incomeReplacementNeed / grossProtectionNeed) * circ;
+            const debtArc = (totalLiabilities / grossProtectionNeed) * circ;
+            arc1.setAttribute('stroke-dasharray', `${incArc.toFixed(2)} ${circ.toFixed(2)}`);
+            arc2.setAttribute('stroke-dasharray', `${debtArc.toFixed(2)} ${circ.toFixed(2)}`);
+            arc2.setAttribute('stroke-dashoffset', `${(-incArc).toFixed(2)}`);
+            donutPct.textContent = `${Math.round((incomeReplacementNeed / grossProtectionNeed) * 100)}%`;
+            donutSub.textContent = 'INCOME NEED';
+          } else {
+            arc1.setAttribute('stroke-dasharray', `0 ${circ.toFixed(2)}`);
+            arc2.setAttribute('stroke-dasharray', `0 ${circ.toFixed(2)}`);
+            donutPct.textContent = '0%';
+            donutSub.textContent = 'COVER';
+          }
+          legend.innerHTML =
+            '<span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Income</span>' +
+            '<span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-amber-500 dark:bg-amber-400"></span> Loans</span>' +
+            '<span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> Goals</span>';
+
+          breakdownHeading.textContent = 'Term Cover Calculation Breakdown';
+          breakdownContent.innerHTML =
+            '<div class="overflow-x-auto"><table class="w-full min-w-[420px] border-collapse text-left font-mono text-xs"><tbody class="divide-y divide-[#E5E7EB] dark:divide-[#222733]">' +
+            `<tr><td class="py-2 text-slate-700 dark:text-slate-300">Income Replacement (${replacementMultiple}×)</td><td class="py-2 text-right font-semibold text-[#0F172A] dark:text-white">${formatCompactINR(incomeReplacementNeed)}</td></tr>` +
+            `<tr><td class="py-2 text-slate-700 dark:text-slate-300">Add: Outstanding Loans &amp; Liabilities</td><td class="py-2 text-right font-semibold text-[#0F172A] dark:text-white">+${formatCompactINR(totalLiabilities)}</td></tr>` +
+            `<tr><td class="py-2 text-slate-700 dark:text-slate-300">Add: Major Future Family Goals</td><td class="py-2 text-right font-semibold text-[#0F172A] dark:text-white">+${formatCompactINR(futureGoals)}</td></tr>` +
+            `<tr><td class="py-2 text-slate-700 dark:text-slate-300">Less: Existing Cover &amp; Liquid Assets</td><td class="py-2 text-right font-semibold text-[#0F5132] dark:text-emerald-400">-${formatCompactINR(existingCoverAndAssets)}</td></tr>` +
+            `<tr class="bg-[#0F5132]/[0.05] font-bold dark:bg-emerald-400/[0.06]"><td class="px-2 py-2.5 text-[#0F172A] dark:text-white">Net Recommended Term Cover</td><td class="px-2 py-2.5 text-right text-[#0F5132] dark:text-emerald-400">${formatCompactINR(recommendedTermCover)}</td></tr>` +
+            '</tbody></table></div>';
+        } else {
+          badgeEl.textContent = 'Combined Household Protection';
+          metaPill.textContent = `${targetMonths}m runway · ${replacementMultiple}× income cover`;
+
+          if (emergencyShortfall === 0 && recommendedTermCover === 0) {
+            statusBanner.classList.remove('hidden');
+            statusBanner.textContent = 'Complete Protection — both your Emergency Fund and Term Cover needs are 100% met.';
+          } else {
+            statusBanner.classList.add('hidden');
+          }
+
+          heroLabel.textContent = 'Emergency Fund + Term Cover Gap';
+          heroVal.textContent =
+            recommendedTermCover > 0
+              ? `${formatCompactINR(emergencyShortfall)} + ${formatCompactINR(recommendedTermCover)}`
+              : formatCompactINR(emergencyShortfall);
+          heroSub.textContent =
+            suggestedPolicyTier > 0
+              ? `Target Emergency ${formatCompactINR(targetEmergencyFund)} · Policy Tier ${formatCompactINR(suggestedPolicyTier)}`
+              : `Target Emergency ${formatCompactINR(targetEmergencyFund)} · Term Cover Adequate`;
+
+          c2Label.textContent = 'Emergency Fund Status';
+          c2Val.textContent = `${fundingPct.toFixed(1)}% funded`;
+          c2Sub.textContent =
+            emergencyShortfall === 0
+              ? `${monthsCoveredNow.toFixed(1)} mos covered`
+              : `Build ${formatCompactINR(emergencyShortfall)} more`;
+
+          c3Label.textContent = 'Recommended Term Policy';
+          c3Val.textContent = suggestedPolicyTier > 0 ? formatCompactINR(suggestedPolicyTier) : 'Adequate';
+          c3Sub.textContent = `Exact need: ${formatCompactINR(recommendedTermCover)}`;
+
+          const fundedArc = (fundingPct / 100) * circ;
+          arc1.setAttribute('stroke-dasharray', `${fundedArc.toFixed(2)} ${circ.toFixed(2)}`);
+          arc2.setAttribute('stroke-dasharray', `0 ${circ.toFixed(2)}`);
+          donutPct.textContent = `${fundingPct.toFixed(1)}%`;
+          donutSub.textContent = 'CASH READY';
+          legend.innerHTML =
+            '<span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Emergency Funded</span>';
+
+          breakdownHeading.textContent = 'Combined Protection Checklist';
+          breakdownContent.innerHTML =
+            '<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">' +
+            `<div class="rounded border border-[#E5E7EB] bg-[#FAFAF8] p-3.5 dark:border-[#222733] dark:bg-[#0B0D11]"><div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">1. Liquid Reserve Target</div><div class="mt-1 font-mono text-base font-bold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(targetEmergencyFund))}</div><div class="mt-0.5 font-mono text-[11px] text-[#0F5132] dark:text-emerald-400">Shortfall: ${inrFmt.format(Math.round(emergencyShortfall))}</div></div>` +
+            `<div class="rounded border border-[#E5E7EB] bg-[#FAFAF8] p-3.5 dark:border-[#222733] dark:bg-[#0B0D11]"><div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">2. Pure Term Cover Target</div><div class="mt-1 font-mono text-base font-bold text-[#0F172A] dark:text-white">${formatCompactINR(recommendedTermCover)}</div><div class="mt-0.5 font-mono text-[11px] text-[#0F5132] dark:text-emerald-400">Suggested Tier: ${suggestedPolicyTier > 0 ? formatCompactINR(suggestedPolicyTier) : '₹0'}</div></div>` +
+            '</div>';
+        }
+      }
+
+      function bindPair(rangeEl, inputEl, min, max, isMonths) {
+        rangeEl.addEventListener('input', () => {
+          inputEl.value = rangeEl.value;
+          if (isMonths) syncPresetFromMonths(Math.round(Number(rangeEl.value)));
+          update();
+        });
+        inputEl.addEventListener('input', () => {
+          const val = Number(inputEl.value);
+          if (Number.isFinite(val) && val >= min && val <= max) {
+            rangeEl.value = String(Math.round(val));
+            if (isMonths) syncPresetFromMonths(Math.round(val));
+            update();
+          }
+        });
+        inputEl.addEventListener('blur', () => {
+          const val = Math.round(clamp(Number(inputEl.value), min, max));
+          inputEl.value = String(val);
+          rangeEl.value = String(val);
+          if (isMonths) syncPresetFromMonths(val);
+          update();
+        });
+      }
+
+      bindPair(expRange, expInput, 5000, 500000, false);
+      bindPair(emiRange, emiInput, 0, 300000, false);
+      bindPair(monthsRange, monthsInput, 3, 24, true);
+      bindPair(liquidRange, liquidInput, 0, 10000000, false);
+
+      bindPair(incRange, incInput, 200000, 50000000, false);
+      bindPair(multRange, multInput, 10, 25, false);
+      bindPair(debtRange, debtInput, 0, 100000000, false);
+      bindPair(goalsRange, goalsInput, 0, 50000000, false);
+      bindPair(assetsRange, assetsInput, 0, 100000000, false);
+
+      presetSelect.addEventListener('change', () => {
+        if (presetSelect.value !== 'custom') {
+          monthsRange.value = monthsInput.value = presetSelect.value;
+          update();
+        }
+      });
+
+      [modeEmergencyBtn, modeTermBtn, modeCombinedBtn].forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mode = btn.getAttribute('data-ef-mode') || 'emergency';
+          applyModeUI();
+          update();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        mode = 'emergency';
+        expRange.value = expInput.value = '40000';
+        emiRange.value = emiInput.value = '10000';
+        presetSelect.value = '6';
+        monthsRange.value = monthsInput.value = '6';
+        liquidRange.value = liquidInput.value = '100000';
+        incRange.value = incInput.value = '1200000';
+        multRange.value = multInput.value = '15';
+        debtRange.value = debtInput.value = '2500000';
+        goalsRange.value = goalsInput.value = '2000000';
+        assetsRange.value = assetsInput.value = '1500000';
+        applyModeUI();
+        update();
+      });
+
+      shareBtn.addEventListener('click', () => {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('mode', mode);
+        url.searchParams.set('exp', expInput.value);
+        url.searchParams.set('emi', emiInput.value);
+        url.searchParams.set('months', monthsInput.value);
+        url.searchParams.set('liquid', liquidInput.value);
+        url.searchParams.set('inc', incInput.value);
+        url.searchParams.set('mult', multInput.value);
+        url.searchParams.set('debt', debtInput.value);
+        url.searchParams.set('goals', goalsInput.value);
+        url.searchParams.set('assets', assetsInput.value);
+        window.history.replaceState(null, '', url.toString());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(url.toString())
+            .then(() => {
+              shareBtn.textContent = 'Copied!';
+              window.setTimeout(() => {
+                shareBtn.textContent = 'Copy Share Link';
+              }, 2000);
+            })
+            .catch(() => {});
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (['emergency', 'term', 'combined'].includes(params.get('mode') || '')) {
+        mode = params.get('mode') || 'emergency';
+      }
+      const paramMappings = [
+        ['exp', expInput, expRange, 5000, 500000, false],
+        ['emi', emiInput, emiRange, 0, 300000, false],
+        ['months', monthsInput, monthsRange, 3, 24, true],
+        ['liquid', liquidInput, liquidRange, 0, 10000000, false],
+        ['inc', incInput, incRange, 200000, 50000000, false],
+        ['mult', multInput, multRange, 10, 25, false],
+        ['debt', debtInput, debtRange, 0, 100000000, false],
+        ['goals', goalsInput, goalsRange, 0, 50000000, false],
+        ['assets', assetsInput, assetsRange, 0, 100000000, false],
+      ];
+      paramMappings.forEach(([key, inp, rng, mn, mx, isM]) => {
+        if (params.has(key)) {
+          const v = Math.round(clamp(Number(params.get(key)), mn, mx));
+          inp.value = rng.value = String(v);
+          if (isM) syncPresetFromMonths(v);
+        }
+      });
+
+      applyModeUI();
+      update();
+    })();
+  </script>
+</BaseLayout>

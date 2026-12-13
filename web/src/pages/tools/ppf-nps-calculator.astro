@@ -1,0 +1,1288 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { formatTimeIST, loadAllCategoryFeeds } from '../../lib/data';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath = '/tools/ppf-nps-calculator/';
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+// Pull up to 3 real Retirement / Fixed Income / Personal Finance stories (deduplicated)
+const allFeeds = loadAllCategoryFeeds();
+const priorityOrder = [
+  'retirement-planning',
+  'govt-savings-fixed-income',
+  'personal-finance',
+  'taxation-income-tax',
+];
+const relevantFeeds = allFeeds
+  .filter(({ category }) => category.desk_id === 'tax-wealth-desk')
+  .sort((a, b) => {
+    const idxA = priorityOrder.indexOf(a.category.slug);
+    const idxB = priorityOrder.indexOf(b.category.slug);
+    return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+  });
+
+const seenHeadlines = new Set<string>();
+const relatedStories: Array<{
+  slug: string;
+  categorySlug: string;
+  categoryName: string;
+  headline: string;
+  sourceName: string;
+  publishedAt: string;
+}> = [];
+
+for (const { category, feed } of relevantFeeds) {
+  for (const art of feed.articles) {
+    const key = art.headline.trim().toLowerCase();
+    if (seenHeadlines.has(key)) continue;
+    seenHeadlines.add(key);
+    relatedStories.push({
+      slug: art.slug,
+      categorySlug: category.slug,
+      categoryName: category.name,
+      headline: art.headline,
+      sourceName: art.source_name,
+      publishedAt: art.published_at,
+    });
+    if (relatedStories.length >= 3) break;
+  }
+  if (relatedStories.length >= 3) break;
+}
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'PPF & NPS Retirement Corpus Calculator (India) — FinPulse24',
+  url: pageUrl,
+  applicationCategory: 'FinanceApplication',
+  isAccessibleForFree: true,
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  description:
+    'Calculate tax-free PPF maturity at 7.1% p.a. and NPS Tier 1 retirement corpus, lump-sum withdrawal, and monthly annuity pension in India.',
+};
+
+const howToJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Use the PPF & NPS Retirement Estimator',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Choose Retirement Account Mode',
+      text: 'Select PPF, NPS (Tier 1), or Combined Retirement View to model your long-term savings.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Enter Contributions and Expected Returns',
+      text: 'Enter your annual PPF contribution (up to ₹1.5 lakh) and/or monthly NPS contribution, expected returns, and target retirement age.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Review Maturity and Monthly Pension',
+      text: 'Review your projected tax-free PPF maturity, NPS lump sum, annuity corpus, and estimated monthly pension.',
+    },
+  ],
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${siteBase}/tools/` },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'PPF & NPS Retirement Corpus Estimator',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="PPF & NPS Retirement Corpus Calculator India (2026) | FinPulse24"
+  description="Calculate tax-free PPF maturity at 7.1% p.a. and NPS Tier 1 retirement corpus, lump-sum withdrawal, and monthly annuity pension in India."
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppJsonLd, howToJsonLd, breadcrumbJsonLd]}
+  showFooterNewsletter={false}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Page Header & Breadcrumb -->
+    <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
+        <span>›</span>
+        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Tools</a>
+        <span>›</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
+          PPF &amp; NPS Retirement Corpus Estimator
+        </span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl min-w-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Financial Planning · Tax-Free PPF &amp; NPS Tier 1
+          </div>
+          <h1 class="mt-2 break-words font-serif text-3xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+            PPF &amp; NPS Retirement Corpus Estimator (India)
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Project your tax-free PPF maturity at 7.1% p.a. and market-linked NPS Tier 1 corpus, lump sum, and estimated monthly pension.
+          </p>
+        </div>
+
+        <a
+          href="/tools/"
+          class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
+          ← All Financial Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Calculator Workspace -->
+    <section aria-label="Interactive PPF and NPS Retirement Estimator" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Corpus Parameters
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              id="pn-share-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Copy Share Link
+            </button>
+            <button
+              id="pn-reset-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Way Mode Toggle -->
+        <div class="mt-5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Retirement Mode
+          </span>
+          <div
+            role="group"
+            aria-label="PPF, NPS, or Combined mode"
+            class="mt-2 grid grid-cols-3 gap-1 rounded-md border border-[#E5E7EB] bg-[#FAFAF8] p-1 dark:border-[#222733] dark:bg-[#0B0D11]"
+          >
+            <button
+              id="mode-ppf-btn"
+              type="button"
+              data-pn-mode="ppf"
+              aria-pressed="true"
+              class="min-h-[40px] rounded px-2 py-1.5 text-xs font-semibold transition"
+            >
+              PPF Calculator
+            </button>
+            <button
+              id="mode-nps-btn"
+              type="button"
+              data-pn-mode="nps"
+              aria-pressed="false"
+              class="min-h-[40px] rounded px-2 py-1.5 text-xs font-semibold transition"
+            >
+              NPS (Tier 1)
+            </button>
+            <button
+              id="mode-combined-btn"
+              type="button"
+              data-pn-mode="combined"
+              aria-pressed="false"
+              class="min-h-[40px] rounded px-2 py-1.5 text-xs font-semibold transition"
+            >
+              Combined
+            </button>
+          </div>
+        </div>
+
+        <!-- PPF Inputs Block -->
+        <div id="ppf-inputs-panel" class="mt-6 space-y-5">
+          <div class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Public Provident Fund (PPF)
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="ppf-amt-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Annual PPF Contribution
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="ppf-amt-input"
+                  type="number"
+                  min="500"
+                  max="150000"
+                  step="500"
+                  value="150000"
+                  inputmode="numeric"
+                  aria-label="Annual PPF Contribution in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="ppf-amt-range"
+              type="range"
+              min="500"
+              max="150000"
+              step="500"
+              value="150000"
+              aria-label="Annual PPF Contribution slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="ppf-rate-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  PPF Rate (% p.a.)
+                </label>
+                <input
+                  id="ppf-rate-input"
+                  type="number"
+                  min="6.0"
+                  max="9.0"
+                  step="0.1"
+                  value="7.1"
+                  inputmode="decimal"
+                  aria-label="PPF Interest Rate Percentage"
+                  class="min-h-[38px] w-20 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="ppf-rate-range"
+                type="range"
+                min="6.0"
+                max="9.0"
+                step="0.1"
+                value="7.1"
+                aria-label="PPF Interest Rate slider"
+                class="mt-2 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="ppf-yrs-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Tenure (Years)
+                </label>
+                <input
+                  id="ppf-yrs-input"
+                  type="number"
+                  min="15"
+                  max="40"
+                  step="1"
+                  value="15"
+                  inputmode="numeric"
+                  aria-label="PPF Investment Tenure in Years"
+                  class="min-h-[38px] w-20 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="ppf-yrs-range"
+                type="range"
+                min="15"
+                max="40"
+                step="1"
+                value="15"
+                aria-label="PPF Tenure slider"
+                class="mt-2 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- NPS Inputs Block -->
+        <div id="nps-inputs-panel" class="mt-6 hidden space-y-5 border-t border-[#E5E7EB] pt-5 dark:border-[#222733]">
+          <div class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            National Pension System (NPS Tier 1)
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="nps-age-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Current Age
+                </label>
+                <input
+                  id="nps-age-input"
+                  type="number"
+                  min="18"
+                  max="55"
+                  step="1"
+                  value="30"
+                  inputmode="numeric"
+                  aria-label="Current Age"
+                  class="min-h-[38px] w-20 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="nps-age-range"
+                type="range"
+                min="18"
+                max="55"
+                step="1"
+                value="30"
+                aria-label="Current Age slider"
+                class="mt-2 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="nps-retage-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Retirement Age
+                </label>
+                <input
+                  id="nps-retage-input"
+                  type="number"
+                  min="60"
+                  max="75"
+                  step="1"
+                  value="60"
+                  inputmode="numeric"
+                  aria-label="Retirement Age"
+                  class="min-h-[38px] w-20 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="nps-retage-range"
+                type="range"
+                min="60"
+                max="75"
+                step="1"
+                value="60"
+                aria-label="Retirement Age slider"
+                class="mt-2 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="nps-mo-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Monthly NPS Contribution
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="nps-mo-input"
+                  type="number"
+                  min="500"
+                  max="200000"
+                  step="500"
+                  value="5000"
+                  inputmode="numeric"
+                  aria-label="Monthly NPS Contribution in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="nps-mo-range"
+              type="range"
+              min="500"
+              max="200000"
+              step="500"
+              value="5000"
+              aria-label="Monthly NPS Contribution slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="nps-rate-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Expected Annual Return (% p.a.)
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="nps-rate-input"
+                  type="number"
+                  min="5.0"
+                  max="15.0"
+                  step="0.5"
+                  value="10.0"
+                  inputmode="decimal"
+                  aria-label="Expected NPS Annual Return Percentage"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-7 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">%</span>
+              </div>
+            </div>
+            <input
+              id="nps-rate-range"
+              type="range"
+              min="5.0"
+              max="15.0"
+              step="0.5"
+              value="10.0"
+              aria-label="Expected NPS Return slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="nps-annpct-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Annuity Share (%)
+                </label>
+                <input
+                  id="nps-annpct-input"
+                  type="number"
+                  min="20"
+                  max="100"
+                  step="5"
+                  value="40"
+                  inputmode="numeric"
+                  aria-label="Annuity Allocation Percentage"
+                  class="min-h-[38px] w-20 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="nps-annpct-range"
+                type="range"
+                min="20"
+                max="100"
+                step="5"
+                value="40"
+                aria-label="Annuity Share slider"
+                class="mt-2 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="nps-annrate-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Annuity Rate (% p.a.)
+                </label>
+                <input
+                  id="nps-annrate-input"
+                  type="number"
+                  min="4.0"
+                  max="9.0"
+                  step="0.25"
+                  value="6.0"
+                  inputmode="decimal"
+                  aria-label="Expected Annuity Rate Percentage"
+                  class="min-h-[38px] w-20 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="nps-annrate-range"
+                type="range"
+                min="4.0"
+                max="9.0"
+                step="0.25"
+                value="6.0"
+                aria-label="Expected Annuity Rate slider"
+                class="mt-2 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+          </div>
+
+          <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+            Non-govt subscribers with corpus &gt; ₹12 Lakh require min 20% annuity (up to 80% lump sum); govt staff follow 40% annuity.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Outputs, Donut Chart & Growth Table (7 cols) -->
+      <div class="min-w-0 space-y-6 lg:col-span-7">
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 dark:border-[#222733]">
+            <span id="pn-result-badge" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              PPF Maturity Summary (100% Tax-Free)
+            </span>
+            <span id="pn-horizon-pill" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              15 years @ 7.1% p.a.
+            </span>
+          </div>
+
+          <!-- Primary Output Cards + Inline SVG Donut Chart -->
+          <div class="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_170px]">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 sm:col-span-2 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+                <div id="pn-hero-label" class="font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                  Tax-Free Maturity Value
+                </div>
+                <div id="out-pn-hero" class="mt-1.5 break-words font-mono text-2xl font-bold text-[#0F5132] dark:text-emerald-400 sm:text-3xl">
+                  ₹40,68,209
+                </div>
+                <div id="out-pn-hero-sub" class="mt-0.5 font-mono text-xs text-slate-600 dark:text-slate-300">
+                  ₹40.68 Lakh · 1.81x invested capital
+                </div>
+              </div>
+
+              <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+                <div id="pn-c2-label" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Total Invested
+                </div>
+                <div id="out-pn-c2" class="mt-1.5 break-words font-mono text-lg font-bold text-[#0F172A] dark:text-white">
+                  ₹22,50,000
+                </div>
+                <div id="out-pn-c2-sub" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  ₹22.50 Lakh
+                </div>
+              </div>
+
+              <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+                <div id="pn-c3-label" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Total Interest Earned
+                </div>
+                <div id="out-pn-c3" class="mt-1.5 break-words font-mono text-lg font-bold text-[#0F5132] dark:text-emerald-400">
+                  ₹18,18,209
+                </div>
+                <div id="out-pn-c3-sub" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  44.7% of maturity
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline SVG Donut Chart -->
+            <div class="flex flex-col items-center justify-center">
+              <svg
+                id="pn-donut-svg"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-label="Donut chart showing retirement corpus breakdown"
+                class="h-32 w-32"
+              >
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  class="stroke-slate-200 dark:stroke-slate-800"
+                ></circle>
+                <circle
+                  id="pn-donut-arc"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  stroke-dasharray="123.6 276.46"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 60 60)"
+                  class="stroke-[#0F5132] transition-all duration-300 dark:stroke-emerald-400"
+                ></circle>
+                <text
+                  id="pn-donut-pct"
+                  x="60"
+                  y="57"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="15"
+                  font-weight="700"
+                >
+                  44.7%
+                </text>
+                <text
+                  id="pn-donut-sublabel"
+                  x="60"
+                  y="72"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  fill-opacity="0.6"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="8.5"
+                >
+                  GAINS
+                </text>
+              </svg>
+              <div class="mt-1.5 flex items-center gap-3 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                <span id="pn-legend-1" class="inline-flex items-center gap-1">
+                  <span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> Invested
+                </span>
+                <span id="pn-legend-2" class="inline-flex items-center gap-1">
+                  <span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Gains
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- NPS Pension & Lump Sum Breakdown Strip (Visible in NPS & Combined modes) -->
+          <div id="pn-nps-payout-grid" class="mt-5 hidden grid-cols-1 gap-4 border-t border-[#E5E7EB] pt-5 sm:grid-cols-3 dark:border-[#222733]">
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-3.5 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div id="pn-lumpsum-label" class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Lump Sum Withdrawal (60%)
+              </div>
+              <div id="out-pn-lumpsum" class="mt-1 break-words font-mono text-base font-bold text-[#0F172A] dark:text-white">
+                ₹62,37,878
+              </div>
+              <div id="out-pn-lumpsum-sub" class="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                ₹62.38 Lakh
+              </div>
+            </div>
+
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-3.5 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div id="pn-annuity-label" class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Annuity Corpus (40%)
+              </div>
+              <div id="out-pn-annuity" class="mt-1 break-words font-mono text-base font-bold text-[#0F172A] dark:text-white">
+                ₹41,58,585
+              </div>
+              <div id="out-pn-annuity-sub" class="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                ₹41.59 Lakh
+              </div>
+            </div>
+
+            <div class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-3.5 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                Est. Monthly Pension
+              </div>
+              <div id="out-pn-pension" class="mt-1 break-words font-mono text-base font-bold text-[#0F5132] dark:text-emerald-400">
+                ₹20,793/mo
+              </div>
+              <div id="out-pn-pension-sub" class="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+                @ 6.00% annuity p.a.
+              </div>
+            </div>
+          </div>
+
+          <!-- Collapsible Year-by-Year Growth Table -->
+          <details class="mt-6 border-t border-[#E5E7EB] pt-5 dark:border-[#222733]">
+            <summary class="cursor-pointer select-none font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+              Year-by-Year Corpus Growth Table
+            </summary>
+            <div class="mt-3 overflow-x-auto">
+              <table class="w-full min-w-[520px] border-collapse text-left text-xs">
+                <thead id="pn-schedule-head"></thead>
+                <tbody id="pn-schedule-body" class="divide-y divide-[#E5E7EB] font-mono text-xs dark:divide-[#222733]"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Educational Content (SEO-Based H2 Headings) -->
+    <section class="mt-12 space-y-8 border-t border-[#E5E7EB] pt-8 dark:border-[#222733]">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            How to Use the PPF &amp; NPS Retirement Estimator
+          </h2>
+          <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              Select PPF, NPS (Tier 1), or Combined Retirement View to model your long-term savings.
+            </li>
+            <li>
+              Enter your annual PPF contribution (up to ₹1.5 lakh) and/or monthly NPS contribution, expected returns, and target retirement age.
+            </li>
+            <li>
+              Review your projected tax-free PPF maturity, NPS lump sum, annuity corpus, and estimated monthly pension.
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            PPF &amp; NPS Calculation Rules (FY 2026–27)
+          </h2>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              <strong>PPF Formula:</strong> <code class="font-mono text-xs">F = P × [((1 + r)^n − 1) / r] × (1 + r)</code> (compounded annually; current rate 7.1% p.a. for Q3 FY 2026–27, 15-year lock-in extendable in 5-year blocks, 100% tax-free maturity).
+            </li>
+            <li>
+              <strong>NPS Rules:</strong> Market-linked returns compounded monthly. For non-government subscribers exiting at age 60 with a corpus above ₹12 lakh, up to 80% can be withdrawn as lump sum (60% tax-free under Section 10(12A)) and at least 20% must purchase an annuity (government employees follow the 60/40 split).
+            </li>
+            <li>
+              <strong>Assumptions:</strong> PPF assumes deposits are made before the 5th of April each financial year; NPS pension is pre-tax (annuity income is taxed at your income slab rate).
+            </li>
+          </ul>
+          <p class="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            <em>Rates &amp; rules verified for Dec 2026: PPF at 7.1% p.a. (Oct–Dec 2026) and updated PFRDA NPS non-government exit rules (minimum 20% annuity / up to 80% lump sum above ₹12 lakh, with 60% tax-free).</em>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Key PPF &amp; NPS Terms Explained
+        </h2>
+        <div class="mt-3 overflow-x-auto border border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
+          <table class="w-full min-w-[540px] border-collapse text-left text-sm">
+            <tbody class="divide-y divide-[#E5E7EB] dark:divide-[#222733]">
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  EEE (Exempt-Exempt-Exempt)
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  Tax status of PPF where contributions (Old Regime 80C), annual interest, and final maturity are all tax-exempt.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  NPS Tier 1 Account
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  The primary retirement-focused pension account with lock-in until age 60 and tax benefits under Section 80CCD.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Annuity
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  A pension plan purchased from an empanelled life insurer using a portion of your NPS corpus to generate regular monthly income.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-48 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  5-Year PPF Extension
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  Option to extend a matured 15-year PPF account indefinitely in 5-year blocks, with or without fresh contributions.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Related Tools & Stories -->
+      <div class="grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
+        <div>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Related Tools
+          </span>
+          <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <a
+              href="/tools/sip-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              SIP &amp; Step-Up SIP Calculator →
+            </a>
+            <a
+              href="/tools/swp-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              SWP Withdrawal Planner →
+            </a>
+            <a
+              href="/tools/cagr-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Lumpsum &amp; CAGR Calculator →
+            </a>
+            <a
+              href="/tools/hra-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              HRA Exemption Calculator →
+            </a>
+          </div>
+        </div>
+
+        {relatedStories.length > 0 && (
+          <div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Related Retirement &amp; Personal Finance Stories
+            </span>
+            <ul class="mt-3 divide-y divide-[#E5E7EB] rounded border border-[#E5E7EB] bg-white dark:divide-[#222733] dark:border-[#222733] dark:bg-[#12151C]">
+              {relatedStories.map((story) => (
+                <li class="min-w-0">
+                  <a
+                    href={`/${story.categorySlug}/${story.slug}/`}
+                    class="group block px-4 py-3 transition hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]"
+                  >
+                    <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                      {story.categoryName} · {story.sourceName} · {formatTimeIST(story.publishedAt)}
+                    </div>
+                    <div class="mt-1 font-serif text-sm font-semibold leading-snug text-[#0F172A] group-hover:text-[#0F5132] dark:text-slate-100 dark:group-hover:text-emerald-400">
+                      {story.headline}
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Weekly Newsletter -->
+    <div class="mt-10">
+      <NewsletterSignup placement="tool" interest="PPF & NPS Estimator" />
+    </div>
+
+    <!-- Disclaimer -->
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+      FinPulse24 is independent financial intelligence and not a SEBI-registered advisor. PPF rates are reviewed quarterly by the Government of India; NPS returns are market-linked and illustrative.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatCompactINR(val) {
+        if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
+        if (val >= 100000) return `₹${(val / 100000).toFixed(2)} L`;
+        return inrFmt.format(Math.round(val));
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      const modePpfBtn = document.getElementById('mode-ppf-btn');
+      const modeNpsBtn = document.getElementById('mode-nps-btn');
+      const modeCombinedBtn = document.getElementById('mode-combined-btn');
+      const ppfPanel = document.getElementById('ppf-inputs-panel');
+      const npsPanel = document.getElementById('nps-inputs-panel');
+      const resetBtn = document.getElementById('pn-reset-btn');
+      const shareBtn = document.getElementById('pn-share-btn');
+
+      const ppfAmtRange = document.getElementById('ppf-amt-range');
+      const ppfAmtInput = document.getElementById('ppf-amt-input');
+      const ppfRateRange = document.getElementById('ppf-rate-range');
+      const ppfRateInput = document.getElementById('ppf-rate-input');
+      const ppfYrsRange = document.getElementById('ppf-yrs-range');
+      const ppfYrsInput = document.getElementById('ppf-yrs-input');
+
+      const ageRange = document.getElementById('nps-age-range');
+      const ageInput = document.getElementById('nps-age-input');
+      const retAgeRange = document.getElementById('nps-retage-range');
+      const retAgeInput = document.getElementById('nps-retage-input');
+      const npsMoRange = document.getElementById('nps-mo-range');
+      const npsMoInput = document.getElementById('nps-mo-input');
+      const npsRateRange = document.getElementById('nps-rate-range');
+      const npsRateInput = document.getElementById('nps-rate-input');
+      const annPctRange = document.getElementById('nps-annpct-range');
+      const annPctInput = document.getElementById('nps-annpct-input');
+      const annRateRange = document.getElementById('nps-annrate-range');
+      const annRateInput = document.getElementById('nps-annrate-input');
+
+      let mode = 'ppf'; // 'ppf' | 'nps' | 'combined'
+
+      function applyModeUI() {
+        [
+          [modePpfBtn, 'ppf'],
+          [modeNpsBtn, 'nps'],
+          [modeCombinedBtn, 'combined'],
+        ].forEach(([btn, key]) => {
+          const active = mode === key;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'min-h-[40px] rounded bg-[#0F5132] px-2 py-1.5 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950'
+            : 'min-h-[40px] rounded px-2 py-1.5 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white';
+        });
+
+        ppfPanel.classList.toggle('hidden', mode === 'nps');
+        npsPanel.classList.toggle('hidden', mode === 'ppf');
+        if (mode === 'nps') {
+          npsPanel.classList.remove('border-t', 'pt-5');
+        } else {
+          npsPanel.classList.add('border-t', 'pt-5');
+        }
+      }
+
+      function simulatePPF(ppfAnnual, ppfRate, ppfYears) {
+        const r = ppfRate / 100;
+        let ppfBalance = 0;
+        let ppfInvested = 0;
+        const schedule = [];
+
+        for (let y = 1; y <= ppfYears; y++) {
+          ppfInvested += ppfAnnual;
+          const interest = (ppfBalance + ppfAnnual) * r;
+          ppfBalance = ppfBalance + ppfAnnual + interest;
+          schedule.push({
+            year: y,
+            invested: ppfInvested,
+            interest,
+            closingBalance: ppfBalance,
+          });
+        }
+
+        return {
+          invested: ppfInvested,
+          totalInterest: ppfBalance - ppfInvested,
+          balance: ppfBalance,
+          schedule,
+        };
+      }
+
+      function simulateNPS(currentAge, retirementAge, npsMonthly, npsRate, annuityPct, annuityRate) {
+        const npsYears = Math.max(1, retirementAge - currentAge);
+        const monthlyRate = npsRate === 0 ? 0 : Math.pow(1 + npsRate / 100, 1 / 12) - 1;
+        let npsCorpus = 0;
+        let npsInvested = 0;
+        const schedule = [];
+
+        for (let y = 1; y <= npsYears; y++) {
+          for (let m = 1; m <= 12; m++) {
+            npsInvested += npsMonthly;
+            npsCorpus = (npsCorpus + npsMonthly) * (1 + monthlyRate);
+          }
+          schedule.push({
+            year: y,
+            age: currentAge + y,
+            invested: npsInvested,
+            corpus: npsCorpus,
+          });
+        }
+
+        const returns = npsCorpus - npsInvested;
+        const annuityCorpus = npsCorpus * (annuityPct / 100);
+        const lumpSumCorpus = npsCorpus - annuityCorpus;
+        const estimatedMonthlyPension = (annuityCorpus * (annuityRate / 100)) / 12;
+
+        return {
+          years: npsYears,
+          invested: npsInvested,
+          returns,
+          corpus: npsCorpus,
+          annuityCorpus,
+          lumpSumCorpus,
+          estimatedMonthlyPension,
+          schedule,
+        };
+      }
+
+      function update() {
+        const ppfAnnual = clamp(Number(ppfAmtInput.value), 500, 150000);
+        const ppfRate = clamp(Number(ppfRateInput.value), 6.0, 9.0);
+        const ppfYears = Math.round(clamp(Number(ppfYrsInput.value), 15, 40));
+
+        const currentAge = Math.round(clamp(Number(ageInput.value), 18, 55));
+        let retirementAge = Math.round(clamp(Number(retAgeInput.value), 60, 75));
+        if (retirementAge <= currentAge) retirementAge = currentAge + 1;
+
+        const npsMonthly = clamp(Number(npsMoInput.value), 500, 200000);
+        const npsRate = clamp(Number(npsRateInput.value), 5.0, 15.0);
+        const annuityPct = clamp(Number(annPctInput.value), 20, 100);
+        const annuityRate = clamp(Number(annRateInput.value), 4.0, 9.0);
+
+        const ppf = simulatePPF(ppfAnnual, ppfRate, ppfYears);
+        const nps = simulateNPS(currentAge, retirementAge, npsMonthly, npsRate, annuityPct, annuityRate);
+
+        const badgeEl = document.getElementById('pn-result-badge');
+        const horizonPill = document.getElementById('pn-horizon-pill');
+        const heroLabel = document.getElementById('pn-hero-label');
+        const heroVal = document.getElementById('out-pn-hero');
+        const heroSub = document.getElementById('out-pn-hero-sub');
+        const c2Label = document.getElementById('pn-c2-label');
+        const c2Val = document.getElementById('out-pn-c2');
+        const c2Sub = document.getElementById('out-pn-c2-sub');
+        const c3Label = document.getElementById('pn-c3-label');
+        const c3Val = document.getElementById('out-pn-c3');
+        const c3Sub = document.getElementById('out-pn-c3-sub');
+
+        const donutArc = document.getElementById('pn-donut-arc');
+        const donutPct = document.getElementById('pn-donut-pct');
+        const donutSub = document.getElementById('pn-donut-sublabel');
+        const leg1 = document.getElementById('pn-legend-1');
+        const leg2 = document.getElementById('pn-legend-2');
+        const payoutGrid = document.getElementById('pn-nps-payout-grid');
+        const schedHead = document.getElementById('pn-schedule-head');
+        const schedBody = document.getElementById('pn-schedule-body');
+
+        const circ = 2 * Math.PI * 44;
+
+        if (mode === 'ppf') {
+          badgeEl.textContent = 'PPF Maturity Summary (100% Tax-Free)';
+          horizonPill.textContent = `${ppfYears} years @ ${ppfRate.toFixed(1)}% p.a.`;
+          heroLabel.textContent = 'Tax-Free Maturity Value';
+          heroVal.textContent = inrFmt.format(Math.round(ppf.balance));
+          const mult = ppf.invested > 0 ? ppf.balance / ppf.invested : 0;
+          heroSub.textContent = `${formatCompactINR(ppf.balance)} · ${mult.toFixed(2)}x invested capital`;
+
+          c2Label.textContent = 'Total Invested';
+          c2Val.textContent = inrFmt.format(Math.round(ppf.invested));
+          c2Sub.textContent = formatCompactINR(ppf.invested);
+
+          const intShare = ppf.balance > 0 ? (ppf.totalInterest / ppf.balance) * 100 : 0;
+          c3Label.textContent = 'Total Interest Earned';
+          c3Val.textContent = inrFmt.format(Math.round(ppf.totalInterest));
+          c3Sub.textContent = `${intShare.toFixed(1)}% of maturity`;
+
+          donutArc.setAttribute('stroke-dasharray', `${((intShare / 100) * circ).toFixed(2)} ${circ.toFixed(2)}`);
+          donutPct.textContent = `${intShare.toFixed(1)}%`;
+          donutSub.textContent = 'GAINS';
+          leg1.innerHTML = '<span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> Invested';
+          leg2.innerHTML = '<span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Interest';
+
+          payoutGrid.classList.add('hidden');
+          payoutGrid.classList.remove('grid');
+
+          schedHead.innerHTML =
+            '<tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">' +
+            '<th class="px-3 py-2.5">Year</th>' +
+            '<th class="px-3 py-2.5 text-right">Total Invested</th>' +
+            '<th class="px-3 py-2.5 text-right">Annual Interest</th>' +
+            '<th class="px-3 py-2.5 text-right">Closing Balance</th>' +
+            '</tr>';
+          schedBody.innerHTML = ppf.schedule
+            .map(
+              (r) =>
+                '<tr class="hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]">' +
+                `<td class="px-3 py-2 font-semibold text-[#0F172A] dark:text-white">Year ${r.year}</td>` +
+                `<td class="px-3 py-2 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(r.invested))}</td>` +
+                `<td class="px-3 py-2 text-right text-[#0F5132] dark:text-emerald-400">${inrFmt.format(Math.round(r.interest))}</td>` +
+                `<td class="px-3 py-2 text-right font-bold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(r.closingBalance))}</td>` +
+                '</tr>'
+            )
+            .join('');
+        } else if (mode === 'nps') {
+          badgeEl.textContent = 'NPS Tier 1 Retirement Summary';
+          horizonPill.textContent = `Age ${currentAge} → ${retirementAge} (${nps.years} yrs @ ${npsRate.toFixed(1)}%)`;
+          heroLabel.textContent = 'Total NPS Retirement Corpus';
+          heroVal.textContent = inrFmt.format(Math.round(nps.corpus));
+          const mult = nps.invested > 0 ? nps.corpus / nps.invested : 0;
+          heroSub.textContent = `${formatCompactINR(nps.corpus)} · ${mult.toFixed(2)}x invested capital`;
+
+          c2Label.textContent = 'Total Invested';
+          c2Val.textContent = inrFmt.format(Math.round(nps.invested));
+          c2Sub.textContent = formatCompactINR(nps.invested);
+
+          const gainShare = nps.corpus > 0 ? (nps.returns / nps.corpus) * 100 : 0;
+          c3Label.textContent = 'Estimated Gains';
+          c3Val.textContent = inrFmt.format(Math.round(nps.returns));
+          c3Sub.textContent = `${gainShare.toFixed(1)}% of corpus`;
+
+          donutArc.setAttribute('stroke-dasharray', `${((gainShare / 100) * circ).toFixed(2)} ${circ.toFixed(2)}`);
+          donutPct.textContent = `${gainShare.toFixed(1)}%`;
+          donutSub.textContent = 'GAINS';
+          leg1.innerHTML = '<span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> Invested';
+          leg2.innerHTML = '<span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Gains';
+
+          payoutGrid.classList.remove('hidden');
+          payoutGrid.classList.add('grid');
+          document.getElementById('pn-lumpsum-label').textContent = `Lump Sum (${100 - annuityPct}%)`;
+          document.getElementById('out-pn-lumpsum').textContent = inrFmt.format(Math.round(nps.lumpSumCorpus));
+          document.getElementById('out-pn-lumpsum-sub').textContent = formatCompactINR(nps.lumpSumCorpus);
+          document.getElementById('pn-annuity-label').textContent = `Annuity Corpus (${annuityPct}%)`;
+          document.getElementById('out-pn-annuity').textContent = inrFmt.format(Math.round(nps.annuityCorpus));
+          document.getElementById('out-pn-annuity-sub').textContent = formatCompactINR(nps.annuityCorpus);
+          document.getElementById('out-pn-pension').textContent = `${inrFmt.format(Math.round(nps.estimatedMonthlyPension))}/mo`;
+          document.getElementById('out-pn-pension-sub').textContent = `@ ${annuityRate.toFixed(2)}% annuity p.a.`;
+
+          schedHead.innerHTML =
+            '<tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">' +
+            '<th class="px-3 py-2.5">Year (Age)</th>' +
+            '<th class="px-3 py-2.5 text-right">Total Invested</th>' +
+            '<th class="px-3 py-2.5 text-right">Total Gains</th>' +
+            '<th class="px-3 py-2.5 text-right">NPS Corpus</th>' +
+            '</tr>';
+          schedBody.innerHTML = nps.schedule
+            .map(
+              (r) =>
+                '<tr class="hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]">' +
+                `<td class="px-3 py-2 font-semibold text-[#0F172A] dark:text-white">Yr ${r.year} (Age ${r.age})</td>` +
+                `<td class="px-3 py-2 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(r.invested))}</td>` +
+                `<td class="px-3 py-2 text-right text-[#0F5132] dark:text-emerald-400">${inrFmt.format(Math.round(r.corpus - r.invested))}</td>` +
+                `<td class="px-3 py-2 text-right font-bold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(r.corpus))}</td>` +
+                '</tr>'
+            )
+            .join('');
+        } else {
+          const combinedCorpus = ppf.balance + nps.corpus;
+          const combinedInvested = ppf.invested + nps.invested;
+          const totalLumpSum = ppf.balance + nps.lumpSumCorpus;
+          const npsShare = combinedCorpus > 0 ? (nps.corpus / combinedCorpus) * 100 : 50;
+
+          badgeEl.textContent = 'Combined PPF + NPS Retirement Plan';
+          horizonPill.textContent = `PPF ${ppfYears}y + NPS ${nps.years}y`;
+          heroLabel.textContent = 'Combined Retirement Corpus';
+          heroVal.textContent = inrFmt.format(Math.round(combinedCorpus));
+          heroSub.textContent = `${formatCompactINR(combinedCorpus)} · Total Invested ${formatCompactINR(combinedInvested)}`;
+
+          c2Label.textContent = 'PPF Maturity (Tax-Free)';
+          c2Val.textContent = inrFmt.format(Math.round(ppf.balance));
+          c2Sub.textContent = `${(100 - npsShare).toFixed(1)}% of total`;
+
+          c3Label.textContent = 'NPS Corpus (Tier 1)';
+          c3Val.textContent = inrFmt.format(Math.round(nps.corpus));
+          c3Sub.textContent = `${npsShare.toFixed(1)}% of total`;
+
+          donutArc.setAttribute('stroke-dasharray', `${((npsShare / 100) * circ).toFixed(2)} ${circ.toFixed(2)}`);
+          donutPct.textContent = `${Math.round(npsShare)}%`;
+          donutSub.textContent = 'NPS SHARE';
+          leg1.innerHTML = '<span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> PPF';
+          leg2.innerHTML = '<span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> NPS';
+
+          payoutGrid.classList.remove('hidden');
+          payoutGrid.classList.add('grid');
+          document.getElementById('pn-lumpsum-label').textContent = 'Total Lump Sum (PPF + NPS)';
+          document.getElementById('out-pn-lumpsum').textContent = inrFmt.format(Math.round(totalLumpSum));
+          document.getElementById('out-pn-lumpsum-sub').textContent = formatCompactINR(totalLumpSum);
+          document.getElementById('pn-annuity-label').textContent = `NPS Annuity (${annuityPct}%)`;
+          document.getElementById('out-pn-annuity').textContent = inrFmt.format(Math.round(nps.annuityCorpus));
+          document.getElementById('out-pn-annuity-sub').textContent = formatCompactINR(nps.annuityCorpus);
+          document.getElementById('out-pn-pension').textContent = `${inrFmt.format(Math.round(nps.estimatedMonthlyPension))}/mo`;
+          document.getElementById('out-pn-pension-sub').textContent = `@ ${annuityRate.toFixed(2)}% annuity p.a.`;
+
+          const maxYears = Math.max(ppf.schedule.length, nps.schedule.length);
+          const rows = [];
+          for (let y = 1; y <= maxYears; y++) {
+            const pBal = ppf.schedule[y - 1]?.closingBalance ?? ppf.balance;
+            const nBal = nps.schedule[y - 1]?.corpus ?? nps.corpus;
+            rows.push({ year: y, pBal, nBal, total: pBal + nBal });
+          }
+
+          schedHead.innerHTML =
+            '<tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">' +
+            '<th class="px-3 py-2.5">Year</th>' +
+            '<th class="px-3 py-2.5 text-right">PPF Balance</th>' +
+            '<th class="px-3 py-2.5 text-right">NPS Corpus</th>' +
+            '<th class="px-3 py-2.5 text-right">Combined Value</th>' +
+            '</tr>';
+          schedBody.innerHTML = rows
+            .map(
+              (r) =>
+                '<tr class="hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]">' +
+                `<td class="px-3 py-2 font-semibold text-[#0F172A] dark:text-white">Year ${r.year}</td>` +
+                `<td class="px-3 py-2 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(r.pBal))}</td>` +
+                `<td class="px-3 py-2 text-right text-[#0F5132] dark:text-emerald-400">${inrFmt.format(Math.round(r.nBal))}</td>` +
+                `<td class="px-3 py-2 text-right font-bold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(r.total))}</td>` +
+                '</tr>'
+            )
+            .join('');
+        }
+      }
+
+      function bindPair(rangeEl, inputEl, min, max, integerOnly) {
+        rangeEl.addEventListener('input', () => {
+          inputEl.value = rangeEl.value;
+          update();
+        });
+        inputEl.addEventListener('input', () => {
+          const val = Number(inputEl.value);
+          if (Number.isFinite(val) && val >= min && val <= max) {
+            rangeEl.value = String(integerOnly ? Math.round(val) : val);
+            update();
+          }
+        });
+        inputEl.addEventListener('blur', () => {
+          let val = clamp(Number(inputEl.value), min, max);
+          if (integerOnly) val = Math.round(val);
+          inputEl.value = String(val);
+          rangeEl.value = String(val);
+          update();
+        });
+      }
+
+      bindPair(ppfAmtRange, ppfAmtInput, 500, 150000, true);
+      bindPair(ppfRateRange, ppfRateInput, 6.0, 9.0, false);
+      bindPair(ppfYrsRange, ppfYrsInput, 15, 40, true);
+      bindPair(ageRange, ageInput, 18, 55, true);
+      bindPair(retAgeRange, retAgeInput, 60, 75, true);
+      bindPair(npsMoRange, npsMoInput, 500, 200000, true);
+      bindPair(npsRateRange, npsRateInput, 5.0, 15.0, false);
+      bindPair(annPctRange, annPctInput, 20, 100, true);
+      bindPair(annRateRange, annRateInput, 4.0, 9.0, false);
+
+      [modePpfBtn, modeNpsBtn, modeCombinedBtn].forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mode = btn.getAttribute('data-pn-mode') || 'ppf';
+          applyModeUI();
+          update();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        mode = 'ppf';
+        ppfAmtRange.value = ppfAmtInput.value = '150000';
+        ppfRateRange.value = ppfRateInput.value = '7.1';
+        ppfYrsRange.value = ppfYrsInput.value = '15';
+        ageRange.value = ageInput.value = '30';
+        retAgeRange.value = retAgeInput.value = '60';
+        npsMoRange.value = npsMoInput.value = '5000';
+        npsRateRange.value = npsRateInput.value = '10.0';
+        annPctRange.value = annPctInput.value = '40';
+        annRateRange.value = annRateInput.value = '6.0';
+        applyModeUI();
+        update();
+      });
+
+      shareBtn.addEventListener('click', () => {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('mode', mode);
+        url.searchParams.set('ppfAmt', String(Math.round(clamp(Number(ppfAmtInput.value), 500, 150000))));
+        url.searchParams.set('ppfRate', String(clamp(Number(ppfRateInput.value), 6.0, 9.0)));
+        url.searchParams.set('ppfYrs', String(Math.round(clamp(Number(ppfYrsInput.value), 15, 40))));
+        url.searchParams.set('age', String(Math.round(clamp(Number(ageInput.value), 18, 55))));
+        url.searchParams.set('retAge', String(Math.round(clamp(Number(retAgeInput.value), 60, 75))));
+        url.searchParams.set('npsMo', String(Math.round(clamp(Number(npsMoInput.value), 500, 200000))));
+        url.searchParams.set('npsRate', String(clamp(Number(npsRateInput.value), 5.0, 15.0)));
+        url.searchParams.set('annPct', String(Math.round(clamp(Number(annPctInput.value), 20, 100))));
+        url.searchParams.set('annRate', String(clamp(Number(annRateInput.value), 4.0, 9.0)));
+        window.history.replaceState(null, '', url.toString());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(url.toString())
+            .then(() => {
+              shareBtn.textContent = 'Copied!';
+              window.setTimeout(() => {
+                shareBtn.textContent = 'Copy Share Link';
+              }, 2000);
+            })
+            .catch(() => {});
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (['ppf', 'nps', 'combined'].includes(params.get('mode') || '')) {
+        mode = params.get('mode') || 'ppf';
+      }
+      const paramMappings = [
+        ['ppfAmt', ppfAmtInput, ppfAmtRange, 500, 150000, true],
+        ['ppfRate', ppfRateInput, ppfRateRange, 6.0, 9.0, false],
+        ['ppfYrs', ppfYrsInput, ppfYrsRange, 15, 40, true],
+        ['age', ageInput, ageRange, 18, 55, true],
+        ['retAge', retAgeInput, retAgeRange, 60, 75, true],
+        ['npsMo', npsMoInput, npsMoRange, 500, 200000, true],
+        ['npsRate', npsRateInput, npsRateRange, 5.0, 15.0, false],
+        ['annPct', annPctInput, annPctRange, 20, 100, true],
+        ['annRate', annRateInput, annRateRange, 4.0, 9.0, false],
+      ];
+      paramMappings.forEach(([key, inp, rng, mn, mx, isInt]) => {
+        if (params.has(key)) {
+          let v = clamp(Number(params.get(key)), mn, mx);
+          if (isInt) v = Math.round(v);
+          inp.value = rng.value = String(v);
+        }
+      });
+
+      applyModeUI();
+      update();
+    })();
+  </script>
+</BaseLayout>

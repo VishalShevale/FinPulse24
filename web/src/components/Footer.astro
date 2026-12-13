@@ -2,15 +2,22 @@
 import { loadCategoriesConfig } from '../lib/data';
 import NewsletterSignup from './NewsletterSignup.astro';
 
+interface Props {
+  showNewsletter?: boolean;
+}
+
+const { showNewsletter = true } = Astro.props;
 const { desks } = loadCategoriesConfig();
 const year = new Date().getFullYear();
 ---
 
 <footer class="mt-16 border-t border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-    <div class="mb-10">
-      <NewsletterSignup compact={true} placement="footer" interest="General" />
-    </div>
+    {showNewsletter && (
+      <div class="mb-10">
+        <NewsletterSignup compact={true} placement="footer" interest="General" />
+      </div>
+    )}
 
     <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <!-- Column 1: Brand -->
@@ -83,10 +90,34 @@ const year = new Date().getFullYear();
           </li>
           <li>
             <a
+              href="/tools/swp-calculator/"
+              class="inline-flex min-h-[40px] items-center text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              SWP Planner
+            </a>
+          </li>
+          <li>
+            <a
               href="/tools/income-tax-calculator/"
               class="inline-flex min-h-[40px] items-center text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
             >
               Income Tax Calculator
+            </a>
+          </li>
+          <li>
+            <a
+              href="/tools/hra-calculator/"
+              class="inline-flex min-h-[40px] items-center text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              HRA Exemption Calculator
+            </a>
+          </li>
+          <li>
+            <a
+              href="/tools/capital-gains-calculator/"
+              class="inline-flex min-h-[40px] items-center text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              Capital Gains Tax Estimator
             </a>
           </li>
           <li>
@@ -103,6 +134,38 @@ const year = new Date().getFullYear();
               class="inline-flex min-h-[40px] items-center text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
             >
               FD &amp; RD Calculator
+            </a>
+          </li>
+          <li>
+            <a
+              href="/tools/credit-card-payoff-calculator/"
+              class="inline-flex min-h-[40px] items-center text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              Credit Card Payoff Planner
+            </a>
+          </li>
+          <li>
+            <a
+              href="/tools/ppf-nps-calculator/"
+              class="inline-flex min-h-[40px] items-center text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              PPF &amp; NPS Estimator
+            </a>
+          </li>
+          <li>
+            <a
+              href="/tools/retirement-calculator/"
+              class="inline-flex min-h-[40px] items-center text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              Retirement Planner
+            </a>
+          </li>
+          <li>
+            <a
+              href="/tools/emergency-fund-term-cover/"
+              class="inline-flex min-h-[40px] items-center text-slate-600 transition hover:text-[#0F5132] dark:text-slate-300 dark:hover:text-emerald-400"
+            >
+              Emergency Fund &amp; Term Cover
             </a>
           </li>
           <li>

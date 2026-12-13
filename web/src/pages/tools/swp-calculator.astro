@@ -1,0 +1,953 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath = '/tools/swp-calculator/';
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'SWP (Systematic Withdrawal Plan) Planner — FinPulse24',
+  url: pageUrl,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  browserRequirements: 'Requires JavaScript',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  description:
+    'Interactive Indian mutual fund SWP planner supporting Fixed and Inflation-Adjusted monthly withdrawals with exact effective monthly compounding and corpus longevity tracking.',
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${siteBase}/tools/` },
+    { '@type': 'ListItem', position: 3, name: 'SWP Planner', item: pageUrl },
+  ],
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How does an SWP (Systematic Withdrawal Plan) generate monthly income?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'An SWP redeems a fixed or inflation-adjusted rupee amount from your mutual fund units each month while the remaining corpus stays invested and continues compounding.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Why test an Inflation-Adjusted SWP?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Living expenses rise with inflation every year. Increasing your monthly withdrawal by 5% to 7% annually keeps purchasing power intact, though it depletes principal much faster than a flat withdrawal.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How are SWP withdrawals taxed in India?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Only the capital gains component of each monthly SWP redemption is taxed (FIFO basis), not the entire withdrawal amount—making SWPs more tax-efficient than interest payouts where 100% of the interest is taxable.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="SWP (Systematic Withdrawal Plan) Planner (India) — FinPulse24"
+  description="Plan regular monthly income from your mutual fund corpus, check how long your money will last, and compare Fixed vs. Inflation-Adjusted SWP withdrawals."
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppJsonLd, breadcrumbJsonLd, faqJsonLd]}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Breadcrumb & Header -->
+    <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
+        <span>›</span>
+        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Tools</a>
+        <span>›</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">SWP Planner</span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl min-w-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Investment &amp; Retirement Income · Effective Monthly Compounding
+          </div>
+          <h1 class="mt-2 break-words font-serif text-3xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+            SWP (Systematic Withdrawal Plan) Planner
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Estimate regular monthly income from your mutual fund corpus, track remaining balance, and test inflation-adjusted withdrawals.
+          </p>
+        </div>
+
+        <a
+          href="/tools/"
+          class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
+          ← All Financial Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Calculator Workspace -->
+    <section aria-label="Interactive SWP Planner" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Withdrawal Parameters
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              id="swp-share-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Copy Share Link
+            </button>
+            <button
+              id="swp-reset-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="mt-5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Withdrawal Mode
+          </span>
+          <div
+            role="group"
+            aria-label="SWP withdrawal mode"
+            class="mt-2 grid grid-cols-2 gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAF8] p-1 dark:border-[#222733] dark:bg-[#0B0D11]"
+          >
+            <button
+              id="mode-fixed-btn"
+              type="button"
+              data-swp-mode="fixed"
+              aria-pressed="true"
+              class="min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              Fixed SWP
+            </button>
+            <button
+              id="mode-inflation-btn"
+              type="button"
+              data-swp-mode="inflation"
+              aria-pressed="false"
+              class="min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              Inflation-Adjusted SWP
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-6">
+          <!-- Total Investment / Initial Corpus -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="swp-corpus-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Total Investment / Initial Corpus
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  ₹
+                </span>
+                <input
+                  id="swp-corpus-input"
+                  type="number"
+                  min="50000"
+                  max="100000000"
+                  step="10000"
+                  value="1000000"
+                  inputmode="numeric"
+                  aria-label="Initial Corpus in Rupees"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="swp-corpus-range"
+              type="range"
+              min="50000"
+              max="100000000"
+              step="10000"
+              value="1000000"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>₹50,000</span>
+              <span>₹5 Cr</span>
+              <span>₹10 Cr</span>
+            </div>
+          </div>
+
+          <!-- Monthly Withdrawal -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="swp-withdrawal-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Monthly Withdrawal
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  ₹
+                </span>
+                <input
+                  id="swp-withdrawal-input"
+                  type="number"
+                  min="500"
+                  max="500000"
+                  step="500"
+                  value="10000"
+                  inputmode="numeric"
+                  aria-label="Monthly Withdrawal in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="swp-withdrawal-range"
+              type="range"
+              min="500"
+              max="500000"
+              step="500"
+              value="10000"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>₹500</span>
+              <span>₹2,50,000</span>
+              <span>₹5,00,000</span>
+            </div>
+          </div>
+
+          <!-- Annual Withdrawal Increase (Visible & Active ONLY in Inflation-Adjusted mode) -->
+          <div
+            id="swp-stepup-group"
+            class="hidden rounded-md border border-[#0F5132]/25 bg-[#0F5132]/[0.04] p-3.5 dark:border-emerald-400/25 dark:bg-emerald-400/[0.05]"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <label for="swp-stepup-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                  Annual Withdrawal Increase
+                </label>
+                <p class="mt-0.5 font-mono text-[11px] text-[#0F5132] dark:text-emerald-400">
+                  Stepped up annually to track inflation
+                </p>
+              </div>
+              <div class="relative flex items-center">
+                <input
+                  id="swp-stepup-input"
+                  type="number"
+                  min="1"
+                  max="15"
+                  step="1"
+                  value="6"
+                  inputmode="numeric"
+                  aria-label="Annual Withdrawal Increase Percentage"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-white py-1.5 pl-2.5 pr-7 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#12151C] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  %
+                </span>
+              </div>
+            </div>
+            <input
+              id="swp-stepup-range"
+              type="range"
+              min="1"
+              max="15"
+              step="1"
+              value="6"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>1% / yr</span>
+              <span>8% / yr</span>
+              <span>15% / yr</span>
+            </div>
+          </div>
+
+          <!-- Expected Annual Return -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="swp-return-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Expected Annual Return
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="swp-return-input"
+                  type="number"
+                  min="1"
+                  max="25"
+                  step="0.5"
+                  value="8"
+                  inputmode="decimal"
+                  aria-label="Expected Annual Return Percentage"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-7 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  %
+                </span>
+              </div>
+            </div>
+            <input
+              id="swp-return-range"
+              type="range"
+              min="1"
+              max="25"
+              step="0.5"
+              value="8"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>1% p.a.</span>
+              <span>12% p.a.</span>
+              <span>25% p.a.</span>
+            </div>
+          </div>
+
+          <!-- Withdrawal Period -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="swp-years-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Withdrawal Period
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="swp-years-input"
+                  type="number"
+                  min="1"
+                  max="40"
+                  step="1"
+                  value="5"
+                  inputmode="numeric"
+                  aria-label="Withdrawal Period in Years"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-9 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Yrs
+                </span>
+              </div>
+            </div>
+            <input
+              id="swp-years-range"
+              type="range"
+              min="1"
+              max="40"
+              step="1"
+              value="5"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>1 yr</span>
+              <span>20 yrs</span>
+              <span>40 yrs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Outputs & Chart (7 cols) -->
+      <div class="min-w-0 space-y-6 lg:col-span-7">
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 dark:border-[#222733]">
+            <span id="swp-result-badge" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Fixed SWP Projection
+            </span>
+            <span id="swp-effective-rate" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              Effective monthly return: 0.6434%
+            </span>
+          </div>
+
+          <!-- Corpus Longevity Status Banner -->
+          <div
+            id="swp-longevity-banner"
+            class="mt-4 rounded-md border border-[#0F5132]/30 bg-[#0F5132]/10 px-4 py-3 text-xs font-semibold leading-relaxed text-[#0F5132] dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300 sm:text-sm"
+          >
+            Calculating corpus sustainability...
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Total Withdrawn
+              </div>
+              <div id="out-swp-withdrawn" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                ₹6,00,000
+              </div>
+              <div id="out-swp-months" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                60 monthly payouts
+              </div>
+            </div>
+
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Returns Earned
+              </div>
+              <div id="out-swp-interest" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F5132] dark:text-emerald-400">
+                ₹3,39,882
+              </div>
+              <div id="out-swp-interest-compact" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                ₹3.40 Lakh
+              </div>
+            </div>
+
+            <div id="out-swp-final-card" class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                Final Corpus Balance
+              </div>
+              <div id="out-swp-balance" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                ₹7,39,882
+              </div>
+              <div id="out-swp-balance-sub" class="mt-0.5 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                74.0% of initial corpus
+              </div>
+            </div>
+          </div>
+
+          <!-- Sustainability Horizon + Quick Mode Switch -->
+          <div class="mt-5 flex flex-col gap-2 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-4 py-3 text-xs leading-relaxed text-slate-700 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 sm:flex-row sm:items-center sm:justify-between">
+            <span id="swp-horizon-text" class="min-w-0"></span>
+            <button
+              id="swp-quick-switch"
+              type="button"
+              class="shrink-0 self-start font-mono text-xs font-semibold text-[#0F5132] hover:underline dark:text-emerald-400 sm:self-center"
+            >
+              Test Inflation-Adjusted SWP →
+            </button>
+          </div>
+        </div>
+
+        <!-- Year-by-Year Corpus Trajectory Chart -->
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+                Corpus Balance &amp; Cumulative Withdrawals
+              </h2>
+              <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Year-end remaining corpus (green) alongside cumulative cash withdrawn (slate).
+              </p>
+            </div>
+            <span id="swp-final-monthly-label" class="font-mono text-xs text-slate-500 dark:text-slate-400">
+              Year 5 SWP: ₹10,000/mo
+            </span>
+          </div>
+
+          <div class="mt-4 w-full">
+            <svg
+              id="swp-trajectory-chart"
+              viewBox="0 0 640 240"
+              role="img"
+              aria-label="Year-by-year SWP remaining corpus and cumulative withdrawal chart"
+              class="h-auto w-full overflow-visible"
+            ></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Annual SWP Schedule Table -->
+    <section aria-labelledby="swp-schedule-heading" class="mt-8 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+        <div>
+          <h2 id="swp-schedule-heading" class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            Annual SWP Cash Flow &amp; Balance Schedule
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            Monthly effective compounding accrued before each end-of-month withdrawal.
+          </p>
+        </div>
+        <button
+          id="toggle-swp-schedule-btn"
+          type="button"
+          class="hidden min-h-[36px] rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs font-medium text-slate-700 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+        >
+          Show all years
+        </button>
+      </div>
+
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">
+              <th class="px-3 py-2.5">Year</th>
+              <th class="px-3 py-2.5 text-right">Opening Balance</th>
+              <th class="px-3 py-2.5 text-right">Monthly SWP</th>
+              <th class="px-3 py-2.5 text-right">Withdrawn</th>
+              <th class="px-3 py-2.5 text-right">Return Earned</th>
+              <th class="px-3 py-2.5 text-right">Closing Balance</th>
+            </tr>
+          </thead>
+          <tbody id="swp-schedule-body" class="divide-y divide-[#E5E7EB] font-mono text-xs dark:divide-[#222733] sm:text-[13px]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Methodology & FAQ -->
+    <section class="mt-10 grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Calculation Methodology
+        </h2>
+        <div class="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <div class="overflow-x-auto rounded border border-[#E5E7EB] bg-white px-4 py-3 font-mono text-xs text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-emerald-300">
+            monthlyRate = (1 + annualRate / 100)^(1 / 12) - 1
+          </div>
+          <p>
+            Each month, your remaining corpus compounds by <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs dark:bg-slate-800">monthlyRate</code>, after which the monthly withdrawal (stepped up annually in Inflation-Adjusted mode) is deducted. If the corpus drops below the target withdrawal, only the remaining balance is paid out and withdrawals stop.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          SWP Planning &amp; Sequence Risk
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          Real mutual fund returns fluctuate year to year. Keeping 12–24 months of withdrawals in a liquid or short-duration debt buffer reduces sequence-of-returns risk during equity drawdowns. Pair this with our{' '}
+          <a href="/tools/sip-calculator/" class="font-medium text-[#0F5132] underline dark:text-emerald-400">
+            SIP &amp; Step-Up SIP Calculator
+          </a>{' '}
+          to build your target retirement corpus first.
+        </p>
+      </div>
+    </section>
+
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+      FinPulse24 is independent financial intelligence and not a SEBI-registered advisor. Projections assume steady annualized returns and do not account for market volatility, exit loads, or capital gains taxes.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatCompactINR(val) {
+        if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
+        if (val >= 100000) return `₹${(val / 100000).toFixed(2)} Lakh`;
+        return inrFmt.format(Math.round(val));
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      const modeFixedBtn = document.getElementById('mode-fixed-btn');
+      const modeInflationBtn = document.getElementById('mode-inflation-btn');
+      const resetBtn = document.getElementById('swp-reset-btn');
+      const shareBtn = document.getElementById('swp-share-btn');
+      const quickSwitchBtn = document.getElementById('swp-quick-switch');
+
+      const corpusRange = document.getElementById('swp-corpus-range');
+      const corpusInput = document.getElementById('swp-corpus-input');
+      const withdrawalRange = document.getElementById('swp-withdrawal-range');
+      const withdrawalInput = document.getElementById('swp-withdrawal-input');
+
+      const stepUpGroup = document.getElementById('swp-stepup-group');
+      const stepUpRange = document.getElementById('swp-stepup-range');
+      const stepUpInput = document.getElementById('swp-stepup-input');
+
+      const returnRange = document.getElementById('swp-return-range');
+      const returnInput = document.getElementById('swp-return-input');
+      const yearsRange = document.getElementById('swp-years-range');
+      const yearsInput = document.getElementById('swp-years-input');
+
+      const toggleScheduleBtn = document.getElementById('toggle-swp-schedule-btn');
+      const scheduleBody = document.getElementById('swp-schedule-body');
+      const chartSvg = document.getElementById('swp-trajectory-chart');
+
+      let mode = 'fixed'; // 'fixed' | 'inflation'
+      let showAllRows = false;
+
+      function simulateSWP(initialCorpus, baseWithdrawal, annualRate, years, annualIncreasePct) {
+        const monthlyRate = annualRate === 0 ? 0 : Math.pow(1 + annualRate / 100, 1 / 12) - 1;
+        let balance = initialCorpus;
+        let totalWithdrawn = 0;
+        let totalInterest = 0;
+        let sustainedMonths = 0;
+        let depletedMonth = null;
+        const schedule = [];
+
+        for (let y = 1; y <= years; y++) {
+          const opening = balance;
+          const monthlyTarget = baseWithdrawal * Math.pow(1 + annualIncreasePct / 100, y - 1);
+          let yrWithdrawn = 0;
+          let yrInterest = 0;
+
+          for (let m = 1; m <= 12; m++) {
+            const globalMonth = (y - 1) * 12 + m;
+            if (balance <= 0) {
+              continue;
+            }
+            const interest = balance * monthlyRate;
+            const grown = balance + interest;
+            const paid = Math.min(grown, monthlyTarget);
+            balance = Math.max(0, grown - paid);
+
+            yrInterest += interest;
+            yrWithdrawn += paid;
+            totalInterest += interest;
+            totalWithdrawn += paid;
+            if (paid > 0) sustainedMonths = globalMonth;
+
+            if (balance <= 0.01) {
+              balance = 0;
+              if (depletedMonth === null) depletedMonth = globalMonth;
+            }
+          }
+
+          schedule.push({
+            year: y,
+            opening,
+            monthlySWP: monthlyTarget,
+            withdrawn: yrWithdrawn,
+            cumulativeWithdrawn: totalWithdrawn,
+            interest: yrInterest,
+            closing: balance,
+          });
+        }
+
+        return {
+          monthlyRate,
+          totalWithdrawn,
+          totalInterest,
+          finalBalance: balance,
+          sustainedMonths,
+          depletedMonth,
+          finalMonthlySWP: schedule.length ? schedule[schedule.length - 1].monthlySWP : baseWithdrawal,
+          schedule,
+        };
+      }
+
+      function estimateLongevity(initialCorpus, baseWithdrawal, annualRate, annualIncreasePct) {
+        const sim60 = simulateSWP(initialCorpus, baseWithdrawal, annualRate, 60, annualIncreasePct);
+        return {
+          depletedMonth: sim60.depletedMonth,
+          balance60: sim60.finalBalance,
+        };
+      }
+
+      function applyModeUI() {
+        const isInf = mode === 'inflation';
+        modeFixedBtn.setAttribute('aria-pressed', String(!isInf));
+        modeInflationBtn.setAttribute('aria-pressed', String(isInf));
+
+        if (!isInf) {
+          modeFixedBtn.className = 'min-h-[42px] rounded bg-[#0F5132] px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950 sm:text-sm';
+          modeInflationBtn.className = 'min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white sm:text-sm';
+          stepUpGroup.classList.add('hidden');
+        } else {
+          modeInflationBtn.className = 'min-h-[42px] rounded bg-[#0F5132] px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950 sm:text-sm';
+          modeFixedBtn.className = 'min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white sm:text-sm';
+          stepUpGroup.classList.remove('hidden');
+        }
+      }
+
+      function renderChart(initialCorpus, schedule) {
+        if (!chartSvg || !schedule.length) return;
+        const W = 640;
+        const H = 240;
+        const padLeft = 58;
+        const padRight = 12;
+        const padTop = 14;
+        const padBottom = 28;
+        const plotW = W - padLeft - padRight;
+        const plotH = H - padTop - padBottom;
+
+        const maxVal = Math.max(
+          initialCorpus,
+          ...schedule.map((r) => Math.max(r.closing, r.cumulativeWithdrawn)),
+          1
+        );
+        const step = plotW / schedule.length;
+        const pairW = Math.max(6, Math.min(28, step * 0.72));
+        const subW = Math.max(3, pairW / 2 - 1);
+        const parts = [];
+
+        for (let i = 0; i <= 3; i++) {
+          const frac = i / 3;
+          const y = padTop + plotH - frac * plotH;
+          const val = maxVal * frac;
+          parts.push(
+            `<line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${W - padRight}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />`
+          );
+          if (i > 0) {
+            parts.push(
+              `<text x="${padLeft - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="10">${formatCompactINR(val).replace(' Lakh', 'L')}</text>`
+            );
+          }
+        }
+
+        parts.push(
+          `<line x1="${padLeft}" y1="${padTop + plotH}" x2="${W - padRight}" y2="${padTop + plotH}" stroke="currentColor" stroke-opacity="0.22" />`
+        );
+
+        const labelEvery = schedule.length <= 10 ? 1 : schedule.length <= 20 ? 2 : 5;
+
+        schedule.forEach(function (row, idx) {
+          const cx = padLeft + idx * step + step / 2;
+          const balH = (row.closing / maxVal) * plotH;
+          const wdH = (row.cumulativeWithdrawn / maxVal) * plotH;
+          const balY = padTop + plotH - balH;
+          const wdY = padTop + plotH - wdH;
+
+          parts.push('<g>');
+          parts.push(
+            `<title>Year ${row.year}: Remaining ${inrFmt.format(Math.round(row.closing))} | Cumulative Withdrawn ${inrFmt.format(Math.round(row.cumulativeWithdrawn))}</title>`
+          );
+          parts.push(
+            `<rect x="${(cx - subW - 1).toFixed(1)}" y="${balY.toFixed(1)}" width="${subW.toFixed(1)}" height="${balH.toFixed(1)}" class="fill-[#0F5132] dark:fill-emerald-400" />`
+          );
+          parts.push(
+            `<rect x="${(cx + 1).toFixed(1)}" y="${wdY.toFixed(1)}" width="${subW.toFixed(1)}" height="${wdH.toFixed(1)}" fill="#64748b" fill-opacity="0.72" />`
+          );
+          parts.push('</g>');
+
+          if (row.year === 1 || row.year === schedule.length || row.year % labelEvery === 0) {
+            parts.push(
+              `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="currentColor" fill-opacity="0.6" font-family="JetBrains Mono, monospace" font-size="10">Y${row.year}</text>`
+            );
+          }
+        });
+
+        chartSvg.innerHTML = parts.join('');
+      }
+
+      function renderSchedule(schedule) {
+        if (!scheduleBody) return;
+        const needsCollapse = schedule.length > 10;
+        if (toggleScheduleBtn) {
+          toggleScheduleBtn.classList.toggle('hidden', !needsCollapse);
+          toggleScheduleBtn.textContent = showAllRows
+            ? 'Show compact view'
+            : `Show all ${schedule.length} years`;
+        }
+
+        const visibleRows =
+          !needsCollapse || showAllRows
+            ? schedule
+            : schedule.filter(function (row) {
+                return row.year <= 5 || row.year === schedule.length || row.year % 5 === 0;
+              });
+
+        scheduleBody.innerHTML = visibleRows
+          .map(function (row) {
+            return (
+              '<tr class="hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]">' +
+              `<td class="px-3 py-2.5 font-semibold text-[#0F172A] dark:text-white">Year ${row.year}</td>` +
+              `<td class="px-3 py-2.5 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(row.opening))}</td>` +
+              `<td class="px-3 py-2.5 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(row.monthlySWP))}</td>` +
+              `<td class="px-3 py-2.5 text-right text-[#0F172A] dark:text-slate-200">${inrFmt.format(Math.round(row.withdrawn))}</td>` +
+              `<td class="px-3 py-2.5 text-right text-[#0F5132] dark:text-emerald-400">${inrFmt.format(Math.round(row.interest))}</td>` +
+              `<td class="px-3 py-2.5 text-right font-bold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(row.closing))}</td>` +
+              '</tr>'
+            );
+          })
+          .join('');
+      }
+
+      function update() {
+        const corpus = clamp(Number(corpusInput.value), 50000, 100000000);
+        const withdrawal = clamp(Number(withdrawalInput.value), 500, 500000);
+        const stepUp = clamp(Number(stepUpInput.value), 1, 15);
+        const annualReturn = clamp(Number(returnInput.value), 1, 25);
+        const years = Math.round(clamp(Number(yearsInput.value), 1, 40));
+
+        const activeStepUp = mode === 'inflation' ? stepUp : 0;
+        const res = simulateSWP(corpus, withdrawal, annualReturn, years, activeStepUp);
+        const longevity = estimateLongevity(corpus, withdrawal, annualReturn, activeStepUp);
+
+        document.getElementById('swp-result-badge').textContent =
+          mode === 'inflation'
+            ? `Inflation-Adjusted SWP (+${stepUp}%/yr)`
+            : 'Fixed SWP Projection';
+
+        document.getElementById('swp-effective-rate').textContent =
+          `Effective monthly return: ${(res.monthlyRate * 100).toFixed(4)}%`;
+
+        document.getElementById('out-swp-withdrawn').textContent = inrFmt.format(Math.round(res.totalWithdrawn));
+        document.getElementById('out-swp-months').textContent = `${res.sustainedMonths} monthly payouts`;
+        document.getElementById('out-swp-interest').textContent = inrFmt.format(Math.round(res.totalInterest));
+        document.getElementById('out-swp-interest-compact').textContent = formatCompactINR(res.totalInterest);
+
+        const finalCard = document.getElementById('out-swp-final-card');
+        const balanceEl = document.getElementById('out-swp-balance');
+        const balanceSubEl = document.getElementById('out-swp-balance-sub');
+        const bannerEl = document.getElementById('swp-longevity-banner');
+
+        balanceEl.textContent = inrFmt.format(Math.round(res.finalBalance));
+        const pctRemaining = corpus > 0 ? (res.finalBalance / corpus) * 100 : 0;
+
+        if (res.depletedMonth !== null) {
+          const depYr = Math.floor((res.depletedMonth - 1) / 12);
+          const depMo = ((res.depletedMonth - 1) % 12) + 1;
+          bannerEl.className = 'mt-4 rounded-md border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs font-semibold leading-relaxed text-rose-800 dark:border-rose-400/30 dark:bg-rose-400/10 dark:text-rose-300 sm:text-sm';
+          bannerEl.textContent = `Corpus depleted in Year ${depYr + 1}, Month ${depMo} (${res.depletedMonth} total months funded) before reaching ${years} years.`;
+          finalCard.className = 'min-w-0 rounded border border-rose-500/30 bg-rose-500/[0.05] p-4 dark:border-rose-400/30 dark:bg-rose-400/[0.06]';
+          balanceSubEl.className = 'mt-0.5 font-mono text-xs font-semibold text-rose-700 dark:text-rose-400';
+          balanceSubEl.textContent = 'Depleted before period end';
+        } else {
+          bannerEl.className = 'mt-4 rounded-md border border-[#0F5132]/30 bg-[#0F5132]/10 px-4 py-3 text-xs font-semibold leading-relaxed text-[#0F5132] dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300 sm:text-sm';
+          bannerEl.textContent = `Corpus sustains all ${years} ${years === 1 ? 'year' : 'years'} with ${inrFmt.format(Math.round(res.finalBalance))} remaining.`;
+          finalCard.className = 'min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]';
+          balanceSubEl.className = 'mt-0.5 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400';
+          balanceSubEl.textContent = `${pctRemaining.toFixed(1)}% of initial corpus`;
+        }
+
+        const horizonTextEl = document.getElementById('swp-horizon-text');
+        if (longevity.depletedMonth !== null) {
+          const maxYrs = Math.floor(longevity.depletedMonth / 12);
+          const maxMos = longevity.depletedMonth % 12;
+          horizonTextEl.innerHTML = `Maximum longevity at this setting: <strong>${maxYrs} yrs ${maxMos} mos</strong> (${longevity.depletedMonth} months).`;
+        } else {
+          horizonTextEl.innerHTML = `Long-term sustainability: your corpus lasts <strong>60+ years</strong> at this withdrawal and return rate.`;
+        }
+
+        quickSwitchBtn.textContent =
+          mode === 'fixed' ? 'Test Inflation-Adjusted SWP →' : 'Compare Fixed SWP →';
+
+        document.getElementById('swp-final-monthly-label').textContent =
+          `Year ${years} SWP: ${inrFmt.format(Math.round(res.finalMonthlySWP))}/mo`;
+
+        renderChart(corpus, res.schedule);
+        renderSchedule(res.schedule);
+      }
+
+      function bindPair(rangeEl, inputEl, min, max, integerOnly) {
+        rangeEl.addEventListener('input', function () {
+          inputEl.value = rangeEl.value;
+          update();
+        });
+        inputEl.addEventListener('input', function () {
+          const val = Number(inputEl.value);
+          if (Number.isFinite(val) && val >= min && val <= max) {
+            rangeEl.value = String(integerOnly ? Math.round(val) : val);
+            update();
+          }
+        });
+        inputEl.addEventListener('blur', function () {
+          let val = clamp(Number(inputEl.value), min, max);
+          if (integerOnly) val = Math.round(val);
+          inputEl.value = String(val);
+          rangeEl.value = String(val);
+          update();
+        });
+      }
+
+      bindPair(corpusRange, corpusInput, 50000, 100000000, true);
+      bindPair(withdrawalRange, withdrawalInput, 500, 500000, true);
+      bindPair(stepUpRange, stepUpInput, 1, 15, true);
+      bindPair(returnRange, returnInput, 1, 25, false);
+      bindPair(yearsRange, yearsInput, 1, 40, true);
+
+      modeFixedBtn.addEventListener('click', function () {
+        mode = 'fixed';
+        applyModeUI();
+        update();
+      });
+
+      modeInflationBtn.addEventListener('click', function () {
+        mode = 'inflation';
+        applyModeUI();
+        update();
+      });
+
+      quickSwitchBtn.addEventListener('click', function () {
+        mode = mode === 'fixed' ? 'inflation' : 'fixed';
+        applyModeUI();
+        update();
+      });
+
+      if (toggleScheduleBtn) {
+        toggleScheduleBtn.addEventListener('click', function () {
+          showAllRows = !showAllRows;
+          update();
+        });
+      }
+
+      resetBtn.addEventListener('click', function () {
+        mode = 'fixed';
+        corpusRange.value = corpusInput.value = '1000000';
+        withdrawalRange.value = withdrawalInput.value = '10000';
+        stepUpRange.value = stepUpInput.value = '6';
+        returnRange.value = returnInput.value = '8';
+        yearsRange.value = yearsInput.value = '5';
+        showAllRows = false;
+        applyModeUI();
+        update();
+      });
+
+      shareBtn.addEventListener('click', function () {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('mode', mode);
+        url.searchParams.set('corpus', String(Math.round(clamp(Number(corpusInput.value), 50000, 100000000))));
+        url.searchParams.set('withdrawal', String(Math.round(clamp(Number(withdrawalInput.value), 500, 500000))));
+        url.searchParams.set('stepup', String(Math.round(clamp(Number(stepUpInput.value), 1, 15))));
+        url.searchParams.set('rate', String(clamp(Number(returnInput.value), 1, 25)));
+        url.searchParams.set('years', String(Math.round(clamp(Number(yearsInput.value), 1, 40))));
+        window.history.replaceState(null, '', url.toString());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url.toString()).then(function () {
+            shareBtn.textContent = 'Copied!';
+            window.setTimeout(function () {
+              shareBtn.textContent = 'Copy Share Link';
+            }, 2000);
+          }).catch(function () {});
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'inflation') {
+        mode = 'inflation';
+      }
+      if (params.has('corpus')) {
+        const v = Math.round(clamp(Number(params.get('corpus')), 50000, 100000000));
+        corpusInput.value = corpusRange.value = String(v);
+      }
+      if (params.has('withdrawal')) {
+        const v = Math.round(clamp(Number(params.get('withdrawal')), 500, 500000));
+        withdrawalInput.value = withdrawalRange.value = String(v);
+      }
+      if (params.has('stepup')) {
+        const v = Math.round(clamp(Number(params.get('stepup')), 1, 15));
+        stepUpInput.value = stepUpRange.value = String(v);
+      }
+      if (params.has('rate')) {
+        const v = clamp(Number(params.get('rate')), 1, 25);
+        returnInput.value = returnRange.value = String(v);
+      }
+      if (params.has('years')) {
+        const v = Math.round(clamp(Number(params.get('years')), 1, 40));
+        yearsInput.value = yearsRange.value = String(v);
+      }
+
+      applyModeUI();
+      update();
+    })();
+  </script>
+</BaseLayout>

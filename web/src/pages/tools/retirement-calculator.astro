@@ -1,0 +1,1097 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { formatTimeIST, loadAllCategoryFeeds } from '../../lib/data';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath = '/tools/retirement-calculator/';
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+// Pull up to 3 real Personal Finance / Macro & Banking stories (deduplicated)
+const allFeeds = loadAllCategoryFeeds();
+const priorityOrder = [
+  'retirement-planning',
+  'personal-finance',
+  'economy-macroeconomics',
+  'sip-wealth-creation',
+];
+const relevantFeeds = allFeeds
+  .filter(
+    ({ category }) =>
+      category.desk_id === 'tax-wealth-desk' ||
+      category.desk_id === 'macro-banking-desk' ||
+      category.slug === 'sip-wealth-creation'
+  )
+  .sort((a, b) => {
+    const idxA = priorityOrder.indexOf(a.category.slug);
+    const idxB = priorityOrder.indexOf(b.category.slug);
+    return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+  });
+
+const seenHeadlines = new Set<string>();
+const relatedStories: Array<{
+  slug: string;
+  categorySlug: string;
+  categoryName: string;
+  headline: string;
+  sourceName: string;
+  publishedAt: string;
+}> = [];
+
+for (const { category, feed } of relevantFeeds) {
+  for (const art of feed.articles) {
+    const key = art.headline.trim().toLowerCase();
+    if (seenHeadlines.has(key)) continue;
+    seenHeadlines.add(key);
+    relatedStories.push({
+      slug: art.slug,
+      categorySlug: category.slug,
+      categoryName: category.name,
+      headline: art.headline,
+      sourceName: art.source_name,
+      publishedAt: art.published_at,
+    });
+    if (relatedStories.length >= 3) break;
+  }
+  if (relatedStories.length >= 3) break;
+}
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Inflation-Adjusted Retirement Calculator (India) — FinPulse24',
+  url: pageUrl,
+  applicationCategory: 'FinanceApplication',
+  isAccessibleForFree: true,
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  description:
+    'Calculate your inflation-adjusted retirement corpus, future monthly expenses, and required monthly SIP in India with our free FinPulse24 retirement planner.',
+};
+
+const howToJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Use the Inflation-Adjusted Retirement Planner',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Enter Ages and Monthly Expenses',
+      text: 'Enter your current age, target retirement age, life expectancy, and current monthly household expenses.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Set Inflation, Returns, and Existing Savings',
+      text: 'Set expected inflation (6% is a standard Indian long-term benchmark), pre-retirement return, post-retirement return, and any existing retirement savings.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Review Corpus and Required Monthly SIP',
+      text: 'Review your inflation-adjusted monthly expense at retirement, total corpus required, and the monthly SIP needed starting today.',
+    },
+  ],
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${siteBase}/tools/` },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Inflation-Adjusted Retirement Planner',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Inflation-Adjusted Retirement Calculator India (2026) | FinPulse24"
+  description="Calculate your inflation-adjusted retirement corpus, future monthly expenses, and required monthly SIP in India with our free FinPulse24 retirement planner."
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppJsonLd, howToJsonLd, breadcrumbJsonLd]}
+  showFooterNewsletter={false}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Page Header & Breadcrumb -->
+    <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
+        <span>›</span>
+        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Tools</a>
+        <span>›</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
+          Inflation-Adjusted Retirement Planner
+        </span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl min-w-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Financial Planning · Inflation-Indexed Corpus &amp; SIP
+          </div>
+          <h1 class="mt-2 break-words font-serif text-3xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+            Inflation-Adjusted Retirement Planner (India)
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Find out how much your monthly expenses will cost at retirement, the total corpus required, and the monthly SIP needed to get there.
+          </p>
+        </div>
+
+        <a
+          href="/tools/"
+          class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
+          ← All Financial Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Calculator Workspace -->
+    <section aria-label="Interactive Inflation-Adjusted Retirement Planner" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Timeline &amp; Assumptions
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              id="ret-share-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Copy Share Link
+            </button>
+            <button
+              id="ret-reset-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 space-y-5">
+          <!-- Ages Row -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <label for="ret-age-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Current Age
+                </label>
+                <input
+                  id="ret-age-input"
+                  type="number"
+                  min="18"
+                  max="60"
+                  step="1"
+                  value="30"
+                  inputmode="numeric"
+                  aria-label="Current Age"
+                  class="min-h-[36px] w-16 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="ret-age-range"
+                type="range"
+                min="18"
+                max="60"
+                step="1"
+                value="30"
+                aria-label="Current Age slider"
+                class="mt-1.5 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <label for="ret-retage-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Retire Age
+                </label>
+                <input
+                  id="ret-retage-input"
+                  type="number"
+                  min="40"
+                  max="75"
+                  step="1"
+                  value="60"
+                  inputmode="numeric"
+                  aria-label="Target Retirement Age"
+                  class="min-h-[36px] w-16 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="ret-retage-range"
+                type="range"
+                min="40"
+                max="75"
+                step="1"
+                value="60"
+                aria-label="Target Retirement Age slider"
+                class="mt-1.5 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <label for="ret-life-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Life Exp.
+                </label>
+                <input
+                  id="ret-life-input"
+                  type="number"
+                  min="65"
+                  max="100"
+                  step="1"
+                  value="85"
+                  inputmode="numeric"
+                  aria-label="Life Expectancy Age"
+                  class="min-h-[36px] w-16 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="ret-life-range"
+                type="range"
+                min="65"
+                max="100"
+                step="1"
+                value="85"
+                aria-label="Life Expectancy slider"
+                class="mt-1.5 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+          </div>
+
+          <!-- Current Monthly Expenses -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="ret-exp-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Current Monthly Expenses
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="ret-exp-input"
+                  type="number"
+                  min="10000"
+                  max="1000000"
+                  step="2500"
+                  value="50000"
+                  inputmode="numeric"
+                  aria-label="Current Monthly Expenses in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="ret-exp-range"
+              type="range"
+              min="10000"
+              max="1000000"
+              step="2500"
+              value="50000"
+              aria-label="Current Monthly Expenses slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Inflation Rate -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="ret-inf-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Expected Inflation Rate (% p.a.)
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="ret-inf-input"
+                  type="number"
+                  min="3.0"
+                  max="12.0"
+                  step="0.5"
+                  value="6.0"
+                  inputmode="decimal"
+                  aria-label="Expected Inflation Rate Percentage"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-7 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">%</span>
+              </div>
+            </div>
+            <input
+              id="ret-inf-range"
+              type="range"
+              min="3.0"
+              max="12.0"
+              step="0.5"
+              value="6.0"
+              aria-label="Expected Inflation Rate slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Pre & Post Retirement Returns -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="ret-pre-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Pre-Retire Return (%)
+                </label>
+                <input
+                  id="ret-pre-input"
+                  type="number"
+                  min="6.0"
+                  max="18.0"
+                  step="0.5"
+                  value="12.0"
+                  inputmode="decimal"
+                  aria-label="Pre-Retirement Expected Return Percentage"
+                  class="min-h-[38px] w-20 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="ret-pre-range"
+                type="range"
+                min="6.0"
+                max="18.0"
+                step="0.5"
+                value="12.0"
+                aria-label="Pre-Retirement Return slider"
+                class="mt-2 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="ret-post-input" class="text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                  Post-Retire Return (%)
+                </label>
+                <input
+                  id="ret-post-input"
+                  type="number"
+                  min="4.0"
+                  max="12.0"
+                  step="0.5"
+                  value="8.0"
+                  inputmode="decimal"
+                  aria-label="Post-Retirement Expected Return Percentage"
+                  class="min-h-[38px] w-20 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-2 py-1 text-right font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+              <input
+                id="ret-post-range"
+                type="range"
+                min="4.0"
+                max="12.0"
+                step="0.5"
+                value="8.0"
+                aria-label="Post-Retirement Return slider"
+                class="mt-2 h-5 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+              />
+            </div>
+          </div>
+
+          <!-- Existing Retirement Savings -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="ret-saved-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Existing Retirement Savings
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="ret-saved-input"
+                  type="number"
+                  min="0"
+                  max="100000000"
+                  step="50000"
+                  value="0"
+                  inputmode="numeric"
+                  aria-label="Existing Retirement Savings in Rupees"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="ret-saved-range"
+              type="range"
+              min="0"
+              max="100000000"
+              step="50000"
+              value="0"
+              aria-label="Existing Retirement Savings slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Outputs, Donut Chart & Schedule (7 cols) -->
+      <div class="min-w-0 space-y-6 lg:col-span-7">
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 dark:border-[#222733]">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Retirement Corpus Blueprint
+            </span>
+            <span id="ret-horizon-pill" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              30 yrs to save · 25 yrs in retirement
+            </span>
+          </div>
+
+          <!-- Conditional Green Funded Banner / Real Return Warning -->
+          <div
+            id="ret-funded-banner"
+            class="mt-4 hidden rounded-md border border-[#0F5132]/30 bg-[#0F5132]/10 px-4 py-3 text-xs font-semibold leading-relaxed text-[#0F5132] dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300"
+          >
+            Your existing retirement savings are projected to cover 100% of your required corpus — ₹0 additional monthly SIP needed.
+          </div>
+
+          <div
+            id="ret-realrate-warning"
+            class="mt-4 hidden rounded-md border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-xs font-medium leading-relaxed text-amber-900 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-300"
+          >
+            Your post-retirement return does not beat inflation—a larger corpus is required to preserve purchasing power.
+          </div>
+
+          <!-- Primary Outputs + Inline SVG Donut Chart -->
+          <div class="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_170px]">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Required Retirement Corpus
+                </div>
+                <div id="out-ret-corpus-compact" class="mt-1.5 break-words font-mono text-2xl font-bold text-[#0F172A] dark:text-white">
+                  ₹6.95 Cr
+                </div>
+                <div id="out-ret-corpus-full" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  ₹6,94,68,933
+                </div>
+              </div>
+
+              <div class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                  Required Monthly SIP
+                </div>
+                <div id="out-ret-sip" class="mt-1.5 break-words font-mono text-2xl font-bold text-[#0F5132] dark:text-emerald-400">
+                  ₹22,548/mo
+                </div>
+                <div id="out-ret-sip-sub" class="mt-0.5 font-mono text-xs text-slate-600 dark:text-slate-300">
+                  For 30 years @ 12.0% p.a.
+                </div>
+              </div>
+
+              <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+                <div id="ret-exp-label" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Monthly Expense at Age 60
+                </div>
+                <div id="out-ret-mexp" class="mt-1.5 break-words font-mono text-lg font-bold text-[#0F172A] dark:text-white">
+                  ₹2,87,175/mo
+                </div>
+                <div id="out-ret-mult" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  5.74× today's expense
+                </div>
+              </div>
+
+              <div id="ret-existing-card" class="hidden min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  FV of Existing Savings
+                </div>
+                <div id="out-ret-fv-saved" class="mt-1.5 break-words font-mono text-lg font-bold text-[#0F5132] dark:text-emerald-400">
+                  ₹0
+                </div>
+                <div id="out-ret-shortfall-sub" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  Shortfall: ₹6.95 Cr
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline SVG Donut Chart -->
+            <div class="flex flex-col items-center justify-center">
+              <svg
+                id="ret-donut-svg"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-label="Donut chart showing retirement corpus funding breakdown"
+                class="h-32 w-32"
+              >
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  class="stroke-slate-200 dark:stroke-slate-800"
+                ></circle>
+                <circle
+                  id="ret-donut-arc"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  stroke-dasharray="244 276.46"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 60 60)"
+                  class="stroke-[#0F5132] transition-all duration-300 dark:stroke-emerald-400"
+                ></circle>
+                <text
+                  id="ret-donut-pct"
+                  x="60"
+                  y="57"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="15"
+                  font-weight="700"
+                >
+                  88.3%
+                </text>
+                <text
+                  id="ret-donut-sublabel"
+                  x="60"
+                  y="72"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  fill-opacity="0.6"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="8.5"
+                >
+                  GAINS
+                </text>
+              </svg>
+              <div class="mt-1.5 flex items-center gap-3 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                <span id="ret-leg-1" class="inline-flex items-center gap-1">
+                  <span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> Principal
+                </span>
+                <span id="ret-leg-2" class="inline-flex items-center gap-1">
+                  <span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Gains
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collapsible Age-by-Age Accumulation & Drawdown Schedule -->
+          <details class="mt-6 border-t border-[#E5E7EB] pt-5 dark:border-[#222733]">
+            <summary class="cursor-pointer select-none font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+              Age-by-Age Accumulation &amp; Retirement Drawdown Table
+            </summary>
+            <div class="mt-3 overflow-x-auto">
+              <table class="w-full min-w-[540px] border-collapse text-left text-xs">
+                <thead>
+                  <tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">
+                    <th class="px-3 py-2.5">Age</th>
+                    <th class="px-3 py-2.5">Phase</th>
+                    <th class="px-3 py-2.5 text-right">Annual Expense (Infl.)</th>
+                    <th class="px-3 py-2.5 text-right">Year-End Corpus</th>
+                  </tr>
+                </thead>
+                <tbody id="ret-schedule-body" class="divide-y divide-[#E5E7EB] font-mono text-xs dark:divide-[#222733]"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Educational Content (SEO-Based H2 Headings) -->
+    <section class="mt-12 space-y-8 border-t border-[#E5E7EB] pt-8 dark:border-[#222733]">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            How to Use the Inflation-Adjusted Retirement Planner
+          </h2>
+          <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              Enter your current age, target retirement age, life expectancy, and current monthly household expenses.
+            </li>
+            <li>
+              Set expected inflation (6% is a standard Indian long-term benchmark), pre-retirement return, post-retirement return, and any existing retirement savings.
+            </li>
+            <li>
+              Review your inflation-adjusted monthly expense at retirement, total corpus required, and the monthly SIP needed starting today.
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            Retirement Corpus Formula &amp; Key Assumptions
+          </h2>
+          <div class="mt-3 space-y-1.5 rounded border border-[#E5E7EB] bg-white px-3.5 py-2.5 font-mono text-xs text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-emerald-300">
+            <div>Future Expense = Current Expense × (1 + Inflation)^Years</div>
+            <div>Real Return = [(1 + Post-Retirement Return) / (1 + Inflation)] − 1</div>
+          </div>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              <strong>Inflation-Linked Withdrawals:</strong> Assumes your annual retirement expenses continue rising at the selected inflation rate throughout retirement.
+            </li>
+            <li>
+              <strong>Pre-Tax Projections:</strong> Excludes capital gains tax on equity/debt redemptions and income tax on post-retirement withdrawals.
+            </li>
+            <li>
+              <strong>Lifestyle &amp; Healthcare Buffer:</strong> Standard CPI inflation may understate urban healthcare inflation; consider testing a 6.5%–7% inflation rate for added safety.
+            </li>
+          </ul>
+          <p class="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            <em>Default inflation rate (6.0%) aligns with India's latest headline CPI reading of 6.09% (Oct 2026) and the RBI's December 2026 near-term inflation outlook.</em>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Key Retirement Planning Terms Explained
+        </h2>
+        <div class="mt-3 overflow-x-auto border border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
+          <table class="w-full min-w-[540px] border-collapse text-left text-sm">
+            <tbody class="divide-y divide-[#E5E7EB] dark:divide-[#222733]">
+              <tr>
+                <th class="w-52 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Real Rate of Return
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  Your investment return after adjusting for inflation, measuring actual growth in purchasing power.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-52 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Retirement Corpus
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  The total lump sum required on the day you retire to fund all future living expenses without running out of money.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-52 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Longevity Risk
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  The risk of outliving your retirement savings due to longer life expectancy or higher-than-expected inflation.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-52 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Accumulation vs. Drawdown Phase
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  The working years when you build wealth via SIPs versus the retirement years when you withdraw from your corpus.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Related Tools & Stories -->
+      <div class="grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
+        <div>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Related Tools
+          </span>
+          <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <a
+              href="/tools/sip-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              SIP &amp; Step-Up SIP Calculator →
+            </a>
+            <a
+              href="/tools/swp-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              SWP Withdrawal Planner →
+            </a>
+            <a
+              href="/tools/ppf-nps-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              PPF &amp; NPS Estimator →
+            </a>
+            <a
+              href="/tools/cagr-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Lumpsum &amp; CAGR Calculator →
+            </a>
+          </div>
+        </div>
+
+        {relatedStories.length > 0 && (
+          <div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Related Personal Finance &amp; Macro Stories
+            </span>
+            <ul class="mt-3 divide-y divide-[#E5E7EB] rounded border border-[#E5E7EB] bg-white dark:divide-[#222733] dark:border-[#222733] dark:bg-[#12151C]">
+              {relatedStories.map((story) => (
+                <li class="min-w-0">
+                  <a
+                    href={`/${story.categorySlug}/${story.slug}/`}
+                    class="group block px-4 py-3 transition hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]"
+                  >
+                    <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                      {story.categoryName} · {story.sourceName} · {formatTimeIST(story.publishedAt)}
+                    </div>
+                    <div class="mt-1 font-serif text-sm font-semibold leading-snug text-[#0F172A] group-hover:text-[#0F5132] dark:text-slate-100 dark:group-hover:text-emerald-400">
+                      {story.headline}
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Weekly Newsletter -->
+    <div class="mt-10">
+      <NewsletterSignup placement="tool" interest="Retirement Planner" />
+    </div>
+
+    <!-- Disclaimer -->
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+      FinPulse24 is independent financial intelligence and not a SEBI-registered advisor. Projections are illustrative and not investment advice.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatCompactINR(val) {
+        if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
+        if (val >= 100000) return `₹${(val / 100000).toFixed(2)} L`;
+        return inrFmt.format(Math.round(val));
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      const ageRange = document.getElementById('ret-age-range');
+      const ageInput = document.getElementById('ret-age-input');
+      const retAgeRange = document.getElementById('ret-retage-range');
+      const retAgeInput = document.getElementById('ret-retage-input');
+      const lifeRange = document.getElementById('ret-life-range');
+      const lifeInput = document.getElementById('ret-life-input');
+
+      const expRange = document.getElementById('ret-exp-range');
+      const expInput = document.getElementById('ret-exp-input');
+      const infRange = document.getElementById('ret-inf-range');
+      const infInput = document.getElementById('ret-inf-input');
+      const preRange = document.getElementById('ret-pre-range');
+      const preInput = document.getElementById('ret-pre-input');
+      const postRange = document.getElementById('ret-post-range');
+      const postInput = document.getElementById('ret-post-input');
+      const savedRange = document.getElementById('ret-saved-range');
+      const savedInput = document.getElementById('ret-saved-input');
+
+      const resetBtn = document.getElementById('ret-reset-btn');
+      const shareBtn = document.getElementById('ret-share-btn');
+
+      function enforceAgeOrder(changed) {
+        let cur = Math.round(clamp(Number(ageInput.value), 18, 60));
+        let ret = Math.round(clamp(Number(retAgeInput.value), 40, 75));
+        let life = Math.round(clamp(Number(lifeInput.value), 65, 100));
+
+        if (changed === 'age' && ret <= cur) {
+          ret = Math.min(75, cur + 1);
+        }
+        if (ret <= cur) {
+          ret = Math.min(75, Math.max(40, cur + 1));
+          if (ret <= cur) cur = ret - 1;
+        }
+        if (life <= ret) {
+          life = Math.min(100, Math.max(65, ret + 1));
+        }
+
+        ageInput.value = ageRange.value = String(cur);
+        retAgeInput.value = retAgeRange.value = String(ret);
+        lifeInput.value = lifeRange.value = String(life);
+      }
+
+      function computeRetirement(params) {
+        const yearsToRetire = Math.max(1, params.retAge - params.age);
+        const retirementYears = Math.max(1, params.life - params.retAge);
+        const inf = params.inf / 100;
+        const preR = params.pre / 100;
+        const postR = params.post / 100;
+
+        // Step 1
+        const monthlyExpenseAtRetirement = params.exp * Math.pow(1 + inf, yearsToRetire);
+        const annualExpenseAtRetirement = monthlyExpenseAtRetirement * 12;
+
+        // Step 2
+        const realRate = (1 + postR) / (1 + inf) - 1;
+        let requiredCorpus;
+        if (Math.abs(realRate) < 1e-9) {
+          requiredCorpus = annualExpenseAtRetirement * retirementYears;
+        } else {
+          requiredCorpus =
+            annualExpenseAtRetirement *
+            ((1 - Math.pow(1 + realRate, -retirementYears)) / realRate) *
+            (1 + realRate);
+        }
+
+        // Step 3
+        const fvExistingSavings = params.saved * Math.pow(1 + preR, yearsToRetire);
+        const corpusShortfall = Math.max(0, requiredCorpus - fvExistingSavings);
+
+        // Step 4
+        const monthsToRetire = yearsToRetire * 12;
+        const monthlyPreRate = preR === 0 ? 0 : Math.pow(1 + preR, 1 / 12) - 1;
+        let requiredMonthlySip = 0;
+        if (corpusShortfall > 0) {
+          if (monthlyPreRate === 0) {
+            requiredMonthlySip = corpusShortfall / monthsToRetire;
+          } else {
+            const fvFactor =
+              ((Math.pow(1 + monthlyPreRate, monthsToRetire) - 1) / monthlyPreRate) *
+              (1 + monthlyPreRate);
+            requiredMonthlySip = corpusShortfall / fvFactor;
+          }
+        }
+
+        // Step 5: Year-by-year accumulation & drawdown snapshots
+        const schedule = [];
+        let bal = params.saved;
+        for (let y = 1; y <= yearsToRetire; y++) {
+          for (let m = 0; m < 12; m++) {
+            bal = (bal + requiredMonthlySip) * (1 + monthlyPreRate);
+          }
+          schedule.push({
+            age: params.age + y,
+            phase: 'Accumulation',
+            annualExpense: params.exp * 12 * Math.pow(1 + inf, y),
+            closingCorpus: bal,
+          });
+        }
+
+        for (let k = 0; k < retirementYears; k++) {
+          const yrExpense = annualExpenseAtRetirement * Math.pow(1 + inf, k);
+          bal = Math.max(0, (bal - yrExpense) * (1 + postR));
+          schedule.push({
+            age: params.retAge + k + 1,
+            phase: 'Retirement',
+            annualExpense: yrExpense,
+            closingCorpus: bal,
+          });
+        }
+
+        return {
+          yearsToRetire,
+          retirementYears,
+          monthlyExpenseAtRetirement,
+          expenseMultiplier: monthlyExpenseAtRetirement / params.exp,
+          requiredCorpus,
+          fvExistingSavings,
+          corpusShortfall,
+          requiredMonthlySip,
+          totalSipInvested: requiredMonthlySip * monthsToRetire,
+          schedule,
+        };
+      }
+
+      function update() {
+        const state = {
+          age: Math.round(clamp(Number(ageInput.value), 18, 60)),
+          retAge: Math.round(clamp(Number(retAgeInput.value), 40, 75)),
+          life: Math.round(clamp(Number(lifeInput.value), 65, 100)),
+          exp: clamp(Number(expInput.value), 10000, 1000000),
+          inf: clamp(Number(infInput.value), 3.0, 12.0),
+          pre: clamp(Number(preInput.value), 6.0, 18.0),
+          post: clamp(Number(postInput.value), 4.0, 12.0),
+          saved: clamp(Number(savedInput.value), 0, 100000000),
+        };
+        if (state.retAge <= state.age) state.retAge = state.age + 1;
+        if (state.life <= state.retAge) state.life = state.retAge + 1;
+
+        const res = computeRetirement(state);
+
+        document.getElementById('ret-horizon-pill').textContent =
+          `${res.yearsToRetire} yrs to save · ${res.retirementYears} yrs in retirement`;
+
+        document.getElementById('ret-funded-banner').classList.toggle('hidden', res.corpusShortfall > 0);
+        document.getElementById('ret-realrate-warning').classList.toggle('hidden', state.post > state.inf);
+
+        document.getElementById('out-ret-corpus-compact').textContent = formatCompactINR(res.requiredCorpus);
+        document.getElementById('out-ret-corpus-full').textContent = inrFmt.format(Math.round(res.requiredCorpus));
+
+        document.getElementById('out-ret-sip').textContent = `${inrFmt.format(Math.round(res.requiredMonthlySip))}/mo`;
+        document.getElementById('out-ret-sip-sub').textContent =
+          res.corpusShortfall === 0
+            ? 'Fully funded by existing savings'
+            : `For ${res.yearsToRetire} years @ ${state.pre.toFixed(1)}% p.a.`;
+
+        document.getElementById('ret-exp-label').textContent = `Monthly Expense at Age ${state.retAge}`;
+        document.getElementById('out-ret-mexp').textContent = `${inrFmt.format(Math.round(res.monthlyExpenseAtRetirement))}/mo`;
+        document.getElementById('out-ret-mult').textContent = `${res.expenseMultiplier.toFixed(2)}× today's expense`;
+
+        const existingCard = document.getElementById('ret-existing-card');
+        if (state.saved > 0) {
+          existingCard.classList.remove('hidden');
+          document.getElementById('out-ret-fv-saved').textContent = formatCompactINR(res.fvExistingSavings);
+          document.getElementById('out-ret-shortfall-sub').textContent =
+            res.corpusShortfall > 0
+              ? `Shortfall: ${formatCompactINR(res.corpusShortfall)}`
+              : 'Surplus covered 100%';
+        } else {
+          existingCard.classList.add('hidden');
+        }
+
+        // Inline SVG Donut Chart
+        const circ = 2 * Math.PI * 44;
+        const donutArc = document.getElementById('ret-donut-arc');
+        const donutPct = document.getElementById('ret-donut-pct');
+        const donutSub = document.getElementById('ret-donut-sublabel');
+        const leg1 = document.getElementById('ret-leg-1');
+        const leg2 = document.getElementById('ret-leg-2');
+
+        if (state.saved > 0) {
+          const existingShare =
+            res.requiredCorpus > 0 ? Math.min(1, res.fvExistingSavings / res.requiredCorpus) : 1;
+          donutArc.setAttribute('stroke-dasharray', `${(existingShare * circ).toFixed(2)} ${circ.toFixed(2)}`);
+          donutPct.textContent = `${Math.round(existingShare * 100)}%`;
+          donutSub.textContent = 'EXISTING';
+          leg1.innerHTML = '<span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> New SIP';
+          leg2.innerHTML = '<span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Existing';
+        } else {
+          const totalOutlay = res.totalSipInvested;
+          const gainsShare =
+            res.requiredCorpus > 0 ? Math.max(0, 1 - totalOutlay / res.requiredCorpus) : 0;
+          donutArc.setAttribute('stroke-dasharray', `${(gainsShare * circ).toFixed(2)} ${circ.toFixed(2)}`);
+          donutPct.textContent = `${(gainsShare * 100).toFixed(1)}%`;
+          donutSub.textContent = 'GAINS';
+          leg1.innerHTML = '<span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> SIP Outlay';
+          leg2.innerHTML = '<span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Gains';
+        }
+
+        const schedBody = document.getElementById('ret-schedule-body');
+        if (schedBody) {
+          schedBody.innerHTML = res.schedule
+            .map(
+              (r) =>
+                `<tr class="${r.age === state.retAge ? 'bg-[#0F5132]/[0.06] font-semibold dark:bg-emerald-400/[0.08]' : 'hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]'}">` +
+                `<td class="px-3 py-2 font-semibold text-[#0F172A] dark:text-white">Age ${r.age}</td>` +
+                `<td class="px-3 py-2 text-slate-600 dark:text-slate-300">${r.phase}</td>` +
+                `<td class="px-3 py-2 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(r.annualExpense))}</td>` +
+                `<td class="px-3 py-2 text-right font-bold text-[#0F5132] dark:text-emerald-400">${formatCompactINR(r.closingCorpus)}</td>` +
+                '</tr>'
+            )
+            .join('');
+        }
+      }
+
+      function bindPair(rangeEl, inputEl, min, max, integerOnly, ageKey) {
+        rangeEl.addEventListener('input', () => {
+          inputEl.value = rangeEl.value;
+          if (ageKey) enforceAgeOrder(ageKey);
+          update();
+        });
+        inputEl.addEventListener('input', () => {
+          const val = Number(inputEl.value);
+          if (Number.isFinite(val) && val >= min && val <= max) {
+            rangeEl.value = String(integerOnly ? Math.round(val) : val);
+            if (!ageKey) update();
+            else {
+              const cur = Number(ageInput.value);
+              const ret = Number(retAgeInput.value);
+              const life = Number(lifeInput.value);
+              if (ret > cur && life > ret) update();
+            }
+          }
+        });
+        inputEl.addEventListener('blur', () => {
+          let val = clamp(Number(inputEl.value), min, max);
+          if (integerOnly) val = Math.round(val);
+          inputEl.value = String(val);
+          rangeEl.value = String(val);
+          if (ageKey) enforceAgeOrder(ageKey);
+          update();
+        });
+      }
+
+      bindPair(ageRange, ageInput, 18, 60, true, 'age');
+      bindPair(retAgeRange, retAgeInput, 40, 75, true, 'retAge');
+      bindPair(lifeRange, lifeInput, 65, 100, true, 'life');
+      bindPair(expRange, expInput, 10000, 1000000, true, null);
+      bindPair(infRange, infInput, 3.0, 12.0, false, null);
+      bindPair(preRange, preInput, 6.0, 18.0, false, null);
+      bindPair(postRange, postInput, 4.0, 12.0, false, null);
+      bindPair(savedRange, savedInput, 0, 100000000, true, null);
+
+      resetBtn.addEventListener('click', () => {
+        ageRange.value = ageInput.value = '30';
+        retAgeRange.value = retAgeInput.value = '60';
+        lifeRange.value = lifeInput.value = '85';
+        expRange.value = expInput.value = '50000';
+        infRange.value = infInput.value = '6.0';
+        preRange.value = preInput.value = '12.0';
+        postRange.value = postInput.value = '8.0';
+        savedRange.value = savedInput.value = '0';
+        update();
+      });
+
+      shareBtn.addEventListener('click', () => {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('age', ageInput.value);
+        url.searchParams.set('retAge', retAgeInput.value);
+        url.searchParams.set('life', lifeInput.value);
+        url.searchParams.set('exp', expInput.value);
+        url.searchParams.set('inf', infInput.value);
+        url.searchParams.set('pre', preInput.value);
+        url.searchParams.set('post', postInput.value);
+        url.searchParams.set('saved', savedInput.value);
+        window.history.replaceState(null, '', url.toString());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(url.toString())
+            .then(() => {
+              shareBtn.textContent = 'Copied!';
+              window.setTimeout(() => {
+                shareBtn.textContent = 'Copy Share Link';
+              }, 2000);
+            })
+            .catch(() => {});
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const paramMappings = [
+        ['age', ageInput, ageRange, 18, 60, true],
+        ['retAge', retAgeInput, retAgeRange, 40, 75, true],
+        ['life', lifeInput, lifeRange, 65, 100, true],
+        ['exp', expInput, expRange, 10000, 1000000, true],
+        ['inf', infInput, infRange, 3.0, 12.0, false],
+        ['pre', preInput, preRange, 6.0, 18.0, false],
+        ['post', postInput, postRange, 4.0, 12.0, false],
+        ['saved', savedInput, savedRange, 0, 100000000, true],
+      ];
+      paramMappings.forEach(([key, inp, rng, mn, mx, isInt]) => {
+        if (params.has(key)) {
+          let v = clamp(Number(params.get(key)), mn, mx);
+          if (isInt) v = Math.round(v);
+          inp.value = rng.value = String(v);
+        }
+      });
+
+      enforceAgeOrder('age');
+      update();
+    })();
+  </script>
+</BaseLayout>

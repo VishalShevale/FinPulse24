@@ -1,0 +1,1072 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { formatTimeIST, loadAllCategoryFeeds } from '../../lib/data';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath = '/tools/credit-card-payoff-calculator/';
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+// Pull up to 3 real Banking & Economy / Tax & Wealth stories (prioritizing credit-card & banking)
+const allFeeds = loadAllCategoryFeeds();
+const priorityOrder = [
+  'credit-card',
+  'banking',
+  'loans-borrowing',
+  'personal-finance',
+  'taxation-income-tax',
+];
+const relevantFeeds = allFeeds
+  .filter(
+    ({ category }) =>
+      category.desk_id === 'macro-banking-desk' || category.desk_id === 'tax-wealth-desk'
+  )
+  .sort((a, b) => {
+    const idxA = priorityOrder.indexOf(a.category.slug);
+    const idxB = priorityOrder.indexOf(b.category.slug);
+    const rankA = idxA === -1 ? 99 : idxA;
+    const rankB = idxB === -1 ? 99 : idxB;
+    return rankA - rankB;
+  });
+
+const seenHeadlines = new Set<string>();
+const relatedStories: Array<{
+  slug: string;
+  categorySlug: string;
+  categoryName: string;
+  headline: string;
+  sourceName: string;
+  publishedAt: string;
+}> = [];
+
+for (const { category, feed } of relevantFeeds) {
+  for (const art of feed.articles) {
+    const key = art.headline.trim().toLowerCase();
+    if (seenHeadlines.has(key)) continue;
+    seenHeadlines.add(key);
+    relatedStories.push({
+      slug: art.slug,
+      categorySlug: category.slug,
+      categoryName: category.name,
+      headline: art.headline,
+      sourceName: art.source_name,
+      publishedAt: art.published_at,
+    });
+    if (relatedStories.length >= 3) break;
+  }
+  if (relatedStories.length >= 3) break;
+}
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Credit Card Interest & Payoff Planner (India) — FinPulse24',
+  url: pageUrl,
+  applicationCategory: 'FinanceApplication',
+  isAccessibleForFree: true,
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  description:
+    'Calculate credit card interest with 18% GST, payoff timeline, and total cost of paying only the Minimum Amount Due in India.',
+};
+
+const howToJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Use the Credit Card Payoff Planner',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Select Payoff Mode',
+      text: 'Choose Fixed Monthly Payment (to find your debt-free date) or Target Payoff Timeline (to find the monthly payment required).',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Enter Card Balance, Rate, and GST',
+      text: 'Enter your outstanding balance, your card monthly interest rate (check your MITC; typically 3.5%–3.75% p.m.), and keep 18% GST enabled.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Review Savings vs Minimum Amount Due',
+      text: 'Review your payoff timeline, total finance charges, and how much you save versus paying only the 5% Minimum Amount Due.',
+    },
+  ],
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${siteBase}/tools/` },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Credit Card Interest & Payoff Planner',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Credit Card Interest & Payoff Calculator India (2026) | FinPulse24"
+  description="Calculate credit card interest with 18% GST, payoff timeline, and total cost of paying only the Minimum Amount Due in India. Free FinPulse24 payoff planner."
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppJsonLd, howToJsonLd, breadcrumbJsonLd]}
+  showFooterNewsletter={false}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Page Header & Breadcrumb -->
+    <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
+        <span>›</span>
+        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Tools</a>
+        <span>›</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
+          Credit Card Interest &amp; Payoff Planner
+        </span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl min-w-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Banking &amp; Credit · Revolving Debt &amp; 18% GST
+          </div>
+          <h1 class="mt-2 break-words font-serif text-3xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+            Credit Card Interest &amp; Payoff Planner (India)
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Estimate your debt-free timeline, total finance charges including 18% GST, and how much you save by paying more than the Minimum Amount Due.
+          </p>
+        </div>
+
+        <a
+          href="/tools/"
+          class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
+          ← All Financial Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Calculator Workspace -->
+    <section aria-label="Interactive Credit Card Payoff Planner" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Card Balance &amp; Plan
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              id="cc-share-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Copy Share Link
+            </button>
+            <button
+              id="cc-reset-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="mt-5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Planning Mode
+          </span>
+          <div
+            role="group"
+            aria-label="Credit card payoff planning mode"
+            class="mt-2 grid grid-cols-1 gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAF8] p-1 sm:grid-cols-2 dark:border-[#222733] dark:bg-[#0B0D11]"
+          >
+            <button
+              id="mode-fixed-btn"
+              type="button"
+              data-cc-mode="fixed"
+              aria-pressed="true"
+              class="min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold transition"
+            >
+              Fixed Monthly Payment
+            </button>
+            <button
+              id="mode-target-btn"
+              type="button"
+              data-cc-mode="target"
+              aria-pressed="false"
+              class="min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold transition"
+            >
+              Target Payoff Timeline
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-5">
+          <!-- Current Card Balance -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="cc-balance-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Current Card Balance
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="cc-balance-input"
+                  type="number"
+                  min="5000"
+                  max="2500000"
+                  step="1000"
+                  value="50000"
+                  inputmode="numeric"
+                  aria-label="Current Card Balance in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="cc-balance-range"
+              type="range"
+              min="5000"
+              max="2500000"
+              step="1000"
+              value="50000"
+              aria-label="Current Card Balance slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Monthly Interest Rate -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <label for="cc-rate-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                  Monthly Interest Rate (% p.m.)
+                </label>
+                <div id="cc-apr-inline" class="mt-0.5 font-mono text-[11px] text-[#0F5132] dark:text-emerald-400">
+                  Simple APR: 42.0% p.a.
+                </div>
+              </div>
+              <div class="relative flex items-center">
+                <input
+                  id="cc-rate-input"
+                  type="number"
+                  min="1.0"
+                  max="4.5"
+                  step="0.05"
+                  value="3.50"
+                  inputmode="decimal"
+                  aria-label="Monthly Interest Rate Percentage"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-7 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">%</span>
+              </div>
+            </div>
+            <input
+              id="cc-rate-range"
+              type="range"
+              min="1.0"
+              max="4.5"
+              step="0.05"
+              value="3.50"
+              aria-label="Monthly Interest Rate slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Include 18% GST Toggle -->
+          <div class="flex items-center justify-between gap-3 rounded-md border border-[#E5E7EB] bg-[#FAFAF8] px-3.5 py-3 dark:border-[#222733] dark:bg-[#0B0D11]">
+            <div>
+              <label for="cc-gst-toggle" class="cursor-pointer text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Include 18% GST on Interest
+              </label>
+              <p class="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                Mandatory on Indian card finance charges
+              </p>
+            </div>
+            <input
+              id="cc-gst-toggle"
+              type="checkbox"
+              checked
+              aria-label="Include 18% GST on Interest"
+              class="h-5 w-5 shrink-0 cursor-pointer rounded border-slate-300 accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Mode 1 Input: Monthly Payment -->
+          <div id="cc-payment-group">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="cc-payment-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Monthly Payment
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="cc-payment-input"
+                  type="number"
+                  min="500"
+                  max="500000"
+                  step="500"
+                  value="5000"
+                  inputmode="numeric"
+                  aria-label="Monthly Payment in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="cc-payment-range"
+              type="range"
+              min="500"
+              max="500000"
+              step="500"
+              value="5000"
+              aria-label="Monthly Payment slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Mode 2 Input: Target Months to Clear -->
+          <div id="cc-months-group" class="hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="cc-months-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Target Months to Clear
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="cc-months-input"
+                  type="number"
+                  min="2"
+                  max="60"
+                  step="1"
+                  value="12"
+                  inputmode="numeric"
+                  aria-label="Target Months to Clear"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-10 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">Mos</span>
+              </div>
+            </div>
+            <input
+              id="cc-months-range"
+              type="range"
+              min="2"
+              max="60"
+              step="1"
+              value="12"
+              aria-label="Target Months slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Outputs, Donut Chart & Schedule (7 cols) -->
+      <div class="min-w-0 space-y-6 lg:col-span-7">
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 dark:border-[#222733]">
+            <span id="cc-result-badge" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Fixed Payment Payoff Plan
+            </span>
+            <span id="cc-eff-rate-pill" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              Effective monthly rate: 4.13% (incl. 18% GST)
+            </span>
+          </div>
+
+          <!-- Negative Amortization Warning Banner -->
+          <div
+            id="cc-neg-amort-banner"
+            class="mt-4 hidden rounded-md border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs font-semibold leading-relaxed text-rose-800 dark:border-rose-400/35 dark:bg-rose-400/10 dark:text-rose-300 sm:text-sm"
+          >
+            Negative amortization warning
+          </div>
+
+          <!-- Primary Outputs + Inline SVG Donut Chart -->
+          <div class="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_170px]">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:grid-cols-1 xl:grid-cols-3">
+              <div class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+                <div id="cc-primary-label" class="font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                  Payoff Time
+                </div>
+                <div id="out-cc-primary" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F5132] dark:text-emerald-400">
+                  14 months
+                </div>
+                <div id="out-cc-primary-sub" class="mt-0.5 font-mono text-xs text-slate-600 dark:text-slate-300">
+                  1 yr, 2 mos
+                </div>
+              </div>
+
+              <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+                <div id="cc-charges-label" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Total Interest + GST
+                </div>
+                <div id="out-cc-charges" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                  ₹15,832
+                </div>
+                <div id="out-cc-charges-sub" class="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  ₹13,417 int + ₹2,415 GST
+                </div>
+              </div>
+
+              <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Total Amount Paid
+                </div>
+                <div id="out-cc-total" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                  ₹65,832
+                </div>
+                <div id="out-cc-total-sub" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  ₹50,000 principal
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline SVG Donut Chart -->
+            <div class="flex flex-col items-center justify-center">
+              <svg
+                id="cc-donut-svg"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-label="Donut chart comparing Original Principal versus Total Interest and GST"
+                class="h-32 w-32"
+              >
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  class="stroke-amber-600/80 dark:stroke-amber-400/80"
+                ></circle>
+                <circle
+                  id="cc-donut-principal"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  stroke-dasharray="210 276.46"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 60 60)"
+                  class="stroke-[#0F5132] transition-all duration-300 dark:stroke-emerald-400"
+                ></circle>
+                <text
+                  id="cc-donut-pct"
+                  x="60"
+                  y="57"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="15"
+                  font-weight="700"
+                >
+                  76%
+                </text>
+                <text
+                  id="cc-donut-sublabel"
+                  x="60"
+                  y="72"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  fill-opacity="0.6"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="8.5"
+                >
+                  PRINCIPAL
+                </text>
+              </svg>
+              <div class="mt-1.5 flex items-center gap-3 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1">
+                  <span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Principal
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="h-2 w-2 rounded-full bg-amber-600 dark:bg-amber-400"></span> Int + GST
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minimum Amount Due Trap Callout -->
+          <div
+            id="cc-mad-callout"
+            class="mt-5 rounded border border-[#0F5132]/25 bg-[#0F5132]/[0.05] px-4 py-3 text-xs leading-relaxed text-[#0F172A] dark:border-emerald-400/25 dark:bg-emerald-400/[0.06] dark:text-slate-200"
+          >
+            Calculating Minimum Amount Due comparison...
+          </div>
+
+          <!-- Collapsible Month-by-Month Payoff Schedule -->
+          <details class="mt-6 border-t border-[#E5E7EB] pt-5 dark:border-[#222733]">
+            <summary class="cursor-pointer select-none font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+              Month-by-Month Payoff Schedule
+            </summary>
+            <div class="mt-3 overflow-x-auto">
+              <table class="w-full min-w-[540px] border-collapse text-left text-xs">
+                <thead>
+                  <tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">
+                    <th class="px-3 py-2.5">Month</th>
+                    <th class="px-3 py-2.5 text-right">Payment</th>
+                    <th class="px-3 py-2.5 text-right">Principal</th>
+                    <th class="px-3 py-2.5 text-right">Interest + GST</th>
+                    <th class="px-3 py-2.5 text-right">Remaining Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="cc-schedule-body" class="divide-y divide-[#E5E7EB] font-mono text-xs dark:divide-[#222733]"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Educational Content (SEO-Based H2 Headings) -->
+    <section class="mt-12 space-y-8 border-t border-[#E5E7EB] pt-8 dark:border-[#222733]">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            How to Use the Credit Card Payoff Planner
+          </h2>
+          <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              Choose Fixed Monthly Payment (to find your debt-free date) or Target Payoff Timeline (to find the monthly payment required).
+            </li>
+            <li>
+              Enter your outstanding balance, your card's monthly interest rate (check your MITC; typically 3.5%–3.75% p.m.), and keep 18% GST enabled.
+            </li>
+            <li>
+              Review your payoff timeline, total finance charges, and how much you save versus paying only the 5% Minimum Amount Due.
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            Credit Card Interest Formula &amp; Indian Billing Rules
+          </h2>
+          <p class="mt-3 rounded border border-[#E5E7EB] bg-white px-3.5 py-2.5 font-mono text-xs text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-emerald-300">
+            Monthly Finance Charge = Outstanding Balance × Monthly Rate × 1.18 (with 18% GST).
+          </p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              <strong>No New Spending Assumed:</strong> Assumes you stop making new purchases on the card while clearing the balance; otherwise, new spends lose the interest-free grace period immediately.
+            </li>
+            <li>
+              <strong>18% GST Mandatory:</strong> Indian banks levy 18% GST on all credit card finance charges and late payment fees.
+            </li>
+            <li>
+              <strong>Excludes Late Fees:</strong> Assumes at least the Minimum Amount Due is paid on time every cycle so late payment penalties do not apply.
+            </li>
+          </ul>
+          <p class="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            <em>Defaults verified against current Indian credit card schedules (3.50%–3.75% monthly finance charges plus 18% GST on interest across major Indian issuers).</em>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Key Credit Card Debt Terms Explained
+        </h2>
+        <div class="mt-3 overflow-x-auto border border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
+          <table class="w-full min-w-[540px] border-collapse text-left text-sm">
+            <tbody class="divide-y divide-[#E5E7EB] dark:divide-[#222733]">
+              <tr>
+                <th class="w-52 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  APR (Annual Percentage Rate)
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  The annualized cost of revolving credit card debt; Indian issuers typically charge 36%–45% simple APR (3.0%–3.75% per month) before GST.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-52 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Minimum Amount Due (MAD)
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  Usually 5% of your total statement balance; paying only MAD avoids late fees but triggers compounding interest on the rest.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-52 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Interest-Free Grace Period
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  The 18–50 day window to pay your full bill with zero interest; forfeited completely if even ₹1 is carried forward.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-52 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  GST on Finance Charges
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  Mandatory 18% Goods and Services Tax charged on top of monthly credit card interest and bank fees.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Related Tools & Stories -->
+      <div class="grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
+        <div>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Related Tools
+          </span>
+          <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <a
+              href="/tools/sip-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              SIP &amp; Step-Up SIP Calculator →
+            </a>
+            <a
+              href="/tools/swp-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              SWP Withdrawal Planner →
+            </a>
+            <a
+              href="/tools/hra-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              HRA Exemption Calculator →
+            </a>
+            <a
+              href="/tools/capital-gains-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Capital Gains Tax Estimator →
+            </a>
+          </div>
+        </div>
+
+        {relatedStories.length > 0 && (
+          <div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Related Banking &amp; Personal Finance Stories
+            </span>
+            <ul class="mt-3 divide-y divide-[#E5E7EB] rounded border border-[#E5E7EB] bg-white dark:divide-[#222733] dark:border-[#222733] dark:bg-[#12151C]">
+              {relatedStories.map((story) => (
+                <li class="min-w-0">
+                  <a
+                    href={`/${story.categorySlug}/${story.slug}/`}
+                    class="group block px-4 py-3 transition hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]"
+                  >
+                    <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                      {story.categoryName} · {story.sourceName} · {formatTimeIST(story.publishedAt)}
+                    </div>
+                    <div class="mt-1 font-serif text-sm font-semibold leading-snug text-[#0F172A] group-hover:text-[#0F5132] dark:text-slate-100 dark:group-hover:text-emerald-400">
+                      {story.headline}
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Weekly Newsletter -->
+    <div class="mt-10">
+      <NewsletterSignup placement="tool" interest="Credit Card Payoff Planner" />
+    </div>
+
+    <!-- Disclaimer -->
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+      FinPulse24 is independent financial intelligence and not a SEBI-registered advisor. Projections are illustrative; check your card issuer's MITC for exact daily interest terms.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatCompactINR(val) {
+        if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
+        if (val >= 100000) return `₹${(val / 100000).toFixed(2)} L`;
+        return inrFmt.format(Math.round(val));
+      }
+
+      function formatDuration(totalMonths) {
+        const y = Math.floor(totalMonths / 12);
+        const m = totalMonths % 12;
+        if (y === 0) return `${m} ${m === 1 ? 'month' : 'months'}`;
+        if (m === 0) return `${y} ${y === 1 ? 'yr' : 'yrs'}`;
+        return `${y} ${y === 1 ? 'yr' : 'yrs'}, ${m} ${m === 1 ? 'mo' : 'mos'}`;
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      const fixedBtn = document.getElementById('mode-fixed-btn');
+      const targetBtn = document.getElementById('mode-target-btn');
+      const paymentGroup = document.getElementById('cc-payment-group');
+      const monthsGroup = document.getElementById('cc-months-group');
+      const resetBtn = document.getElementById('cc-reset-btn');
+      const shareBtn = document.getElementById('cc-share-btn');
+
+      const balanceRange = document.getElementById('cc-balance-range');
+      const balanceInput = document.getElementById('cc-balance-input');
+      const rateRange = document.getElementById('cc-rate-range');
+      const rateInput = document.getElementById('cc-rate-input');
+      const gstToggle = document.getElementById('cc-gst-toggle');
+      const paymentRange = document.getElementById('cc-payment-range');
+      const paymentInput = document.getElementById('cc-payment-input');
+      const monthsRange = document.getElementById('cc-months-range');
+      const monthsInput = document.getElementById('cc-months-input');
+
+      let mode = 'fixed'; // 'fixed' | 'target'
+
+      function applyModeUI() {
+        const isFixed = mode === 'fixed';
+        fixedBtn.setAttribute('aria-pressed', String(isFixed));
+        targetBtn.setAttribute('aria-pressed', String(!isFixed));
+
+        fixedBtn.className = isFixed
+          ? 'min-h-[42px] rounded bg-[#0F5132] px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950'
+          : 'min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white';
+        targetBtn.className = !isFixed
+          ? 'min-h-[42px] rounded bg-[#0F5132] px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950'
+          : 'min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white';
+
+        paymentGroup.classList.toggle('hidden', !isFixed);
+        monthsGroup.classList.toggle('hidden', isFixed);
+      }
+
+      function simulateFixedPayment(initialBalance, monthlyRatePct, includeGst, monthlyPayment) {
+        const baseMonthlyRate = monthlyRatePct / 100;
+        const gstMultiplier = includeGst ? 1.18 : 1.0;
+        const effectiveMonthlyRate = baseMonthlyRate * gstMultiplier;
+        const firstMonthCharge = initialBalance * effectiveMonthlyRate;
+
+        if (monthlyPayment <= firstMonthCharge) {
+          return {
+            willNeverPayOff: true,
+            firstMonthCharge,
+            months: 0,
+            totalInterest: 0,
+            totalGst: 0,
+            totalCharges: 0,
+            totalPaid: 0,
+            schedule: [],
+          };
+        }
+
+        let balance = initialBalance;
+        let totalInterest = 0;
+        let totalGst = 0;
+        let totalPaid = 0;
+        let month = 0;
+        const schedule = [];
+
+        while (balance > 0.01 && month < 600) {
+          month += 1;
+          const interest = balance * baseMonthlyRate;
+          const gst = includeGst ? interest * 0.18 : 0;
+          const totalCharge = interest + gst;
+          const payment = Math.min(monthlyPayment, balance + totalCharge);
+          const principalPaid = payment - totalCharge;
+          balance = Math.max(0, balance + totalCharge - payment);
+
+          totalInterest += interest;
+          totalGst += gst;
+          totalPaid += payment;
+
+          schedule.push({
+            month,
+            payment,
+            principalPaid,
+            interest,
+            gst,
+            totalCharge,
+            closingBalance: balance,
+          });
+        }
+
+        return {
+          willNeverPayOff: false,
+          firstMonthCharge,
+          months: month,
+          totalInterest,
+          totalGst,
+          totalCharges: totalInterest + totalGst,
+          totalPaid,
+          schedule,
+        };
+      }
+
+      function simulateMinimumDue(initialBalance, monthlyRatePct, includeGst) {
+        const baseMonthlyRate = monthlyRatePct / 100;
+        let balance = initialBalance;
+        let totalInterest = 0;
+        let totalGst = 0;
+        let totalPaid = 0;
+        let month = 0;
+
+        while (balance > 0.01 && month < 360) {
+          month += 1;
+          const interest = balance * baseMonthlyRate;
+          const gst = includeGst ? interest * 0.18 : 0;
+          const totalCharge = interest + gst;
+          const dueWithCharges = balance + totalCharge;
+          const payment = Math.min(dueWithCharges, Math.max(200, dueWithCharges * 0.05));
+          balance = Math.max(0, dueWithCharges - payment);
+
+          totalInterest += interest;
+          totalGst += gst;
+          totalPaid += payment;
+        }
+
+        return {
+          months: month,
+          capped: balance > 0.01,
+          totalCharges: totalInterest + totalGst,
+          totalPaid,
+        };
+      }
+
+      function update() {
+        const balance = clamp(Number(balanceInput.value), 5000, 2500000);
+        const ratePct = clamp(Number(rateInput.value), 1.0, 4.5);
+        const includeGst = gstToggle.checked;
+        const fixedPayment = clamp(Number(paymentInput.value), 500, 500000);
+        const targetMonths = Math.round(clamp(Number(monthsInput.value), 2, 60));
+
+        const baseMonthlyRate = ratePct / 100;
+        const effectiveMonthlyRate = baseMonthlyRate * (includeGst ? 1.18 : 1.0);
+
+        document.getElementById('cc-apr-inline').textContent =
+          `Simple APR: ${(ratePct * 12).toFixed(1)}% p.a.`;
+        document.getElementById('cc-eff-rate-pill').textContent =
+          `Effective monthly rate: ${(effectiveMonthlyRate * 100).toFixed(2)}%${includeGst ? ' (incl. 18% GST)' : ' (excl. GST)'}`;
+
+        let activePayment = fixedPayment;
+        if (mode === 'target') {
+          activePayment =
+            effectiveMonthlyRate === 0
+              ? balance / targetMonths
+              : (balance * effectiveMonthlyRate * Math.pow(1 + effectiveMonthlyRate, targetMonths)) /
+                (Math.pow(1 + effectiveMonthlyRate, targetMonths) - 1);
+        }
+
+        const sim = simulateFixedPayment(balance, ratePct, includeGst, activePayment);
+        const mad = simulateMinimumDue(balance, ratePct, includeGst);
+
+        const negBanner = document.getElementById('cc-neg-amort-banner');
+        const madCallout = document.getElementById('cc-mad-callout');
+        const primaryLabel = document.getElementById('cc-primary-label');
+        const primaryVal = document.getElementById('out-cc-primary');
+        const primarySub = document.getElementById('out-cc-primary-sub');
+        const chargesLabel = document.getElementById('cc-charges-label');
+        const chargesVal = document.getElementById('out-cc-charges');
+        const chargesSub = document.getElementById('out-cc-charges-sub');
+        const totalVal = document.getElementById('out-cc-total');
+        const totalSub = document.getElementById('out-cc-total-sub');
+        const donutCircle = document.getElementById('cc-donut-principal');
+        const donutPct = document.getElementById('cc-donut-pct');
+        const donutSub = document.getElementById('cc-donut-sublabel');
+        const scheduleBody = document.getElementById('cc-schedule-body');
+
+        document.getElementById('cc-result-badge').textContent =
+          mode === 'fixed' ? 'Fixed Payment Payoff Plan' : `Target ${targetMonths}-Month Payoff Plan`;
+        chargesLabel.textContent = includeGst ? 'Total Interest + GST' : 'Total Interest';
+
+        const circ = 2 * Math.PI * 44;
+
+        if (sim.willNeverPayOff) {
+          const minRecommended = Math.ceil(sim.firstMonthCharge) + 100;
+          negBanner.classList.remove('hidden');
+          negBanner.textContent = `Your monthly payment of ${inrFmt.format(Math.round(activePayment))} does not cover the first month's interest + GST (${inrFmt.format(Math.round(sim.firstMonthCharge))}). Increase your payment above ${inrFmt.format(minRecommended)} to reduce your balance.`;
+
+          primaryLabel.textContent = 'Payoff Time';
+          primaryVal.textContent = 'Never';
+          primarySub.textContent = 'Payment too low';
+          chargesVal.textContent = 'Growing';
+          chargesSub.textContent = `1st mo: ${inrFmt.format(Math.round(sim.firstMonthCharge))}`;
+          totalVal.textContent = '—';
+          totalSub.textContent = `${inrFmt.format(balance)} principal`;
+
+          donutCircle.setAttribute('stroke-dasharray', `0 ${circ.toFixed(2)}`);
+          donutPct.textContent = '—';
+          donutSub.textContent = 'UNPAID';
+
+          madCallout.classList.add('hidden');
+          scheduleBody.innerHTML =
+            '<tr><td colspan="5" class="px-3 py-4 text-center text-rose-700 dark:text-rose-400">Increase your monthly payment above the first month’s finance charge to generate a payoff schedule.</td></tr>';
+          return;
+        }
+
+        negBanner.classList.add('hidden');
+        madCallout.classList.remove('hidden');
+
+        if (mode === 'fixed') {
+          primaryLabel.textContent = 'Payoff Time';
+          primaryVal.textContent = `${sim.months} ${sim.months === 1 ? 'month' : 'months'}`;
+          primarySub.textContent = formatDuration(sim.months);
+        } else {
+          primaryLabel.textContent = 'Required Monthly Payment';
+          primaryVal.textContent = inrFmt.format(Math.round(activePayment));
+          primarySub.textContent = `Clears debt in ${targetMonths} mos`;
+        }
+
+        chargesVal.textContent = inrFmt.format(Math.round(sim.totalCharges));
+        chargesSub.textContent = includeGst
+          ? `${inrFmt.format(Math.round(sim.totalInterest))} int + ${inrFmt.format(Math.round(sim.totalGst))} GST`
+          : `${inrFmt.format(Math.round(sim.totalInterest))} base interest`;
+
+        totalVal.textContent = inrFmt.format(Math.round(sim.totalPaid));
+        totalSub.textContent = `${formatCompactINR(balance)} principal`;
+
+        const prinShare = sim.totalPaid > 0 ? balance / sim.totalPaid : 1;
+        const prinArc = Math.max(0, Math.min(circ, prinShare * circ));
+        donutCircle.setAttribute('stroke-dasharray', `${prinArc.toFixed(2)} ${circ.toFixed(2)}`);
+        donutPct.textContent = `${Math.round(prinShare * 100)}%`;
+        donutSub.textContent = 'PRINCIPAL';
+
+        const moneySavedVsMad = Math.max(0, mad.totalCharges - sim.totalCharges);
+        const monthsSavedVsMad = Math.max(0, mad.months - sim.months);
+
+        if (mad.capped) {
+          madCallout.innerHTML = `<strong>Minimum Due Trap:</strong> Paying only the 5% Minimum Amount Due traps this balance for <strong>30+ years (360+ months)</strong> and accrues at least <strong>${inrFmt.format(Math.round(mad.totalCharges))}</strong> in finance charges. Your plan saves <strong>${inrFmt.format(Math.round(moneySavedVsMad))}+</strong> and <strong>${monthsSavedVsMad}+ months</strong>.`;
+        } else if (moneySavedVsMad > 0 || monthsSavedVsMad > 0) {
+          madCallout.innerHTML = `<strong>Saved vs. Paying Minimum Due:</strong> Paying ${inrFmt.format(Math.round(activePayment))}/mo saves <strong>${inrFmt.format(Math.round(moneySavedVsMad))}</strong> in interest${includeGst ? ' + GST' : ''} and clears your card <strong>${monthsSavedVsMad} ${monthsSavedVsMad === 1 ? 'month' : 'months'} faster</strong> than paying only the 5% Minimum Amount Due (${mad.months} months, ${inrFmt.format(Math.round(mad.totalCharges))} charges).`;
+        } else {
+          madCallout.innerHTML = `<strong>Minimum Due Comparison:</strong> Paying only 5% Minimum Amount Due takes ${mad.months} months with ${inrFmt.format(Math.round(mad.totalCharges))} in charges.`;
+        }
+
+        scheduleBody.innerHTML = sim.schedule
+          .map(
+            (row) =>
+              '<tr class="hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]">' +
+              `<td class="px-3 py-2 font-semibold text-[#0F172A] dark:text-white">Month ${row.month}</td>` +
+              `<td class="px-3 py-2 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(row.payment))}</td>` +
+              `<td class="px-3 py-2 text-right text-[#0F5132] dark:text-emerald-400">${inrFmt.format(Math.round(row.principalPaid))}</td>` +
+              `<td class="px-3 py-2 text-right text-amber-700 dark:text-amber-400">${inrFmt.format(Math.round(row.totalCharge))}</td>` +
+              `<td class="px-3 py-2 text-right font-bold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(row.closingBalance))}</td>` +
+              '</tr>'
+          )
+          .join('');
+      }
+
+      function bindPair(rangeEl, inputEl, min, max, integerOnly) {
+        rangeEl.addEventListener('input', () => {
+          inputEl.value = rangeEl.value;
+          update();
+        });
+        inputEl.addEventListener('input', () => {
+          const val = Number(inputEl.value);
+          if (Number.isFinite(val) && val >= min && val <= max) {
+            rangeEl.value = String(integerOnly ? Math.round(val) : val);
+            update();
+          }
+        });
+        inputEl.addEventListener('blur', () => {
+          let val = clamp(Number(inputEl.value), min, max);
+          val = integerOnly ? Math.round(val) : Number(val.toFixed(2));
+          inputEl.value = integerOnly ? String(val) : val.toFixed(2);
+          rangeEl.value = String(val);
+          update();
+        });
+      }
+
+      bindPair(balanceRange, balanceInput, 5000, 2500000, true);
+      bindPair(rateRange, rateInput, 1.0, 4.5, false);
+      bindPair(paymentRange, paymentInput, 500, 500000, true);
+      bindPair(monthsRange, monthsInput, 2, 60, true);
+
+      gstToggle.addEventListener('change', update);
+
+      fixedBtn.addEventListener('click', () => {
+        mode = 'fixed';
+        applyModeUI();
+        update();
+      });
+      targetBtn.addEventListener('click', () => {
+        mode = 'target';
+        applyModeUI();
+        update();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        mode = 'fixed';
+        balanceRange.value = balanceInput.value = '50000';
+        rateRange.value = '3.5';
+        rateInput.value = '3.50';
+        gstToggle.checked = true;
+        paymentRange.value = paymentInput.value = '5000';
+        monthsRange.value = monthsInput.value = '12';
+        applyModeUI();
+        update();
+      });
+
+      shareBtn.addEventListener('click', () => {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('mode', mode);
+        url.searchParams.set('balance', String(Math.round(clamp(Number(balanceInput.value), 5000, 2500000))));
+        url.searchParams.set('rate', String(clamp(Number(rateInput.value), 1.0, 4.5)));
+        url.searchParams.set('gst', gstToggle.checked ? '1' : '0');
+        url.searchParams.set('payment', String(Math.round(clamp(Number(paymentInput.value), 500, 500000))));
+        url.searchParams.set('months', String(Math.round(clamp(Number(monthsInput.value), 2, 60))));
+        window.history.replaceState(null, '', url.toString());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(url.toString())
+            .then(() => {
+              shareBtn.textContent = 'Copied!';
+              window.setTimeout(() => {
+                shareBtn.textContent = 'Copy Share Link';
+              }, 2000);
+            })
+            .catch(() => {});
+        }
+      });
+
+      // Restore URL query params on load
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'target') mode = 'target';
+      if (params.has('balance')) {
+        const v = Math.round(clamp(Number(params.get('balance')), 5000, 2500000));
+        balanceInput.value = balanceRange.value = String(v);
+      }
+      if (params.has('rate')) {
+        const v = clamp(Number(params.get('rate')), 1.0, 4.5);
+        rateRange.value = String(v);
+        rateInput.value = v.toFixed(2);
+      }
+      if (params.has('gst')) {
+        gstToggle.checked = params.get('gst') !== '0';
+      }
+      if (params.has('payment')) {
+        const v = Math.round(clamp(Number(params.get('payment')), 500, 500000));
+        paymentInput.value = paymentRange.value = String(v);
+      }
+      if (params.has('months')) {
+        const v = Math.round(clamp(Number(params.get('months')), 2, 60));
+        monthsInput.value = monthsRange.value = String(v);
+      }
+
+      applyModeUI();
+      update();
+    })();
+  </script>
+</BaseLayout>

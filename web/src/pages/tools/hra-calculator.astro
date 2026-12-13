@@ -1,0 +1,964 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { formatTimeIST, loadAllCategoryFeeds } from '../../lib/data';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath = '/tools/hra-calculator/';
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+// Pull up to 3 real Tax & Wealth stories (deduplicated)
+const allFeeds = loadAllCategoryFeeds();
+const taxWealthFeeds = allFeeds
+  .filter(({ category }) => category.desk_id === 'tax-wealth-desk')
+  .sort((a, b) => {
+    if (a.category.slug === 'taxation-income-tax') return -1;
+    if (b.category.slug === 'taxation-income-tax') return 1;
+    return 0;
+  });
+
+const seenHeadlines = new Set<string>();
+const relatedStories: Array<{
+  slug: string;
+  categorySlug: string;
+  categoryName: string;
+  headline: string;
+  sourceName: string;
+  publishedAt: string;
+}> = [];
+
+for (const { category, feed } of taxWealthFeeds) {
+  for (const art of feed.articles) {
+    const key = art.headline.trim().toLowerCase();
+    if (seenHeadlines.has(key)) continue;
+    seenHeadlines.add(key);
+    relatedStories.push({
+      slug: art.slug,
+      categorySlug: category.slug,
+      categoryName: category.name,
+      headline: art.headline,
+      sourceName: art.source_name,
+      publishedAt: art.published_at,
+    });
+    if (relatedStories.length >= 3) break;
+  }
+  if (relatedStories.length >= 3) break;
+}
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'HRA Tax Exemption Calculator (FY 2026–27) — FinPulse24',
+  url: pageUrl,
+  applicationCategory: 'FinanceApplication',
+  isAccessibleForFree: true,
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  description:
+    'Calculate your tax-exempt and taxable House Rent Allowance (HRA) for FY 2026–27 under the Old Tax Regime, updated with the 8-city 50% metro list.',
+};
+
+const howToJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Use the HRA Tax Exemption Calculator',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Enter Salary and HRA Details',
+      text: 'Choose Annual or Monthly mode and enter your Basic Salary, Dearness Allowance (if any), and HRA received.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Enter Rent Paid and City Type',
+      text: 'Enter the actual rent paid and select whether your rented home is in a Metro or Non-Metro city.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Review Statutory Limits',
+      text: 'View your tax-exempt HRA, taxable HRA, and which of the three statutory limits determines your exemption.',
+    },
+  ],
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${siteBase}/tools/` },
+    { '@type': 'ListItem', position: 3, name: 'HRA Exemption Calculator', item: pageUrl },
+  ],
+};
+---
+
+<BaseLayout
+  title="HRA Exemption Calculator India (FY 2026–27) — Section 10(13A) | FinPulse24"
+  description="Calculate your tax-exempt and taxable House Rent Allowance (HRA) for FY 2026–27 under the Old Tax Regime, updated with the 8-city 50% metro list."
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppJsonLd, howToJsonLd, breadcrumbJsonLd]}
+  showFooterNewsletter={false}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Page Header & Breadcrumb -->
+    <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
+        <span>›</span>
+        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Tools</a>
+        <span>›</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">HRA Exemption Calculator</span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl min-w-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Tax Tool · Section 10(13A) · Rule 2A
+          </div>
+          <h1 class="mt-2 break-words font-serif text-3xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+            HRA Tax Exemption Calculator (FY 2026–27)
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Calculate how much of your House Rent Allowance is exempt from income tax under Section 10(13A) of the Old Tax Regime.
+          </p>
+        </div>
+
+        <a
+          href="/tools/"
+          class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
+          ← All Financial Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Calculator Workspace (Above the Fold) -->
+    <section aria-label="Interactive HRA Exemption Calculator" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Salary &amp; Rent Inputs
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              id="hra-share-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Copy Share Link
+            </button>
+            <button
+              id="hra-reset-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Period Toggle -->
+        <div class="mt-5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Input Period
+          </span>
+          <div
+            role="group"
+            aria-label="Annual or Monthly input period"
+            class="mt-2 grid grid-cols-2 gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAF8] p-1 dark:border-[#222733] dark:bg-[#0B0D11]"
+          >
+            <button
+              id="period-annual-btn"
+              type="button"
+              data-period="annual"
+              aria-pressed="true"
+              class="min-h-[42px] rounded px-3 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              Annual (p.a.)
+            </button>
+            <button
+              id="period-monthly-btn"
+              type="button"
+              data-period="monthly"
+              aria-pressed="false"
+              class="min-h-[42px] rounded px-3 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              Monthly
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-5">
+          <!-- Basic Salary -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="hra-basic-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Basic Salary <span data-period-suffix class="font-mono text-xs text-slate-500">(p.a.)</span>
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="hra-basic-input"
+                  type="number"
+                  min="100000"
+                  max="10000000"
+                  step="10000"
+                  value="600000"
+                  inputmode="numeric"
+                  aria-label="Basic Salary in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="hra-basic-range"
+              type="range"
+              min="100000"
+              max="10000000"
+              step="10000"
+              value="600000"
+              aria-label="Basic Salary slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Dearness Allowance (DA) -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="hra-da-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Dearness Allowance — DA <span data-period-suffix class="font-mono text-xs text-slate-500">(p.a.)</span>
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="hra-da-input"
+                  type="number"
+                  min="0"
+                  max="5000000"
+                  step="5000"
+                  value="0"
+                  inputmode="numeric"
+                  aria-label="Dearness Allowance in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="hra-da-range"
+              type="range"
+              min="0"
+              max="5000000"
+              step="5000"
+              value="0"
+              aria-label="Dearness Allowance slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- HRA Received -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="hra-received-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                HRA Received <span data-period-suffix class="font-mono text-xs text-slate-500">(p.a.)</span>
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="hra-received-input"
+                  type="number"
+                  min="0"
+                  max="5000000"
+                  step="5000"
+                  value="240000"
+                  inputmode="numeric"
+                  aria-label="HRA Received in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="hra-received-range"
+              type="range"
+              min="0"
+              max="5000000"
+              step="5000"
+              value="240000"
+              aria-label="HRA Received slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Total Rent Paid -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="hra-rent-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Total Rent Paid <span data-period-suffix class="font-mono text-xs text-slate-500">(p.a.)</span>
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <input
+                  id="hra-rent-input"
+                  type="number"
+                  min="0"
+                  max="5000000"
+                  step="5000"
+                  value="240000"
+                  inputmode="numeric"
+                  aria-label="Total Rent Paid in Rupees"
+                  class="min-h-[40px] w-36 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="hra-rent-range"
+              type="range"
+              min="0"
+              max="5000000"
+              step="5000"
+              value="240000"
+              aria-label="Total Rent Paid slider"
+              class="mt-2 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- City Type Toggle -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              City Type
+            </span>
+            <div
+              role="group"
+              aria-label="Metro or Non-Metro city type"
+              class="mt-2 grid grid-cols-1 gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAF8] p-1 sm:grid-cols-2 dark:border-[#222733] dark:bg-[#0B0D11]"
+            >
+              <button
+                id="city-metro-btn"
+                type="button"
+                data-metro="1"
+                aria-pressed="true"
+                class="min-h-[42px] rounded px-3 py-2 text-xs font-semibold transition"
+              >
+                Metro City (50%)
+              </button>
+              <button
+                id="city-nonmetro-btn"
+                type="button"
+                data-metro="0"
+                aria-pressed="false"
+                class="min-h-[42px] rounded px-3 py-2 text-xs font-semibold transition"
+              >
+                Non-Metro City (40%)
+              </button>
+            </div>
+            <p class="mt-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+              FY 2026–27 50% Metro list: Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Primary Outputs, Donut Chart & 3-Rule Breakdown (7 cols) -->
+      <div class="min-w-0 space-y-6 lg:col-span-7">
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 dark:border-[#222733]">
+            <span id="hra-result-badge" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Annual HRA Exemption Summary
+            </span>
+            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              Old Tax Regime Only
+            </span>
+          </div>
+
+          <!-- Primary Outputs + Inline SVG Donut Chart -->
+          <div class="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_170px]">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                  Exempt HRA
+                </div>
+                <div id="out-exempt-hra" class="mt-1.5 break-words font-mono text-2xl font-bold text-[#0F5132] dark:text-emerald-400">
+                  ₹1,80,000
+                </div>
+                <div id="out-exempt-sub" class="mt-0.5 font-mono text-xs text-slate-600 dark:text-slate-300">
+                  ₹1.80 Lakh · ₹15,000/mo
+                </div>
+              </div>
+
+              <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Taxable HRA
+                </div>
+                <div id="out-taxable-hra" class="mt-1.5 break-words font-mono text-2xl font-bold text-[#0F172A] dark:text-white">
+                  ₹60,000
+                </div>
+                <div id="out-taxable-sub" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  ₹60,000 · ₹5,000/mo
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline SVG Donut Chart -->
+            <div class="flex flex-col items-center justify-center">
+              <svg
+                id="hra-donut-svg"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-label="Donut chart comparing Exempt HRA versus Taxable HRA"
+                class="h-32 w-32"
+              >
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  class="stroke-slate-200 dark:stroke-slate-800"
+                ></circle>
+                <circle
+                  id="hra-donut-exempt"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  fill="none"
+                  stroke-width="14"
+                  stroke-dasharray="207.35 276.46"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 60 60)"
+                  class="stroke-[#0F5132] transition-all duration-300 dark:stroke-emerald-400"
+                ></circle>
+                <text
+                  id="hra-donut-pct"
+                  x="60"
+                  y="57"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="16"
+                  font-weight="700"
+                >
+                  75%
+                </text>
+                <text
+                  x="60"
+                  y="72"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  fill-opacity="0.6"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="9"
+                >
+                  EXEMPT
+                </text>
+              </svg>
+              <div class="mt-1.5 flex items-center gap-3 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1">
+                  <span class="h-2 w-2 rounded-full bg-[#0F5132] dark:bg-emerald-400"></span> Exempt
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> Taxable
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Old Regime Editorial Notice -->
+          <p class="mt-4 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3.5 py-2.5 text-xs text-slate-600 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300">
+            <strong>Old Regime Note:</strong> HRA tax exemption under Section 10(13A) is available only if you opt for the Old Tax Regime.
+          </p>
+
+          <!-- Conditional Landlord PAN Alert -->
+          <div
+            id="hra-pan-alert"
+            class="mt-3 rounded border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs font-medium text-amber-900 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300"
+          >
+            Annual rent exceeds ₹1,00,000 — landlord's PAN is mandatory to claim HRA exemption.
+          </div>
+
+          <!-- Three-Rule Statutory Breakdown Table -->
+          <div class="mt-6 border-t border-[#E5E7EB] pt-5 dark:border-[#222733]">
+            <h2 class="font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+              Three-Rule Statutory Limit Breakdown (Rule 2A)
+            </h2>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              Your exempt HRA equals the lowest of these three calculated limits.
+            </p>
+
+            <div class="mt-3 overflow-x-auto">
+              <table class="w-full min-w-[460px] border-collapse text-left text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">
+                    <th class="px-3 py-2.5">Statutory Rule</th>
+                    <th class="px-3 py-2.5 text-right">Calculated Limit</th>
+                    <th class="px-3 py-2.5 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="hra-rules-body" class="divide-y divide-[#E5E7EB] font-mono text-xs dark:divide-[#222733] sm:text-[13px]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Educational Content (SEO-Based H2 Headings) -->
+    <section class="mt-12 space-y-8 border-t border-[#E5E7EB] pt-8 dark:border-[#222733]">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            How to Use the HRA Tax Exemption Calculator
+          </h2>
+          <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              Choose Annual or Monthly mode and enter your Basic Salary, Dearness Allowance (if any), and HRA received.
+            </li>
+            <li>
+              Enter the actual rent paid and select whether your rented home is in a Metro or Non-Metro city.
+            </li>
+            <li>
+              View your tax-exempt HRA, taxable HRA, and which of the three statutory limits determines your exemption.
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            HRA Calculation Formula &amp; FY 2026–27 Rules
+          </h2>
+          <p class="mt-3 rounded border border-[#E5E7EB] bg-white px-3.5 py-2.5 font-mono text-xs text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-emerald-300">
+            Exempt HRA = MIN(Actual HRA Received, Rent Paid − 10% of Salary, 50% or 40% of Salary), where Salary = Basic + DA.
+          </p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              <strong>Old Regime Only:</strong> HRA exemption under Section 10(13A) is not available under the New Tax Regime.
+            </li>
+            <li>
+              <strong>FY 2026–27 Metro List (50%):</strong> Includes Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, and Ahmedabad (40% for all other cities).
+            </li>
+            <li>
+              <strong>Documentation:</strong> Rent receipts are required, and the landlord's PAN is mandatory if annual rent exceeds ₹1,00,000.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Key HRA Terms Explained
+        </h2>
+        <div class="mt-3 overflow-x-auto border border-[#E5E7EB] bg-white dark:border-[#222733] dark:bg-[#12151C]">
+          <table class="w-full min-w-[540px] border-collapse text-left text-sm">
+            <tbody class="divide-y divide-[#E5E7EB] dark:divide-[#222733]">
+              <tr>
+                <th class="w-44 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Section 10(13A)
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  The Income Tax provision that allows salaried employees to claim tax exemption on House Rent Allowance.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-44 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Basic Salary + DA
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  The salary base used for HRA limits; Dearness Allowance is included only if it forms part of retirement benefits.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-44 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Exempt vs. Taxable HRA
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  The portion of HRA excluded from taxable income versus the remainder added back to your salary.
+                </td>
+              </tr>
+              <tr>
+                <th class="w-44 px-4 py-3 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                  Section 80GG
+                </th>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                  An alternative rent deduction for self-employed individuals or salaried taxpayers who do not receive HRA.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Related Tools & Related Tax Stories -->
+      <div class="grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
+        <div>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Related Tools
+          </span>
+          <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <a
+              href="/tools/sip-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              SIP &amp; Step-Up SIP Calculator →
+            </a>
+            <a
+              href="/tools/cagr-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Lumpsum &amp; CAGR Calculator →
+            </a>
+            <a
+              href="/tools/swp-calculator/"
+              class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              SWP Withdrawal Planner →
+            </a>
+          </div>
+        </div>
+
+        {relatedStories.length > 0 && (
+          <div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Related Tax &amp; Wealth Stories
+            </span>
+            <ul class="mt-3 divide-y divide-[#E5E7EB] rounded border border-[#E5E7EB] bg-white dark:divide-[#222733] dark:border-[#222733] dark:bg-[#12151C]">
+              {relatedStories.map((story) => (
+                <li class="min-w-0">
+                  <a
+                    href={`/${story.categorySlug}/${story.slug}/`}
+                    class="group block px-4 py-3 transition hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]"
+                  >
+                    <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                      {story.categoryName} · {story.sourceName} · {formatTimeIST(story.publishedAt)}
+                    </div>
+                    <div class="mt-1 font-serif text-sm font-semibold leading-snug text-[#0F172A] group-hover:text-[#0F5132] dark:text-slate-100 dark:group-hover:text-emerald-400">
+                      {story.headline}
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Weekly Newsletter -->
+    <div class="mt-10">
+      <NewsletterSignup placement="tool" interest="HRA Calculator" />
+    </div>
+
+    <!-- Disclaimer -->
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+      FinPulse24 is independent financial intelligence and not a SEBI-registered advisor. Tax calculations are illustrative and not professional tax advice.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatCompactINR(val) {
+        if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
+        if (val >= 100000) return `₹${(val / 100000).toFixed(2)} L`;
+        return inrFmt.format(Math.round(val));
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      const LIMITS = {
+        annual: {
+          basic: { min: 100000, max: 10000000, step: 10000 },
+          da: { min: 0, max: 5000000, step: 5000 },
+          hra: { min: 0, max: 5000000, step: 5000 },
+          rent: { min: 0, max: 5000000, step: 5000 },
+        },
+        monthly: {
+          basic: { min: 8000, max: 850000, step: 500 },
+          da: { min: 0, max: 420000, step: 500 },
+          hra: { min: 0, max: 420000, step: 500 },
+          rent: { min: 0, max: 420000, step: 500 },
+        },
+      };
+
+      const annualBtn = document.getElementById('period-annual-btn');
+      const monthlyBtn = document.getElementById('period-monthly-btn');
+      const metroBtn = document.getElementById('city-metro-btn');
+      const nonMetroBtn = document.getElementById('city-nonmetro-btn');
+      const resetBtn = document.getElementById('hra-reset-btn');
+      const shareBtn = document.getElementById('hra-share-btn');
+      const periodSuffixes = Array.from(document.querySelectorAll('[data-period-suffix]'));
+
+      const controls = {
+        basic: {
+          range: document.getElementById('hra-basic-range'),
+          input: document.getElementById('hra-basic-input'),
+        },
+        da: {
+          range: document.getElementById('hra-da-range'),
+          input: document.getElementById('hra-da-input'),
+        },
+        hra: {
+          range: document.getElementById('hra-received-range'),
+          input: document.getElementById('hra-received-input'),
+        },
+        rent: {
+          range: document.getElementById('hra-rent-range'),
+          input: document.getElementById('hra-rent-input'),
+        },
+      };
+
+      // Canonical internal annual floating-point state
+      const state = {
+        period: 'annual', // 'annual' | 'monthly'
+        basic: 600000,
+        da: 0,
+        hra: 240000,
+        rent: 240000,
+        isMetro: true,
+      };
+
+      function syncInputsFromAnnualState() {
+        const div = state.period === 'monthly' ? 12 : 1;
+        const lims = LIMITS[state.period];
+        const suffixText = state.period === 'monthly' ? '(/mo)' : '(p.a.)';
+
+        periodSuffixes.forEach((el) => {
+          el.textContent = suffixText;
+        });
+
+        (['basic', 'da', 'hra', 'rent']).forEach((key) => {
+          const cfg = lims[key];
+          const displayVal = Math.round(state[key] / div);
+          const { range, input } = controls[key];
+          range.min = input.min = String(cfg.min);
+          range.max = input.max = String(cfg.max);
+          range.step = input.step = String(cfg.step);
+          input.value = String(displayVal);
+          range.value = String(clamp(displayVal, cfg.min, cfg.max));
+        });
+      }
+
+      function applyToggleStyles() {
+        const isAnnual = state.period === 'annual';
+        annualBtn.setAttribute('aria-pressed', String(isAnnual));
+        monthlyBtn.setAttribute('aria-pressed', String(!isAnnual));
+        annualBtn.className = isAnnual
+          ? 'min-h-[42px] rounded bg-[#0F5132] px-3 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950 sm:text-sm'
+          : 'min-h-[42px] rounded px-3 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white sm:text-sm';
+        monthlyBtn.className = !isAnnual
+          ? 'min-h-[42px] rounded bg-[#0F5132] px-3 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950 sm:text-sm'
+          : 'min-h-[42px] rounded px-3 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white sm:text-sm';
+
+        metroBtn.setAttribute('aria-pressed', String(state.isMetro));
+        nonMetroBtn.setAttribute('aria-pressed', String(!state.isMetro));
+        metroBtn.className = state.isMetro
+          ? 'min-h-[42px] rounded bg-[#0F5132] px-3 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950'
+          : 'min-h-[42px] rounded px-3 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white';
+        nonMetroBtn.className = !state.isMetro
+          ? 'min-h-[42px] rounded bg-[#0F5132] px-3 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950'
+          : 'min-h-[42px] rounded px-3 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white';
+      }
+
+      function computeAndRender() {
+        const div = state.period === 'monthly' ? 12 : 1;
+        const unit = state.period === 'monthly' ? '/mo' : '/yr';
+
+        const salary = Math.max(0, state.basic) + Math.max(0, state.da);
+        const limitActualHra = Math.max(0, state.hra);
+        const limitRentMinus10Pct = Math.max(0, state.rent - 0.1 * salary);
+        const metroRate = state.isMetro ? 0.5 : 0.4;
+        const limitCityCap = metroRate * salary;
+
+        const exemptAnnual = Math.min(limitActualHra, limitRentMinus10Pct, limitCityCap);
+        const taxableAnnual = Math.max(0, limitActualHra - exemptAnnual);
+
+        const exemptDisplay = exemptAnnual / div;
+        const taxableDisplay = taxableAnnual / div;
+
+        document.getElementById('hra-result-badge').textContent =
+          state.period === 'monthly'
+            ? 'Monthly HRA Exemption Summary'
+            : 'Annual HRA Exemption Summary';
+
+        document.getElementById('out-exempt-hra').textContent = inrFmt.format(Math.round(exemptDisplay));
+        document.getElementById('out-exempt-sub').textContent =
+          state.period === 'monthly'
+            ? `${formatCompactINR(exemptDisplay)}/mo · ${inrFmt.format(Math.round(exemptAnnual))}/yr`
+            : `${formatCompactINR(exemptAnnual)} · ${inrFmt.format(Math.round(exemptAnnual / 12))}/mo`;
+
+        document.getElementById('out-taxable-hra').textContent = inrFmt.format(Math.round(taxableDisplay));
+        document.getElementById('out-taxable-sub').textContent =
+          state.period === 'monthly'
+            ? `${formatCompactINR(taxableDisplay)}/mo · ${inrFmt.format(Math.round(taxableAnnual))}/yr`
+            : `${formatCompactINR(taxableAnnual)} · ${inrFmt.format(Math.round(taxableAnnual / 12))}/mo`;
+
+        // Conditional Landlord PAN alert (based on annual rent > ₹1,00,000)
+        const panAlert = document.getElementById('hra-pan-alert');
+        panAlert.classList.toggle('hidden', state.rent <= 100000);
+
+        // Donut chart (circumference = 2 * pi * 44 = 276.460)
+        const circ = 2 * Math.PI * 44;
+        const exemptRatio = limitActualHra > 0 ? exemptAnnual / limitActualHra : 0;
+        const exemptArc = Math.max(0, Math.min(circ, exemptRatio * circ));
+        const donutCircle = document.getElementById('hra-donut-exempt');
+        const donutPct = document.getElementById('hra-donut-pct');
+        if (donutCircle && donutPct) {
+          donutCircle.setAttribute('stroke-dasharray', `${exemptArc.toFixed(2)} ${circ.toFixed(2)}`);
+          donutPct.textContent = `${Math.round(exemptRatio * 100)}%`;
+        }
+
+        // Three-Rule Breakdown Table
+        const rules = [
+          { label: '1. Actual HRA Received', val: limitActualHra / div, raw: limitActualHra },
+          { label: '2. Rent Paid − 10% of Salary', val: limitRentMinus10Pct / div, raw: limitRentMinus10Pct },
+          {
+            label: `3. ${state.isMetro ? '50% of Salary (Metro)' : '40% of Salary (Non-Metro)'}`,
+            val: limitCityCap / div,
+            raw: limitCityCap,
+          },
+        ];
+
+        const rulesBody = document.getElementById('hra-rules-body');
+        if (rulesBody) {
+          rulesBody.innerHTML = rules
+            .map((r) => {
+              const isApplied = Math.abs(r.raw - exemptAnnual) < 0.01;
+              return (
+                `<tr class="${isApplied ? 'bg-[#0F5132]/[0.05] dark:bg-emerald-400/[0.06]' : ''}">` +
+                `<td class="px-3 py-2.5 text-[#0F172A] dark:text-slate-200">${r.label}</td>` +
+                `<td class="px-3 py-2.5 text-right font-semibold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(r.val))}${unit}</td>` +
+                `<td class="px-3 py-2.5 text-right">${
+                  isApplied
+                    ? '<span class="inline-flex rounded bg-[#0F5132] px-2 py-0.5 text-[10px] font-semibold uppercase text-white dark:bg-emerald-400 dark:text-slate-950">Lowest (Applied)</span>'
+                    : '<span class="text-[11px] text-slate-400 dark:text-slate-500">—</span>'
+                }</td>` +
+                '</tr>'
+              );
+            })
+            .join('');
+        }
+      }
+
+      (['basic', 'da', 'hra', 'rent']).forEach((key) => {
+        const { range, input } = controls[key];
+
+        range.addEventListener('input', () => {
+          const mult = state.period === 'monthly' ? 12 : 1;
+          const displayVal = Number(range.value) || 0;
+          input.value = String(displayVal);
+          state[key] = displayVal * mult;
+          computeAndRender();
+        });
+
+        input.addEventListener('input', () => {
+          const lim = LIMITS[state.period][key];
+          const mult = state.period === 'monthly' ? 12 : 1;
+          const raw = input.value.trim();
+          const num = raw === '' ? 0 : Number(raw);
+          if (Number.isFinite(num) && num >= 0) {
+            const clampedDisplay = clamp(num, 0, lim.max);
+            range.value = String(clamp(clampedDisplay, lim.min, lim.max));
+            state[key] = clampedDisplay * mult;
+            computeAndRender();
+          }
+        });
+
+        input.addEventListener('blur', () => {
+          const lim = LIMITS[state.period][key];
+          const mult = state.period === 'monthly' ? 12 : 1;
+          const clampedDisplay = Math.round(clamp(Number(input.value), lim.min, lim.max));
+          input.value = String(clampedDisplay);
+          range.value = String(clampedDisplay);
+          state[key] = clampedDisplay * mult;
+          computeAndRender();
+        });
+      });
+
+      annualBtn.addEventListener('click', () => {
+        state.period = 'annual';
+        applyToggleStyles();
+        syncInputsFromAnnualState();
+        computeAndRender();
+      });
+
+      monthlyBtn.addEventListener('click', () => {
+        state.period = 'monthly';
+        applyToggleStyles();
+        syncInputsFromAnnualState();
+        computeAndRender();
+      });
+
+      metroBtn.addEventListener('click', () => {
+        state.isMetro = true;
+        applyToggleStyles();
+        computeAndRender();
+      });
+
+      nonMetroBtn.addEventListener('click', () => {
+        state.isMetro = false;
+        applyToggleStyles();
+        computeAndRender();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        state.period = 'annual';
+        state.basic = 600000;
+        state.da = 0;
+        state.hra = 240000;
+        state.rent = 240000;
+        state.isMetro = true;
+        applyToggleStyles();
+        syncInputsFromAnnualState();
+        computeAndRender();
+      });
+
+      shareBtn.addEventListener('click', () => {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('period', state.period);
+        url.searchParams.set('basic', String(Math.round(state.basic)));
+        url.searchParams.set('da', String(Math.round(state.da)));
+        url.searchParams.set('hra', String(Math.round(state.hra)));
+        url.searchParams.set('rent', String(Math.round(state.rent)));
+        url.searchParams.set('metro', state.isMetro ? '1' : '0');
+        window.history.replaceState(null, '', url.toString());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(url.toString())
+            .then(() => {
+              shareBtn.textContent = 'Copied!';
+              window.setTimeout(() => {
+                shareBtn.textContent = 'Copy Share Link';
+              }, 2000);
+            })
+            .catch(() => {});
+        }
+      });
+
+      // Restore URL query params on load
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('period') === 'monthly') state.period = 'monthly';
+      if (params.has('basic')) state.basic = clamp(Number(params.get('basic')), 100000, 10000000);
+      if (params.has('da')) state.da = clamp(Number(params.get('da')), 0, 5000000);
+      if (params.has('hra')) state.hra = clamp(Number(params.get('hra')), 0, 5000000);
+      if (params.has('rent')) state.rent = clamp(Number(params.get('rent')), 0, 5000000);
+      if (params.has('metro')) state.isMetro = params.get('metro') !== '0';
+
+      applyToggleStyles();
+      syncInputsFromAnnualState();
+      computeAndRender();
+    })();
+  </script>
+</BaseLayout>
