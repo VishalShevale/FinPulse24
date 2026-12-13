@@ -1,49 +1,44 @@
 {
-  "generated_at": "2026-12-13T05:20:15Z",
+  "generated_at": "2026-12-13T18:38:12Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 84,
-  "headline": "Nifty 50 Reclaims 24,850 Amid Strong Institutional Inflows, While Supreme Court Orders Pension Revision Using RBI Formula",
+  "total_articles": 86,
+  "headline": "RBI delivers repo rate hike to 6.00% as Sensex plunges 700 points and gold and silver prices slide amid global headwinds",
   "key_metrics": [
-    {
-      "label": "Nifty 50",
-      "value": "24,854",
-      "delta": "+0.92%"
-    },
-    {
-      "label": "Institutional Inflows",
-      "value": "₹4,760 Cr",
-      "delta": "FII & DII"
-    },
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+50 bps · Dec 2026"
+      "delta": "+75 bps · Dec 2026"
+    },
+    {
+      "label": "Sensex",
+      "value": "700 Points",
+      "delta": "-700 pts · Early Trade"
     },
     {
       "label": "Standard Deduction",
       "value": "₹75,000",
-      "delta": "New Tax Regime"
+      "delta": null
     }
   ],
   "key_takeaways": [
     {
-      "title": "Nifty 50 Reclaims 24,850 on Institutional Inflows",
-      "summary": "The Nifty 50 rose 0.92% to close at 24,854 and Sensex gained 710 points driven by a combined ₹4,760 crore in FII and DII buying across large-cap banks and IT stocks.",
-      "desk": "Markets Desk",
-      "sentiment": "Bullish"
-    },
-    {
-      "title": "Supreme Court Directs Banks to Revise Pension Rates Using RBI Formula",
-      "summary": "The Supreme Court has ordered IBA member banks to revise pension calculations and payouts for retirees using the structured RBI staff formula, boosting long-term cash flows.",
-      "desk": "Tax & Wealth Desk",
+      "title": "RBI Implements 75 Basis Point Repo Rate Hike to 6.00% Amid Heightened Inflation Pressures",
+      "summary": "The central bank has raised the benchmark repo rate to 6.00%, prompting commercial banks to pass on higher interest rates to retail borrowers. Home, auto, and personal loan EMIs are set to increase across existing and new floating rate structures.",
+      "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Precious Metals Face Sell-Off as Federal Reserve Signals Rate Hikes",
-      "summary": "MCX gold dropped 2% and silver plunged 5% due to US Federal Reserve rate hike signals and a stronger dollar, presenting short-term volatility for retail investors.",
-      "desk": "Macro & Banking Desk",
+      "title": "BSE Sensex Tanks 700 Points as Precious Metals Plunge on US Federal Reserve Rate Signals",
+      "summary": "Domestic equity indices suffered a sharp sell-off in early trade, mirroring global market declines. Simultaneously, MCX gold dropped 2% and silver plunged over 5% following hawkish rate signals and a stronger US dollar.",
+      "desk": "Markets Desk",
       "sentiment": "Bearish"
+    },
+    {
+      "title": "Supreme Court Directs Banks to Revise Retiree Pension Calculations Using RBI Staff Formula",
+      "summary": "In a major victory for retired bank employees, the Supreme Court has mandated banks to align pension structures with the RBI staff formula. Beneficiaries can expect positive revisions in fixed monthly payouts and potential arrears.",
+      "desk": "Tax & Wealth Desk",
+      "sentiment": "Policy Shift"
     }
   ]
 }

@@ -4,11 +4,104 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-12T12:15:00Z",
-  "generated_at": "2026-12-12T12:15:00Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
-  "article_count": 5,
+  "updated_at": "2026-12-13T18:38:12Z",
+  "generated_at": "2026-12-13T18:38:12Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 6,
   "articles": [
+    {
+      "slug": "sensex-tanks-700-points-decoding-the-catalyst-behind-the-market-2026-12-14",
+      "category_slug": "stock-market",
+      "edition": "Morning, 14 Dec 2026",
+      "headline": "Sensex Tanks 700 Points: Decoding the Catalyst Behind the Market Tumble",
+      "meta_title": "Sensex Tanks 700 Points: Why Indian Stock Markets Tumbled",
+      "meta_description": "Equity benchmark indices BSE Sensex and NSE Nifty tumbled sharply in early trade on Wednesday, December 13, 2026.",
+      "primary_keyword": "Sensex tanks 700 points",
+      "source_name": "ET BFSI",
+      "source_url": "https://bfsi.economictimes.indiatimes.com/news/stock-markets-tumble-in-early-trade-sensex-tanks-700-points/131476453?frmsrc=amp_news_comment&commentid=131476453",
+      "published_at": "2026-12-13T16:26:06Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Equity benchmark indices BSE Sensex and NSE Nifty tumbled sharply in early trade on Wednesday, December 13, 2026.",
+        "The 30-share Sensex dropped 699.74 points to 73,959.48, while the Nifty fell 177.40 points to 23,302.50.",
+        "The sharp market correction was driven by US-Iran negotiation uncertainties, a spike in Brent crude oil prices, and heavy FII outflows."
+      ],
+      "intro": "Indian equity benchmark indices experienced a sharp downturn in early trade on Wednesday, December 13, 2026, as geopolitical tensions, rising energy costs, and institutional capital flight converged on domestic markets. The 30-share BSE Sensex tanked 699.74 points, settling at 73,959.48 during early morning sessions, while the broader 50-share NSE Nifty dropped 177.40 points to 23,302.50. Market participants rushed toward defensive postures as a confluence of external macro pressures weighed heavily on investor sentiment. This sudden correction highlights how sensitive domestic equities remain to international developments, particularly regarding Middle Eastern conflicts and foreign institutional investor capital movements. Understanding the underlying drivers of this session provides critical context for navigating the current risk-off trading environment.",
+      "sections": [
+        {
+          "id": "geopolitical-uncertainty-and-the-us-iran-stalemate",
+          "heading": "Geopolitical Uncertainty and the US-Iran Stalemate",
+          "paragraphs": [
+            "International relations and regional conflicts continue to dictate domestic market psychology, creating an atmosphere of heightened caution. The primary catalyst for Wednesday's early-trade nervousness stemmed from the lack of tangible progress in US-Iran negotiations. Investors closely monitor diplomatic developments in Washington and Tehran because prolonged stalemates directly influence global supply chains, trade routes, and investor risk appetite.",
+            "Market analysts note that the absence of diplomatic breakthroughs fuels a broader risk-off environment across emerging markets. Ponmudi R, CEO of Enrich Money, observed that investor sentiment remains cautious and highly sensitive to incoming developments. The combination of stalled diplomatic talks and regional friction ensures that market participants demand a higher risk premium before committing fresh capital to equities."
+          ],
+          "bullets": [
+            "Stalled diplomatic talks between the US and Iran create regional instability.",
+            "Investors adopt a defensive risk-off posture across emerging markets.",
+            "Market sentiment remains exceptionally vulnerable to incoming geopolitical headlines."
+          ]
+        },
+        {
+          "id": "crude-oil-price-surge-and-the-india-energy-shock",
+          "heading": "Crude Oil Price Surge and the India Energy Shock",
+          "paragraphs": [
+            "As a major net importer of crude oil, India remains acutely vulnerable to commodity price fluctuations. During Wednesday's session, Brent crude, the global oil benchmark, traded 0.89 percent higher at USD 96.85 per barrel, pushing dangerously close to the USD 97 threshold. This continuous upward trajectory in energy prices threatens domestic macroeconomic stability by widening the current account deficit and stoking inflationary pressures.",
+            "VK Vijayakumar, Chief Investment Strategist at Geojit Investments Limited, emphasized the direct link between geopolitical conflict and domestic energy stress. He pointed out that the mild escalation in the West Asia conflict has once again pushed up Brent crude prices near the USD 97 mark, indicating no immediate respite for India from ongoing energy shocks. Elevated oil prices squeeze corporate profit margins and increase input costs across multiple manufacturing and industrial sectors."
+          ],
+          "bullets": [
+            "Brent crude traded 0.89 percent higher at USD 96.85 per barrel.",
+            "Prices moved near the USD 97 threshold amid West Asia conflict escalations.",
+            "Sustained high energy costs threaten India's macroeconomic balance and corporate margins."
+          ]
+        },
+        {
+          "id": "persistent-foreign-fund-outflows-and-market-sentiment",
+          "heading": "Persistent Foreign Fund Outflows and Market Sentiment",
+          "paragraphs": [
+            "Institutional capital movement played a decisive role in intensifying Wednesday's downward pressure on headline indices. Foreign Institutional Investors (FIIs) offloaded domestic equities worth Rs 8,362.92 crore on Tuesday, according to official exchange data. This massive institutional withdrawal removes essential liquidity support from large-cap stocks and accelerates downward momentum across major exchanges.",
+            "The continuous outflow of foreign funds reinforces cautious market behavior among domestic retail and institutional investors alike. When foreign capital exits rapidly, market breadth deteriorates quickly, leaving indices vulnerable to sharp corrections. Analysts suggest that until foreign institutional flows stabilize and show signs of reversal, domestic indices will likely experience heightened volatility and knee-jerk reactions to global macroeconomic data."
+          ],
+          "bullets": [
+            "FIIs offloaded equities worth Rs 8,362.92 crore on Tuesday.",
+            "Sustained capital withdrawal strips essential liquidity from headline indices.",
+            "Foreign capital flight drives increased intraday volatility and cautious trading."
+          ]
+        },
+        {
+          "id": "sector-breakdown-it-profit-taking-vs-blue-chip-gainers",
+          "heading": "Sector Breakdown: IT Profit-Taking vs. Blue-Chip Gainers",
+          "paragraphs": [
+            "Beneath the headline drop of nearly 700 points on the Sensex, sector performance diverged sharply during early trade. Information Technology stocks faced intense selling pressure, falling precipitously as investors engaged in aggressive profit-taking following a robust rally over the preceding few days. Major technology heavyheads and select index constituents bore the brunt of this technical correction.",
+            "Conversely, select blue-chip counters managed to buck the broader downtrend, providing localized support to the market. While technology and select consumer goods counters lagged, automotive and infrastructure-linked equities attracted selective buying interest. Examining top laggards alongside resilient gainers reveals the underlying rotation occurring within the benchmark pack during the volatile trading session."
+          ],
+          "bullets": [
+            "IT stocks experienced steep declines due to profit-taking after recent gains.",
+            "Select blue-chip industrial and automotive counters remained resilient.",
+            "Market breadth narrowed significantly as institutional selling dominated early trade."
+          ],
+          "table": {
+            "headers": [
+              "Market Segment",
+              "Key Movers",
+              "Market Driver / Action"
+            ],
+            "rows": [
+              [
+                "Top Laggards",
+                "TCS, Tech Mahindra, Infosys, HCL Tech, ITC, Eternal",
+                "Sharp correction driven by tech profit-taking after recent rallies."
+              ],
+              [
+                "Top Gainers",
+                "Maruti, Adani Ports, Asian Paints, Bharti Airtel",
+                "Selective blue-chip accumulation amidst broader market sell-off."
+              ]
+            ]
+          }
+        }
+      ]
+    },
     {
       "slug": "nifty-50-reclaims-24850-fii-dii-flows-2026-12-12",
       "category_slug": "stock-market",

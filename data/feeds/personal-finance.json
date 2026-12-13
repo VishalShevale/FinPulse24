@@ -4,11 +4,66 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-12T12:56:19Z",
-  "generated_at": "2026-12-12T12:56:19Z",
-  "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 5,
+  "updated_at": "2026-12-13T18:38:12Z",
+  "generated_at": "2026-12-13T18:38:12Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 6,
   "articles": [
+    {
+      "slug": "can-your-safe-debt-mutual-funds-lose-money-5-risks-2026-12-14",
+      "category_slug": "personal-finance",
+      "edition": "Morning, 14 Dec 2026",
+      "headline": "Can Your ‘Safe’ Debt Mutual Funds Lose Money? 5 Risks Investors Must Know",
+      "meta_title": "Can Debt Mutual Funds Lose Money? 5 Risks to Know",
+      "meta_description": "Debt mutual funds lack principal guarantees and can lose value when interest rates rise, issuers default, or liquidity dries up.",
+      "primary_keyword": "do debt mutual funds lose money",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/can-your-safe-debt-mutual-funds-lose-money-5-risks-investors-must-know-before-investing-their-hard-earned-savings-11797184037020.html",
+      "published_at": "2026-12-13T18:00:42Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Debt mutual funds lack principal guarantees and can lose value when interest rates rise, issuers default, or liquidity dries up.",
+        "Long‑maturity bonds amplify interest‑rate risk, while exposure to financially stressed companies heightens credit risk.",
+        "Investors should scrutinize fund duration, credit quality, and liquidity buffers before treating debt funds as a safe‑deposit substitute."
+      ],
+      "intro": "Many retail investors turn to debt mutual funds believing they are a low‑volatility, “safe” alternative to equities and a substitute for bank fixed deposits. The reality is more nuanced: lower price swings do not equal capital protection. As Hrishikesh Palve, director at Anand Rathi Wealth, warns, debt funds do not guarantee principal or a fixed return, and investors can lose a portion of their capital when interest rates rise, issuers default, or liquidity tightens. This explainer breaks down the five key risks that answer the core question—do debt mutual funds lose money?—and shows how to evaluate those risks before committing savings.",
+      "sections": [
+        {
+          "id": "why-debt-funds-not-fd",
+          "heading": "Why Debt Funds Are Not Equal to Bank Fixed Deposits",
+          "paragraphs": [
+            "Bank fixed deposits (FDs) promise a locked‑in interest rate and a guaranteed return of principal at maturity, backed by the bank’s regulatory safeguards. Debt mutual funds, by contrast, invest in a basket of bonds and other fixed‑income securities whose market values fluctuate daily. Because the fund’s net asset value (NAV) reflects current bond prices, any adverse movement in those prices directly impacts the investor’s capital.",
+            "The lower volatility of debt funds relative to equity funds stems from the generally narrower price swings of bonds, not from any built‑in safety net. When a bond’s price falls, the fund’s NAV falls proportionally; there is no external guarantee to cushion that loss. Consequently, the perception that a debt fund is as safe as an FD is a misconception that can lead investors to underestimate potential downside."
+          ]
+        },
+        {
+          "id": "core-drivers-of-loss",
+          "heading": "The Core Drivers of Capital Loss in Debt Portfolios",
+          "paragraphs": [
+            "Three macro‑level forces drive capital erosion in debt mutual funds, as highlighted by Palve: interest‑rate risk, credit‑default risk, and liquidity risk. Each operates through a distinct channel but can compound when a fund holds a sizable share of vulnerable securities.",
+            "Interest‑rate risk arises when central banks raise rates; existing bonds with lower coupons become less attractive, pushing their market prices down. Credit‑default risk materialises when an issuer fails to meet interest or principal payments, forcing the fund to write down the affected security. Liquidity risk surfaces during market stress when buyers retreat, making it difficult for the fund manager to sell bonds without accepting steep discounts, which again depresses NAV."
+          ]
+        },
+        {
+          "id": "interest-rate-risk-maturity",
+          "heading": "Understanding Interest Rate Risk and Bond Maturity",
+          "paragraphs": [
+            "Bond prices and interest rates move in opposite directions. When rates climb, the present value of a bond’s fixed cash flows falls, causing its price to drop. Debt funds that hold long‑maturity bonds feel this impact more acutely because the bulk of a bond’s cash flow lies far in the future, making its price highly sensitive to rate changes.",
+            "Consequently, when interest rates rise, the NAV of funds with a higher proportion of long‑duration bonds tends to fall more sharply than that of funds focused on shorter‑duration securities. Investors should therefore consider the maturity profile of a fund’s holdings relative to their own outlook on interest‑rate movements."
+          ]
+        },
+        {
+          "id": "evaluating-portfolio-quality",
+          "heading": "Evaluating Portfolio Quality Before You Invest",
+          "paragraphs": [
+            "A prudent investor should look beyond past performance and examine three quality metrics: credit composition, average duration, and liquidity buffers. Credit composition reveals how much of the fund is invested in high‑grade sovereign or corporate bonds versus lower‑rated issuers that are more prone to default. A higher share of AAA‑BBB securities generally reduces credit‑default exposure.",
+            "Average duration, as discussed, signals interest‑rate sensitivity. Funds that publish a clear duration figure enable investors to match the fund’s risk profile with their own interest‑rate outlook. Finally, liquidity buffers—cash or highly liquid securities held by the fund—provide a cushion during market stress, allowing managers to meet redemption requests without forced sales at depressed prices.",
+            "By scrutinising these parameters, investors can decide whether a debt fund truly aligns with their risk tolerance or whether a traditional FD remains the safer vehicle for capital preservation."
+          ]
+        }
+      ]
+    },
     {
       "slug": "supreme-court-orders-pension-revision-for-iba-member-bank-pensioners-2026-12-12",
       "category_slug": "personal-finance",
