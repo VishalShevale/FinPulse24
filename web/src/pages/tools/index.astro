@@ -31,11 +31,12 @@ const TOOL_GROUPS: ToolGroup[] = [
         status: 'active',
       },
       {
-        name: 'Lump Sum & CAGR Calculator',
+        name: 'Lumpsum & CAGR Calculator',
         description:
-          'Evaluate one-time mutual fund or equity investments and compute annualized compound growth rates across holding periods.',
-        badge: 'Coming Soon',
-        status: 'coming-soon',
+          'Project one-time investment growth or calculate the Compound Annual Growth Rate (CAGR) of your portfolio.',
+        href: '/tools/cagr-calculator/',
+        badge: 'Active Tool',
+        status: 'active',
       },
       {
         name: 'SWP (Systematic Withdrawal Plan) Planner',
@@ -52,11 +53,12 @@ const TOOL_GROUPS: ToolGroup[] = [
     summary: 'Compare Indian income tax slabs, capital gains obligations, and eligible deductions before filing or choosing a regime.',
     tools: [
       {
-        name: 'New vs. Old Tax Regime Comparator',
+        name: 'Income Tax Calculator (Old vs. New Regime)',
         description:
-          'Compare net tax outgo under India’s updated New Regime and Old Regime slabs including standard deduction and Sec 80C/80D offsets.',
-        badge: 'Coming Soon',
-        status: 'coming-soon',
+          'Compare FY 2026–27 tax liability under India’s New and Old Regimes with Section 87A rebate, marginal relief, and deductions.',
+        href: '/tools/income-tax-calculator/',
+        badge: 'Active Tool',
+        status: 'active',
       },
       {
         name: 'HRA Tax Exemption Calculator',
@@ -80,18 +82,20 @@ const TOOL_GROUPS: ToolGroup[] = [
     summary: 'Analyze borrowing costs, EMI amortization schedules, prepayment savings, and fixed-income deposit yields.',
     tools: [
       {
-        name: 'Home Loan EMI & Prepayment Calculator',
+        name: 'Home Loan & EMI Calculator',
         description:
-          'Break down monthly EMIs, cumulative interest burden, and tenure reduction from periodic principal prepayments.',
-        badge: 'Coming Soon',
-        status: 'coming-soon',
+          'Calculate monthly reducing-balance EMIs, cumulative interest cost, and a complete year-by-year amortization schedule.',
+        href: '/tools/emi-calculator/',
+        badge: 'Active Tool',
+        status: 'active',
       },
       {
-        name: 'Fixed Deposit (FD) & RD Maturity Calculator',
+        name: 'FD & RD Calculator',
         description:
-          'Project quarterly compounded bank FD and recurring deposit maturity values net of applicable TDS thresholds.',
-        badge: 'Coming Soon',
-        status: 'coming-soon',
+          'Project quarterly compounded Fixed Deposit and Recurring Deposit maturity values and interest earnings across tenures.',
+        href: '/tools/fd-rd-calculator/',
+        badge: 'Active Tool',
+        status: 'active',
       },
       {
         name: 'Credit Card Interest & Payoff Planner',
@@ -156,6 +160,30 @@ const collectionJsonLd = {
         position: 1,
         name: 'SIP & Step-Up SIP Calculator',
         url: `${siteBase}/tools/sip-calculator/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Lumpsum & CAGR Calculator',
+        url: `${siteBase}/tools/cagr-calculator/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Income Tax Calculator (Old vs. New Regime)',
+        url: `${siteBase}/tools/income-tax-calculator/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 4,
+        name: 'Home Loan & EMI Calculator',
+        url: `${siteBase}/tools/emi-calculator/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 5,
+        name: 'FD & RD Calculator',
+        url: `${siteBase}/tools/fd-rd-calculator/`,
       },
     ],
   },

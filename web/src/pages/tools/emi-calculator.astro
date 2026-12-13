@@ -1,0 +1,687 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath = '/tools/emi-calculator/';
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Home Loan & EMI Calculator — FinPulse24',
+  url: pageUrl,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  browserRequirements: 'Requires JavaScript',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  description:
+    'Calculate monthly reducing-balance Home Loan EMIs, total interest outgo, and year-by-year amortization schedule in ₹.',
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${siteBase}/tools/` },
+    { '@type': 'ListItem', position: 3, name: 'Home Loan & EMI Calculator', item: pageUrl },
+  ],
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How is a Home Loan EMI calculated in India?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Indian banks use the reducing-balance EMI formula: EMI = [P × R × (1 + R)^N] / [(1 + R)^N - 1], where P is loan principal, R is monthly interest rate (annualRate / 12 / 100), and N is tenure in months.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Why is the interest share higher in early loan years?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Under reducing-balance amortization, interest is charged each month on the remaining principal. Because the outstanding balance is largest in the early years, interest takes up most of each EMI initially while principal repayment accelerates in later years.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Home Loan & EMI Calculator (India) — FinPulse24"
+  description="Calculate monthly home loan EMI in ₹, total interest payable, principal vs. interest split, and complete annual amortization schedule."
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppJsonLd, breadcrumbJsonLd, faqJsonLd]}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Breadcrumb & Header -->
+    <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
+        <span>/</span>
+        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Tools</a>
+        <span>/</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
+          Home Loan &amp; EMI Calculator
+        </span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl min-w-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Banking &amp; Loans · Reducing Balance
+          </div>
+          <h1 class="mt-2 break-words font-serif text-3xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+            Home Loan &amp; EMI Calculator
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Compute your exact monthly Equated Monthly Installment (EMI), lifetime interest cost, and year-by-year principal repayment schedule.
+          </p>
+        </div>
+
+        <a
+          href="/tools/"
+          class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
+          ← All Financial Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Calculator Workspace -->
+    <section aria-label="Interactive Home Loan EMI Calculator" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Loan Parameters
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              id="emi-share-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Copy Share Link
+            </button>
+            <button
+              id="emi-reset-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-6">
+          <!-- Loan Amount -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="emi-amount-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Loan Amount
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  ₹
+                </span>
+                <input
+                  id="emi-amount-input"
+                  type="number"
+                  min="100000"
+                  max="100000000"
+                  step="50000"
+                  value="5000000"
+                  inputmode="numeric"
+                  aria-label="Loan Amount in Rupees"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="emi-amount-range"
+              type="range"
+              min="100000"
+              max="100000000"
+              step="50000"
+              value="5000000"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>₹1 Lakh</span>
+              <span>₹5 Cr</span>
+              <span>₹10 Cr</span>
+            </div>
+          </div>
+
+          <!-- Interest Rate -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="emi-rate-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Interest Rate (% p.a.)
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="emi-rate-input"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="0.1"
+                  value="8.5"
+                  inputmode="decimal"
+                  aria-label="Interest Rate Percentage per annum"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-7 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  %
+                </span>
+              </div>
+            </div>
+            <input
+              id="emi-rate-range"
+              type="range"
+              min="1"
+              max="20"
+              step="0.1"
+              value="8.5"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>1% p.a.</span>
+              <span>10% p.a.</span>
+              <span>20% p.a.</span>
+            </div>
+          </div>
+
+          <!-- Loan Tenure -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="emi-years-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Loan Tenure
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="emi-years-input"
+                  type="number"
+                  min="1"
+                  max="30"
+                  step="1"
+                  value="20"
+                  inputmode="numeric"
+                  aria-label="Loan Tenure in Years"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-9 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Yrs
+                </span>
+              </div>
+            </div>
+            <input
+              id="emi-years-range"
+              type="range"
+              min="1"
+              max="30"
+              step="1"
+              value="20"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>1 yr</span>
+              <span>15 yrs</span>
+              <span>30 yrs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Outputs & Chart (7 cols) -->
+      <div class="min-w-0 space-y-6 lg:col-span-7">
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 dark:border-[#222733]">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              EMI &amp; Repayment Summary
+            </span>
+            <span id="emi-months-pill" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              240 monthly installments
+            </span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                Monthly EMI
+              </div>
+              <div id="out-emi-monthly" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                ₹43,391
+              </div>
+              <div id="out-emi-rate-pill" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                8.50% p.a.
+              </div>
+            </div>
+
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Total Interest
+              </div>
+              <div id="out-emi-interest" class="mt-1.5 break-words font-mono text-xl font-bold text-amber-700 dark:text-amber-400">
+                ₹54,13,879
+              </div>
+              <div id="out-emi-interest-compact" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                ₹54.14 Lakh
+              </div>
+            </div>
+
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Total Payable
+              </div>
+              <div id="out-emi-total" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                ₹1,04,13,879
+              </div>
+              <div id="out-emi-total-compact" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                ₹1.04 Cr
+              </div>
+            </div>
+          </div>
+
+          <!-- Principal vs Interest Ratio Bar -->
+          <div class="mt-5">
+            <div class="flex h-3 w-full overflow-hidden rounded bg-slate-200 dark:bg-slate-800">
+              <div id="emi-bar-principal" class="bg-[#0F5132] transition-all duration-200 dark:bg-emerald-400" style="width: 48%"></div>
+              <div id="emi-bar-interest" class="bg-amber-600 transition-all duration-200 dark:bg-amber-400" style="width: 52%"></div>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-sm bg-[#0F5132] dark:bg-emerald-400"></span>
+                Principal (<span id="legend-emi-principal">48.0%</span>)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-sm bg-amber-600 dark:bg-amber-400"></span>
+                Interest (<span id="legend-emi-interest">52.0%</span>)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Annual Principal vs Interest Stacked Chart -->
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+                Annual Principal vs. Interest Split
+              </h2>
+              <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Annual EMI outflow split between principal repayment (green) and interest cost (amber).
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 w-full">
+            <svg
+              id="emi-amort-chart"
+              viewBox="0 0 640 240"
+              role="img"
+              aria-label="Annual principal versus interest repayment stacked bar chart"
+              class="h-auto w-full overflow-visible"
+            ></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Annual Amortization Table -->
+    <section aria-labelledby="emi-schedule-heading" class="mt-8 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+        <div>
+          <h2 id="emi-schedule-heading" class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            Year-by-Year Amortization Schedule
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            Track principal reduction and outstanding loan balance across every year of your tenure.
+          </p>
+        </div>
+        <button
+          id="toggle-emi-schedule-btn"
+          type="button"
+          class="hidden min-h-[36px] rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs font-medium text-slate-700 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+        >
+          Show all years
+        </button>
+      </div>
+
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[620px] border-collapse text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">
+              <th class="px-3 py-2.5">Year</th>
+              <th class="px-3 py-2.5 text-right">Opening Balance</th>
+              <th class="px-3 py-2.5 text-right">Principal Paid</th>
+              <th class="px-3 py-2.5 text-right">Interest Paid</th>
+              <th class="px-3 py-2.5 text-right">Closing Balance</th>
+            </tr>
+          </thead>
+          <tbody id="emi-schedule-body" class="divide-y divide-[#E5E7EB] font-mono text-xs dark:divide-[#222733] sm:text-[13px]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Formula & FAQ -->
+    <section class="mt-10 grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Reducing-Balance EMI Formula
+        </h2>
+        <div class="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <div class="overflow-x-auto rounded border border-[#E5E7EB] bg-white px-4 py-3 font-mono text-xs text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-emerald-300">
+            R = annualRate / 12 / 100 &nbsp;|&nbsp; N = years × 12<br />
+            EMI = (P × R × (1 + R)^N) / ((1 + R)^N - 1)
+          </div>
+          <p>
+            Each monthly installment pays interest accrued on that month’s opening balance first, with the remainder reducing principal.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Home Loan Tax &amp; Prepayment Notes
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          Under the <strong>Old Tax Regime</strong>, borrowers can claim up to ₹2,00,000/year in home loan interest under Section 24(b) for self-occupied property plus principal under Section 80C. Compare regimes using our{' '}
+          <a href="/tools/income-tax-calculator/" class="font-medium text-[#0F5132] underline dark:text-emerald-400">
+            Income Tax Calculator
+          </a>.
+        </p>
+      </div>
+    </section>
+
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+      FinPulse24 is independent financial intelligence and not a SEBI-registered advisor or lender. Actual lender EMIs exclude processing fees, insurance, and floating-rate resets.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatCompactINR(val) {
+        if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
+        if (val >= 100000) return `₹${(val / 100000).toFixed(2)} Lakh`;
+        return inrFmt.format(Math.round(val));
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      const amountRange = document.getElementById('emi-amount-range');
+      const amountInput = document.getElementById('emi-amount-input');
+      const rateRange = document.getElementById('emi-rate-range');
+      const rateInput = document.getElementById('emi-rate-input');
+      const yearsRange = document.getElementById('emi-years-range');
+      const yearsInput = document.getElementById('emi-years-input');
+
+      const resetBtn = document.getElementById('emi-reset-btn');
+      const shareBtn = document.getElementById('emi-share-btn');
+      const toggleScheduleBtn = document.getElementById('toggle-emi-schedule-btn');
+      const scheduleBody = document.getElementById('emi-schedule-body');
+      const chartSvg = document.getElementById('emi-amort-chart');
+
+      let showAllRows = false;
+
+      function simulateEMI(principal, annualRate, years) {
+        const R = annualRate / 12 / 100;
+        const N = years * 12;
+        const emi = R === 0 ? principal / N : (principal * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+
+        let balance = principal;
+        let totalInterest = 0;
+        const schedule = [];
+
+        for (let y = 1; y <= years; y++) {
+          const opening = balance;
+          let yrPrincipal = 0;
+          let yrInterest = 0;
+
+          for (let m = 0; m < 12; m++) {
+            const mInt = balance * R;
+            const mPrin = Math.min(balance, emi - mInt);
+            balance = Math.max(0, balance - mPrin);
+            yrInterest += mInt;
+            yrPrincipal += mPrin;
+          }
+
+          totalInterest += yrInterest;
+          schedule.push({
+            year: y,
+            opening,
+            principalPaid: yrPrincipal,
+            interestPaid: yrInterest,
+            closing: balance,
+          });
+        }
+
+        return {
+          emi,
+          months: N,
+          totalInterest,
+          totalPayable: principal + totalInterest,
+          schedule,
+        };
+      }
+
+      function renderChart(schedule) {
+        if (!chartSvg || !schedule.length) return;
+        const W = 640;
+        const H = 240;
+        const padLeft = 58;
+        const padRight = 12;
+        const padTop = 14;
+        const padBottom = 28;
+        const plotW = W - padLeft - padRight;
+        const plotH = H - padTop - padBottom;
+
+        const maxAnnual = Math.max(
+          ...schedule.map((r) => r.principalPaid + r.interestPaid),
+          1
+        );
+        const step = plotW / schedule.length;
+        const barW = Math.max(4, Math.min(26, step * 0.68));
+        const parts = [];
+
+        for (let i = 0; i <= 3; i++) {
+          const frac = i / 3;
+          const y = padTop + plotH - frac * plotH;
+          const val = maxAnnual * frac;
+          parts.push(
+            `<line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${W - padRight}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />`
+          );
+          if (i > 0) {
+            parts.push(
+              `<text x="${padLeft - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="10">${formatCompactINR(val).replace(' Lakh', 'L')}</text>`
+            );
+          }
+        }
+
+        parts.push(
+          `<line x1="${padLeft}" y1="${padTop + plotH}" x2="${W - padRight}" y2="${padTop + plotH}" stroke="currentColor" stroke-opacity="0.22" />`
+        );
+
+        const labelEvery = schedule.length <= 10 ? 1 : schedule.length <= 20 ? 2 : 5;
+
+        schedule.forEach(function (row, idx) {
+          const cx = padLeft + idx * step + step / 2;
+          const x = cx - barW / 2;
+          const prinH = (row.principalPaid / maxAnnual) * plotH;
+          const intH = (row.interestPaid / maxAnnual) * plotH;
+          const prinY = padTop + plotH - prinH;
+          const intY = prinY - intH;
+
+          parts.push('<g>');
+          parts.push(
+            `<title>Year ${row.year}: Principal ${inrFmt.format(Math.round(row.principalPaid))} | Interest ${inrFmt.format(Math.round(row.interestPaid))}</title>`
+          );
+          parts.push(
+            `<rect x="${x.toFixed(1)}" y="${prinY.toFixed(1)}" width="${barW.toFixed(1)}" height="${prinH.toFixed(1)}" class="fill-[#0F5132] dark:fill-emerald-400" />`
+          );
+          parts.push(
+            `<rect x="${x.toFixed(1)}" y="${intY.toFixed(1)}" width="${barW.toFixed(1)}" height="${intH.toFixed(1)}" class="fill-amber-600 dark:fill-amber-400" />`
+          );
+          parts.push('</g>');
+
+          if (row.year === 1 || row.year === schedule.length || row.year % labelEvery === 0) {
+            parts.push(
+              `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="currentColor" fill-opacity="0.6" font-family="JetBrains Mono, monospace" font-size="10">Y${row.year}</text>`
+            );
+          }
+        });
+
+        chartSvg.innerHTML = parts.join('');
+      }
+
+      function renderSchedule(schedule) {
+        if (!scheduleBody) return;
+        const needsCollapse = schedule.length > 10;
+        if (toggleScheduleBtn) {
+          toggleScheduleBtn.classList.toggle('hidden', !needsCollapse);
+          toggleScheduleBtn.textContent = showAllRows
+            ? 'Show compact view'
+            : `Show all ${schedule.length} years`;
+        }
+
+        const visibleRows =
+          !needsCollapse || showAllRows
+            ? schedule
+            : schedule.filter(function (row) {
+                return row.year <= 5 || row.year === schedule.length || row.year % 5 === 0;
+              });
+
+        scheduleBody.innerHTML = visibleRows
+          .map(function (row) {
+            return (
+              '<tr class="hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]">' +
+              `<td class="px-3 py-2.5 font-semibold text-[#0F172A] dark:text-white">Year ${row.year}</td>` +
+              `<td class="px-3 py-2.5 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(row.opening))}</td>` +
+              `<td class="px-3 py-2.5 text-right font-semibold text-[#0F5132] dark:text-emerald-400">${inrFmt.format(Math.round(row.principalPaid))}</td>` +
+              `<td class="px-3 py-2.5 text-right text-amber-700 dark:text-amber-400">${inrFmt.format(Math.round(row.interestPaid))}</td>` +
+              `<td class="px-3 py-2.5 text-right font-bold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(row.closing))}</td>` +
+              '</tr>'
+            );
+          })
+          .join('');
+      }
+
+      function update() {
+        const principal = clamp(Number(amountInput.value), 100000, 100000000);
+        const rate = clamp(Number(rateInput.value), 1, 20);
+        const years = Math.round(clamp(Number(yearsInput.value), 1, 30));
+
+        const res = simulateEMI(principal, rate, years);
+        const prinPct = res.totalPayable > 0 ? (principal / res.totalPayable) * 100 : 100;
+        const intPct = Math.max(0, 100 - prinPct);
+
+        document.getElementById('emi-months-pill').textContent = `${res.months} monthly installments`;
+        document.getElementById('out-emi-monthly').textContent = inrFmt.format(Math.round(res.emi));
+        document.getElementById('out-emi-rate-pill').textContent = `${rate.toFixed(2)}% p.a.`;
+        document.getElementById('out-emi-interest').textContent = inrFmt.format(Math.round(res.totalInterest));
+        document.getElementById('out-emi-interest-compact').textContent = formatCompactINR(res.totalInterest);
+        document.getElementById('out-emi-total').textContent = inrFmt.format(Math.round(res.totalPayable));
+        document.getElementById('out-emi-total-compact').textContent = formatCompactINR(res.totalPayable);
+
+        document.getElementById('emi-bar-principal').style.width = `${prinPct.toFixed(1)}%`;
+        document.getElementById('emi-bar-interest').style.width = `${intPct.toFixed(1)}%`;
+        document.getElementById('legend-emi-principal').textContent = `${prinPct.toFixed(1)}%`;
+        document.getElementById('legend-emi-interest').textContent = `${intPct.toFixed(1)}%`;
+
+        renderChart(res.schedule);
+        renderSchedule(res.schedule);
+      }
+
+      function bindPair(rangeEl, inputEl, min, max, integerOnly) {
+        rangeEl.addEventListener('input', function () {
+          inputEl.value = rangeEl.value;
+          update();
+        });
+        inputEl.addEventListener('input', function () {
+          const val = Number(inputEl.value);
+          if (Number.isFinite(val) && val >= min && val <= max) {
+            rangeEl.value = String(integerOnly ? Math.round(val) : val);
+            update();
+          }
+        });
+        inputEl.addEventListener('blur', function () {
+          let val = clamp(Number(inputEl.value), min, max);
+          if (integerOnly) val = Math.round(val);
+          inputEl.value = String(val);
+          rangeEl.value = String(val);
+          update();
+        });
+      }
+
+      bindPair(amountRange, amountInput, 100000, 100000000, true);
+      bindPair(rateRange, rateInput, 1, 20, false);
+      bindPair(yearsRange, yearsInput, 1, 30, true);
+
+      if (toggleScheduleBtn) {
+        toggleScheduleBtn.addEventListener('click', function () {
+          showAllRows = !showAllRows;
+          update();
+        });
+      }
+
+      resetBtn.addEventListener('click', function () {
+        amountRange.value = amountInput.value = '5000000';
+        rateRange.value = rateInput.value = '8.5';
+        yearsRange.value = yearsInput.value = '20';
+        showAllRows = false;
+        update();
+      });
+
+      shareBtn.addEventListener('click', function () {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('amount', String(Math.round(clamp(Number(amountInput.value), 100000, 100000000))));
+        url.searchParams.set('rate', String(clamp(Number(rateInput.value), 1, 20)));
+        url.searchParams.set('years', String(Math.round(clamp(Number(yearsInput.value), 1, 30))));
+        window.history.replaceState(null, '', url.toString());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url.toString()).then(function () {
+            shareBtn.textContent = 'Copied!';
+            window.setTimeout(function () {
+              shareBtn.textContent = 'Copy Share Link';
+            }, 2000);
+          }).catch(function () {});
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('amount')) {
+        const v = Math.round(clamp(Number(params.get('amount')), 100000, 100000000));
+        amountInput.value = amountRange.value = String(v);
+      }
+      if (params.has('rate')) {
+        const v = clamp(Number(params.get('rate')), 1, 20);
+        rateInput.value = rateRange.value = String(v);
+      }
+      if (params.has('years')) {
+        const v = Math.round(clamp(Number(params.get('years')), 1, 30));
+        yearsInput.value = yearsRange.value = String(v);
+      }
+
+      update();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,972 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath = '/tools/cagr-calculator/';
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Lumpsum & CAGR Calculator — FinPulse24',
+  url: pageUrl,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  browserRequirements: 'Requires JavaScript',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'INR',
+  },
+  description:
+    'Interactive Indian Lumpsum Future Value and Compound Annual Growth Rate (CAGR) calculator across 1 to 40 years.',
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${siteBase}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Tools',
+      item: `${siteBase}/tools/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Lumpsum & CAGR Calculator',
+      item: pageUrl,
+    },
+  ],
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is CAGR in mutual funds and equity investing?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Compound Annual Growth Rate (CAGR) measures the smoothed annualized return of a one-time investment over a multi-year period, assuming gains are reinvested every year.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How is Lumpsum Future Value calculated?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Lumpsum future value uses annual compounding: futureValue = initialAmount × (1 + annualRate / 100)^years. Total wealth gained equals futureValue minus initialAmount.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'When should I use Lumpsum CAGR vs. XIRR?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Use CAGR for a single one-time investment with no intermediate additions or withdrawals. Use XIRR when measuring returns across recurring SIP installments or irregular cash flows.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Lumpsum & CAGR Calculator (India) — FinPulse24"
+  description="Project one-time lumpsum future value in ₹ or calculate the exact Compound Annual Growth Rate (CAGR) of your portfolio across 1 to 40 years."
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppJsonLd, breadcrumbJsonLd, faqJsonLd]}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Breadcrumb & Header -->
+    <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">
+          Home
+        </a>
+        <span>/</span>
+        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">
+          Tools
+        </a>
+        <span>/</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
+          Lumpsum &amp; CAGR Calculator
+        </span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl min-w-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Investment Tool · Annual Compounding
+          </div>
+          <h1 class="mt-2 break-words font-serif text-3xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+            Lumpsum &amp; CAGR Calculator
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Project one-time investment growth or calculate the Compound Annual Growth Rate (CAGR) of your portfolio. Switch modes or adjust any slider for instant recalculation.
+          </p>
+        </div>
+
+        <a
+          href="/tools/"
+          class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
+          ← All Financial Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Calculator Workspace -->
+    <section aria-label="Interactive Lumpsum and CAGR Calculator" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Calculation Parameters
+          </span>
+          <button
+            id="cagr-reset-btn"
+            type="button"
+            class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+          >
+            Reset defaults
+          </button>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="mt-5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Calculator Mode
+          </span>
+          <div
+            role="group"
+            aria-label="Calculator mode toggle"
+            class="mt-2 grid grid-cols-2 gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAF8] p-1 dark:border-[#222733] dark:bg-[#0B0D11]"
+          >
+            <button
+              id="mode-lumpsum-btn"
+              type="button"
+              data-calc-mode="lumpsum"
+              aria-pressed="true"
+              class="min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              Lumpsum (Future Value)
+            </button>
+            <button
+              id="mode-cagr-btn"
+              type="button"
+              data-calc-mode="cagr"
+              aria-pressed="false"
+              class="min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              Find CAGR
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-6">
+          <!-- Initial Investment (Shared across both modes) -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="init-amount-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Initial Investment
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  ₹
+                </span>
+                <input
+                  id="init-amount-input"
+                  type="number"
+                  min="1000"
+                  max="100000000"
+                  step="1000"
+                  value="100000"
+                  inputmode="numeric"
+                  aria-label="Initial Investment in Rupees"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="init-amount-range"
+              type="range"
+              min="1000"
+              max="100000000"
+              step="1000"
+              value="100000"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>₹1,000</span>
+              <span>₹5 Cr</span>
+              <span>₹10 Cr</span>
+            </div>
+          </div>
+
+          <!-- Mode 1 Input: Expected Annual Return -->
+          <div id="lumpsum-return-group">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="annual-return-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Expected Annual Return
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="annual-return-input"
+                  type="number"
+                  min="1"
+                  max="30"
+                  step="0.5"
+                  value="12"
+                  inputmode="decimal"
+                  aria-label="Expected Annual Return Percentage"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-7 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  %
+                </span>
+              </div>
+            </div>
+            <input
+              id="annual-return-range"
+              type="range"
+              min="1"
+              max="30"
+              step="0.5"
+              value="12"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>1% p.a.</span>
+              <span>15% p.a.</span>
+              <span>30% p.a.</span>
+            </div>
+          </div>
+
+          <!-- Mode 2 Input: Final Value -->
+          <div id="cagr-final-group" class="hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="final-amount-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Final Value
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  ₹
+                </span>
+                <input
+                  id="final-amount-input"
+                  type="number"
+                  min="1000"
+                  max="500000000"
+                  step="1000"
+                  value="200000"
+                  inputmode="numeric"
+                  aria-label="Final Value in Rupees"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="final-amount-range"
+              type="range"
+              min="1000"
+              max="500000000"
+              step="1000"
+              value="200000"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>₹1,000</span>
+              <span>₹25 Cr</span>
+              <span>₹50 Cr</span>
+            </div>
+          </div>
+
+          <!-- Investment / Time Period -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label id="years-label" for="years-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Investment Period
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="years-input"
+                  type="number"
+                  min="1"
+                  max="40"
+                  step="1"
+                  value="10"
+                  inputmode="numeric"
+                  aria-label="Investment Period in Years"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-9 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Yrs
+                </span>
+              </div>
+            </div>
+            <input
+              id="years-range"
+              type="range"
+              min="1"
+              max="40"
+              step="1"
+              value="10"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>1 yr</span>
+              <span>20 yrs</span>
+              <span>40 yrs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Outputs & Chart (7 cols) -->
+      <div class="min-w-0 space-y-6 lg:col-span-7">
+        <!-- Key Result Cards -->
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 dark:border-[#222733]">
+            <span id="calc-result-badge" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Lumpsum Future Value Projection
+            </span>
+            <span id="calc-meta-pill" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              Compounded at 12.00% p.a.
+            </span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div id="card1-label" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Initial Investment
+              </div>
+              <div id="card1-val" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                ₹1,00,000
+              </div>
+              <div id="card1-sub" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                ₹1.00 Lakh
+              </div>
+            </div>
+
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div id="card2-label" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Total Gain
+              </div>
+              <div id="card2-val" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F5132] dark:text-emerald-400">
+                ₹2,10,585
+              </div>
+              <div id="card2-sub" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                +210.6% absolute return
+              </div>
+            </div>
+
+            <div class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+              <div id="card3-label" class="font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                Future Value
+              </div>
+              <div id="card3-val" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                ₹3,10,585
+              </div>
+              <div id="card3-sub" class="mt-0.5 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                3.11x initial capital
+              </div>
+            </div>
+          </div>
+
+          <!-- Principal vs Gains Stacked Bar -->
+          <div class="mt-5">
+            <div class="flex h-3 w-full overflow-hidden rounded bg-slate-200 dark:bg-slate-800">
+              <div id="bar-principal" class="bg-slate-500 transition-all duration-200" style="width: 32.2%"></div>
+              <div id="bar-gains" class="bg-[#0F5132] transition-all duration-200 dark:bg-emerald-400" style="width: 67.8%"></div>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-sm bg-slate-500"></span>
+                Initial Capital (<span id="legend-principal-pct">32.2%</span>)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span id="legend-gains-dot" class="h-2.5 w-2.5 rounded-sm bg-[#0F5132] dark:bg-emerald-400"></span>
+                <span id="legend-gains-label">Compounded Gains</span> (<span id="legend-gains-pct">67.8%</span>)
+              </span>
+            </div>
+          </div>
+
+          <!-- Insight & Quick Switch Callout -->
+          <div
+            class="mt-5 flex flex-col gap-2 rounded border border-[#E5E7EB] bg-[#FAFAF8] px-4 py-3 text-xs leading-relaxed text-slate-700 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span id="calc-insight-text" class="min-w-0"></span>
+            <button
+              id="mode-quick-switch"
+              type="button"
+              class="shrink-0 self-start font-mono text-xs font-semibold text-[#0F5132] hover:underline dark:text-emerald-400 sm:self-center"
+            >
+              Switch to Find CAGR →
+            </button>
+          </div>
+        </div>
+
+        <!-- Year-by-Year Compounding Chart -->
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+                Year-by-Year Wealth Trajectory
+              </h2>
+              <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Annualized compounding path across your holding period.
+              </p>
+            </div>
+            <span id="chart-rate-label" class="font-mono text-xs text-slate-500 dark:text-slate-400">
+              CAGR: 12.00% p.a.
+            </span>
+          </div>
+
+          <div class="mt-4 w-full">
+            <svg
+              id="cagr-growth-chart"
+              viewBox="0 0 640 240"
+              role="img"
+              aria-label="Year-by-year lumpsum principal and compounded gains chart"
+              class="h-auto w-full overflow-visible"
+            ></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Year-by-Year Compounding Schedule -->
+    <section aria-labelledby="cagr-schedule-heading" class="mt-8 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+        <div>
+          <h2 id="cagr-schedule-heading" class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+            Annual Compounding Schedule
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            Year-by-year growth showing opening corpus, annual return, cumulative gains, and closing value.
+          </p>
+        </div>
+        <button
+          id="toggle-cagr-schedule-btn"
+          type="button"
+          class="hidden min-h-[36px] rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs font-medium text-slate-700 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+        >
+          Show all years
+        </button>
+      </div>
+
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">
+              <th class="px-3 py-2.5">Year</th>
+              <th class="px-3 py-2.5 text-right">Opening Value</th>
+              <th class="px-3 py-2.5 text-right">Annual Growth</th>
+              <th class="px-3 py-2.5 text-right">Cumulative Gain</th>
+              <th class="px-3 py-2.5 text-right">Year-End Value</th>
+            </tr>
+          </thead>
+          <tbody id="cagr-schedule-body" class="divide-y divide-[#E5E7EB] font-mono text-xs dark:divide-[#222733] sm:text-[13px]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Formula, Assumptions & FAQ (Editorial AEO) -->
+    <section class="mt-10 grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Formulas &amp; Methodology
+        </h2>
+        <div class="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <p>
+            In <strong>Lumpsum (Future Value)</strong> mode, a one-time investment compounds annually at your expected rate of return:
+          </p>
+          <div class="overflow-x-auto rounded border border-[#E5E7EB] bg-white px-4 py-3 font-mono text-xs text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-emerald-300">
+            futureValue = initialAmount × (1 + annualRate / 100)^years
+          </div>
+          <p>
+            In <strong>Find CAGR</strong> mode, the annualized compound growth rate solves for the steady yearly rate connecting your initial outlay to your ending portfolio value:
+          </p>
+          <div class="overflow-x-auto rounded border border-[#E5E7EB] bg-white px-4 py-3 font-mono text-xs text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-emerald-300">
+            CAGR (%) = ((finalValue / initialAmount)^(1 / years) - 1) × 100
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Frequently Asked Questions
+        </h2>
+        <dl class="mt-3 space-y-4 text-sm">
+          <div>
+            <dt class="font-semibold text-[#0F172A] dark:text-white">
+              Why use CAGR instead of absolute return?
+            </dt>
+            <dd class="mt-1 leading-relaxed text-slate-600 dark:text-slate-300">
+              Absolute return shows total percentage gain without accounting for time. Doubling your money (+100%) in 5 years equals a 14.87% CAGR, whereas doubling over 10 years is only a 7.18% CAGR.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-[#0F172A] dark:text-white">
+              When should I choose SIP vs. Lumpsum?
+            </dt>
+            <dd class="mt-1 leading-relaxed text-slate-600 dark:text-slate-300">
+              Use <a href="/tools/sip-calculator/" class="font-medium text-[#0F5132] underline dark:text-emerald-400">SIP &amp; Step-Up SIP</a> for monthly salary investing and rupee-cost averaging, and Lumpsum when deploying bonuses, maturity proceeds, or existing savings at once.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+      FinPulse24 is independent financial intelligence and not a SEBI-registered advisor. Calculator outputs are pre-tax educational estimates and not investment advice or guaranteed returns.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatSignedINR(val) {
+        const rounded = Math.round(val);
+        if (rounded < 0) return `-${inrFmt.format(Math.abs(rounded))}`;
+        return inrFmt.format(rounded);
+      }
+
+      function formatCompactINR(val) {
+        const abs = Math.abs(val);
+        const sign = val < 0 ? '-' : '';
+        if (abs >= 10000000) return `${sign}₹${(abs / 10000000).toFixed(2)} Cr`;
+        if (abs >= 100000) return `${sign}₹${(abs / 100000).toFixed(2)} Lakh`;
+        return `${sign}${inrFmt.format(Math.round(abs))}`;
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      // Controls
+      const modeLumpsumBtn = document.getElementById('mode-lumpsum-btn');
+      const modeCagrBtn = document.getElementById('mode-cagr-btn');
+      const resetBtn = document.getElementById('cagr-reset-btn');
+      const quickSwitchBtn = document.getElementById('mode-quick-switch');
+
+      const initRange = document.getElementById('init-amount-range');
+      const initInput = document.getElementById('init-amount-input');
+
+      const returnGroup = document.getElementById('lumpsum-return-group');
+      const returnRange = document.getElementById('annual-return-range');
+      const returnInput = document.getElementById('annual-return-input');
+
+      const finalGroup = document.getElementById('cagr-final-group');
+      const finalRange = document.getElementById('final-amount-range');
+      const finalInput = document.getElementById('final-amount-input');
+
+      const yearsLabel = document.getElementById('years-label');
+      const yearsRange = document.getElementById('years-range');
+      const yearsInput = document.getElementById('years-input');
+
+      const toggleScheduleBtn = document.getElementById('toggle-cagr-schedule-btn');
+      const scheduleBody = document.getElementById('cagr-schedule-body');
+      const chartSvg = document.getElementById('cagr-growth-chart');
+
+      let mode = 'lumpsum'; // 'lumpsum' | 'cagr'
+      let showAllRows = false;
+      const savedYears = { lumpsum: 10, cagr: 5 };
+
+      function applyModeUI() {
+        const isLumpsum = mode === 'lumpsum';
+
+        modeLumpsumBtn.setAttribute('aria-pressed', String(isLumpsum));
+        modeCagrBtn.setAttribute('aria-pressed', String(!isLumpsum));
+
+        if (isLumpsum) {
+          modeLumpsumBtn.className =
+            'min-h-[42px] rounded bg-[#0F5132] px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950 sm:text-sm';
+          modeCagrBtn.className =
+            'min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white sm:text-sm';
+          returnGroup.classList.remove('hidden');
+          finalGroup.classList.add('hidden');
+          yearsLabel.textContent = 'Investment Period';
+        } else {
+          modeCagrBtn.className =
+            'min-h-[42px] rounded bg-[#0F5132] px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950 sm:text-sm';
+          modeLumpsumBtn.className =
+            'min-h-[42px] rounded px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white sm:text-sm';
+          returnGroup.classList.add('hidden');
+          finalGroup.classList.remove('hidden');
+          yearsLabel.textContent = 'Time Period';
+        }
+
+        yearsRange.value = String(savedYears[mode]);
+        yearsInput.value = String(savedYears[mode]);
+      }
+
+      function buildSchedule(initialAmount, annualRatePct, years) {
+        const factor = 1 + annualRatePct / 100;
+        const schedule = [];
+        for (let y = 1; y <= years; y++) {
+          const opening = initialAmount * Math.pow(factor, y - 1);
+          const ending = initialAmount * Math.pow(factor, y);
+          const annualGrowth = ending - opening;
+          const cumulativeGain = ending - initialAmount;
+          schedule.push({
+            year: y,
+            opening,
+            annualGrowth,
+            cumulativeGain,
+            ending,
+          });
+        }
+        return schedule;
+      }
+
+      function renderChart(initialAmount, schedule) {
+        if (!chartSvg || !schedule.length) return;
+        const W = 640;
+        const H = 240;
+        const padLeft = 58;
+        const padRight = 12;
+        const padTop = 14;
+        const padBottom = 28;
+        const plotW = W - padLeft - padRight;
+        const plotH = H - padTop - padBottom;
+
+        const maxVal = Math.max(
+          initialAmount,
+          schedule[schedule.length - 1].ending,
+          1
+        );
+        const step = plotW / schedule.length;
+        const barW = Math.max(4, Math.min(26, step * 0.68));
+        const parts = [];
+
+        for (let i = 0; i <= 3; i++) {
+          const frac = i / 3;
+          const y = padTop + plotH - frac * plotH;
+          const val = maxVal * frac;
+          parts.push(
+            `<line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${W - padRight}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />`
+          );
+          if (i > 0) {
+            parts.push(
+              `<text x="${padLeft - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="10">${formatCompactINR(val).replace(' Lakh', 'L')}</text>`
+            );
+          }
+        }
+
+        parts.push(
+          `<line x1="${padLeft}" y1="${padTop + plotH}" x2="${W - padRight}" y2="${padTop + plotH}" stroke="currentColor" stroke-opacity="0.22" />`
+        );
+
+        const labelEvery = schedule.length <= 10 ? 1 : schedule.length <= 20 ? 2 : 5;
+
+        schedule.forEach(function (row, idx) {
+          const cx = padLeft + idx * step + step / 2;
+          const x = cx - barW / 2;
+          const isLoss = row.ending < initialAmount;
+
+          parts.push('<g>');
+          parts.push(
+            `<title>Year ${row.year}: Opening ${inrFmt.format(Math.round(row.opening))} | Gain/Loss ${formatSignedINR(row.cumulativeGain)} | Closing ${inrFmt.format(Math.round(row.ending))}</title>`
+          );
+
+          if (!isLoss) {
+            const totalH = (row.ending / maxVal) * plotH;
+            const prinH = (initialAmount / maxVal) * plotH;
+            const gainH = Math.max(0, totalH - prinH);
+            const prinY = padTop + plotH - prinH;
+            const gainY = prinY - gainH;
+
+            parts.push(
+              `<rect x="${x.toFixed(1)}" y="${prinY.toFixed(1)}" width="${barW.toFixed(1)}" height="${prinH.toFixed(1)}" fill="#64748b" fill-opacity="0.72" />`
+            );
+            parts.push(
+              `<rect x="${x.toFixed(1)}" y="${gainY.toFixed(1)}" width="${barW.toFixed(1)}" height="${gainH.toFixed(1)}" class="fill-[#0F5132] dark:fill-emerald-400" />`
+            );
+          } else {
+            const endH = (Math.max(0, row.ending) / maxVal) * plotH;
+            const endY = padTop + plotH - endH;
+            parts.push(
+              `<rect x="${x.toFixed(1)}" y="${endY.toFixed(1)}" width="${barW.toFixed(1)}" height="${endH.toFixed(1)}" class="fill-rose-600 dark:fill-rose-400" />`
+            );
+          }
+          parts.push('</g>');
+
+          if (row.year === 1 || row.year === schedule.length || row.year % labelEvery === 0) {
+            parts.push(
+              `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="currentColor" fill-opacity="0.6" font-family="JetBrains Mono, monospace" font-size="10">Y${row.year}</text>`
+            );
+          }
+        });
+
+        chartSvg.innerHTML = parts.join('');
+      }
+
+      function renderScheduleTable(schedule) {
+        if (!scheduleBody) return;
+        const needsCollapse = schedule.length > 10;
+        if (toggleScheduleBtn) {
+          toggleScheduleBtn.classList.toggle('hidden', !needsCollapse);
+          toggleScheduleBtn.textContent = showAllRows
+            ? 'Show compact view'
+            : `Show all ${schedule.length} years`;
+        }
+
+        const visibleRows =
+          !needsCollapse || showAllRows
+            ? schedule
+            : schedule.filter(function (row) {
+                return row.year <= 5 || row.year === schedule.length || row.year % 5 === 0;
+              });
+
+        scheduleBody.innerHTML = visibleRows
+          .map(function (row) {
+            const gainColor =
+              row.cumulativeGain >= 0
+                ? 'text-[#0F5132] dark:text-emerald-400'
+                : 'text-rose-700 dark:text-rose-400';
+
+            return (
+              '<tr class="hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]">' +
+              `<td class="px-3 py-2.5 font-semibold text-[#0F172A] dark:text-white">Year ${row.year}</td>` +
+              `<td class="px-3 py-2.5 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(row.opening))}</td>` +
+              `<td class="px-3 py-2.5 text-right ${gainColor}">${formatSignedINR(row.annualGrowth)}</td>` +
+              `<td class="px-3 py-2.5 text-right font-semibold ${gainColor}">${formatSignedINR(row.cumulativeGain)}</td>` +
+              `<td class="px-3 py-2.5 text-right font-bold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(row.ending))}</td>` +
+              '</tr>'
+            );
+          })
+          .join('');
+      }
+
+      function update() {
+        const initialAmount = clamp(Number(initInput.value), 1000, 100000000);
+        const years = Math.round(clamp(Number(yearsInput.value), 1, 40));
+        savedYears[mode] = years;
+
+        const card1Label = document.getElementById('card1-label');
+        const card1Val = document.getElementById('card1-val');
+        const card1Sub = document.getElementById('card1-sub');
+
+        const card2Label = document.getElementById('card2-label');
+        const card2Val = document.getElementById('card2-val');
+        const card2Sub = document.getElementById('card2-sub');
+
+        const card3Label = document.getElementById('card3-label');
+        const card3Val = document.getElementById('card3-val');
+        const card3Sub = document.getElementById('card3-sub');
+
+        const barPrincipal = document.getElementById('bar-principal');
+        const barGains = document.getElementById('bar-gains');
+        const legendPrincipalPct = document.getElementById('legend-principal-pct');
+        const legendGainsPct = document.getElementById('legend-gains-pct');
+        const legendGainsLabel = document.getElementById('legend-gains-label');
+        const legendGainsDot = document.getElementById('legend-gains-dot');
+        const insightEl = document.getElementById('calc-insight-text');
+
+        if (mode === 'lumpsum') {
+          const annualRate = clamp(Number(returnInput.value), 1, 30);
+          const futureValue = initialAmount * Math.pow(1 + annualRate / 100, years);
+          const totalGain = futureValue - initialAmount;
+          const absoluteReturnPct = ((futureValue - initialAmount) / initialAmount) * 100;
+          const multiple = futureValue / initialAmount;
+
+          const principalShare = futureValue > 0 ? (initialAmount / futureValue) * 100 : 100;
+          const gainShare = Math.max(0, 100 - principalShare);
+
+          document.getElementById('calc-result-badge').textContent = 'Lumpsum Future Value Projection';
+          document.getElementById('calc-meta-pill').textContent =
+            `Compounded at ${annualRate.toFixed(2)}% p.a.`;
+          document.getElementById('chart-rate-label').textContent =
+            `CAGR: ${annualRate.toFixed(2)}% p.a.`;
+
+          card1Label.textContent = 'Initial Investment';
+          card1Val.textContent = inrFmt.format(Math.round(initialAmount));
+          card1Sub.textContent = formatCompactINR(initialAmount);
+
+          card2Label.textContent = 'Total Gain';
+          card2Val.className = 'mt-1.5 break-words font-mono text-xl font-bold text-[#0F5132] dark:text-emerald-400';
+          card2Val.textContent = inrFmt.format(Math.round(totalGain));
+          card2Sub.textContent = `+${absoluteReturnPct.toFixed(1)}% absolute return`;
+
+          card3Label.textContent = 'Future Value';
+          card3Val.textContent = inrFmt.format(Math.round(futureValue));
+          card3Sub.className = 'mt-0.5 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400';
+          card3Sub.textContent = `${multiple.toFixed(2)}x initial capital`;
+
+          barPrincipal.style.width = `${principalShare.toFixed(1)}%`;
+          barGains.style.width = `${gainShare.toFixed(1)}%`;
+          barGains.className = 'bg-[#0F5132] transition-all duration-200 dark:bg-emerald-400';
+          legendGainsDot.className = 'h-2.5 w-2.5 rounded-sm bg-[#0F5132] dark:bg-emerald-400';
+          legendGainsLabel.textContent = 'Compounded Gains';
+          legendPrincipalPct.textContent = `${principalShare.toFixed(1)}%`;
+          legendGainsPct.textContent = `${gainShare.toFixed(1)}%`;
+
+          const doublingYears = (72 / annualRate).toFixed(1);
+          insightEl.innerHTML = `At <strong>${annualRate.toFixed(1)}% p.a.</strong>, your money doubles roughly every <strong>${doublingYears} years</strong> (Rule of 72).`;
+          quickSwitchBtn.textContent = 'Switch to Find CAGR →';
+
+          const schedule = buildSchedule(initialAmount, annualRate, years);
+          renderChart(initialAmount, schedule);
+          renderScheduleTable(schedule);
+        } else {
+          const finalValue = clamp(Number(finalInput.value), 1000, 500000000);
+          const cagrPct = (Math.pow(finalValue / initialAmount, 1 / years) - 1) * 100;
+          const totalGain = finalValue - initialAmount;
+          const absoluteReturnPct = ((finalValue - initialAmount) / initialAmount) * 100;
+          const multiple = finalValue / initialAmount;
+          const isPositive = totalGain >= 0;
+
+          document.getElementById('calc-result-badge').textContent = 'Compound Annual Growth Rate';
+          document.getElementById('calc-meta-pill').textContent =
+            `${years} ${years === 1 ? 'year' : 'years'} holding period`;
+          document.getElementById('chart-rate-label').textContent =
+            `Solved CAGR: ${cagrPct.toFixed(2)}% p.a.`;
+
+          card1Label.textContent = 'Initial → Final Value';
+          card1Val.textContent = formatCompactINR(finalValue);
+          card1Sub.textContent = `From ${formatCompactINR(initialAmount)}`;
+
+          card2Label.textContent = isPositive ? 'Net Profit' : 'Net Loss';
+          card2Val.className = isPositive
+            ? 'mt-1.5 break-words font-mono text-xl font-bold text-[#0F5132] dark:text-emerald-400'
+            : 'mt-1.5 break-words font-mono text-xl font-bold text-rose-700 dark:text-rose-400';
+          card2Val.textContent = formatSignedINR(totalGain);
+          card2Sub.textContent = `${absoluteReturnPct >= 0 ? '+' : ''}${absoluteReturnPct.toFixed(1)}% absolute return`;
+
+          card3Label.textContent = 'Annualized CAGR';
+          card3Val.textContent = `${cagrPct >= 0 ? '' : ''}${cagrPct.toFixed(2)}% p.a.`;
+          card3Sub.className = isPositive
+            ? 'mt-0.5 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400'
+            : 'mt-0.5 font-mono text-xs font-semibold text-rose-700 dark:text-rose-400';
+          card3Sub.textContent = `${multiple.toFixed(2)}x capital multiple`;
+
+          if (isPositive && finalValue > 0) {
+            const principalShare = (initialAmount / finalValue) * 100;
+            const gainShare = Math.max(0, 100 - principalShare);
+            barPrincipal.style.width = `${principalShare.toFixed(1)}%`;
+            barGains.style.width = `${gainShare.toFixed(1)}%`;
+            barGains.className = 'bg-[#0F5132] transition-all duration-200 dark:bg-emerald-400';
+            legendGainsDot.className = 'h-2.5 w-2.5 rounded-sm bg-[#0F5132] dark:bg-emerald-400';
+            legendGainsLabel.textContent = 'Net Gains';
+            legendPrincipalPct.textContent = `${principalShare.toFixed(1)}%`;
+            legendGainsPct.textContent = `${gainShare.toFixed(1)}%`;
+          } else {
+            const retainedShare = Math.max(0, Math.min(100, (finalValue / initialAmount) * 100));
+            const lossShare = 100 - retainedShare;
+            barPrincipal.style.width = `${retainedShare.toFixed(1)}%`;
+            barGains.style.width = `${lossShare.toFixed(1)}%`;
+            barGains.className = 'bg-rose-600 transition-all duration-200 dark:bg-rose-400';
+            legendGainsDot.className = 'h-2.5 w-2.5 rounded-sm bg-rose-600 dark:bg-rose-400';
+            legendGainsLabel.textContent = 'Capital Drawdown';
+            legendPrincipalPct.textContent = `${retainedShare.toFixed(1)}% retained`;
+            legendGainsPct.textContent = `${lossShare.toFixed(1)}% loss`;
+          }
+
+          insightEl.innerHTML = isPositive
+            ? `Your portfolio compounded at <strong>${cagrPct.toFixed(2)}% per year</strong>, delivering a <strong>${absoluteReturnPct.toFixed(1)}%</strong> total return over ${years} ${years === 1 ? 'year' : 'years'}.`
+            : `Your portfolio declined at an annualized rate of <strong>${cagrPct.toFixed(2)}% per year</strong> over ${years} ${years === 1 ? 'year' : 'years'}.`;
+          quickSwitchBtn.textContent = 'Switch to Lumpsum →';
+
+          const schedule = buildSchedule(initialAmount, cagrPct, years);
+          renderChart(initialAmount, schedule);
+          renderScheduleTable(schedule);
+        }
+      }
+
+      function bindSyncedPair(rangeEl, inputEl, min, max, integerOnly) {
+        rangeEl.addEventListener('input', function () {
+          inputEl.value = rangeEl.value;
+          update();
+        });
+
+        inputEl.addEventListener('input', function () {
+          const num = Number(inputEl.value);
+          if (Number.isFinite(num) && num >= min && num <= max) {
+            rangeEl.value = String(integerOnly ? Math.round(num) : num);
+            update();
+          }
+        });
+
+        inputEl.addEventListener('blur', function () {
+          let num = clamp(Number(inputEl.value), min, max);
+          if (integerOnly) num = Math.round(num);
+          inputEl.value = String(num);
+          rangeEl.value = String(num);
+          update();
+        });
+      }
+
+      bindSyncedPair(initRange, initInput, 1000, 100000000, true);
+      bindSyncedPair(returnRange, returnInput, 1, 30, false);
+      bindSyncedPair(finalRange, finalInput, 1000, 500000000, true);
+      bindSyncedPair(yearsRange, yearsInput, 1, 40, true);
+
+      modeLumpsumBtn.addEventListener('click', function () {
+        mode = 'lumpsum';
+        applyModeUI();
+        update();
+      });
+
+      modeCagrBtn.addEventListener('click', function () {
+        mode = 'cagr';
+        applyModeUI();
+        update();
+      });
+
+      quickSwitchBtn.addEventListener('click', function () {
+        mode = mode === 'lumpsum' ? 'cagr' : 'lumpsum';
+        applyModeUI();
+        update();
+      });
+
+      if (toggleScheduleBtn) {
+        toggleScheduleBtn.addEventListener('click', function () {
+          showAllRows = !showAllRows;
+          update();
+        });
+      }
+
+      resetBtn.addEventListener('click', function () {
+        mode = 'lumpsum';
+        initRange.value = '100000';
+        initInput.value = '100000';
+        returnRange.value = '12';
+        returnInput.value = '12';
+        finalRange.value = '200000';
+        finalInput.value = '200000';
+        savedYears.lumpsum = 10;
+        savedYears.cagr = 5;
+        showAllRows = false;
+        applyModeUI();
+        update();
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'cagr') {
+        mode = 'cagr';
+      }
+
+      applyModeUI();
+      update();
+    })();
+  </script>
+</BaseLayout>

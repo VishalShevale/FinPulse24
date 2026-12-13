@@ -1,0 +1,817 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
+const canonicalPath = '/tools/fd-rd-calculator/';
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'FD & RD Calculator (India) — FinPulse24',
+  url: pageUrl,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  browserRequirements: 'Requires JavaScript',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  description:
+    'Calculate Fixed Deposit (FD) and Recurring Deposit (RD) maturity value, total interest earned, and effective annual yield using Indian quarterly compounding.',
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${siteBase}/tools/` },
+    { '@type': 'ListItem', position: 3, name: 'FD & RD Calculator', item: pageUrl },
+  ],
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How do Indian banks compound Fixed Deposits (FD) and Recurring Deposits (RD)?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Most Indian commercial banks compound both cumulative FDs and RDs quarterly (4 times a year). Quarterly compounding makes the effective annual yield slightly higher than the quoted nominal interest rate.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is interest from FD and RD taxable in India?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Interest earned on bank Fixed Deposits and Recurring Deposits is taxed under Income from Other Sources at your applicable income tax slab rate and is subject to statutory TDS thresholds.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="FD & RD Calculator (India Bank Maturity & Interest) — FinPulse24"
+  description="Calculate Fixed Deposit (FD) and Recurring Deposit (RD) maturity amounts in ₹ with Indian quarterly compounding, Senior Citizen +0.50% option, and annual growth schedule."
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppJsonLd, breadcrumbJsonLd, faqJsonLd]}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Breadcrumb & Header -->
+    <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+      >
+        <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
+        <span>/</span>
+        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Tools</a>
+        <span>/</span>
+        <span class="font-semibold text-[#0F5132] dark:text-emerald-400">FD &amp; RD Calculator</span>
+      </nav>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl min-w-0">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+            Banking &amp; Fixed Income · Quarterly Compounding
+          </div>
+          <h1 class="mt-2 break-words font-serif text-3xl font-bold leading-tight tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
+            FD &amp; RD Maturity Calculator
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Project Fixed Deposit (FD) and Recurring Deposit (RD) maturity payouts, total interest earned, and effective annualized yield using Indian banking compounding rules.
+          </p>
+        </div>
+
+        <a
+          href="/tools/"
+          class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
+        >
+          ← All Financial Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Calculator Workspace -->
+    <section aria-label="Interactive FD and RD Calculator" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Deposit Parameters
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              id="fdrd-share-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Copy Share Link
+            </button>
+            <button
+              id="fdrd-reset-btn"
+              type="button"
+              class="inline-flex min-h-[36px] items-center rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-mono text-xs text-slate-600 transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="mt-5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Deposit Type
+          </span>
+          <div
+            role="group"
+            aria-label="FD or RD mode"
+            class="mt-2 grid grid-cols-2 gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAF8] p-1 dark:border-[#222733] dark:bg-[#0B0D11]"
+          >
+            <button
+              id="mode-fd-btn"
+              type="button"
+              data-fdrd-mode="fd"
+              aria-pressed="true"
+              class="min-h-[42px] rounded px-3 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              Fixed Deposit (FD)
+            </button>
+            <button
+              id="mode-rd-btn"
+              type="button"
+              data-fdrd-mode="rd"
+              aria-pressed="false"
+              class="min-h-[42px] rounded px-3 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              Recurring Deposit (RD)
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-6">
+          <!-- FD Amount Input -->
+          <div id="fd-amount-group">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="fd-amount-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Total FD Deposit
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  ₹
+                </span>
+                <input
+                  id="fd-amount-input"
+                  type="number"
+                  min="5000"
+                  max="50000000"
+                  step="5000"
+                  value="100000"
+                  inputmode="numeric"
+                  aria-label="Fixed Deposit Amount in Rupees"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="fd-amount-range"
+              type="range"
+              min="5000"
+              max="50000000"
+              step="5000"
+              value="100000"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>₹5,000</span>
+              <span>₹2.5 Cr</span>
+              <span>₹5 Cr</span>
+            </div>
+          </div>
+
+          <!-- RD Monthly Input -->
+          <div id="rd-amount-group" class="hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="rd-amount-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Monthly RD Deposit
+              </label>
+              <div class="relative flex items-center">
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  ₹
+                </span>
+                <input
+                  id="rd-amount-input"
+                  type="number"
+                  min="500"
+                  max="500000"
+                  step="500"
+                  value="10000"
+                  inputmode="numeric"
+                  aria-label="Monthly Recurring Deposit Amount in Rupees"
+                  class="min-h-[40px] w-40 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-7 pr-2.5 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <input
+              id="rd-amount-range"
+              type="range"
+              min="500"
+              max="500000"
+              step="500"
+              value="10000"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
+              <span>₹500/mo</span>
+              <span>₹2.5L/mo</span>
+              <span>₹5L/mo</span>
+            </div>
+          </div>
+
+          <!-- Interest Rate -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="fdrd-rate-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Base Interest Rate (% p.a.)
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="fdrd-rate-input"
+                  type="number"
+                  min="2"
+                  max="15"
+                  step="0.1"
+                  value="7.0"
+                  inputmode="decimal"
+                  aria-label="Base Interest Rate Percentage per annum"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-7 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  %
+                </span>
+              </div>
+            </div>
+            <input
+              id="fdrd-rate-range"
+              type="range"
+              min="2"
+              max="15"
+              step="0.1"
+              value="7.0"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+            <label class="mt-2.5 inline-flex cursor-pointer items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+              <input
+                id="fdrd-senior-check"
+                type="checkbox"
+                class="h-4 w-4 rounded border-slate-300 accent-[#0F5132] dark:accent-emerald-400"
+              />
+              <span>Senior Citizen bonus (+0.50% p.a.)</span>
+            </label>
+          </div>
+
+          <!-- Tenure -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="fdrd-years-range" class="text-sm font-medium text-[#0F172A] dark:text-slate-200">
+                Deposit Tenure
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  id="fdrd-years-input"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="5"
+                  inputmode="numeric"
+                  aria-label="Deposit Tenure in Years"
+                  class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-9 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+                />
+                <span class="pointer-events-none absolute right-2.5 font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Yrs
+                </span>
+              </div>
+            </div>
+            <input
+              id="fdrd-years-range"
+              type="range"
+              min="1"
+              max="20"
+              step="1"
+              value="5"
+              class="mt-2.5 h-6 w-full cursor-pointer accent-[#0F5132] dark:accent-emerald-400"
+            />
+          </div>
+
+          <!-- Compounding Frequency (FD mode) -->
+          <div id="fd-freq-group">
+            <label for="fd-freq-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Compounding Frequency
+            </label>
+            <select
+              id="fd-freq-select"
+              class="mt-2 min-h-[42px] w-full rounded border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-2 font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
+            >
+              <option value="4" selected>Quarterly (Standard Indian Bank FD)</option>
+              <option value="12">Monthly</option>
+              <option value="2">Half-Yearly</option>
+              <option value="1">Yearly</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Outputs & Chart (7 cols) -->
+      <div class="min-w-0 space-y-6 lg:col-span-7">
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 dark:border-[#222733]">
+            <span id="fdrd-result-badge" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
+              Fixed Deposit Projection
+            </span>
+            <span id="fdrd-yield-pill" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              Effective yield: 7.19% p.a.
+            </span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Total Deposited
+              </div>
+              <div id="out-fdrd-deposited" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                ₹1,00,000
+              </div>
+              <div id="out-fdrd-deposited-compact" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                ₹1.00 Lakh
+              </div>
+            </div>
+
+            <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Interest Earned
+              </div>
+              <div id="out-fdrd-interest" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F5132] dark:text-emerald-400">
+                ₹41,478
+              </div>
+              <div id="out-fdrd-interest-pct" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                29.3% of maturity
+              </div>
+            </div>
+
+            <div class="min-w-0 rounded border border-[#0F5132]/30 bg-[#0F5132]/[0.05] p-4 dark:border-emerald-400/30 dark:bg-emerald-400/[0.06]">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[#0F5132] dark:text-emerald-400">
+                Maturity Value
+              </div>
+              <div id="out-fdrd-maturity" class="mt-1.5 break-words font-mono text-xl font-bold text-[#0F172A] dark:text-white">
+                ₹1,41,478
+              </div>
+              <div id="out-fdrd-rate-summary" class="mt-0.5 font-mono text-xs font-semibold text-[#0F5132] dark:text-emerald-400">
+                7.00% p.a. · 5 yrs
+              </div>
+            </div>
+          </div>
+
+          <!-- Principal vs Interest Ratio Bar -->
+          <div class="mt-5">
+            <div class="flex h-3 w-full overflow-hidden rounded bg-slate-200 dark:bg-slate-800">
+              <div id="fdrd-bar-principal" class="bg-slate-500 transition-all duration-200" style="width: 71%"></div>
+              <div id="fdrd-bar-interest" class="bg-[#0F5132] transition-all duration-200 dark:bg-emerald-400" style="width: 29%"></div>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-sm bg-slate-500"></span>
+                Principal (<span id="legend-fdrd-principal">70.7%</span>)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-sm bg-[#0F5132] dark:bg-emerald-400"></span>
+                Interest (<span id="legend-fdrd-interest">29.3%</span>)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Year-by-Year Deposit Trajectory Chart -->
+        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-lg font-semibold text-[#0F172A] dark:text-white">
+                Year-by-Year Deposit Growth
+              </h2>
+              <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Cumulative deposited capital vs. quarterly-compounded interest earned.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 w-full">
+            <svg
+              id="fdrd-growth-chart"
+              viewBox="0 0 640 240"
+              role="img"
+              aria-label="Year-by-year deposit principal and interest earned chart"
+              class="h-auto w-full overflow-visible"
+            ></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Annual Schedule Table -->
+    <section aria-labelledby="fdrd-schedule-heading" class="mt-8 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6">
+      <div class="border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
+        <h2 id="fdrd-schedule-heading" class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Annual Deposit &amp; Interest Schedule
+        </h2>
+        <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          Pre-tax maturity progression assuming full interest reinvestment through maturity.
+        </p>
+      </div>
+
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[560px] border-collapse text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">
+              <th class="px-3 py-2.5">Year</th>
+              <th class="px-3 py-2.5 text-right">Total Deposited</th>
+              <th class="px-3 py-2.5 text-right">Cumulative Interest</th>
+              <th class="px-3 py-2.5 text-right">Year-End Balance</th>
+            </tr>
+          </thead>
+          <tbody id="fdrd-schedule-body" class="divide-y divide-[#E5E7EB] font-mono text-xs dark:divide-[#222733] sm:text-[13px]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Formula & Tax Notes -->
+    <section class="mt-10 grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Indian Bank Compounding Formula
+        </h2>
+        <div class="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <div class="overflow-x-auto rounded border border-[#E5E7EB] bg-white px-4 py-3 font-mono text-xs text-[#0F172A] dark:border-[#222733] dark:bg-[#12151C] dark:text-emerald-300">
+            FD: M = P × (1 + r / n)^(n × t)<br />
+            RD (Quarterly): M = Σ P_m × (1 + r / 4)^((N - m + 1) / 3)
+          </div>
+          <p>
+            In India, cumulative FDs and RDs compound quarterly by default (<code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs dark:bg-slate-800">n = 4</code>), producing a higher effective annualized yield than the stated nominal rate.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-[#0F172A] dark:text-white">
+          Taxation &amp; TDS Reminder
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          Displayed returns are pre-tax. FD and RD interest is added to your taxable income and taxed at your applicable slab rate (check post-tax impact with our{' '}
+          <a href="/tools/income-tax-calculator/" class="font-medium text-[#0F5132] underline dark:text-emerald-400">
+            Income Tax Calculator
+          </a>
+          ). Banks also deduct TDS when annual interest exceeds statutory thresholds unless Form 15G/15H is submitted.
+        </p>
+      </div>
+    </section>
+
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+      FinPulse24 is independent financial intelligence and not a SEBI-registered advisor or bank. Verify final bank deposit schedules and TDS applicability with your branch or bank portal.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const inrFmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      });
+
+      function formatCompactINR(val) {
+        if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
+        if (val >= 100000) return `₹${(val / 100000).toFixed(2)} Lakh`;
+        return inrFmt.format(Math.round(val));
+      }
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      const modeFdBtn = document.getElementById('mode-fd-btn');
+      const modeRdBtn = document.getElementById('mode-rd-btn');
+      const resetBtn = document.getElementById('fdrd-reset-btn');
+      const shareBtn = document.getElementById('fdrd-share-btn');
+
+      const fdGroup = document.getElementById('fd-amount-group');
+      const fdAmountRange = document.getElementById('fd-amount-range');
+      const fdAmountInput = document.getElementById('fd-amount-input');
+
+      const rdGroup = document.getElementById('rd-amount-group');
+      const rdAmountRange = document.getElementById('rd-amount-range');
+      const rdAmountInput = document.getElementById('rd-amount-input');
+
+      const rateRange = document.getElementById('fdrd-rate-range');
+      const rateInput = document.getElementById('fdrd-rate-input');
+      const seniorCheck = document.getElementById('fdrd-senior-check');
+
+      const yearsRange = document.getElementById('fdrd-years-range');
+      const yearsInput = document.getElementById('fdrd-years-input');
+
+      const freqGroup = document.getElementById('fd-freq-group');
+      const freqSelect = document.getElementById('fd-freq-select');
+
+      const scheduleBody = document.getElementById('fdrd-schedule-body');
+      const chartSvg = document.getElementById('fdrd-growth-chart');
+
+      let mode = 'fd'; // 'fd' | 'rd'
+
+      function applyModeUI() {
+        const isFd = mode === 'fd';
+        modeFdBtn.setAttribute('aria-pressed', String(isFd));
+        modeRdBtn.setAttribute('aria-pressed', String(!isFd));
+
+        if (isFd) {
+          modeFdBtn.className = 'min-h-[42px] rounded bg-[#0F5132] px-3 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950 sm:text-sm';
+          modeRdBtn.className = 'min-h-[42px] rounded px-3 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white sm:text-sm';
+          fdGroup.classList.remove('hidden');
+          freqGroup.classList.remove('hidden');
+          rdGroup.classList.add('hidden');
+        } else {
+          modeRdBtn.className = 'min-h-[42px] rounded bg-[#0F5132] px-3 py-2 text-xs font-semibold text-white shadow-sm transition dark:bg-emerald-500 dark:text-slate-950 sm:text-sm';
+          modeFdBtn.className = 'min-h-[42px] rounded px-3 py-2 text-xs font-semibold text-slate-600 transition hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white sm:text-sm';
+          rdGroup.classList.remove('hidden');
+          fdGroup.classList.add('hidden');
+          freqGroup.classList.add('hidden');
+        }
+      }
+
+      function computeRD(monthlyDeposit, annualRatePct, totalMonths) {
+        const r = annualRatePct / 100;
+        let maturity = 0;
+        for (let m = 1; m <= totalMonths; m++) {
+          const remainingMonths = totalMonths - m + 1;
+          maturity += monthlyDeposit * Math.pow(1 + r / 4, remainingMonths / 3);
+        }
+        return maturity;
+      }
+
+      function renderChart(schedule) {
+        if (!chartSvg || !schedule.length) return;
+        const W = 640;
+        const H = 240;
+        const padLeft = 58;
+        const padRight = 12;
+        const padTop = 14;
+        const padBottom = 28;
+        const plotW = W - padLeft - padRight;
+        const plotH = H - padTop - padBottom;
+
+        const maxVal = Math.max(schedule[schedule.length - 1].balance, 1);
+        const step = plotW / schedule.length;
+        const barW = Math.max(6, Math.min(28, step * 0.68));
+        const parts = [];
+
+        for (let i = 0; i <= 3; i++) {
+          const frac = i / 3;
+          const y = padTop + plotH - frac * plotH;
+          const val = maxVal * frac;
+          parts.push(
+            `<line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${W - padRight}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />`
+          );
+          if (i > 0) {
+            parts.push(
+              `<text x="${padLeft - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="10">${formatCompactINR(val).replace(' Lakh', 'L')}</text>`
+            );
+          }
+        }
+
+        parts.push(
+          `<line x1="${padLeft}" y1="${padTop + plotH}" x2="${W - padRight}" y2="${padTop + plotH}" stroke="currentColor" stroke-opacity="0.22" />`
+        );
+
+        const labelEvery = schedule.length <= 10 ? 1 : 2;
+
+        schedule.forEach(function (row, idx) {
+          const cx = padLeft + idx * step + step / 2;
+          const x = cx - barW / 2;
+          const prinH = (row.deposited / maxVal) * plotH;
+          const intH = (row.interest / maxVal) * plotH;
+          const prinY = padTop + plotH - prinH;
+          const intY = prinY - intH;
+
+          parts.push('<g>');
+          parts.push(
+            `<title>Year ${row.year}: Deposited ${inrFmt.format(Math.round(row.deposited))} | Interest ${inrFmt.format(Math.round(row.interest))} | Balance ${inrFmt.format(Math.round(row.balance))}</title>`
+          );
+          parts.push(
+            `<rect x="${x.toFixed(1)}" y="${prinY.toFixed(1)}" width="${barW.toFixed(1)}" height="${prinH.toFixed(1)}" fill="#64748b" fill-opacity="0.72" />`
+          );
+          parts.push(
+            `<rect x="${x.toFixed(1)}" y="${intY.toFixed(1)}" width="${barW.toFixed(1)}" height="${intH.toFixed(1)}" class="fill-[#0F5132] dark:fill-emerald-400" />`
+          );
+          parts.push('</g>');
+
+          if (row.year === 1 || row.year === schedule.length || row.year % labelEvery === 0) {
+            parts.push(
+              `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="currentColor" fill-opacity="0.6" font-family="JetBrains Mono, monospace" font-size="10">Y${row.year}</text>`
+            );
+          }
+        });
+
+        chartSvg.innerHTML = parts.join('');
+      }
+
+      function renderSchedule(schedule) {
+        if (!scheduleBody) return;
+        scheduleBody.innerHTML = schedule
+          .map(function (row) {
+            return (
+              '<tr class="hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]">' +
+              `<td class="px-3 py-2.5 font-semibold text-[#0F172A] dark:text-white">Year ${row.year}</td>` +
+              `<td class="px-3 py-2.5 text-right text-slate-600 dark:text-slate-300">${inrFmt.format(Math.round(row.deposited))}</td>` +
+              `<td class="px-3 py-2.5 text-right font-semibold text-[#0F5132] dark:text-emerald-400">${inrFmt.format(Math.round(row.interest))}</td>` +
+              `<td class="px-3 py-2.5 text-right font-bold text-[#0F172A] dark:text-white">${inrFmt.format(Math.round(row.balance))}</td>` +
+              '</tr>'
+            );
+          })
+          .join('');
+      }
+
+      function update() {
+        const baseRate = clamp(Number(rateInput.value), 2, 15);
+        const effNominalRate = baseRate + (seniorCheck.checked ? 0.5 : 0);
+        const years = Math.round(clamp(Number(yearsInput.value), 1, 20));
+        const freq = mode === 'fd' ? Number(freqSelect.value) || 4 : 4;
+        const effectiveYield = (Math.pow(1 + (effNominalRate / 100) / freq, freq) - 1) * 100;
+
+        let totalDeposited = 0;
+        let maturity = 0;
+        const schedule = [];
+
+        if (mode === 'fd') {
+          const principal = clamp(Number(fdAmountInput.value), 5000, 50000000);
+          totalDeposited = principal;
+          for (let y = 1; y <= years; y++) {
+            const bal = principal * Math.pow(1 + (effNominalRate / 100) / freq, freq * y);
+            schedule.push({
+              year: y,
+              deposited: principal,
+              interest: Math.max(0, bal - principal),
+              balance: bal,
+            });
+          }
+          maturity = schedule[schedule.length - 1].balance;
+          document.getElementById('fdrd-result-badge').textContent = 'Fixed Deposit Projection';
+        } else {
+          const monthlyDeposit = clamp(Number(rdAmountInput.value), 500, 500000);
+          totalDeposited = monthlyDeposit * 12 * years;
+          for (let y = 1; y <= years; y++) {
+            const dep = monthlyDeposit * 12 * y;
+            const bal = computeRD(monthlyDeposit, effNominalRate, 12 * y);
+            schedule.push({
+              year: y,
+              deposited: dep,
+              interest: Math.max(0, bal - dep),
+              balance: bal,
+            });
+          }
+          maturity = schedule[schedule.length - 1].balance;
+          document.getElementById('fdrd-result-badge').textContent = 'Recurring Deposit Projection';
+        }
+
+        const interestEarned = Math.max(0, maturity - totalDeposited);
+        const prinPct = maturity > 0 ? (totalDeposited / maturity) * 100 : 100;
+        const intPct = Math.max(0, 100 - prinPct);
+
+        document.getElementById('fdrd-yield-pill').textContent =
+          `Effective yield: ${effectiveYield.toFixed(2)}% p.a.`;
+        document.getElementById('out-fdrd-deposited').textContent = inrFmt.format(Math.round(totalDeposited));
+        document.getElementById('out-fdrd-deposited-compact').textContent = formatCompactINR(totalDeposited);
+        document.getElementById('out-fdrd-interest').textContent = inrFmt.format(Math.round(interestEarned));
+        document.getElementById('out-fdrd-interest-pct').textContent = `${intPct.toFixed(1)}% of maturity`;
+        document.getElementById('out-fdrd-maturity').textContent = inrFmt.format(Math.round(maturity));
+        document.getElementById('out-fdrd-rate-summary').textContent =
+          `${effNominalRate.toFixed(2)}% p.a. · ${years} ${years === 1 ? 'yr' : 'yrs'}`;
+
+        document.getElementById('fdrd-bar-principal').style.width = `${prinPct.toFixed(1)}%`;
+        document.getElementById('fdrd-bar-interest').style.width = `${intPct.toFixed(1)}%`;
+        document.getElementById('legend-fdrd-principal').textContent = `${prinPct.toFixed(1)}%`;
+        document.getElementById('legend-fdrd-interest').textContent = `${intPct.toFixed(1)}%`;
+
+        renderChart(schedule);
+        renderSchedule(schedule);
+      }
+
+      function bindPair(rangeEl, inputEl, min, max, integerOnly) {
+        rangeEl.addEventListener('input', function () {
+          inputEl.value = rangeEl.value;
+          update();
+        });
+        inputEl.addEventListener('input', function () {
+          const val = Number(inputEl.value);
+          if (Number.isFinite(val) && val >= min && val <= max) {
+            rangeEl.value = String(integerOnly ? Math.round(val) : val);
+            update();
+          }
+        });
+        inputEl.addEventListener('blur', function () {
+          let val = clamp(Number(inputEl.value), min, max);
+          if (integerOnly) val = Math.round(val);
+          inputEl.value = String(val);
+          rangeEl.value = String(val);
+          update();
+        });
+      }
+
+      bindPair(fdAmountRange, fdAmountInput, 5000, 50000000, true);
+      bindPair(rdAmountRange, rdAmountInput, 500, 500000, true);
+      bindPair(rateRange, rateInput, 2, 15, false);
+      bindPair(yearsRange, yearsInput, 1, 20, true);
+
+      seniorCheck.addEventListener('change', update);
+      freqSelect.addEventListener('change', update);
+
+      modeFdBtn.addEventListener('click', function () {
+        mode = 'fd';
+        applyModeUI();
+        update();
+      });
+      modeRdBtn.addEventListener('click', function () {
+        mode = 'rd';
+        applyModeUI();
+        update();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        mode = 'fd';
+        fdAmountRange.value = fdAmountInput.value = '100000';
+        rdAmountRange.value = rdAmountInput.value = '10000';
+        rateRange.value = rateInput.value = '7.0';
+        yearsRange.value = yearsInput.value = '5';
+        seniorCheck.checked = false;
+        freqSelect.value = '4';
+        applyModeUI();
+        update();
+      });
+
+      shareBtn.addEventListener('click', function () {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('mode', mode);
+        url.searchParams.set(
+          'amount',
+          mode === 'fd'
+            ? String(Math.round(clamp(Number(fdAmountInput.value), 5000, 50000000)))
+            : String(Math.round(clamp(Number(rdAmountInput.value), 500, 500000)))
+        );
+        url.searchParams.set('rate', String(clamp(Number(rateInput.value), 2, 15)));
+        url.searchParams.set('years', String(Math.round(clamp(Number(yearsInput.value), 1, 20))));
+        url.searchParams.set('senior', seniorCheck.checked ? '1' : '0');
+        url.searchParams.set('freq', freqSelect.value);
+        window.history.replaceState(null, '', url.toString());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url.toString()).then(function () {
+            shareBtn.textContent = 'Copied!';
+            window.setTimeout(function () {
+              shareBtn.textContent = 'Copy Share Link';
+            }, 2000);
+          }).catch(function () {});
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'rd') {
+        mode = 'rd';
+      }
+      if (params.has('amount')) {
+        if (mode === 'fd') {
+          const v = Math.round(clamp(Number(params.get('amount')), 5000, 50000000));
+          fdAmountInput.value = fdAmountRange.value = String(v);
+        } else {
+          const v = Math.round(clamp(Number(params.get('amount')), 500, 500000));
+          rdAmountInput.value = rdAmountRange.value = String(v);
+        }
+      }
+      if (params.has('rate')) {
+        const v = clamp(Number(params.get('rate')), 2, 15);
+        rateInput.value = rateRange.value = String(v);
+      }
+      if (params.has('years')) {
+        const v = Math.round(clamp(Number(params.get('years')), 1, 20));
+        yearsInput.value = yearsRange.value = String(v);
+      }
+      if (params.get('senior') === '1') {
+        seniorCheck.checked = true;
+      }
+      if (params.has('freq') && ['1', '2', '4', '12'].includes(params.get('freq') || '')) {
+        freqSelect.value = params.get('freq') || '4';
+      }
+
+      applyModeUI();
+      update();
+    })();
+  </script>
+</BaseLayout>
