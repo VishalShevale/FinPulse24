@@ -1,0 +1,3 @@
+/tools /calculators/ 301
+/tools/ /calculators/ 301
+/tools/* /calculators/:splat 301

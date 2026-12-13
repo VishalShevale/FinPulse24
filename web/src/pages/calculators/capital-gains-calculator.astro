@@ -4,7 +4,7 @@ import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import { formatTimeIST, loadAllCategoryFeeds } from '../../lib/data';
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
-const canonicalPath = '/tools/capital-gains-calculator/';
+const canonicalPath = '/calculators/capital-gains-calculator/';
 const pageUrl = `${siteBase}${canonicalPath}`;
 
 // Pull up to 3 real Tax & Wealth stories (deduplicated)
@@ -89,7 +89,7 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
-    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${siteBase}/tools/` },
+    { '@type': 'ListItem', position: 2, name: 'Calculators', item: `${siteBase}/calculators/` },
     {
       '@type': 'ListItem',
       position: 3,
@@ -116,7 +116,7 @@ const breadcrumbJsonLd = {
       >
         <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
         <span>›</span>
-        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Tools</a>
+        <a href="/calculators/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Calculators</a>
         <span>›</span>
         <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
           Equity LTCG &amp; STCG Tax Estimator
@@ -137,10 +137,10 @@ const breadcrumbJsonLd = {
         </div>
 
         <a
-          href="/tools/"
+          href="/calculators/"
           class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
         >
-          ← All Financial Tools
+          ← All Financial Calculators
         </a>
       </div>
     </header>
@@ -596,33 +596,33 @@ const breadcrumbJsonLd = {
         </div>
       </div>
 
-      <!-- Related Tools & Related Tax Stories -->
+      <!-- Related Calculators & Related Tax Stories -->
       <div class="grid grid-cols-1 gap-8 border-t border-[#E5E7EB] pt-8 lg:grid-cols-2 dark:border-[#222733]">
         <div>
           <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
-            Related Tools
+            Related Calculators
           </span>
           <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <a
-              href="/tools/sip-calculator/"
+              href="/calculators/sip-calculator/"
               class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
             >
               SIP &amp; Step-Up SIP Calculator →
             </a>
             <a
-              href="/tools/cagr-calculator/"
+              href="/calculators/cagr-calculator/"
               class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
             >
               Lumpsum &amp; CAGR Calculator →
             </a>
             <a
-              href="/tools/swp-calculator/"
+              href="/calculators/swp-calculator/"
               class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
             >
               SWP Withdrawal Planner →
             </a>
             <a
-              href="/tools/hra-calculator/"
+              href="/calculators/hra-calculator/"
               class="rounded border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#0F172A] transition hover:border-[#0F5132] hover:text-[#0F5132] dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
             >
               HRA Exemption Calculator →

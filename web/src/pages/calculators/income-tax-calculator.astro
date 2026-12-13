@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://finpulse24.pages.dev';
-const canonicalPath = '/tools/income-tax-calculator/';
+const canonicalPath = '/calculators/income-tax-calculator/';
 const pageUrl = `${siteBase}${canonicalPath}`;
 
 const webAppJsonLd = {
@@ -27,7 +27,7 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
-    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${siteBase}/tools/` },
+    { '@type': 'ListItem', position: 2, name: 'Calculators', item: `${siteBase}/calculators/` },
     { '@type': 'ListItem', position: 3, name: 'Income Tax Calculator', item: pageUrl },
   ],
 };
@@ -78,9 +78,9 @@ const faqJsonLd = {
         class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
       >
         <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
-        <span>/</span>
-        <a href="/tools/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Tools</a>
-        <span>/</span>
+        <span>›</span>
+        <a href="/calculators/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Calculators</a>
+        <span>›</span>
         <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
           Income Tax Calculator
         </span>
@@ -100,10 +100,10 @@ const faqJsonLd = {
         </div>
 
         <a
-          href="/tools/"
+          href="/calculators/"
           class="inline-flex min-h-[40px] shrink-0 items-center font-mono text-xs font-medium text-[#0F5132] hover:underline dark:text-emerald-400"
         >
-          ← All Financial Tools
+          ← All Financial Calculators
         </a>
       </div>
     </header>
