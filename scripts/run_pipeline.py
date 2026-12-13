@@ -782,7 +782,8 @@ def synthesize_macro_pulse(
         "into a 12-Hour Macro Pulse executive brief.\n"
         "- Produce one crisp executive headline.\n"
         "- Extract 3 to 5 key_metrics (label, value, optional delta) grounded strictly in numbers "
-        "present in the digest (e.g., Nifty 50, Monthly SIP, USD/INR, PPF, Repo Rate).\n"
+        "present in the digest (e.g., Nifty 50, Monthly SIP, USD/INR, PPF, Repo Rate). For Repo Rate, "
+        "use two-decimal format (e.g., 6.00%) and set delta to the latest single MPC decision (e.g., +50 bps · Dec 2026) rather than a cumulative cycle total.\n"
         "- Produce exactly 3 cross-category key_takeaways (title, crisp 2-line summary, desk, sentiment).\n"
         "- STRICT CURRENCY RULE: Always use ₹ for Indian Rupees (never 'Rs' or 'Rs.')."
     )
