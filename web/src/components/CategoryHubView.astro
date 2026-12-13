@@ -88,7 +88,7 @@ const jsonLd = {
       <aside class="hidden lg:block">
         <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto border-r border-[#E5E7EB] pr-5 dark:border-[#222733]">
           <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-3 dark:border-[#222733]">
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-400">
               Editorial Desks
             </span>
             <a
@@ -106,7 +106,7 @@ const jsonLd = {
                 <div>
                   <a
                     href={`/#desk-${desk.id}`}
-                    class="block font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500 hover:text-[#0F5132] dark:text-slate-400 dark:hover:text-emerald-400"
+                    class="block font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-600 hover:text-[#0F5132] dark:text-slate-400 dark:hover:text-emerald-400"
                   >
                     {desk.name}
                   </a>
@@ -142,7 +142,7 @@ const jsonLd = {
         <div class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
           <nav
             aria-label="Breadcrumb"
-            class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400"
+            class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 dark:text-slate-400"
           >
             <a href="/" class="inline-flex min-h-[32px] items-center hover:text-[#0F5132] dark:hover:text-emerald-400">
               Terminal
@@ -170,7 +170,7 @@ const jsonLd = {
               </p>
             </div>
 
-            <div class="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400 sm:text-right">
+            <div class="shrink-0 font-mono text-xs text-slate-600 dark:text-slate-400 sm:text-right">
               <div class="text-[10px] uppercase tracking-widest">Last Edition</div>
               <div class="mt-0.5 font-medium text-[#0F172A] dark:text-slate-200">
                 {formatTimestampIST(feed.updated_at || feed.generated_at)}
@@ -195,7 +195,7 @@ const jsonLd = {
                         href={article.canonical_path}
                         class="group block px-4 py-4 transition-colors hover:bg-[#FAFAF8] dark:hover:bg-[#161a24] sm:px-5 sm:py-5"
                       >
-                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
                           <SentimentBadge sentiment={article.sentiment} />
                           <span class="text-slate-300 dark:text-slate-700">·</span>
                           <span class="font-medium text-slate-700 dark:text-slate-300">
@@ -211,7 +211,7 @@ const jsonLd = {
                           <h2 class="min-w-0 break-words font-serif text-lg font-semibold leading-snug text-[#0F172A] decoration-[#0F5132]/60 underline-offset-4 group-hover:text-[#0F5132] group-hover:underline dark:text-slate-100 dark:decoration-emerald-400/60 dark:group-hover:text-emerald-300 sm:text-xl">
                             {article.headline}
                           </h2>
-                          <span class="shrink-0 font-mono text-xs text-slate-400 transition group-hover:text-[#0F5132] dark:group-hover:text-emerald-400">
+                          <span class="shrink-0 font-mono text-xs text-slate-600 transition group-hover:text-[#0F5132] dark:text-slate-400 dark:group-hover:text-emerald-400">
                             →
                           </span>
                         </div>
@@ -227,7 +227,7 @@ const jsonLd = {
             <p class="font-serif text-base font-semibold text-[#0F172A] dark:text-slate-200">
               No curated stories available for {category.name} yet.
             </p>
-            <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+            <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">
               Briefs are updated in the 07:00 IST and 19:00 IST editions.
             </p>
             <a
@@ -256,7 +256,7 @@ const jsonLd = {
               <span></span>
             )}
 
-            <span class="text-slate-500 dark:text-slate-400">
+            <span class="text-slate-600 dark:text-slate-400">
               Page {currentPage} of {totalPages}
             </span>
 

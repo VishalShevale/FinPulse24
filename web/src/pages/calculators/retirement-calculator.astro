@@ -123,7 +123,7 @@ const breadcrumbJsonLd = {
     <header class="border-b border-[#E5E7EB] pb-6 dark:border-[#222733]">
       <nav
         aria-label="Breadcrumb"
-        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-600 dark:text-slate-400"
       >
         <a href="/" class="hover:text-[#0F5132] hover:underline dark:hover:text-emerald-400">Home</a>
         <span>›</span>
@@ -161,7 +161,7 @@ const breadcrumbJsonLd = {
       <!-- Left Column: Inputs (5 cols) -->
       <div class="min-w-0 rounded-lg border border-[#E5E7EB] bg-white p-5 dark:border-[#222733] dark:bg-[#12151C] sm:p-6 lg:col-span-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-4 dark:border-[#222733]">
-          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-400">
             Timeline &amp; Assumptions
           </span>
           <div class="flex items-center gap-2">
@@ -280,7 +280,7 @@ const breadcrumbJsonLd = {
                 Current Monthly Expenses
               </label>
               <div class="relative flex items-center">
-                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-600 dark:text-slate-400">₹</span>
                 <input
                   id="ret-exp-input"
                   type="number"
@@ -324,7 +324,7 @@ const breadcrumbJsonLd = {
                   aria-label="Expected Inflation Rate Percentage"
                   class="min-h-[40px] w-24 rounded border border-[#E5E7EB] bg-[#FAFAF8] py-1.5 pl-2.5 pr-7 text-right font-mono text-sm font-semibold text-[#0F172A] focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#0B0D11] dark:text-white dark:focus:border-emerald-400"
                 />
-                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">%</span>
+                <span class="pointer-events-none absolute right-2.5 font-mono text-sm font-semibold text-slate-600 dark:text-slate-400">%</span>
               </div>
             </div>
             <input
@@ -407,7 +407,7 @@ const breadcrumbJsonLd = {
                 Existing Retirement Savings
               </label>
               <div class="relative flex items-center">
-                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">₹</span>
+                <span class="pointer-events-none absolute left-3 font-mono text-sm font-semibold text-slate-600 dark:text-slate-400">₹</span>
                 <input
                   id="ret-saved-input"
                   type="number"
@@ -442,7 +442,7 @@ const breadcrumbJsonLd = {
             <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F5132] dark:text-emerald-400">
               Retirement Corpus Blueprint
             </span>
-            <span id="ret-horizon-pill" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            <span id="ret-horizon-pill" class="font-mono text-[11px] text-slate-600 dark:text-slate-400">
               30 yrs to save · 25 yrs in retirement
             </span>
           </div>
@@ -466,13 +466,13 @@ const breadcrumbJsonLd = {
           <div class="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_170px]">
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
-                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-slate-400">
                   Required Retirement Corpus
                 </div>
                 <div id="out-ret-corpus-compact" class="mt-1.5 break-words font-mono text-2xl font-bold text-[#0F172A] dark:text-white">
                   ₹6.95 Cr
                 </div>
-                <div id="out-ret-corpus-full" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                <div id="out-ret-corpus-full" class="mt-0.5 font-mono text-xs text-slate-600 dark:text-slate-400">
                   ₹6,94,68,933
                 </div>
               </div>
@@ -490,25 +490,25 @@ const breadcrumbJsonLd = {
               </div>
 
               <div class="min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
-                <div id="ret-exp-label" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <div id="ret-exp-label" class="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-slate-400">
                   Monthly Expense at Age 60
                 </div>
                 <div id="out-ret-mexp" class="mt-1.5 break-words font-mono text-lg font-bold text-[#0F172A] dark:text-white">
                   ₹2,87,175/mo
                 </div>
-                <div id="out-ret-mult" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                <div id="out-ret-mult" class="mt-0.5 font-mono text-xs text-slate-600 dark:text-slate-400">
                   5.74× today's expense
                 </div>
               </div>
 
               <div id="ret-existing-card" class="hidden min-w-0 rounded border border-[#E5E7EB] bg-[#FAFAF8] p-4 dark:border-[#222733] dark:bg-[#0B0D11]">
-                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-slate-400">
                   FV of Existing Savings
                 </div>
                 <div id="out-ret-fv-saved" class="mt-1.5 break-words font-mono text-lg font-bold text-[#0F5132] dark:text-emerald-400">
                   ₹0
                 </div>
-                <div id="out-ret-shortfall-sub" class="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                <div id="out-ret-shortfall-sub" class="mt-0.5 font-mono text-xs text-slate-600 dark:text-slate-400">
                   Shortfall: ₹6.95 Cr
                 </div>
               </div>
@@ -568,7 +568,7 @@ const breadcrumbJsonLd = {
                   GAINS
                 </text>
               </svg>
-              <div class="mt-1.5 flex items-center gap-3 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+              <div class="mt-1.5 flex items-center gap-3 font-mono text-[10px] text-slate-600 dark:text-slate-400">
                 <span id="ret-leg-1" class="inline-flex items-center gap-1">
                   <span class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></span> Principal
                 </span>
@@ -587,7 +587,7 @@ const breadcrumbJsonLd = {
             <div class="mt-3 overflow-x-auto">
               <table class="w-full min-w-[540px] border-collapse text-left text-xs">
                 <thead>
-                  <tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">
+                  <tr class="border-b border-[#E5E7EB] bg-[#FAFAF8] font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:border-[#222733] dark:bg-[#0B0D11] dark:text-slate-400">
                     <th class="px-3 py-2.5">Age</th>
                     <th class="px-3 py-2.5">Phase</th>
                     <th class="px-3 py-2.5 text-right">Annual Expense (Infl.)</th>
@@ -641,7 +641,7 @@ const breadcrumbJsonLd = {
               <strong>Lifestyle &amp; Healthcare Buffer:</strong> Standard CPI inflation may understate urban healthcare inflation; consider testing a 6.5%–7% inflation rate for added safety.
             </li>
           </ul>
-          <p class="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          <p class="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
             <em>Default inflation rate (6.0%) aligns with India's latest headline CPI reading of 6.09% (Oct 2026) and the RBI's December 2026 near-term inflation outlook.</em>
           </p>
         </div>
@@ -737,7 +737,7 @@ const breadcrumbJsonLd = {
                     href={`/${story.categorySlug}/${story.slug}/`}
                     class="group block px-4 py-3 transition hover:bg-[#FAFAF8] dark:hover:bg-[#161A23]"
                   >
-                    <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                    <div class="font-mono text-[10px] text-slate-600 dark:text-slate-400">
                       {story.categoryName} · {story.sourceName} · {formatTimeIST(story.publishedAt)}
                     </div>
                     <div class="mt-1 font-serif text-sm font-semibold leading-snug text-[#0F172A] group-hover:text-[#0F5132] dark:text-slate-100 dark:group-hover:text-emerald-400">
@@ -758,7 +758,7 @@ const breadcrumbJsonLd = {
     </div>
 
     <!-- Disclaimer -->
-    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-500 dark:border-[#222733] dark:text-slate-400">
+    <p class="mt-8 border-t border-[#E5E7EB] pt-5 text-xs leading-relaxed text-slate-600 dark:border-[#222733] dark:text-slate-400">
       FinPulse24 is independent financial intelligence and not a SEBI-registered advisor. Projections are illustrative and not investment advice.
     </p>
   </div>

@@ -48,7 +48,7 @@ const jsonLd = {
         {pulse.key_metrics.map((m, idx) => (
           <div class="flex shrink-0 items-center gap-1.5">
             {idx > 0 && <span class="mr-2.5 text-slate-300 dark:text-slate-700">|</span>}
-            <span class="text-slate-500 dark:text-slate-400">{m.label}</span>
+            <span class="text-slate-600 dark:text-slate-400">{m.label}</span>
             <span class="font-semibold text-[#0F172A] dark:text-white">{m.value}</span>
             {m.delta && (
               <span
@@ -57,7 +57,7 @@ const jsonLd = {
                     ? 'text-emerald-700 dark:text-emerald-400'
                     : m.delta.startsWith('-')
                     ? 'text-rose-700 dark:text-rose-400'
-                    : 'text-slate-500 dark:text-slate-400'
+                    : 'text-slate-600 dark:text-slate-400'
                 }
               >
                 {m.delta}
@@ -83,7 +83,7 @@ const jsonLd = {
         <!-- Left (7 cols): Edition Header, Serif Lead Headline, Executive Summary -->
         <div class="flex min-w-0 flex-col justify-between lg:col-span-7">
           <div>
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-widest text-slate-600 dark:text-slate-400">
               <span class="font-semibold text-[#0F5132] dark:text-emerald-400">
                 {editionLabel}
               </span>
@@ -109,7 +109,7 @@ const jsonLd = {
             </p>
           </div>
 
-          <div class="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#E5E7EB] pt-4 font-mono text-xs text-slate-500 dark:border-[#222733] dark:text-slate-400">
+          <div class="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#E5E7EB] pt-4 font-mono text-xs text-slate-600 dark:border-[#222733] dark:text-slate-400">
             <span>Updated</span>
             <time
               datetime={effectivePulseTimestamp}
@@ -125,7 +125,7 @@ const jsonLd = {
 
         <!-- Right (5 cols): 3 Stacked Top Briefs with Hairline Dividers -->
         <div class="min-w-0 border-t border-[#E5E7EB] pt-6 dark:border-[#222733] lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-400">
             Top Briefs
           </div>
 
@@ -134,7 +134,7 @@ const jsonLd = {
               {pulse.key_takeaways.map((item) => (
                 <article class="py-4 first:pt-2 last:pb-0">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600 dark:text-slate-400">
                       {item.desk}
                     </span>
                     <SentimentBadge sentiment={item.sentiment} />
@@ -149,7 +149,7 @@ const jsonLd = {
               ))}
             </div>
           ) : (
-            <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">
+            <p class="mt-4 text-xs text-slate-600 dark:text-slate-400">
               Edition highlights will appear here once published.
             </p>
           )}
@@ -219,14 +219,14 @@ const jsonLd = {
             id="category-search"
             type="search"
             placeholder="Search all 24 beats..."
-            class="min-h-[42px] w-full rounded-md border border-[#E5E7EB] bg-white py-2 pl-9 pr-3 text-sm text-[#0F172A] placeholder-slate-400 focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-emerald-400 sm:text-xs"
+            class="min-h-[42px] w-full rounded-md border border-[#E5E7EB] bg-white py-2 pl-9 pr-3 text-sm text-[#0F172A] placeholder-slate-500 focus:border-[#0F5132] focus:outline-none dark:border-[#222733] dark:bg-[#12151C] dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-emerald-400 sm:text-xs"
           />
         </div>
       </div>
 
       <p
         id="search-empty"
-        class="mt-8 hidden border border-dashed border-[#E5E7EB] p-8 text-center text-sm text-slate-500 dark:border-[#222733] dark:text-slate-400"
+        class="mt-8 hidden border border-dashed border-[#E5E7EB] p-8 text-center text-sm text-slate-600 dark:border-[#222733] dark:text-slate-400"
       >
         No beats matched your search. Clear the filter to return to the active desk.
       </p>
@@ -246,7 +246,7 @@ const jsonLd = {
                 <h2 class="font-serif text-xl font-semibold tracking-tight text-[#0F172A] dark:text-white">
                   {desk.name}
                 </h2>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-slate-400">
                   {items.length} Beats
                 </span>
               </div>
@@ -276,13 +276,13 @@ const jsonLd = {
                             {leadArticle.title}
                           </h3>
                         ) : (
-                          <p class="mt-3 font-mono text-xs text-slate-400 dark:text-slate-500">
+                          <p class="mt-3 font-mono text-xs text-slate-600 dark:text-slate-400">
                             Awaiting next edition
                           </p>
                         )}
                       </div>
 
-                      <div class="mt-4 flex items-center justify-between gap-2 border-t border-[#E5E7EB]/70 pt-3 font-mono text-[11px] text-slate-500 dark:border-[#222733] dark:text-slate-400">
+                      <div class="mt-4 flex items-center justify-between gap-2 border-t border-[#E5E7EB]/70 pt-3 font-mono text-[11px] text-slate-600 dark:border-[#222733] dark:text-slate-400">
                         <span class="min-w-0 truncate">
                           {leadArticle
                             ? `${leadArticle.source_name} · ${formatTimeIST(leadArticle.published_at)}`
