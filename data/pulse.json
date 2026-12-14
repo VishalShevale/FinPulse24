@@ -1,44 +1,49 @@
 {
-  "generated_at": "2026-12-13T18:38:12Z",
+  "generated_at": "2026-12-14T04:32:10Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 86,
-  "headline": "RBI delivers repo rate hike to 6.00% as Sensex plunges 700 points and gold and silver prices slide amid global headwinds",
+  "total_articles": 88,
+  "headline": "RBI delivers repo rate hike to 6.00% as Sensex tumbles 700 points and gold slumps 2%, while 72% of salaried filers adopt the New Tax Regime.",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+50 bps · Dec 2026"
+      "delta": "+25 bps · Dec 2026"
     },
     {
-      "label": "Sensex",
-      "value": "700 Points",
-      "delta": "-700 pts · Early Trade"
+      "label": "Sensex Tumble",
+      "value": "700 pts",
+      "delta": "Dec 13, 2026"
+    },
+    {
+      "label": "MCX Gold Drop",
+      "value": "2%",
+      "delta": "Weekly"
     },
     {
       "label": "Standard Deduction",
       "value": "₹75,000",
-      "delta": null
+      "delta": "New Tax Regime"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Implements 75 Basis Point Repo Rate Hike to 6.00% Amid Heightened Inflation Pressures",
-      "summary": "The central bank has raised the benchmark repo rate to 6.00%, prompting commercial banks to pass on higher interest rates to retail borrowers. Home, auto, and personal loan EMIs are set to increase across existing and new floating rate structures.",
+      "title": "RBI Repo Rate Raised to 6.00% Amid Inflation Pressures",
+      "summary": "The central bank delivered a cumulative 75 basis point rate hike, pushing the benchmark repo rate to 6.00% and driving up borrowing costs for home and auto loans.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "BSE Sensex Tanks 700 Points as Precious Metals Plunge on US Federal Reserve Rate Signals",
-      "summary": "Domestic equity indices suffered a sharp sell-off in early trade, mirroring global market declines. Simultaneously, MCX gold dropped 2% and silver plunged over 5% following hawkish rate signals and a stronger US dollar.",
+      "title": "Sensex Plunges 700 Points as Precious Metals Face Heavy Selling",
+      "summary": "Domestic equity benchmarks tumbled sharply in early trade while MCX gold dropped 2% and silver plunged 5% following US Federal Reserve rate hike signals and a stronger dollar.",
       "desk": "Markets Desk",
       "sentiment": "Bearish"
     },
     {
-      "title": "Supreme Court Directs Banks to Revise Retiree Pension Calculations Using RBI Staff Formula",
-      "summary": "In a major victory for retired bank employees, the Supreme Court has mandated banks to align pension structures with the RBI staff formula. Beneficiaries can expect positive revisions in fixed monthly payouts and potential arrears.",
+      "title": "New Tax Regime Adoption Tops 72% Among Salaried Filers",
+      "summary": "Over 72% of salaried taxpayers have shifted to the New Tax Regime following the introduction of the ₹75,000 standard deduction and wider lower tax brackets.",
       "desk": "Tax & Wealth Desk",
-      "sentiment": "Policy Shift"
+      "sentiment": "Actionable"
     }
   ]
 }

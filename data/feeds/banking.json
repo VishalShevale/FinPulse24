@@ -4,11 +4,95 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-13T05:20:15Z",
-  "generated_at": "2026-12-13T05:20:15Z",
+  "updated_at": "2026-12-14T04:32:10Z",
+  "generated_at": "2026-12-14T04:32:10Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 6,
+  "article_count": 7,
   "articles": [
+    {
+      "slug": "rate-hikes-lift-bank-margins-but-drought-and-gold-loan-2026-12-14",
+      "category_slug": "banking",
+      "edition": "Morning, 14 Dec 2026",
+      "headline": "Rate Hikes Lift Bank Margins, But Drought and Gold-Loan Stress Cloud 2027 Outlook",
+      "meta_title": "RBI Rate Hikes Boost Bank Margins: 2027 Banking Outlook",
+      "meta_description": "RBI repo rate hikes totaling 75 basis points have pushed the benchmark to 6.0%, helping banks expand their lending margins.",
+      "primary_keyword": "RBI rate hikes bank margins 2027",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/industry/banking/rate-hikes-lift-bank-margins-but-drought-gold-loan-stress-cloud-2027-outlook-11796903821389.html",
+      "published_at": "2026-12-14T02:30:11Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "RBI repo rate hikes totaling 75 basis points have pushed the benchmark to 6.0%, helping banks expand their lending margins.",
+        "Higher borrowing costs are raising EMIs on floating-rate housing and vehicle loans, potentially slowing consumer credit growth.",
+        "Rural drought risks and falling gold prices creating collateral stress are introducing new asset quality challenges for lenders."
+      ],
+      "intro": "Lenders are set to enter 2027 with an interesting financial problem as recent Reserve Bank of India (RBI) monetary tightening yields mixed blessings. While policy actions have helped banks earn higher lending margins, emerging rural drought risks and asset quality pressures in specialized lending portfolios threaten to cloud the sector's broader outlook. With borrowing costs climbing across retail segments, financial institutions must carefully balance near-term profitability gains against mounting macroeconomic vulnerabilities.",
+      "sections": [
+        {
+          "id": "how-rbi-rate-hikes-and-external-benchmarks-expand-bank-margins",
+          "heading": "How RBI Rate Hikes and External Benchmarks Expand Bank Margins",
+          "paragraphs": [
+            "The Reserve Bank of India has raised the repo rate by a cumulative 75 basis points since October, pushing the benchmark rate up to 6.0%. This policy shift has directly increased borrowing costs for commercial customers and retail borrowers holding floating-rate liabilities. A basis point is defined as one-hundredth of a percentage point.",
+            "More than 68% of floating-rate retail loans across the banking sector are currently linked directly to external benchmarks, such as the repo rate. This structural linkage has proven highly beneficial for bank profitability because lending rates are adjusting upward much faster than deposit rates. Average lending rates rose by 35 basis points up to October 2027, compared with a modest 15-basis-point increase in deposit rates during the exact same period."
+          ],
+          "bullets": [
+            "Cumulative repo rate increase: 75 basis points to 6.0%",
+            "Proportion of floating-rate loans linked to external benchmarks: Over 68%",
+            "Lending rate increase up to October: 35 basis points",
+            "Deposit rate increase up to October: 15 basis points"
+          ]
+        },
+        {
+          "id": "rising-emis-and-the-risk-of-demand-destruction-in-retail-credit",
+          "heading": "Rising EMIs and the Risk of Demand Destruction in Retail Credit",
+          "paragraphs": [
+            "Although wider margins strengthen immediate interest income, the broader economic transmission of higher rates carries distinct trade-offs for loan volumes. The cumulative 75 basis points of repo rate hikes will systematically raise monthly equated installments on floating-rate housing and vehicle loans.",
+            "According to assessments from CareEdge Ratings, this sustained upward pressure on household debt servicing could cause localized demand destruction. Consequently, overall credit expansion across key retail categories is expected to remain constrained, keeping credit growth at a moderate pace as financial institutions navigate the higher-rate environment."
+          ]
+        },
+        {
+          "id": "rural-vulnerabilities-drought-risks-and-agricultural-stress",
+          "heading": "Rural Vulnerabilities: Drought Risks and Agricultural Stress",
+          "paragraphs": [
+            "Beyond urban retail credit, macroeconomic headwinds are accumulating in non-urban regional markets. Financial analysts and rating agencies note that a poor monsoon season combined with drought risks are actively threatening consumption patterns across several agricultural regions.",
+            "This localized economic strain directly affects agricultural productivity and smaller-loan activity. As rural cash flows tighten under the weight of unfavorable weather conditions, lenders face an elevated probability of slower spending and a potential increase in bad loans originating from agricultural and smaller-loan portfolios."
+          ]
+        },
+        {
+          "id": "collateral-pressures-reviewing-gold-loan-and-non-bank-risks",
+          "heading": "Collateral Pressures: Reviewing Gold-Loan and Non-Bank Risks",
+          "paragraphs": [
+            "In addition to rural credit concerns, lenders are actively reviewing institutional risk parameters associated with non-bank financial companies and asset-backed lending. Most notably, as global and domestic gold prices have declined, the underlying margin of safety provided by gold as loan collateral has simultaneously shrunk.",
+            "Despite robust headline performance in the broader banking sector, these multifaceted exposures require stringent portfolio reviews. The table below outlines the core drivers influencing bank profitability alongside the primary asset quality risks monitored heading into 2027."
+          ],
+          "table": {
+            "headers": [
+              "Category",
+              "Positive Drivers",
+              "Vulnerabilities and Risks"
+            ],
+            "rows": [
+              [
+                "Interest Margins",
+                "Lending rates up 35 bps via repo transmission",
+                "Deposit rates up only 15 bps, lagging lending yields"
+              ],
+              [
+                "Retail Credit",
+                "External benchmarks drive 68%+ of floating loans",
+                "Higher EMIs risk demand destruction in housing/vehicles"
+              ],
+              [
+                "Asset Quality",
+                "Healthy short-term bank profitability metrics",
+                "Rural drought risks and falling gold collateral margins"
+              ]
+            ]
+          }
+        }
+      ]
+    },
     {
       "slug": "gurugram-metro-rail-project-secures-2-000-crore-funding-via-2026-12-13",
       "category_slug": "banking",
