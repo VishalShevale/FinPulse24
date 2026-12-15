@@ -4,11 +4,89 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
-  "updated_at": "2026-12-13T05:20:15Z",
-  "generated_at": "2026-12-13T05:20:15Z",
+  "updated_at": "2026-12-15T10:56:05Z",
+  "generated_at": "2026-12-15T10:56:05Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 6,
+  "article_count": 7,
   "articles": [
+    {
+      "slug": "virtusa-taps-kotak-to-lead-7-billion-india-ipo-what-2026-12-15",
+      "category_slug": "business-finance",
+      "edition": "Evening, 15 Dec 2026",
+      "headline": "Virtusa Taps Kotak to Lead $7 Billion India IPO: What We Know",
+      "meta_title": "Virtusa Taps Kotak for $7 Billion India IPO Preparations",
+      "meta_description": "Virtusa Corp. has selected Kotak Investment Banking to lead its upcoming public offering in India.",
+      "primary_keyword": "Virtusa India IPO",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/companies/news/virtusa-picks-kotak-to-lead-india-ipo-7-billion-valuation-11797316876932.html",
+      "published_at": "2026-12-15T08:17:11Z",
+      "sentiment": "Neutral",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Virtusa Corp. has selected Kotak Investment Banking to lead its upcoming public offering in India.",
+        "The 2027 IPO could value the EQT AB-owned IT services provider at approximately $7 billion or ₹67,000 crore.",
+        "Kotak joins a global banking syndicate that includes Citigroup, JPMorgan Chase & Co., and Morgan Stanley."
+      ],
+      "intro": "Virtusa Corp., an information technology services provider owned by global investment firm EQT AB, has chosen Kotak Investment Banking to lead an initial public offering in India. According to sources with direct knowledge of the matter, the landmark share sale could value the Massachusetts-based company at around $7 billion, which translates to approximately ₹67,000 crore. As preparations for a 2027 listing progress, the inclusion of local banking leadership alongside a powerful global financial syndicate highlights the cross-border scale of the upcoming transaction.",
+      "sections": [
+        {
+          "id": "building-the-syndicate-balancing-domestic-expertise-and-global-reach",
+          "heading": "Building the Syndicate: Balancing Domestic Expertise and Global Reach",
+          "paragraphs": [
+            "Kotak Investment Banking joins a roster of global financial institutions already engaged in preparations for the public offering. These international bulge-bracket firms include Citigroup, JPMorgan Chase & Co., and Morgan Stanley.",
+            "Industry insiders note that appointing a prominent local banking partner was a strategic decision designed to navigate domestic regulatory frameworks efficiently. While global institutions bring international distribution power, local banking relationships remain crucial for managing interactions with domestic regulators and ensuring a smooth administrative process."
+          ],
+          "bullets": [
+            "Kotak Investment Banking selected to lead the domestic offering.",
+            "Global financial support provided by Citigroup, JPMorgan Chase, and Morgan Stanley.",
+            "Local banking relationships established to manage domestic regulators seamlessly."
+          ],
+          "table": {
+            "headers": [
+              "Institution",
+              "Role",
+              "Primary Contribution"
+            ],
+            "rows": [
+              [
+                "Kotak Investment Banking",
+                "Lead Domestic Manager",
+                "Navigating domestic regulators and local market requirements"
+              ],
+              [
+                "Citigroup, JPMorgan, Morgan Stanley",
+                "Global Syndicate",
+                "Bulge-bracket support and international institutional coordination"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "navigating-holding-company-jurisdictions-and-corporate-structuring",
+          "heading": "Navigating Holding Company Jurisdictions and Corporate Structuring",
+          "paragraphs": [
+            "Behind-the-scenes discussions are currently focused on corporate organization and regulatory compliance. Specifically, executives and advisors are evaluating the jurisdiction in which the holding company will be registered ahead of the public offering.",
+            "Founded in 1996, the Massachusetts-headquartered firm maintains an extensive operational footprint in India. Its IT delivery centers are strategically situated across Hyderabad, Chennai, Bengaluru, Mumbai, and Gurugram. Mint initially reported on 30 September that the company was actively seeking local banking relationships to support the proposed transaction."
+          ]
+        },
+        {
+          "id": "timeline-market-conditions-and-the-2027-listing-horizon",
+          "heading": "Timeline, Market Conditions, and the 2027 Listing Horizon",
+          "paragraphs": [
+            "Preparations for the market debut are currently progressing according to schedule under the oversight of EQT AB. However, the final timeline and the ultimate size of the share sale remain subject to prevailing market conditions and the completion of formal regulatory filings.",
+            "While management is actively preparing for a 2027 listing, broader macroeconomic factors and capital market sentiment will ultimately dictate the precise execution window for the multi-billion-dollar offering."
+          ]
+        },
+        {
+          "id": "strategic-implications-for-cross-border-it-services-offerings",
+          "heading": "Strategic Implications for Cross-Border IT Services Offerings",
+          "paragraphs": [
+            "The decision by EQT AB to pursue a high-valuation listing in India underscores the growing importance of domestic capital markets for global technology enterprises with heavy regional delivery operations. By combining foreign institutional backing with domestic banking leadership, the firm aims to optimize its corporate structure.",
+            "As the 2027 target approaches, market analysts will closely monitor regulatory disclosures and jurisdictional decisions for further indications regarding the transaction structure and final valuation metrics."
+          ]
+        }
+      ]
+    },
     {
       "slug": "coreweave-s-nasdaq-100-exit-and-65-billion-market-value-2026-12-13",
       "category_slug": "business-finance",

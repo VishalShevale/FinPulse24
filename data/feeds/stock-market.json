@@ -4,11 +4,100 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-13T18:38:12Z",
-  "generated_at": "2026-12-13T18:38:12Z",
+  "updated_at": "2026-12-15T10:56:05Z",
+  "generated_at": "2026-12-15T10:56:05Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 6,
+  "article_count": 7,
   "articles": [
+    {
+      "slug": "kotak-institutional-equities-bullish-on-steel-sector-top-stock-picks-2026-12-15",
+      "category_slug": "stock-market",
+      "edition": "Evening, 15 Dec 2026",
+      "headline": "Kotak Institutional Equities Bullish on Steel Sector: Top Stock Picks and Target Prices Explained",
+      "meta_title": "Kotak Upgrades Steel Stocks: Tata Steel, SAIL & JSW Targets",
+      "meta_description": "Kotak Institutional Equities upgrades Tata Steel to 'Buy' and maintains bullish calls on SAIL, Jindal Steel, and JSW Steel.",
+      "primary_keyword": "Kotak Institutional Equities steel stocks",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/stock-market-news/tata-steel-sail-jindal-steel-jsw-steel-kotaks-top-stocks-to-buy-from-metal-sector-for-30-returns-with-target-price-11797330340219.html",
+      "published_at": "2026-12-15T10:39:45Z",
+      "sentiment": "Bullish",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Kotak Institutional Equities upgrades Tata Steel to 'Buy' and maintains bullish calls on SAIL, Jindal Steel, and JSW Steel.",
+        "Steel margins are projected to expand by 2,500 to 3,000 rupees quarter-on-quarter in the third quarter of fiscal year 2027.",
+        "EBITDA estimates for major steel producers have been raised by two to four percent on average for fiscal years 2027 and 2028."
+      ],
+      "intro": "Kotak Institutional Equities has released a strongly bullish assessment of the Indian steel sector, signaling significant upside potential for major domestic metal producers. Amid evolving market conditions, the brokerage has upgraded Tata Steel from an add rating to a buy recommendation while maintaining positive ratings on Steel Authority of India Limited, Jindal Steel, and JSW Steel. For retail investors and market participants tracking the materials sector, this institutional reassessment highlights crucial operational tailwinds, including anticipated margin expansion and upwardly revised earnings estimates heading into the upcoming quarters of fiscal year 2027.",
+      "sections": [
+        {
+          "id": "margin-expansion-and-cost-pressures-the-q3-and-q4-outlook-for-fy27",
+          "heading": "Margin Expansion and Cost Pressures: The Q3 and Q4 Outlook for FY27",
+          "paragraphs": [
+            "The core catalyst behind Kotak's bullish stance on the steel sector stems from anticipated improvements in corporate profitability metrics. According to the brokerage report, steel margins are projected to expand significantly by 2,500 to 3,000 rupees quarter-on-quarter during the third quarter of fiscal year 2027.",
+            "Market participants often grapple with near-term price fluctuations in industrial commodities. However, Kotak notes that easing cost pressures and improving operating leverage will effectively offset near-term steel price weakness. These operational efficiencies are expected to sustain the upward momentum in margins through the fourth quarter of fiscal year 2027, providing a stable foundation for producers to navigate broader macroeconomic headwinds."
+          ],
+          "bullets": [
+            "Anticipated QoQ steel margin expansion of 2,500 to 3,000 rupees in Q3FY27.",
+            "Easing cost pressures helping to neutralize near-term industrial pricing volatility.",
+            "Operating leverage driving sustained margin uptrends through Q4FY27."
+          ]
+        },
+        {
+          "id": "tata-steel-and-sail-target-prices-brokerage-upgrades-and-upside-potentia",
+          "heading": "Tata Steel and SAIL Target Prices: Brokerage Upgrades and Upside Potential",
+          "paragraphs": [
+            "Among the prominent valuation adjustments, Tata Steel has emerged as a key beneficiary of institutional optimism. Kotak upgraded the counter from an add rating to a buy recommendation, establishing a fair value target price of 200 rupees. This target reflects an estimated upside of 25 percent compared to the stock's Tuesday closing price of 160.17 rupees on the National Stock Exchange. The brokerage emphasized that the counter currently offers an attractive risk-reward opportunity for investors.",
+            "Similarly, Steel Authority of India Limited received strong endorsement as Kotak raised its target price to 205 rupees from the previous 200 rupees. This revised target projects a 30 percent upside from SAIL's Tuesday closing price of 156 rupees on the exchange. The combination of these upgrades underscores heightened institutional confidence in public and private sector giants alike."
+          ],
+          "table": {
+            "headers": [
+              "Company",
+              "Rating Action",
+              "Target Price",
+              "Previous Close",
+              "Projected Upside"
+            ],
+            "rows": [
+              [
+                "Tata Steel",
+                "Upgraded to Buy",
+                "200 rupees",
+                "160.17 rupees",
+                "25 percent"
+              ],
+              [
+                "SAIL",
+                "Target Raised",
+                "205 rupees",
+                "156 rupees",
+                "30 percent"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "jindal-steel-and-jsw-steel-outlook-alongside-fy202728-ebitda-revisions",
+          "heading": "Jindal Steel and JSW Steel Outlook Alongside FY2027/28 EBITDA Revisions",
+          "paragraphs": [
+            "Beyond Tata Steel and SAIL, Kotak's comprehensive evaluation highlights robust prospects for Jindal Steel and JSW Steel. The brokerage maintained its buy rating on Jindal Steel shares while lifting the target price to 1,320 rupees from 1,300 rupees. JSW Steel was similarly highlighted with a recommended buy rating, reflecting significant upside potential grounded in strong operational metrics and disciplined capital allocation across the industry.",
+            "To reflect these favorable developments, Kotak has increased its earnings before interest, taxes, depreciation, and amortization estimates by two to four percent on average for major steel producers across fiscal years 2027 and 2028. These upward revisions signal that institutional analysts expect structurally higher profitability rather than temporary cyclical gains for the metal sector."
+          ],
+          "bullets": [
+            "Jindal Steel target price increased from 1,300 rupees to 1,320 rupees with a maintained buy rating.",
+            "JSW Steel included among top buy recommendations with notable upside potential.",
+            "EBITDA estimates for steel producers revised upward by two to four percent for FY2027 and FY2028."
+          ]
+        },
+        {
+          "id": "evaluating-metal-sector-risk-reward-dynamics-for-market-participants",
+          "heading": "Evaluating Metal Sector Risk-Reward Dynamics for Market Participants",
+          "paragraphs": [
+            "For investors assessing exposure to the metal sector, Kotak Institutional Equities' latest reports provide a structured roadmap built around quantified margin expansion and valuation upside. While industrial commodities inherently carry cyclical exposure, the current analysis suggests that strategic cost management and positive operating leverage provide a cushion against near-term price volatility.",
+            "As institutional confidence translates into target price upgrades across market leaders like Tata Steel, SAIL, Jindal Steel, and JSW Steel, market participants are encouraged to evaluate individual portfolio allocations in light of these revised earnings trajectories and medium-term growth projections."
+          ]
+        }
+      ]
+    },
     {
       "slug": "sensex-tanks-700-points-decoding-the-catalyst-behind-the-market-2026-12-14",
       "category_slug": "stock-market",

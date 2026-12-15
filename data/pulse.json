@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-14T04:32:10Z",
+  "generated_at": "2026-12-15T10:56:05Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 88,
-  "headline": "RBI delivers repo rate hike to 6.00% as Sensex tumbles 700 points and gold slumps 2%, while 72% of salaried filers adopt the New Tax Regime.",
+  "total_articles": 90,
+  "headline": "RBI Repo Rate Holds at 6.00% as Supreme Court Mandates Pension Revisions and Gold Corrections Weigh on Borrowers",
   "key_metrics": [
     {
       "label": "Repo Rate",
@@ -11,37 +11,37 @@
       "delta": "+25 bps · Dec 2026"
     },
     {
-      "label": "Sensex Tumble",
-      "value": "700 pts",
-      "delta": "Dec 13, 2026"
+      "label": "Home Loan Rates",
+      "value": "8.35%–8.85%",
+      "delta": "Steady"
+    },
+    {
+      "label": "New Tax Regime Adoption",
+      "value": "72%",
+      "delta": "Salaried Filers"
     },
     {
       "label": "MCX Gold Drop",
       "value": "2%",
       "delta": "Weekly"
-    },
-    {
-      "label": "Standard Deduction",
-      "value": "₹75,000",
-      "delta": "New Tax Regime"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Raised to 6.00% Amid Inflation Pressures",
-      "summary": "The central bank delivered a cumulative 75 basis point rate hike, pushing the benchmark repo rate to 6.00% and driving up borrowing costs for home and auto loans.",
-      "desk": "Macro & Banking Desk",
+      "title": "Supreme Court Orders Banks to Revise Retiree Pensions Using RBI Staff Formula",
+      "summary": "The Supreme Court has directed commercial banks to align pension structures with the RBI staff formula. Retired bank employees can expect enhanced pension payouts and arrears once implemented.",
+      "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Sensex Plunges 700 Points as Precious Metals Face Heavy Selling",
-      "summary": "Domestic equity benchmarks tumbled sharply in early trade while MCX gold dropped 2% and silver plunged 5% following US Federal Reserve rate hike signals and a stronger dollar.",
-      "desk": "Markets Desk",
+      "title": "MCX Gold Drops 2% and Silver Plunges 5% on US Federal Reserve Rate Signals",
+      "summary": "Precious metals experienced a sharp weekly correction as stronger dollar dynamics and elevated global yields reduced near-term appeal. Retail investors are advised to watch volatility levels closely.",
+      "desk": "Macro & Banking Desk",
       "sentiment": "Bearish"
     },
     {
-      "title": "New Tax Regime Adoption Tops 72% Among Salaried Filers",
-      "summary": "Over 72% of salaried taxpayers have shifted to the New Tax Regime following the introduction of the ₹75,000 standard deduction and wider lower tax brackets.",
+      "title": "New Tax Regime Adoption Tops 72% Among Salaried Filers Following Standard Deduction",
+      "summary": "Over 72% of salaried taxpayers have shifted to the New Tax Regime. The ₹75,000 standard deduction and wider lower tax brackets continue to drive mass adoption.",
       "desk": "Tax & Wealth Desk",
       "sentiment": "Actionable"
     }
