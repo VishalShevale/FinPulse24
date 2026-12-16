@@ -4,11 +4,95 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "CBDT notifications, New vs Old Tax Regime updates, capital gains, TDS/TCS rules, and ITR compliance.",
-  "updated_at": "2026-12-12T12:15:00Z",
-  "generated_at": "2026-12-12T12:15:00Z",
+  "updated_at": "2026-12-16T06:47:43Z",
+  "generated_at": "2026-12-16T06:47:43Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 2,
+  "article_count": 3,
   "articles": [
+    {
+      "slug": "sebi-mutual-fund-manager-salary-rules-how-investors-can-request-2026-12-16",
+      "category_slug": "taxation-income-tax",
+      "edition": "Morning, 16 Dec 2026",
+      "headline": "SEBI Mutual Fund Manager Salary Rules: How Investors Can Request Compensation Details",
+      "meta_title": "SEBI Mutual Fund Manager Salary Disclosure Rules Explained",
+      "meta_description": "Mutual fund investors can now request the total remuneration paid to fund managers of the specific schemes they hold.",
+      "primary_keyword": "SEBI mutual fund manager salary disclosure rules",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/you-can-now-seek-mutual-fund-managers-salary-details-from-amcs-what-sebis-revised-remuneration-disclosure-rules-say-11797394471034.html",
+      "published_at": "2026-12-16T06:11:14Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Mutual fund investors can now request the total remuneration paid to fund managers of the specific schemes they hold.",
+        "Asset Management Companies must publish annual executive remuneration disclosures under a dedicated website section.",
+        "The updated rules by SEBI carefully balance investor transparency regarding fund governance with employee privacy protections."
+      ],
+      "intro": "Mutual fund investors can now formally request information on the total remuneration paid to fund managers managing the schemes in which they hold investments. Released by the Securities and Exchange Board of India under a circular titled Rationalisation and Harmonisation of Disclosures Relating to Executive Remuneration by AMCs, these updated rules redefine how asset management houses handle compensation transparency. By establishing clear channels for unitholders to access scheme-specific data while safeguarding individual privacy, the policy marks a significant shift in capital market governance.",
+      "sections": [
+        {
+          "id": "what-sebi-revised-remuneration-rules-mean-for-mutual-fund-investors",
+          "heading": "What SEBI's Revised Remuneration Rules Mean for Mutual Fund Investors",
+          "paragraphs": [
+            "The regulatory update addresses long-standing questions from unitholders regarding executive pay alignment within mutual fund schemes. Historically, granular salary breakdowns were shielded behind broad corporate overhead totals, leaving investors with limited insight into management incentives.",
+            "Under the revised framework, investors gain direct access to verified compensation metrics for their specific holdings. However, SEBI has structured the disclosures to prevent excessive exposure of individual identities, maintaining a careful balance between market accountability and employee privacy."
+          ],
+          "table": {
+            "headers": [
+              "Disclosure Channel",
+              "Access Level",
+              "Core Information Provided"
+            ],
+            "rows": [
+              [
+                "Public Website Section",
+                "All Market Participants",
+                "Annual executive remuneration data with previous-year comparisons"
+              ],
+              [
+                "Direct Investor Request",
+                "Unitholders of Specific Schemes",
+                "Scheme names, manager counts, and total remuneration in crores"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "how-to-request-fund-manager-salary-details-from-amcs",
+          "heading": "How to Request Fund Manager Salary Details from AMCs",
+          "paragraphs": [
+            "Investors seeking compensation data must follow the structured mechanisms laid out by the market regulator. Rather than receiving arbitrary estimates or unstructured data points, inquiries are standardized to ensure consistency across the mutual fund industry.",
+            "When an investor submits a request for schemes they are invested in, the Asset Management Company must supply the information in the exact format prescribed by SEBI as of the request date."
+          ],
+          "bullets": [
+            "Eligibility is restricted to active unitholders holding units in the specific schemes queried.",
+            "AMCs must disclose the precise scheme names associated with the inquiry.",
+            "Reports must state the exact number of fund managers assigned to those schemes.",
+            "Total remuneration figures must be reported clearly in crores of rupees."
+          ]
+        },
+        {
+          "id": "mandatory-website-disclosures-and-annual-timelines-for-amcs",
+          "heading": "Mandatory Website Disclosures and Annual Timelines for AMCs",
+          "paragraphs": [
+            "Beyond individual unitholder requests, fund houses face strict compliance obligations regarding public reporting. AMCs are required to maintain a dedicated 'Remuneration' section directly on their official websites, ensuring that public stakeholders can review executive pay trends without filing formal inquiries.",
+            "Timelines for these public filings are tightly regulated to prevent delayed reporting and maintain market freshness."
+          ],
+          "bullets": [
+            "Annual disclosures must be published no later than one month following the close of each financial year.",
+            "Reports must feature comparative figures from the previous financial year to track remuneration trajectories.",
+            "Information must remain accessible to the public under the designated website section."
+          ]
+        },
+        {
+          "id": "balancing-executive-privacy-and-market-transparency-in-asset-management",
+          "heading": "Balancing Executive Privacy and Market Transparency in Asset Management",
+          "paragraphs": [
+            "The regulatory circular reflects a deliberate effort by the regulator to modernize disclosure standards without compromising operational stability within fund houses. By focusing on total scheme-level remuneration rather than highly granular individual salary disclosures, the framework avoids unnecessary privacy infringements while empowering investors.",
+            "As investors increasingly scrutinize fund governance and fee structures, these transparent reporting mechanisms provide the necessary context to evaluate fund management performance effectively."
+          ]
+        }
+      ]
+    },
     {
       "slug": "new-tax-regime-75000-standard-deduction-breakeven-2026-12-12",
       "category_slug": "taxation-income-tax",

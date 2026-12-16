@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-15T10:56:05Z",
+  "generated_at": "2026-12-16T06:47:43Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 90,
-  "headline": "RBI Repo Rate Holds at 6.00% as Supreme Court Mandates Pension Revisions and Gold Corrections Weigh on Borrowers",
+  "total_articles": 92,
+  "headline": "RBI Repo Rate Reaches 6.00% as Markets Eye Nifty 29,500 Target and Supreme Court Mandates Bank Pension Revisions",
   "key_metrics": [
+    {
+      "label": "Nifty 50 Target",
+      "value": "29,500",
+      "delta": "+14% upside"
+    },
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+25 bps · Dec 2026"
+      "delta": "+25 bps"
     },
     {
       "label": "Home Loan Rates",
@@ -16,34 +21,34 @@
       "delta": "Steady"
     },
     {
-      "label": "New Tax Regime Adoption",
-      "value": "72%",
-      "delta": "Salaried Filers"
+      "label": "MCX Gold Drop",
+      "value": "~2%",
+      "delta": "-2% weekly"
     },
     {
-      "label": "MCX Gold Drop",
-      "value": "2%",
-      "delta": "Weekly"
+      "label": "UPI Penalty",
+      "value": "₹75,000",
+      "delta": "Court Fine"
     }
   ],
   "key_takeaways": [
     {
-      "title": "Supreme Court Orders Banks to Revise Retiree Pensions Using RBI Staff Formula",
-      "summary": "The Supreme Court has directed commercial banks to align pension structures with the RBI staff formula. Retired bank employees can expect enhanced pension payouts and arrears once implemented.",
-      "desk": "Tax & Wealth Desk",
+      "title": "RBI Repo Rate Hike to 6.00% Pressures Borrowers While Boosting Bank Margins",
+      "summary": "Cumulative rate hikes have lifted the repo rate to 6.00%, expanding lender margins but increasing borrowing costs for retail consumers. Home loan borrowers should evaluate switching to repo-linked EBLR benchmarks to optimize interest outflows.",
+      "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "MCX Gold Drops 2% and Silver Plunges 5% on US Federal Reserve Rate Signals",
-      "summary": "Precious metals experienced a sharp weekly correction as stronger dollar dynamics and elevated global yields reduced near-term appeal. Retail investors are advised to watch volatility levels closely.",
-      "desk": "Macro & Banking Desk",
-      "sentiment": "Bearish"
+      "title": "Supreme Court Directs Banks to Align Retiree Pensions with RBI Staff Formula",
+      "summary": "In a major relief for retired bank employees, the Supreme Court has mandated banks to revise pension structures using the RBI formula. Retirees can expect enhanced monthly payouts and arrears once implementation completes.",
+      "desk": "Tax & Wealth Desk",
+      "sentiment": "Bullish"
     },
     {
-      "title": "New Tax Regime Adoption Tops 72% Among Salaried Filers Following Standard Deduction",
-      "summary": "Over 72% of salaried taxpayers have shifted to the New Tax Regime. The ₹75,000 standard deduction and wider lower tax brackets continue to drive mass adoption.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Actionable"
+      "title": "Precious Metals Face Correction as Fed Signals Drive Gold and Silver Lower",
+      "summary": "MCX gold fell roughly 2 percent and silver dropped over 5 percent following US Federal Reserve rate hike signals and a stronger dollar. Investors should brace for near-term volatility in commodities.",
+      "desk": "Markets Desk",
+      "sentiment": "Bearish"
     }
   ]
 }
