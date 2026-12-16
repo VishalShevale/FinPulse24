@@ -1,54 +1,49 @@
 {
-  "generated_at": "2026-12-16T06:47:43Z",
+  "generated_at": "2026-12-16T21:53:52Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 92,
-  "headline": "RBI Repo Rate Reaches 6.00% as Markets Eye Nifty 29,500 Target and Supreme Court Mandates Bank Pension Revisions",
+  "total_articles": 94,
+  "headline": "Banking Liquidity Slips to ₹42,000 Crore Deficit as RBI Repo Rate Holds at 6.00% Amid Precious Metals Selloff",
   "key_metrics": [
-    {
-      "label": "Nifty 50 Target",
-      "value": "29,500",
-      "delta": "+14% upside"
-    },
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+25 bps"
+      "delta": "+25 bps · Latest MPC"
     },
     {
-      "label": "Home Loan Rates",
-      "value": "8.35%–8.85%",
-      "delta": "Steady"
+      "label": "Banking Liquidity",
+      "value": "₹42,000 Cr",
+      "delta": "-₹42,000 Cr Deficit"
     },
     {
-      "label": "MCX Gold Drop",
-      "value": "~2%",
-      "delta": "-2% weekly"
+      "label": "Nifty Target 2027",
+      "value": "29,500",
+      "delta": "+14% Upside"
     },
     {
-      "label": "UPI Penalty",
-      "value": "₹75,000",
-      "delta": "Court Fine"
+      "label": "PNB Deal Value",
+      "value": "₹176 Cr",
+      "delta": "Data Privacy Risk"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Hike to 6.00% Pressures Borrowers While Boosting Bank Margins",
-      "summary": "Cumulative rate hikes have lifted the repo rate to 6.00%, expanding lender margins but increasing borrowing costs for retail consumers. Home loan borrowers should evaluate switching to repo-linked EBLR benchmarks to optimize interest outflows.",
+      "title": "Banking Liquidity Enters Deficit on Tax Outflows",
+      "summary": "India's banking system liquidity shifted into a ₹42,000 crore deficit driven by quarterly advance tax payments. Borrowers should monitor short-term money market rates for potential upward pressures.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Supreme Court Directs Banks to Align Retiree Pensions with RBI Staff Formula",
-      "summary": "In a major relief for retired bank employees, the Supreme Court has mandated banks to revise pension structures using the RBI formula. Retirees can expect enhanced monthly payouts and arrears once implementation completes.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Bullish"
-    },
-    {
-      "title": "Precious Metals Face Correction as Fed Signals Drive Gold and Silver Lower",
-      "summary": "MCX gold fell roughly 2 percent and silver dropped over 5 percent following US Federal Reserve rate hike signals and a stronger dollar. Investors should brace for near-term volatility in commodities.",
+      "title": "Precious Metals Drop on Global Dollar Strength",
+      "summary": "MCX gold dropped 2% and silver plunged 5% following US Federal Reserve rate hike signals and a stronger dollar. Retail investors should anticipate near-term volatility across bullion assets.",
       "desk": "Markets Desk",
       "sentiment": "Bearish"
+    },
+    {
+      "title": "Whistleblower Flags Privacy Risks in PNB SMS Deal",
+      "summary": "A whistleblower flagged data privacy risks in a ₹176 crore PNB SMS deal routing alerts via Truecaller. Customer personal transaction metadata may be exposed to third-party messaging apps.",
+      "desk": "Markets Desk",
+      "sentiment": "Actionable"
     }
   ]
 }
