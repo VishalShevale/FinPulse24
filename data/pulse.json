@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17T07:33:26Z",
+  "generated_at": "2026-12-17T18:33:36Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 96,
-  "headline": "RBI Repo Rate Stays at 6.00% Amid Inflation Pressures as Supreme Court Orders Bank Pension Revisions and Precious Metals Slide",
+  "total_articles": 98,
+  "headline": "Markets face precious metals correction and RBI repo rate adjustments while Supreme Court mandates bank pension revisions.",
   "key_metrics": [
     {
       "label": "Repo Rate",
@@ -11,39 +11,39 @@
       "delta": "+25 bps · Dec 2026"
     },
     {
-      "label": "MCX Gold",
-      "value": "-2.00%",
-      "delta": "Weekly Drop"
-    },
-    {
       "label": "Home Loan Rates",
-      "value": "8.35%-8.85%",
+      "value": "8.35% - 8.85%",
       "delta": "Steady"
     },
     {
-      "label": "PNB SMS Deal",
-      "value": "₹176 Cr",
-      "delta": "Data Privacy Risk"
+      "label": "Small Finance Bank FD",
+      "value": "8.30%",
+      "delta": "+50 bps"
+    },
+    {
+      "label": "MCX Gold Drop",
+      "value": "2%",
+      "delta": "-2% weekly"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Holds Repo Rate at 6.00% Amid Persistent Inflation Pressures",
-      "summary": "The Reserve Bank of India maintains its repo rate at 6.00% to combat stubborn inflation. Borrowers should anticipate stable or elevated loan rates across retail segments.",
-      "desk": "Macro & Banking Desk",
+      "title": "Supreme Court Orders Banks to Revise Retiree Pensions Using RBI Formula",
+      "summary": "Retired bank employees are set to receive enhanced pension payouts and potential arrears as the Supreme Court mandates alignment with the RBI staff pension structure.",
+      "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "MCX Gold Drops 2% and Silver Plunges 5% on Fed Rate Hike Signals",
-      "summary": "Precious metals experienced a sharp correction due to US Federal Reserve rate hike expectations and a stronger dollar. Retail investors should brace for near-term commodity volatility.",
+      "title": "Precious Metals Plunge as US Federal Reserve Rate Signals Strengthen Dollar",
+      "summary": "MCX gold dropped 2% and silver plunged over 5% following US Federal Reserve rate hike signals and a stronger dollar, impacting short-term retail holding values.",
       "desk": "Markets Desk",
       "sentiment": "Bearish"
     },
     {
-      "title": "Supreme Court Directs Banks to Revise Retiree Pensions Using RBI Formula",
-      "summary": "The Supreme Court has mandated banks to align retiree pensions with the RBI staff formula. Retired bank employees can expect enhanced pension payouts and arrears.",
+      "title": "Small Finance Bank FD Rates Reach 8.30% After RBI Policy Update",
+      "summary": "Following recent central bank monetary shifts, small finance banks have pushed fixed deposit rates to competitive highs, offering attractive yields for savers.",
       "desk": "Tax & Wealth Desk",
-      "sentiment": "Policy Shift"
+      "sentiment": "Actionable"
     }
   ]
 }

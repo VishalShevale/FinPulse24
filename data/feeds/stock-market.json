@@ -4,11 +4,88 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-17T07:33:26Z",
-  "generated_at": "2026-12-17T07:33:26Z",
+  "updated_at": "2026-12-17T18:33:36Z",
+  "generated_at": "2026-12-17T18:33:36Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 9,
+  "article_count": 10,
   "articles": [
+    {
+      "slug": "moderna-shares-hit-5-year-high-after-promising-bladder-cancer-2026-12-18",
+      "category_slug": "stock-market",
+      "edition": "Morning, 18 Dec 2026",
+      "headline": "Moderna Shares Hit 5-Year High After Promising Bladder Cancer Vaccine Trial Update with Merck",
+      "meta_title": "Moderna Stock Hits 5-Year High on Merck Cancer Vaccine",
+      "meta_description": "Moderna shares surged 28% in intraday trade on Thursday, 17 December, reaching a five-year high of $282.50.",
+      "primary_keyword": "Moderna cancer vaccine trial",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/stock-market-news/moderna-shares-surge-28-to-5-year-high-after-cancer-vaccine-trial-update-with-merck-stock-rallies-over-800-in-2026-11797529681404.html",
+      "published_at": "2026-12-17T17:54:42Z",
+      "sentiment": "Bullish",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Moderna shares surged 28% in intraday trade on Thursday, 17 December, reaching a five-year high of $282.50.",
+        "The surge was driven by positive interim trends from a clinical trial evaluating a personalized cancer vaccine combined with Merck's Keytruda in bladder cancer patients.",
+        "Executives confirmed that the trial successfully met its initial analysis goals, marking the second tumor type after melanoma to yield randomized data."
+      ],
+      "intro": "Moderna shares surged 28% in intraday trade on Thursday, 17 December, hitting a five-year high of $282.50. The dramatic market movement underscores intense investor enthusiasm for the biotechnology company's ongoing oncology pipeline. The sudden upward momentum followed a major clinical update regarding a personalized cancer vaccine developed in partnership with pharmaceutical giant Merck. Tested in combination with Merck's established therapy Keytruda, the experimental vaccine showed encouraging early signs in patients with bladder cancer who had previously undergone major surgery. While detailed survival metrics remain under wraps until the trial reaches its conclusion, the initial data release has provided clear confirmation that the research program is meeting its clinical benchmarks.",
+      "sections": [
+        {
+          "id": "stock-rally-and-market-impact",
+          "heading": "Stock Rally and Market Impact",
+          "paragraphs": [
+            "The financial markets responded decisively to the clinical update, sending Moderna's valuation sharply higher during Thursday's session. Trading activity accelerated rapidly as institutional and retail investors digested the news of the successful interim review.",
+            "This latest upward movement highlights a notable period of financial performance for the biotechnology firm. Below is a summary of the key market metrics observed during the announcement:"
+          ],
+          "bullets": [
+            "Intraday share price surge: 28% increase on Thursday, 17 December",
+            "Stock milestone reached: Five-year high of $282.50 per share"
+          ],
+          "table": {
+            "headers": [
+              "Metric Category",
+              "Reported Figure",
+              "Context"
+            ],
+            "rows": [
+              [
+                "Intraday Stock Gain",
+                "28%",
+                "Recorded during trading session on Thursday, 17 December"
+              ],
+              [
+                "Share Price Peak",
+                "$282.50",
+                "Highest level reached by Moderna shares in five years"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "clinical-trial-details-and-the-merck-partnership",
+          "heading": "Clinical Trial Details and the Merck Partnership",
+          "paragraphs": [
+            "The catalyst behind the market activity is an ongoing collaboration between Moderna and Merck to evaluate a personalized cancer vaccine. The therapeutic approach is specifically designed to target remaining disease threats in patients who have already undergone major surgery for bladder cancer.",
+            "In this therapeutic strategy, Moderna's personalized vaccine is administered alongside Merck's Keytruda, an established immunotherapy drug. This combination aims to train the patient's immune system to recognize and attack specific tumor characteristics. The current bladder cancer evaluation builds directly upon earlier announcements from earlier in the year, when the vaccine candidate—known as intismeran—demonstrated notable promise in treating melanoma."
+          ]
+        },
+        {
+          "id": "understanding-interim-results-and-next-steps",
+          "heading": "Understanding Interim Results and Next Steps",
+          "paragraphs": [
+            "Although the stock market reacted enthusiastically to the update, the participating drugmakers released limited quantitative specifics regarding patient survival timelines. Company representatives clarified that detailed numerical findings comparing patients receiving the combination therapy against those receiving Keytruda alone or a placebo will remain confidential until the trial is formally completed.",
+            "Nevertheless, the interim data was deemed robust enough by investigators to allow the clinical program to proceed without interruption. According to study disclosures, the interim assessment successfully validated the underlying mechanism and efficacy trends necessary to advance the research to its next operational phase."
+          ]
+        },
+        {
+          "id": "broader-significance-in-oncology-development",
+          "heading": "Broader Significance in Oncology Development",
+          "paragraphs": [
+            "Industry experts emphasize that the primary importance of the latest update extends beyond immediate stock valuations, marking a key structural milestone for personalized therapeutic vaccines. Marjorie Green, Merck’s head of oncology clinical development, highlighted the broader implications of the milestone in an interview with CNBC.",
+            "Green noted that achieving positive randomized data in bladder cancer represents a critical expansion for the technology. Because this marks the first tumor type outside of melanoma to successfully clear this analytical threshold, the update reinforces confidence in the broader platform's ability to address diverse oncology indications moving forward."
+          ]
+        }
+      ]
+    },
     {
       "slug": "gold-price-volatility-and-its-impact-on-india-s-gold-2026-12-17",
       "category_slug": "stock-market",

@@ -4,11 +4,114 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-14T04:32:10Z",
-  "generated_at": "2026-12-14T04:32:10Z",
+  "updated_at": "2026-12-17T18:33:36Z",
+  "generated_at": "2026-12-17T18:33:36Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 7,
+  "article_count": 8,
   "articles": [
+    {
+      "slug": "small-finance-bank-fd-rates-reach-8-30-following-december-2026-12-18",
+      "category_slug": "personal-finance",
+      "edition": "Morning, 18 Dec 2026",
+      "headline": "Small Finance Bank FD Rates Reach 8.30% Following December 2026 RBI Repo Rate Hike",
+      "meta_title": "SFB FD Rates Hit 8.30%: December 2026 Guide",
+      "meta_description": "The Reserve Bank of India raised the repo rate to 6% on December 4, triggering competitive deposit rates across lenders.",
+      "primary_keyword": "Small finance bank FD interest rates",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/fixed-deposits-small-finance-banks-offer-up-to-8-30-fd-interest-in-dec-2026-check-bank-wise-rates-and-tenures-11797516839725.html",
+      "published_at": "2026-12-17T14:32:47Z",
+      "sentiment": "Actionable",
+      "reading_time_mins": 3,
+      "tldr": [
+        "The Reserve Bank of India raised the repo rate to 6% on December 4, triggering competitive deposit rates across lenders.",
+        "Leading small finance banks are offering fixed deposit interest rates of up to 8.30% for regular customers on select tenures.",
+        "Ujjivan Small Finance Bank leads the segment with 8.30%, while Suryoday Small Finance Bank offers 8.25% for 5 years."
+      ],
+      "intro": "Following the Reserve Bank of India raising the repo rate to 6% on December 4, small finance banks have joined larger commercial institutions and non-banking financial companies in offering competitive yields on fixed deposits. In December 2026, retail savers navigating a tightening interest rate cycle can secure FD interest rates of up to 8.30% from leading small finance banks. Senior citizens remain eligible for additional returns across participating institutions. Because rising borrowing costs prompt lenders to aggressively attract retail capital, depositors have a timely opportunity to lock in attractive yields for defined tenures on deposits below three crore rupees.",
+      "sections": [
+        {
+          "id": "understanding-the-impact-of-the-december-2026-rbi-repo-rate-hike",
+          "heading": "Understanding the Impact of the December 2026 RBI Repo Rate Hike",
+          "paragraphs": [
+            "Monetary policy adjustments directly influence retail borrowing and lending dynamics throughout the financial sector. When the central bank elevates the benchmark rate, the cost of funds increases for financial institutions across the board.",
+            "To maintain healthy liquidity buffers and satisfy credit demand, lenders must compete vigorously for retail capital. This economic pressure naturally pushes fixed deposit rates upward, transforming a rising interest rate environment into an advantageous window for patient savers seeking stable, predictable fixed-income returns."
+          ],
+          "bullets": [
+            "Benchmark repo rate increased to 6% on December 4, 2026.",
+            "Tighter liquidity drives lenders to enhance deposit yields.",
+            "Savers can secure competitive yields before market cycles shift."
+          ]
+        },
+        {
+          "id": "top-small-finance-bank-fd-rates-and-tenure-breakdown",
+          "heading": "Top Small Finance Bank FD Rates and Tenure Breakdown",
+          "paragraphs": [
+            "Several specialized lenders have introduced high-yield fixed deposit schemes tailored to retail investors. While top rates peak at 8.30% for regular customers on deposits below three crore rupees, specific terms vary across institutions.",
+            "Evaluating tenure options allows depositors to match their investment horizons with peak market yields. Institutions such as Jana Small Finance Bank and Utkarsh Small Finance Bank also maintain competitive structures in the marketplace."
+          ],
+          "bullets": [
+            "Maximum standard return reaches 8.30% for eligible regular depositors.",
+            "Additional yield tier applies specifically to senior citizen accounts.",
+            "Threshold limit applies to principal amounts under three crore rupees."
+          ],
+          "table": {
+            "headers": [
+              "Small Finance Bank",
+              "Optimal Tenure",
+              "Interest Rate"
+            ],
+            "rows": [
+              [
+                "Ujjivan Small Finance Bank",
+                "3 Years 1 Day – 3 Years 6 Months",
+                "8.30%"
+              ],
+              [
+                "Suryoday Small Finance Bank",
+                "5 Years",
+                "8.25%"
+              ],
+              [
+                "Jana Small Finance Bank",
+                "Select Tenures",
+                "Competitive Rates"
+              ],
+              [
+                "Utkarsh Small Finance Bank",
+                "Select Tenures",
+                "Competitive Rates"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "what-sets-small-finance-banks-apart-from-nbfcs",
+          "heading": "What Sets Small Finance Banks Apart from Non-Banking Financial Companies",
+          "paragraphs": [
+            "Differentiating between financial entities is crucial for risk management and deposit security. Small finance banks operate as scheduled commercial banks authorized to provide a comprehensive suite of banking services under regulatory oversight.",
+            "Unlike non-banking financial companies, their primary institutional mandate focuses on extending financial inclusion to underserved segments of society, including individual retail participants and micro-enterprises. This chartered status provides depositors with distinct regulatory safeguards."
+          ],
+          "bullets": [
+            "Structured and regulated as scheduled commercial banks.",
+            "Authorized to deliver a broad range of standard banking products.",
+            "Mandated to support underserved individuals and small businesses."
+          ]
+        },
+        {
+          "id": "strategic-considerations-for-locking-in-fixed-deposits-now",
+          "heading": "Strategic Considerations for Locking in Fixed Deposits Now",
+          "paragraphs": [
+            "Executing a disciplined deposit strategy requires examining personal liquidity needs alongside prevailing macroeconomic conditions. Because current high yields correspond directly to the recent repo rate adjustment, depositors should verify that principal sums remain beneath the three crore rupee threshold required for peak advertised rates.",
+            "Longer tenures, such as the three-year and five-year options provided by Ujjivan and Suryoday, enable savers to insulate their portfolios from future monetary easing. Senior citizens should simultaneously verify cumulative rate escalations to maximize income generation across their fixed-income allocations."
+          ],
+          "bullets": [
+            "Confirm principal investment remains below the three crore rupee limit.",
+            "Align deposit tenures with personal financial milestones and liquidity goals.",
+            "Incorporate senior citizen rate bonuses where applicable."
+          ]
+        }
+      ]
+    },
     {
       "slug": "why-health-insurance-policyholders-need-professional-support-beyond-the-sale-2026-12-14",
       "category_slug": "personal-finance",
