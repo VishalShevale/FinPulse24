@@ -4,11 +4,99 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-16T21:53:52Z",
-  "generated_at": "2026-12-16T21:53:52Z",
+  "updated_at": "2026-12-17T07:33:26Z",
+  "generated_at": "2026-12-17T07:33:26Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 8,
+  "article_count": 9,
   "articles": [
+    {
+      "slug": "rbi-schedules-33-000-crore-government-securities-underwriting-auction-what-2026-12-17",
+      "category_slug": "banking",
+      "edition": "Morning, 17 Dec 2026",
+      "headline": "RBI Schedules ₹33,000 Crore Government Securities Underwriting Auction: What You Need to Know",
+      "meta_title": "RBI ₹33,000 Cr G-Sec Underwriting Auction Dec 18, 2026",
+      "meta_description": "The Reserve Bank of India has announced a ₹33,000 crore re-issue of Government Securities through an underwriting auction scheduled for December 18, 2026.",
+      "primary_keyword": "Government Securities underwriting auction",
+      "source_name": "PRESS RELEASES FROM RBI",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64210",
+      "published_at": "2026-12-17T11:45:00Z",
+      "sentiment": "Actionable",
+      "reading_time_mins": 3,
+      "tldr": [
+        "The Reserve Bank of India has announced a ₹33,000 crore re-issue of Government Securities through an underwriting auction scheduled for December 18, 2026.",
+        "Primary Dealers must submit their bids via the RBI e-Kuber system using the multiple price-based method within a strict window from 09:00 A.M. to 09:30 A.M.",
+        "Underwriting commissions are credited directly to the respective Primary Dealers' current accounts with the RBI on the exact day of security issuance."
+      ],
+      "intro": "The Reserve Bank of India has officially announced the sale and re-issue of Government Securities totaling ₹33,000 crore, scheduled to take place via a dedicated auction on December 18, 2026. This upcoming debt issuance is a critical event for institutional participants, macro analysts, and primary dealers navigating Indian financial markets. By deploying structured underwriting commitments, the central bank ensures the smooth absorption of sovereign debt. Market participants must align with precise operational timelines, platform requirements, and regulatory obligations established under longstanding central banking frameworks.",
+      "sections": [
+        {
+          "id": "decoding-the-33000-crore-government-securities-sale",
+          "heading": "Decoding the ₹33,000 Crore Government Securities Sale",
+          "paragraphs": [
+            "The Government of India, through the Reserve Bank of India, routinely manages sovereign borrowing schedules to regulate domestic liquidity and finance fiscal requirements. The newly announced government securities underwriting auction targets a substantial re-issue volume of ₹33,000 crore.",
+            "Scheduled for execution on Friday, December 18, 2026, the auction will be conducted utilizing the multiple price-based method. This established format allows market dynamics and competitive bidding among authorized institutional entities to determine the underwriting fees, ensuring transparent price discovery for sovereign paper."
+          ],
+          "bullets": [
+            "Total Issue Size: ₹33,000 crore",
+            "Execution Date: December 18, 2026 (Friday)",
+            "Auction Method: Multiple price-based method"
+          ]
+        },
+        {
+          "id": "the-role-of-primary-dealers-and-underwriting-commitments",
+          "heading": "The Role of Primary Dealers and Underwriting Commitments",
+          "paragraphs": [
+            "Underwriting government debt requires active participation from authorized financial intermediaries. Under the extant scheme of underwriting commitment initially notified on November 14, 2007, specific obligations are imposed on every participating entity to guarantee successful debt absorption.",
+            "These obligations are bifurcated into baseline responsibilities and competitive bidding tiers. Primary Dealers must carefully balance their statutory requirements while bidding for additional allocations in line with current market sentiment and liquidity conditions."
+          ],
+          "table": {
+            "headers": [
+              "Commitment Type",
+              "Applicable Participant",
+              "Regulatory Framework"
+            ],
+            "rows": [
+              [
+                "Minimum Underwriting Commitment (MUC)",
+                "Primary Dealers (PDs)",
+                "Extant scheme notified November 14, 2007"
+              ],
+              [
+                "Additional Competitive Underwriting (ACU)",
+                "Primary Dealers (PDs)",
+                "Extant scheme notified November 14, 2007"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "execution-timelines-and-e-kuber-platform-mechanics",
+          "heading": "Execution Timelines and e-Kuber Platform Mechanics",
+          "paragraphs": [
+            "Operational precision is paramount during sovereign debt auctions. Primary Dealers must utilize the Reserve Bank of India’s Core Banking Solution, widely recognized as the e-Kuber system, to participate in the upcoming underwriting auction.",
+            "The submission window is strictly time-bound. Bids for the Additional Competitive Underwriting auction must be submitted electronically through the e-Kuber platform between 09:00 A.M. and 09:30 A.M. on the day of the auction. Failure to adhere to this morning window excludes participants from the underwriting process."
+          ],
+          "bullets": [
+            "Platform: RBI e-Kuber system (Core Banking Solution)",
+            "Bidding Window: 09:00 A.M. to 09:30 A.M. on December 18, 2026",
+            "Submission Mode: Electronic bidding for ACU auction"
+          ]
+        },
+        {
+          "id": "commission-settlement-and-macro-banking-significance",
+          "heading": "Commission Settlement and Macro Banking Significance",
+          "paragraphs": [
+            "Following the successful conclusion of the auction proceedings, financial settlements are processed promptly. The underwriting commission earned by participating institutions is credited directly to the current accounts of the respective Primary Dealers maintained with the RBI.",
+            "This settlement occurs on the very day the securities are issued, ensuring immediate liquidity relief for intermediaries. According to Press Release 2026-2027/1732 issued by Ajit Prasad, Deputy General Manager for Communications at the Reserve Bank of India, all operational parameters remain aligned with established central bank protocols for sovereign debt management."
+          ],
+          "bullets": [
+            "Settlement Timing: Credited on the day of issue of securities",
+            "Destination: Current account of the respective PD with the RBI",
+            "Reference: Press Release 2026-2027/1732 (Communications Department)"
+          ]
+        }
+      ]
+    },
     {
       "slug": "banking-system-liquidity-slips-to-42-000-crore-deficit-on-2026-12-17",
       "category_slug": "banking",
