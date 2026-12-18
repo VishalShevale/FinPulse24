@@ -4,11 +4,99 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-17T18:33:36Z",
-  "generated_at": "2026-12-17T18:33:36Z",
+  "updated_at": "2026-12-18T18:17:34Z",
+  "generated_at": "2026-12-18T18:17:34Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 8,
+  "article_count": 9,
   "articles": [
+    {
+      "slug": "credit-card-rule-changes-january-2027-what-s-new-with-2026-12-18",
+      "category_slug": "personal-finance",
+      "edition": "Evening, 18 Dec 2026",
+      "headline": "Credit Card Rule Changes January 2027: What’s New With Fees and Rewards",
+      "meta_title": "Credit Card Changes January 2027: Fees & Rewards",
+      "meta_description": "Several major banks are introducing credit card rule revisions starting January 2027, affecting fees, reward points, and airport services.",
+      "primary_keyword": "Credit card rule changes January 2027",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/credit-card-users-alert-check-revised-fees-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html",
+      "published_at": "2026-12-18T14:59:36Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Several major banks are introducing credit card rule revisions starting January 2027, affecting fees, reward points, and airport services.",
+        "Axis Bank is overhauling its Magnus and Magnus for Burgundy reward-point structures with new spending thresholds and monthly point ceilings.",
+        "Cardholders must review specific terms since changes vary by bank and do not apply uniformly across all issued credit cards."
+      ],
+      "intro": "Credit card users will need to review their card terms carefully as several banks introduce significant changes starting January 2027. These upcoming revisions cover a broad range of features, including reward-point earnings, cashback redemption, cash advances, airport services, and transaction charges on specific card variants. While certain adjustments could increase the cost of using particular cards, others will directly alter the spending requirements needed to earn rewards or retain existing benefits. Because implementation dates vary and new rules do not apply to every card issued by these financial institutions, cardholders must examine how individual banking updates impact their personal finance strategies.",
+      "sections": [
+        {
+          "id": "overview-of-january-2027-bank-credit-card-revisions",
+          "heading": "Overview of January 2027 Bank Credit Card Revisions",
+          "paragraphs": [
+            "The financial landscape for credit card holders is shifting as banks roll out revised terms across multiple product lines. These updates are designed to reshape how consumers interact with everyday credit products by altering fee schedules and benefit structures.",
+            "Crucially, these policy shifts are not uniform. The modifications affect specific card categories rather than entire portfolios, meaning cardholders cannot rely on broad assumptions about their banking provider. Implementation timelines also stagger across different weeks and months, requiring vigilant tracking."
+          ],
+          "bullets": [
+            "Adjustments to cashback redemption mechanics and transaction fees.",
+            "Revised spending requirements for maintaining premium airport services.",
+            "New restrictions and charges applied to cash advances."
+          ]
+        },
+        {
+          "id": "axis-bank-magnus-credit-card-revised-reward-structure",
+          "heading": "Axis Bank Magnus Credit Card: Revised Reward Structure",
+          "paragraphs": [
+            "Among the prominent updates scheduled for early next year, Axis Bank will modify the reward-point structure on its flagship Magnus credit card effective January 1, 2027. This adjustment changes how high-spending customers accumulate EDGE Reward Points.",
+            "Under the revised arrangement, Magnus users will receive 24 EDGE Reward Points for every ₹200 spent once their monthly eligible expenditure crosses ₹1.5 lakh. However, this higher reward rate is subject to a strict monthly ceiling. Expenditure exceeding the applicable threshold will earn 12 points for every ₹200."
+          ],
+          "table": {
+            "headers": [
+              "Spending Tier",
+              "Reward Rate",
+              "Monthly Cap & Ceiling Rules"
+            ],
+            "rows": [
+              [
+                "Up to ₹1.5 lakh monthly eligible spend",
+                "Standard card terms apply",
+                "None"
+              ],
+              [
+                "Above ₹1.5 lakh monthly eligible spend",
+                "24 EDGE Reward Points per ₹200",
+                "Capped at 20,000 points or credit limit plus ₹1.5 lakh (whichever is lower)"
+              ],
+              [
+                "Spending exceeding applicable threshold",
+                "12 EDGE Reward Points per ₹200",
+                "Subject to overarching monthly caps"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "axis-bank-magnus-for-burgundy-cardholder-updates",
+          "heading": "Axis Bank Magnus for Burgundy Cardholder Updates",
+          "paragraphs": [
+            "Holders of the premium Axis Bank Magnus for Burgundy credit card will also experience targeted adjustments to their reward accumulation rules starting January 1, 2027. These changes align closely with the modifications introduced for the standard Magnus card while maintaining higher acceleration limits for affluent clients.",
+            "Magnus for Burgundy customers will receive 24 EDGE Reward Points per ₹200 spent on eligible monthly spending beyond the ₹1.5 lakh threshold. To manage liabilities and reward liability, these accelerated rewards will be capped at 40,000 points a month. Furthermore, all accelerated earnings remain subject to the card's credit-limit-related restriction."
+          ],
+          "bullets": [
+            "Threshold trigger: Monthly eligible spending must cross ₹1.5 lakh.",
+            "Accelerated reward rate: 24 EDGE Reward Points per ₹200.",
+            "Maximum monthly accumulation: 40,000 accelerated points."
+          ]
+        },
+        {
+          "id": "managing-your-cards-through-upcoming-banking-policy-shifts",
+          "heading": "Managing Your Cards Through Upcoming Banking Policy Shifts",
+          "paragraphs": [
+            "Navigating the upcoming January 2027 credit card revisions requires a proactive approach to personal finance management. Cardholders should audit their current card usage patterns against new spending thresholds to determine if premium cards still deliver net positive value.",
+            "In addition to Magnus and Burgundy updates, customers must monitor separate upcoming revisions affecting other popular products, such as the Axis Bank Atlas card. Staying informed about individual bank notifications ensures that users can optimize their spending and avoid unexpected fee liabilities."
+          ]
+        }
+      ]
+    },
     {
       "slug": "small-finance-bank-fd-rates-reach-8-30-following-december-2026-12-18",
       "category_slug": "personal-finance",

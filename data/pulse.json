@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-18T06:54:43Z",
-  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "generated_at": "2026-12-18T18:17:34Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
   "categories_covered": 24,
-  "total_articles": 100,
-  "headline": "RBI Repo Rate Climbs to 6.00% Driving FD Rates to 8.95% While Supreme Court Mandates Pension Revisions for Retirees",
+  "total_articles": 102,
+  "headline": "RBI lifts repo to 6.00% amid inflation, gold slides 2% while Ramp tops $78 B valuation, and Supreme Court orders pension hikes for retirees",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+50 bps · Dec 2026"
+      "delta": "+75 bps · Dec 2026"
     },
     {
-      "label": "FD Rates Peak",
-      "value": "8.95%",
+      "label": "PNB SMS Deal Size",
+      "value": "₹176 Cr",
+      "delta": null
+    },
+    {
+      "label": "Ramp Valuation",
+      "value": "$78 B",
       "delta": null
     },
     {
       "label": "Home Loan Rates",
       "value": "8.35%–8.85%",
       "delta": null
-    },
-    {
-      "label": "MCX Gold Weekly Drop",
-      "value": "~2%",
-      "delta": null
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Delivers Cumulative 75 Basis Point Repo Rate Hike to 6.00%",
-      "summary": "Fixed deposit rates have surged up to 8.95% following recent rate increases by the central bank. Borrowers should simultaneously prepare for higher interest costs on home, auto, and personal loans.",
+      "title": "RBI’s 75 bps repo hike pushes borrowing costs higher",
+      "summary": "The RBI’s cumulative 75‑basis‑point increase to 6.00% signals tighter monetary policy, raising loan rates across home, auto and personal segments. Borrowers may face higher EMIs until the next easing cycle.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Supreme Court Directs Banks to Revise Pension Rates Using RBI Formula",
-      "summary": "Retired bank employees stand to receive enhanced pension payouts and arrears once banks fully implement the mandated RBI staff pension structure. This provides a positive boost to fixed monthly retiree cash flows.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Policy Shift"
-    },
-    {
-      "title": "MCX Gold Drops 2% and Silver Plunges 5% on Global Rate Signals",
-      "summary": "Precious metals experienced sharp weekly pullbacks driven by US Federal Reserve rate hike signals and a stronger dollar. Retail investors should anticipate near-term volatility and higher opportunity costs.",
+      "title": "Gold and silver plunge as Fed rate hike expectations lift the dollar",
+      "summary": "MCX gold fell 2% and silver 5% following signals of US rate hikes, tightening household borrowing capacity tied to gold loans. Investors may rebalance away from precious metals amid rising opportunity costs.",
       "desk": "Markets Desk",
       "sentiment": "Bearish"
+    },
+    {
+      "title": "Supreme Court mandates pension revisions using RBI staff formula",
+      "summary": "Retired bank employees will see higher monthly payouts as banks adjust pensions per the RBI formula, boosting fixed‑income cash flow for retirees. The ruling also sets a precedent for other pension schemes.",
+      "desk": "Tax & Wealth Desk",
+      "sentiment": "Bullish"
     }
   ]
 }

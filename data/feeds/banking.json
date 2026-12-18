@@ -4,11 +4,117 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-18T06:54:43Z",
-  "generated_at": "2026-12-18T06:54:43Z",
-  "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 10,
+  "updated_at": "2026-12-18T18:17:34Z",
+  "generated_at": "2026-12-18T18:17:34Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 11,
   "articles": [
+    {
+      "slug": "rbi-monetary-policy-committee-meeting-dec-2-4-2026-what-2026-12-18",
+      "category_slug": "banking",
+      "edition": "Evening, 18 Dec 2026",
+      "headline": "RBI Monetary Policy Committee Meeting (Dec 2‑4 2026): What the Official Minutes Will Reveal",
+      "meta_title": "RBI MPC Dec 2026 Minutes: Who Voted and What’s Disclosed",
+      "meta_description": "The RBI must publish MPC minutes 14 days after the Dec 2‑4 2026 meeting.",
+      "primary_keyword": "RBI Monetary Policy Committee December 2026 minutes",
+      "source_name": "PRESS RELEASES FROM RBI",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+      "published_at": "2026-12-18T17:00:00Z",
+      "sentiment": "Neutral",
+      "reading_time_mins": 3,
+      "tldr": [
+        "The RBI must publish MPC minutes 14 days after the Dec 2‑4 2026 meeting.",
+        "Minutes will show the adopted resolution, each member’s vote, and individual statements.",
+        "Understanding these elements helps investors anticipate policy direction and market reaction."
+      ],
+      "intro": "On December 2‑4 2026 the Reserve Bank of India’s Monetary Policy Committee (MPC) convened for its sixty‑fourth session. The meeting, chaired by Governor Shri Sanjay Malhotra, was attended by all five members, and the RBI is legally bound to release a detailed set of minutes fourteen days later. Those minutes will disclose the policy resolution, the vote of each member, and the written statements each member provides under the RBI Act. This explainer breaks down exactly what the upcoming document will contain, who contributed to it, and why the disclosed details matter to markets and analysts.",
+      "sections": [
+        {
+          "id": "legal-mandate",
+          "heading": "Legal mandate behind the MPC minutes",
+          "paragraphs": [
+            "The RBI’s obligation to publish MPC minutes stems from three specific provisions of the Reserve Bank of India Act, 1934. Section 45ZB establishes the Monetary Policy Committee and defines its composition. Section 45ZL, cited in the press release, requires the RBI to release the minutes of every MPC meeting on the fourteenth day after the meeting concludes. Finally, Section 45ZI(11) mandates that each member submit a written statement explaining their vote on the adopted resolution."
+          ],
+          "table": {
+            "headers": [
+              "Statutory Section",
+              "Required Disclosure"
+            ],
+            "rows": [
+              [
+                "45ZB",
+                "Creates the MPC and outlines member roles"
+              ],
+              [
+                "45ZL",
+                "Publishes minutes 14 days post‑meeting"
+              ],
+              [
+                "45ZI(11)",
+                "Member statements on the resolution"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "mpc-members",
+          "heading": "Who sat on the December 2026 MPC?",
+          "paragraphs": [
+            "All five members were present for the December session, ensuring a complete voting record. The Governor, Shri Sanjay Malhotra, chaired the meeting as required by the Act."
+          ],
+          "bullets": [
+            "Dr. Nagesh Kumar – Director & Chief Executive, Institute for Studies in Industrial Development, New Delhi",
+            "Shri Saugata Bhattacharya – Economist, Mumbai",
+            "Professor Ram Singh – Director, Delhi School of Economics, Delhi",
+            "Dr. Poonam Gupta – Deputy Governor (Monetary Policy)",
+            "Shri Indranil Bhattacharyya – Executive Director (RBI officer nominated by the Central Board)"
+          ]
+        },
+        {
+          "id": "minutes-contents",
+          "heading": "What the minutes will actually contain",
+          "paragraphs": [
+            "When the RBI releases the minutes on the fourteenth day, three core elements will be disclosed. First, the resolution adopted by the Committee—typically a decision on the repo rate, the reverse‑repo rate, or a change in the policy stance. Second, the vote of each member, attributed by name, indicating whether they voted in favour, against, or abstained. Third, the written statement each member submits under Section 45ZI(11), which often includes forward‑looking commentary on inflation trends, growth outlook, or external risks."
+          ],
+          "table": {
+            "headers": [
+              "Item",
+              "Description",
+              "Why it matters"
+            ],
+            "rows": [
+              [
+                "Resolution",
+                "The policy decision adopted at the meeting",
+                "Sets the benchmark rates that drive credit costs"
+              ],
+              [
+                "Individual votes",
+                "Each member’s vote recorded by name",
+                "Reveals intra‑committee consensus or dissent"
+              ],
+              [
+                "Member statements",
+                "Written explanations of each vote",
+                "Provide insight into the economic assumptions guiding the decision"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "market-implications",
+          "heading": "Why the disclosed details matter to markets",
+          "paragraphs": [
+            "Investors and analysts treat the MPC minutes as a high‑signal event because they translate the Committee’s internal deliberations into public data. A unanimous vote for a rate hike, for example, signals strong confidence in inflation containment, while a split vote can foreshadow policy uncertainty. Member statements often contain nuanced guidance—such as expectations of commodity price volatility or fiscal‑policy interactions—that can shape forward‑looking market models."
+          ],
+          "bullets": [
+            "Track voting patterns to gauge the balance of hawkish versus dovish sentiment within the Committee.",
+            "Read individual statements for clues about inflation expectations, growth forecasts, and external risk assessments.",
+            "Use the 14‑day publication window to time portfolio adjustments; the minutes create a predictable information release schedule."
+          ]
+        }
+      ]
+    },
     {
       "slug": "fd-rates-climb-to-8-95-after-rbi-hikes-higher-2026-12-18",
       "category_slug": "banking",
