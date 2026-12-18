@@ -4,11 +4,99 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-17T07:33:26Z",
-  "generated_at": "2026-12-17T07:33:26Z",
+  "updated_at": "2026-12-18T06:54:43Z",
+  "generated_at": "2026-12-18T06:54:43Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 9,
+  "article_count": 10,
   "articles": [
+    {
+      "slug": "fd-rates-climb-to-8-95-after-rbi-hikes-higher-2026-12-18",
+      "category_slug": "banking",
+      "edition": "Morning, 18 Dec 2026",
+      "headline": "FD Rates Climb to 8.95% After RBI Hikes: Higher Returns, But What About Deposit Safety?",
+      "meta_title": "FD Rates Climb to 8.95% After RBI Hikes: Safety Analysis",
+      "meta_description": "Fixed deposit rates have climbed up to 8.95% following recent Reserve Bank of India policy rate increases.",
+      "primary_keyword": "FD rates after RBI hikes",
+      "source_name": "The Financial Express",
+      "source_url": "https://www.financialexpress.com/money/fd-rates-climb-to-8-95-after-rbi-hikes-higher-returns-but-what-about-deposit-safety-4413670/",
+      "published_at": "2026-12-18T04:28:13Z",
+      "sentiment": "Actionable",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Fixed deposit rates have climbed up to 8.95% following recent Reserve Bank of India policy rate increases.",
+        "Higher nominal returns require retail savers to re-evaluate institutional stability and risk profiles.",
+        "Strategic planning helps depositors balance peak yield capture with long-term capital preservation."
+      ],
+      "intro": "Fixed deposit rates have officially climbed to 8.95% following recent Reserve Bank of India policy adjustments, creating a compelling environment for retail savers seeking dependable income. While these elevated yields present a clear opportunity to maximize fixed-income earnings, they also spark an essential secondary discussion across banking circles regarding deposit safety. When commercial lenders aggressively reprice retail deposits to attract capital, savers are naturally prompted to look beyond headline figures and examine the underlying health of the institutions holding their money. Understanding the mechanics behind this rate transmission and evaluating institutional risk profiles ensures that depositors can capitalize on peak market offerings without compromising financial security.",
+      "sections": [
+        {
+          "id": "transmission-mechanism-rbi-hikes-fd-rates",
+          "heading": "The Transmission Mechanism: Why RBI Hikes Push FD Rates to 8.95%",
+          "paragraphs": [
+            "When the central bank tightens monetary policy, commercial banks face immediate pressure on their asset-liability management structures. To maintain adequate liquidity and comply with regulatory mandates, institutions must compete aggressively for domestic retail deposits. This competitive urgency directly drives the upward repricing of fixed-income instruments, pushing peak nominal yields to notable levels such as 8.95%.",
+            "Understanding this monetary transmission helps explain why different banking institutions adjust their deposit offerings at varying speeds. As credit demand outpaces deposit growth across the broader financial sector, banks utilize attractive term-deposit rates as a primary mechanism to secure stable, long-term funding. The table below outlines how central bank policy shifts typically translate into commercial deposit adjustments."
+          ],
+          "table": {
+            "headers": [
+              "Monetary Policy Phase",
+              "Banking Sector Liquidity",
+              "Retail FD Rate Movement"
+            ],
+            "rows": [
+              [
+                "Policy Tightening / RBI Hikes",
+                "Tightening / Deficit",
+                "Upward repricing up to 8.95%"
+              ],
+              [
+                "Accommodative Stance",
+                "Surplus",
+                "Stable or moderating yields"
+              ],
+              [
+                "Neutral Stance",
+                "Balanced",
+                "Competitive adjustments by tier"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "evaluating-yield-versus-risk",
+          "heading": "Evaluating Yield Versus Risk in the Current Banking Landscape",
+          "paragraphs": [
+            "The allure of an 8.95% return often leads savers directly to smaller, specialized, or newer banking institutions that offer premium yields to attract capital away from systemic giants. However, higher nominal returns invariably carry distinct risk-return tradeoffs that every cautious depositor must evaluate. Choosing a depository institution solely based on headline rates can expose savers to unintended operational and credit risks.",
+            "Savers should carefully weigh the duration of their deposit lock-ins against potential shifts in macroeconomic conditions. While locking in an 8.95% yield secures guaranteed income for a specific term, it also restricts liquidity. Balancing these yield-chasing strategies requires a clear assessment of an institution's business model, loan portfolio quality, and historical stability."
+          ],
+          "bullets": [
+            "Compare nominal yields against prevailing inflation and alternative fixed-income assets.",
+            "Examine the credit ratings and financial disclosures of issuing banking institutions.",
+            "Factor in potential liquidity constraints resulting from extended lock-in periods."
+          ]
+        },
+        {
+          "id": "understanding-deposit-safety",
+          "heading": "Understanding Deposit Safety and Institutional Resilience",
+          "paragraphs": [
+            "As headline FD rates climb, questions regarding institutional resilience take center stage for risk-averse retail participants. Not all entities offering high-yielding term deposits operate under the same regulatory framework or maintain identical capital buffers. Scheduled commercial banks, cooperative institutions, and non-banking financial companies each present unique safety profiles that require careful scrutiny.",
+            "Assessing deposit safety goes beyond looking at marketing claims; it involves monitoring fundamental asset quality metrics. Key indicators such as Gross and Net Non-Performing Assets (NPAs), provision coverage ratios, and overall capital adequacy provide tangible evidence of a bank's capacity to absorb economic shocks and protect depositor capital over the long term."
+          ]
+        },
+        {
+          "id": "strategic-considerations-for-depositors",
+          "heading": "Strategic Considerations for Depositors Navigating Peak Rates",
+          "paragraphs": [
+            "Navigating an environment where FD rates reach 8.95% calls for a disciplined and diversified approach to personal finance management. Rather than concentrating total savings into a single long-term instrument at one institution, depositors frequently benefit from laddering their investments. By staggering maturity dates across different time horizons, savers maintain regular access to liquidity while continuing to capture competitive market yields.",
+            "Additionally, depositors must remain mindful of administrative details such as premature withdrawal penalties and applicable tax obligations on interest income. A comprehensive review of these factors ensures that headline returns translate into genuine, net wealth accumulation without unexpected liquidity penalties."
+          ],
+          "bullets": [
+            "Implement a deposit laddering strategy to stagger maturity dates and maintain ongoing liquidity.",
+            "Review premature withdrawal terms to avoid unexpected penalty deductions on accumulated interest.",
+            "Factor in tax implications on interest earnings to calculate accurate net returns."
+          ]
+        }
+      ]
+    },
     {
       "slug": "rbi-schedules-33-000-crore-government-securities-underwriting-auction-what-2026-12-17",
       "category_slug": "banking",

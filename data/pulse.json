@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-17T18:33:36Z",
+  "generated_at": "2026-12-18T06:54:43Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 98,
-  "headline": "Markets face precious metals correction and RBI repo rate adjustments while Supreme Court mandates bank pension revisions.",
+  "total_articles": 100,
+  "headline": "RBI Repo Rate Climbs to 6.00% Driving FD Rates to 8.95% While Supreme Court Mandates Pension Revisions for Retirees",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+25 bps · Dec 2026"
+      "delta": "+50 bps · Dec 2026"
+    },
+    {
+      "label": "FD Rates Peak",
+      "value": "8.95%",
+      "delta": null
     },
     {
       "label": "Home Loan Rates",
-      "value": "8.35% - 8.85%",
-      "delta": "Steady"
+      "value": "8.35%–8.85%",
+      "delta": null
     },
     {
-      "label": "Small Finance Bank FD",
-      "value": "8.30%",
-      "delta": "+50 bps"
-    },
-    {
-      "label": "MCX Gold Drop",
-      "value": "2%",
-      "delta": "-2% weekly"
+      "label": "MCX Gold Weekly Drop",
+      "value": "~2%",
+      "delta": null
     }
   ],
   "key_takeaways": [
     {
-      "title": "Supreme Court Orders Banks to Revise Retiree Pensions Using RBI Formula",
-      "summary": "Retired bank employees are set to receive enhanced pension payouts and potential arrears as the Supreme Court mandates alignment with the RBI staff pension structure.",
+      "title": "RBI Delivers Cumulative 75 Basis Point Repo Rate Hike to 6.00%",
+      "summary": "Fixed deposit rates have surged up to 8.95% following recent rate increases by the central bank. Borrowers should simultaneously prepare for higher interest costs on home, auto, and personal loans.",
+      "desk": "Macro & Banking Desk",
+      "sentiment": "Policy Shift"
+    },
+    {
+      "title": "Supreme Court Directs Banks to Revise Pension Rates Using RBI Formula",
+      "summary": "Retired bank employees stand to receive enhanced pension payouts and arrears once banks fully implement the mandated RBI staff pension structure. This provides a positive boost to fixed monthly retiree cash flows.",
       "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Precious Metals Plunge as US Federal Reserve Rate Signals Strengthen Dollar",
-      "summary": "MCX gold dropped 2% and silver plunged over 5% following US Federal Reserve rate hike signals and a stronger dollar, impacting short-term retail holding values.",
+      "title": "MCX Gold Drops 2% and Silver Plunges 5% on Global Rate Signals",
+      "summary": "Precious metals experienced sharp weekly pullbacks driven by US Federal Reserve rate hike signals and a stronger dollar. Retail investors should anticipate near-term volatility and higher opportunity costs.",
       "desk": "Markets Desk",
       "sentiment": "Bearish"
-    },
-    {
-      "title": "Small Finance Bank FD Rates Reach 8.30% After RBI Policy Update",
-      "summary": "Following recent central bank monetary shifts, small finance banks have pushed fixed deposit rates to competitive highs, offering attractive yields for savers.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Actionable"
     }
   ]
 }

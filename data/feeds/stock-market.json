@@ -4,11 +4,95 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-17T18:33:36Z",
-  "generated_at": "2026-12-17T18:33:36Z",
+  "updated_at": "2026-12-18T06:54:43Z",
+  "generated_at": "2026-12-18T06:54:43Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 10,
+  "article_count": 11,
   "articles": [
+    {
+      "slug": "what-accenture-s-q1-earnings-tell-indian-it-investors-ahead-2026-12-18",
+      "category_slug": "stock-market",
+      "edition": "Morning, 18 Dec 2026",
+      "headline": "What Accenture’s Q1 Earnings Tell Indian IT Investors Ahead of Q3",
+      "meta_title": "Accenture Q1 Earnings & Indian IT Outlook | FinPulse24",
+      "meta_description": "Accenture's fiscal Q1 consulting revenue rose 5% to $9.82 billion, beating consensus expectations.",
+      "primary_keyword": "Accenture Q1 earnings IT sector",
+      "source_name": "The Economic Times",
+      "source_url": "https://m.economictimes.com/markets/stocks/news/explained-what-accentures-q1-earnings-mean-for-tcs-infosys-wipro-ahead-of-q3-jefferies-nomura-others-weigh-in/articleshow/136841712.cms",
+      "published_at": "2026-12-18T06:23:12Z",
+      "sentiment": "Neutral",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Accenture's fiscal Q1 consulting revenue rose 5% to $9.82 billion, beating consensus expectations.",
+        "Managed services revenue reached $9.62 billion, marking a minor miss against analyst forecasts.",
+        "Nomura highlights stable pricing, intense competition, and rising demand for the enterprise AI stack."
+      ],
+      "intro": "Global technology bellwether Accenture has released its fiscal first-quarter financial results, offering market participants an essential preliminary read-through for the global tech services demand environment. Because major Indian IT exporters such as Tata Consultancy Services, Infosys, Wipro, HCLTech, and Tech Mahindra derive significant revenue from clients across the United States and Europe, Accenture's commentary is closely tracked by analysts and retail investors alike. As domestic firms prepare to deliver their upcoming Q3 earnings reports, dissecting Accenture's revenue divisions, margin performance, and brokerage evaluations provides vital clarity on pricing pressure, sectoral growth pockets, and corporate technology spending trends.",
+      "sections": [
+        {
+          "id": "breaking-down-accentures-q1-revenue-and-margin-performance",
+          "heading": "Breaking Down Accenture’s Q1 Revenue and Margin Performance",
+          "paragraphs": [
+            "Accenture’s latest quarterly scorecard showcased mixed delivery across core business segments, coupled with solid profitability expansion. The company’s consulting revenue climbed 5% year-on-year to reach $9.82 billion, successfully topping the average analyst estimate of $9.63 billion. Conversely, managed services revenue registered at $9.62 billion, representing a gain of 4% that slightly missed consensus expectations of $9.65 billion.",
+            "On the profitability front, performance exceeded expectations. Adjusted operating margins expanded by 20 basis points year-on-year to hit 17.2%, achieving sequential improvement as well. Furthermore, adjusted earnings per share topped consensus estimates, pointing to disciplined operational execution despite macroeconomic crosscurrents."
+          ],
+          "bullets": [
+            "Consulting Revenue: $9.82 billion, up 5% (beating $9.63B estimate).",
+            "Managed Services Revenue: $9.62 billion, up 4% (missing $9.65B estimate).",
+            "Adjusted Operating Margin: 17.2%, up 20 basis points year-on-year and sequentially.",
+            "Earnings Per Share (EPS): Outperformed consensus analyst projections."
+          ]
+        },
+        {
+          "id": "nomuras-take-stability-pricing-pressures-and-sector-trends",
+          "heading": "Nomura’s Take: Stability, Pricing Pressures, and Sector Trends",
+          "paragraphs": [
+            "Japanese brokerage Nomura evaluated the earnings report and noted that the broader demand environment remained largely unchanged over the preceding quarter. While pricing parameters have exhibited notable stability, the competitive landscape continues to feature intense rivalry among global technology service providers.",
+            "Within specific industry verticals, demand from financial services institutions remains robust. Concurrently, cybersecurity and regulatory compliance are establishing themselves as primary growth catalysts, driving corporate technology budgets as organizations navigate increasingly complex digital threats and legal frameworks."
+          ],
+          "table": {
+            "headers": [
+              "Metric / Sector",
+              "Nomura Observation",
+              "Market Implication"
+            ],
+            "rows": [
+              [
+                "Demand Environment",
+                "Largely unchanged over the quarter",
+                "Consistent baseline for global tech spend"
+              ],
+              [
+                "Pricing Dynamics",
+                "Stable pricing amid intense competition",
+                "Margin defense requires efficiency"
+              ],
+              [
+                "Key Growth Verticals",
+                "Financial services, cybersecurity, compliance",
+                "Priority areas for tech service deployment"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "the-enterprise-ai-stack-and-what-it-means-for-domestic-exporters",
+          "heading": "The Enterprise AI Stack and What It Means for Domestic Exporters",
+          "paragraphs": [
+            "A standout highlight from Nomura’s assessment is the mounting corporate demand centered on the enterprise AI stack. As businesses move from pilot programs to scaled deployments, technology service providers equipped to integrate artificial intelligence architectures are finding favorable engagement opportunities.",
+            "For domestic Indian IT exporters—including Infosys, Wipro, TCS, Coforge, and Tech Mahindra—this technological pivot carries direct implications. Stronger-than-expected global appetite for enterprise AI solutions can improve market sentiment toward Indian equities, reinforcing expectations of steady deal pipelines as third-quarter earnings announcements approach."
+          ]
+        },
+        {
+          "id": "evaluating-investment-sentiment-ahead-of-q3-earnings",
+          "heading": "Evaluating Investment Sentiment Ahead of Q3 Earnings",
+          "paragraphs": [
+            "While global bellwether updates offer constructive qualitative signals, investors must balance optimism with operational realities. The coexistence of stable pricing and fierce competition indicates that contract execution and cost discipline will remain critical determinants of profitability for Indian IT firms during the upcoming reporting cycle.",
+            "Market participants monitoring smallcaps and large-cap IT exporters should view global macroeconomic indicators as indicative guidelines rather than absolute guarantees. Investments in securities are subject to market risks, and these insights should not be interpreted as definitive investment advice or assurances of future returns."
+          ]
+        }
+      ]
+    },
     {
       "slug": "moderna-shares-hit-5-year-high-after-promising-bladder-cancer-2026-12-18",
       "category_slug": "stock-market",
