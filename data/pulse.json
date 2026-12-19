@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-19T06:38:49Z",
+  "generated_at": "2026-12-19T17:45:42Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 104,
-  "headline": "RBI Repo Rate Hits 6.00% Amid Inflation Pressures as Precious Metals Slide 2% to 5% and Supreme Court Orders Bank Pension Revisions",
+  "total_articles": 106,
+  "headline": "RBI Repo Rate Raised to 6.00% Amid Inflation Pressures as Sensex Targets 95,000 and Gold Prices Correct Globally",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+75 bps · Dec 2026"
+      "delta": "+25 bps · Dec 2026"
+    },
+    {
+      "label": "Sensex Target",
+      "value": "95,000",
+      "delta": "Morgan Stanley 2027"
     },
     {
       "label": "Home Loan Rates",
       "value": "8.35%–8.85%",
-      "delta": null
+      "delta": "Steady"
     },
     {
-      "label": "MCX Gold Drop",
-      "value": "2%",
-      "delta": null
-    },
-    {
-      "label": "PNB Deal Value",
-      "value": "₹176 Cr",
-      "delta": null
+      "label": "Yes Bank Stake",
+      "value": "₹18,420 Cr",
+      "delta": "24% Sale Target"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Hike to 6.00% Pushes Borrowing Costs Higher",
-      "summary": "The Reserve Bank of India has raised the repo rate to 6.00% to combat persistent inflation pressures. Borrowers should anticipate increased interest burdens across home, auto, and personal loans.",
+      "title": "RBI Repo Rate Escalates to 6.00% as Global Fed Signals Pressure Precious Metals",
+      "summary": "The Reserve Bank of India has adjusted its policy stance with a repo rate of 6.00%, coinciding with a 2% drop in gold and over 5% drop in silver driven by US Federal Reserve signals.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Precious Metals Plunge as Dollar Strengthens on US Fed Rate Signals",
-      "summary": "MCX Gold dropped roughly 2% and silver plummeted over 5% following US Federal Reserve rate hike signals and a strengthening dollar. Retail investors should brace for near-term commodity volatility.",
-      "desk": "Markets Desk",
-      "sentiment": "Bearish"
+      "title": "Supreme Court Mandates Banks to Revise Retiree Pensions Using RBI Staff Formula",
+      "summary": "In a major relief for retired personnel, the Supreme Court has directed financial institutions to recalibrate and align retiree pensions with the established RBI staff formula structure.",
+      "desk": "Tax & Wealth Desk",
+      "sentiment": "Bullish"
     },
     {
-      "title": "Supreme Court Directs Banks to Revise Retiree Pensions Using RBI Formula",
-      "summary": "In a major ruling, the Supreme Court has mandated banks to align retiree pensions with the RBI staff formula. Retired bank employees can expect enhanced pension payouts and arrears.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Policy Shift"
+      "title": "Morgan Stanley Sets 2027 Sensex Target at 95,000 on Corporate Earnings Recovery",
+      "summary": "Indian equity markets are positioned for strong structural compounding in 2027, backed by robust private sector investment and an anticipated broad-based corporate earnings recovery.",
+      "desk": "Markets Desk",
+      "sentiment": "Bullish"
     }
   ]
 }
