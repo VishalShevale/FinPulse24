@@ -4,11 +4,90 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
-  "updated_at": "2026-12-16T21:53:52Z",
-  "generated_at": "2026-12-16T21:53:52Z",
+  "updated_at": "2026-12-19T06:38:49Z",
+  "generated_at": "2026-12-19T06:38:49Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 8,
+  "article_count": 9,
   "articles": [
+    {
+      "slug": "microsoft-accelerates-quantum-safe-security-deadline-to-2027-amid-ai-2026-12-19",
+      "category_slug": "business-finance",
+      "edition": "Morning, 19 Dec 2026",
+      "headline": "Microsoft Accelerates Quantum-Safe Security Deadline to 2027 Amid AI Threats",
+      "meta_title": "Microsoft Sets 2027 Quantum-Safe Deadline for Security",
+      "meta_description": "Microsoft brings its quantum-safe security target for Windows and Office forward to the end of 2027.",
+      "primary_keyword": "Microsoft quantum-safe security",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/companies/news/ai-encryption-threat-microsoft-wants-to-make-windows-and-office-quantum-safe-by-2027-11797653482425.html",
+      "published_at": "2026-12-19T04:33:56Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 2,
+      "tldr": [
+        "Microsoft brings its quantum-safe security target for Windows and Office forward to the end of 2027.",
+        "The acceleration is driven by rapid AI breakthroughs and an increase in AI-enabled cyberattacks.",
+        "Industry leaders stress the urgent need to upgrade cryptographic systems to defend against future computing threats."
+      ],
+      "intro": "Microsoft is accelerating its timeline to protect Windows, Office, and other products against potential encryption attacks, bringing forward its target for quantum-safe security to the end of 2027. The move comes as rapid advances in artificial intelligence raise concerns about the ability of future technologies to break the cryptographic systems that protect online information. Microsoft CEO Satya Nadella announced the accelerated timeline in a post on X, emphasizing that safety and security must advance with equal urgency as the AI frontier progresses.",
+      "sections": [
+        {
+          "id": "understanding-the-shift-to-a-2027-target",
+          "heading": "Understanding the Shift to a 2027 Target",
+          "paragraphs": [
+            "Microsoft's timeline for implementing quantum-safe protections has been brought forward significantly. Initially, the company planned to make its products quantum-safe enabled by 2033.",
+            "In June 2026, it brought forward the deadline to 2029. The latest revision brings the target forward by another two years to the end of 2027, as announced by CEO Satya Nadella."
+          ],
+          "bullets": [
+            "Initial 2033 target for quantum-safe enabled products.",
+            "Timeline revised to 2029 in June 2026.",
+            "Latest target brought forward to the end of 2027."
+          ],
+          "table": {
+            "headers": [
+              "Timeline Phase",
+              "Target Date"
+            ],
+            "rows": [
+              [
+                "Initial Plan",
+                "2033"
+              ],
+              [
+                "June 2026 Revision",
+                "2029"
+              ],
+              [
+                "Latest Revision",
+                "End of 2027"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "the-catalyst-ai-breakthroughs-and-cyber-risks",
+          "heading": "The Catalyst: AI Breakthroughs and Cyber Risks",
+          "paragraphs": [
+            "The urgency stems partly from breakthroughs in AI-enabled mathematics disclosed by Anthropic and OpenAI this year. Meanwhile, cyberattacks have become more frequent as attackers increasingly use AI to identify and exploit software vulnerabilities.",
+            "The next major concern is whether advanced computing technologies could break the cryptographic systems that underpin digital security."
+          ]
+        },
+        {
+          "id": "industry-warnings-on-cryptographic-risks",
+          "heading": "Industry Warnings on Cryptographic Risks",
+          "paragraphs": [
+            "Anthropic CEO Dario Amodei pointed out the risks in an episode of 60 Minutes that aired on Sunday.",
+            "He noted that their view is at least enough to know what is possible and to know how to defend against these risks and switch to more secure codes."
+          ]
+        },
+        {
+          "id": "microsofts-accelerated-security-commitment",
+          "heading": "Microsoft's Accelerated Security Commitment",
+          "paragraphs": [
+            "As Microsoft moves its target to the end of 2027, the company continues to address the challenges posed by rapid advancements in artificial intelligence.",
+            "CEO Satya Nadella highlighted the need to advance safety and security with equal urgency as the company advances the AI frontier."
+          ]
+        }
+      ]
+    },
     {
       "slug": "ramp-valuation-hits-78-billion-in-massive-ai-fintech-funding-2026-12-17",
       "category_slug": "business-finance",

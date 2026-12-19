@@ -4,11 +4,103 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-18T18:17:34Z",
-  "generated_at": "2026-12-18T18:17:34Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
-  "article_count": 11,
+  "updated_at": "2026-12-19T06:38:49Z",
+  "generated_at": "2026-12-19T06:38:49Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 12,
   "articles": [
+    {
+      "slug": "sbi-targets-march-deal-to-sell-24-yes-bank-stake-2026-12-19",
+      "category_slug": "banking",
+      "edition": "Morning, 19 Dec 2026",
+      "headline": "SBI Targets March Deal to Sell 24% Yes Bank Stake to International Bidders",
+      "meta_title": "SBI Targets March Deal to Sell Yes Bank Stake",
+      "meta_description": "State Bank of India is in advanced talks to sell its 24% stake in Yes Bank by the end of March for 184.2 billion rupees.",
+      "primary_keyword": "SBI Yes Bank stake sale",
+      "source_name": "bfsi.economictimes.indiatimes.com",
+      "source_url": "https://bfsi.economictimes.indiatimes.com/news/sbi-aims-to-sell-its-yes-bank-stake-worth-rs-18420-cr-by-end-march/112496417",
+      "published_at": "2026-12-18T16:53:14Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "State Bank of India is in advanced talks to sell its 24% stake in Yes Bank by the end of March for 184.2 billion rupees.",
+        "Japan's Sumitomo Mitsui Banking Corp and Dubai-based Emirates NBD are competing to acquire a majority 51% stake in the lender.",
+        "The Reserve Bank of India has provided verbal clearance as stakeholders negotiate rules on promoter shareholding caps."
+      ],
+      "intro": "State Bank of India (SBI), the nation's largest lender, is targeting an end-March timeline to finalize a landmark deal for the sale of its 24% stake in Yes Bank. Valued at approximately 184.2 billion rupees ($2.2 billion), the divestment marks a pivotal chapter in the ongoing stabilization and ownership transition of the private sector lender. As international heavyweights position themselves for sizeable operational control, market observers are closely tracking the regulatory negotiations and strategic implications for India's broader banking sector.",
+      "sections": [
+        {
+          "id": "the-contenders-sumitomo-mitsui-and-emirates-nbd-vie-for-control",
+          "heading": "The Contenders: Sumitomo Mitsui and Emirates NBD Vie for Control",
+          "paragraphs": [
+            "Global financial institutions have emerged as the front-runners in acquiring a substantial footprint in the Indian banking landscape. Two major international entities are currently engaged in advanced discussions to take over foundational equity positions.",
+            "Rather than acquiring a passive holding, prospective buyers are positioning themselves to direct long-term operational strategies. Securing a controlling equity block would allow the incoming parent institution to integrate Yes Bank into its broader international network."
+          ],
+          "bullets": [
+            "Sumitomo Mitsui Banking Corp: Operating as a core unit of Sumitomo Mitsui Financial Group, Japan's second-biggest bank, this institution brings deep capital reserves and extensive cross-border commercial banking expertise.",
+            "Emirates NBD: Headquartered in Dubai, this regional powerhouse is actively pursuing expansion opportunities within high-growth emerging banking markets across South Asia.",
+            "Majority Acquisition Goal: Both interested bidders are targeting a controlling 51% stake in Yes Bank to secure comprehensive oversight of the bank's commercial operations and retail franchise."
+          ]
+        },
+        {
+          "id": "regulatory-clearances-and-the-15-year-promoter-shareholding-hurdle",
+          "heading": "Regulatory Clearances and the 15-Year Promoter Shareholding Hurdle",
+          "paragraphs": [
+            "Complex cross-border banking acquisitions require delicate navigation of domestic monetary policies and statutory compliance frameworks. While structural negotiations advance toward the end-March target, regulatory alignment remains a critical determinant for deal completion.",
+            "Stakeholders are actively discussing specific policy constraints governing long-term promoter equity limits, seeking regulatory accommodations to facilitate the multi-billion-dollar transaction without destabilizing capital structures."
+          ],
+          "bullets": [
+            "RBI Stance: The Reserve Bank of India has provided verbal clearance for the proposed transaction structure, permitting formal due diligence to proceed across participating entities.",
+            "Promoter Shareholding Rule: Bidders are actively seeking regulatory relaxation regarding the statutory requirement that mandates promoter shareholding be reduced to 26% within 15 years of an initial investment."
+          ],
+          "table": {
+            "headers": [
+              "Regulatory Parameter",
+              "Current Requirement",
+              "Transaction Consideration"
+            ],
+            "rows": [
+              [
+                "RBI Approval",
+                "Mandatory clearance required",
+                "Verbal okay secured; due diligence ongoing"
+              ],
+              [
+                "Promoter Shareholding Cap",
+                "Must drop to 26% within 15 years",
+                "Bidders seeking timeline and percentage relaxations"
+              ],
+              [
+                "Acquisition Threshold",
+                "Controlling equity interest",
+                "Targeting a majority 51% stake"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tracing-the-evolution-from-the-2020-rbi-bailout-to-current-shareholding",
+          "heading": "Tracing the Evolution: From the 2020 RBI Bailout to Current Shareholding",
+          "paragraphs": [
+            "The impending divestment underscores a remarkable turnaround for Yes Bank, which faced severe financial distress early in the decade. In March 2020, the Reserve Bank of India orchestrated a comprehensive rescue scheme, deploying a consortium of domestic financial institutions to restore capital adequacy and protect depositor interests.",
+            "This coordinated intervention stabilized the institution's balance sheet, paving the way for its eventual return to standalone operational viability and market-driven ownership restructuring."
+          ],
+          "bullets": [
+            "SBI Holding: State Bank of India currently retains approximately a 24% equity stake stemming from the initial rescue capitalization.",
+            "Consortium Lenders: Eleven local financial institutions, including prominent names such as ICICI Bank and HDFC Bank, collectively hold 9.74% of the bank.",
+            "Private Equity Investors: CA Basque Investments and Verventa Holdings maintain a combined 16.05% equity holding, with the remainder distributed among public and institutional investors."
+          ]
+        },
+        {
+          "id": "market-implications-of-sbis-exit-for-indias-banking-landscape",
+          "heading": "Market Implications of SBI's Exit for India's Banking Landscape",
+          "paragraphs": [
+            "For SBI, completing the divestment by March represents a successful conclusion to an extraordinary rescue mandate, allowing the state-backed lender to realize substantial capital gains on its initial deployment. This capital can subsequently be redeployed toward core domestic lending and balance sheet expansion.",
+            "Furthermore, a successful transaction by international buyers could signal increased foreign direct investment appetite within Indian financial services. As domestic rescue consortium members evaluate their own exit timelines, the conclusion of this deal may set a valuation benchmark for future banking sector consolidations and strategic acquisitions."
+          ]
+        }
+      ]
+    },
     {
       "slug": "rbi-monetary-policy-committee-meeting-dec-2-4-2026-what-2026-12-18",
       "category_slug": "banking",
