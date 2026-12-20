@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-19T17:45:42Z",
+  "generated_at": "2026-12-20T06:46:47Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 106,
-  "headline": "RBI Repo Rate Raised to 6.00% Amid Inflation Pressures as Sensex Targets 95,000 and Gold Prices Correct Globally",
+  "total_articles": 108,
+  "headline": "RBI Repo Rate Holds at 6.00% as Direct Tax Collections Surge 12.16% to ₹19.07 Lakh Crore Amid Precious Metal Corrections",
   "key_metrics": [
     {
       "label": "Repo Rate",
@@ -11,9 +11,9 @@
       "delta": "+25 bps · Dec 2026"
     },
     {
-      "label": "Sensex Target",
-      "value": "95,000",
-      "delta": "Morgan Stanley 2027"
+      "label": "Direct Tax Collections",
+      "value": "₹19.07 Lakh Crore",
+      "delta": "+12.16% YoY"
     },
     {
       "label": "Home Loan Rates",
@@ -21,28 +21,28 @@
       "delta": "Steady"
     },
     {
-      "label": "Yes Bank Stake",
-      "value": "₹18,420 Cr",
-      "delta": "24% Sale Target"
+      "label": "MCX Gold Drop",
+      "value": "~2%",
+      "delta": "Weekly"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Escalates to 6.00% as Global Fed Signals Pressure Precious Metals",
-      "summary": "The Reserve Bank of India has adjusted its policy stance with a repo rate of 6.00%, coinciding with a 2% drop in gold and over 5% drop in silver driven by US Federal Reserve signals.",
+      "title": "RBI Repo Rate Held at 6.00% Amid Persistent Inflation Pressures",
+      "summary": "The central bank maintains its repo rate posture at 6.00%, prompting borrowers to review existing loans as banks adjust rates. Existing floating-rate borrowers should monitor transmission closely.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Supreme Court Mandates Banks to Revise Retiree Pensions Using RBI Staff Formula",
-      "summary": "In a major relief for retired personnel, the Supreme Court has directed financial institutions to recalibrate and align retiree pensions with the established RBI staff formula structure.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Bullish"
+      "title": "MCX Gold Plunges 2% and Silver Drops 5% on Stronger Dollar Signals",
+      "summary": "Precious metals faced severe downward pressure as robust US Federal Reserve rate hike signals boosted the dollar. Retail investors holding bullion or ETFs should expect near-term volatility.",
+      "desk": "Markets Desk",
+      "sentiment": "Bearish"
     },
     {
-      "title": "Morgan Stanley Sets 2027 Sensex Target at 95,000 on Corporate Earnings Recovery",
-      "summary": "Indian equity markets are positioned for strong structural compounding in 2027, backed by robust private sector investment and an anticipated broad-based corporate earnings recovery.",
-      "desk": "Markets Desk",
+      "title": "India Net Direct Tax Collections Touch ₹19.07 Lakh Crore in FY27",
+      "summary": "Robust economic activity propelled net direct tax collections higher by 12.16% year-on-year. This reflects strong corporate compliance and healthy underlying macroeconomic momentum.",
+      "desk": "Tax & Wealth Desk",
       "sentiment": "Bullish"
     }
   ]
