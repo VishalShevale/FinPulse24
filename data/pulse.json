@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-20T06:46:47Z",
+  "generated_at": "2026-12-20T17:54:42Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 108,
-  "headline": "RBI Repo Rate Holds at 6.00% as Direct Tax Collections Surge 12.16% to ₹19.07 Lakh Crore Amid Precious Metal Corrections",
+  "total_articles": 110,
+  "headline": "RBI injects ₹1 Lakh Crore via VRR auction amid policy shifts while SBI advances plans for its 24% Yes Bank stake sale.",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+25 bps · Dec 2026"
+      "delta": "+75 bps"
     },
     {
-      "label": "Direct Tax Collections",
-      "value": "₹19.07 Lakh Crore",
-      "delta": "+12.16% YoY"
+      "label": "RBI VRR Injection",
+      "value": "₹1 Lakh Crore",
+      "delta": null
+    },
+    {
+      "label": "Yes Bank Stake Sale",
+      "value": "24%",
+      "delta": null
     },
     {
       "label": "Home Loan Rates",
       "value": "8.35%–8.85%",
-      "delta": "Steady"
-    },
-    {
-      "label": "MCX Gold Drop",
-      "value": "~2%",
-      "delta": "Weekly"
+      "delta": null
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Held at 6.00% Amid Persistent Inflation Pressures",
-      "summary": "The central bank maintains its repo rate posture at 6.00%, prompting borrowers to review existing loans as banks adjust rates. Existing floating-rate borrowers should monitor transmission closely.",
+      "title": "SBI Advances Plan to Sell 24% Stake in Yes Bank by March",
+      "summary": "State Bank of India is in advanced discussions to divest its 24% stake in Yes Bank to international bidders for 184.2 billion rupees by the end of March.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "MCX Gold Plunges 2% and Silver Drops 5% on Stronger Dollar Signals",
-      "summary": "Precious metals faced severe downward pressure as robust US Federal Reserve rate hike signals boosted the dollar. Retail investors holding bullion or ETFs should expect near-term volatility.",
-      "desk": "Markets Desk",
-      "sentiment": "Bearish"
+      "title": "RBI Conducts ₹1 Lakh Crore Variable Rate Repo Auction",
+      "summary": "The central bank announced a massive ₹1 lakh crore liquidity injection into the banking system through a 28-day Variable Rate Repo auction.",
+      "desk": "Tax & Wealth Desk",
+      "sentiment": "Policy Shift"
     },
     {
-      "title": "India Net Direct Tax Collections Touch ₹19.07 Lakh Crore in FY27",
-      "summary": "Robust economic activity propelled net direct tax collections higher by 12.16% year-on-year. This reflects strong corporate compliance and healthy underlying macroeconomic momentum.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Bullish"
+      "title": "Whistleblower Flags Privacy Risks in ₹176 Cr PNB SMS Routing Deal",
+      "summary": "Concerns have emerged over customer transaction metadata being routed through third-party applications without explicit user consent.",
+      "desk": "Markets Desk",
+      "sentiment": "Actionable"
     }
   ]
 }
