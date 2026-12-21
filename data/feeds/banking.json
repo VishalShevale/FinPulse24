@@ -4,11 +4,89 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-19T06:38:49Z",
-  "generated_at": "2026-12-19T06:38:49Z",
+  "updated_at": "2026-12-21T07:32:29Z",
+  "generated_at": "2026-12-21T07:32:29Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 12,
+  "article_count": 13,
   "articles": [
+    {
+      "slug": "why-grain-based-ethanol-makers-are-worried-about-india-s-2026-12-21",
+      "category_slug": "banking",
+      "edition": "Morning, 21 Dec 2026",
+      "headline": "Why Grain-Based Ethanol Makers Are Worried About India's Maize Supply",
+      "meta_title": "Grain-Based Ethanol Makers Face Maize Shortfall Pressures",
+      "meta_description": "Grain-based ethanol makers are raising concerns over tightening maize feedstock availability as production outlooks weaken.",
+      "primary_keyword": "grain-based ethanol makers",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/industry/maize-shortage-india-ethanol-blending-target-11797823544489.html",
+      "published_at": "2026-12-21T05:42:37Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Grain-based ethanol makers are raising concerns over tightening maize feedstock availability as production outlooks weaken.",
+        "Data from the All India Distillers' Association shows grain feedstocks accounted for 73.52% of total ethanol supplies.",
+        "First advance estimates for kharif 2026-27 peg maize production down 7.9% due to weather challenges and deficient rainfall."
+      ],
+      "intro": "Grain-based ethanol is playing a central role in helping India achieve its ambitious 20% ethanol-blending target. However, the production outlook for maize, which has emerged as the principal feedstock for the grain-based ethanol industry, has weakened significantly. This agricultural shift has prompted ethanol manufacturers to lobby for timely government intervention. Industry participants want authorities to address inadequate feedstock availability, protect heavy capital investments, and ensure the uninterrupted progress of India's national ethanol blending program. Understanding this emerging bottleneck requires examining the delicate balance between industrial biofuel demand and agricultural output volatility.",
+      "sections": [
+        {
+          "id": "supply-share-breakdown-how-grain-dominates-indias-ethanol-mix",
+          "heading": "Supply Share Breakdown: How Grain Dominates India's Ethanol Mix",
+          "paragraphs": [
+            "The strategic importance of grain feedstocks within India's renewable fuel architecture is underscored by official industry volume data. According to All India Distillers' Association (AIDA) data, grain-based feedstocks, including maize, accounted for a commanding 73.52% of total ethanol supplies during the November-October supply year.",
+            "In contrast, sugar-based feedstock made up the remaining share of national production. The stark contrast between grain and sugar volumes highlights how heavily the biofuel roadmap now relies on cereal crops rather than traditional sugarcane derivatives alone. Below is the exact supply distribution recorded during the survey period."
+          ],
+          "table": {
+            "headers": [
+              "Feedstock Type",
+              "Percentage Share",
+              "Total Supply Volume (Crore Litres)"
+            ],
+            "rows": [
+              [
+                "Grain-Based (including maize)",
+                "73.52%",
+                "800.53"
+              ],
+              [
+                "Sugar-Based",
+                "26.48%",
+                "288.38"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "shifting-agricultural-fortunes-maize-production-volatility",
+          "heading": "Shifting Agricultural Fortunes: Maize Production Volatility",
+          "paragraphs": [
+            "The domestic production outlook for maize has experienced sharp multi-season swings, unsettling commercial buyers who rely on steady raw material inflows. Following a relatively strong harvest in the previous production cycle, macroeconomic indicators for the current agricultural year point toward a notable contraction.",
+            "According to agriculture ministry data, India produced approximately 55.02 million tonnes of maize in the 2025-26 season, stepping up significantly from 43.40 million tonnes in 2024-25. However, this upward trajectory has hit a roadblock. The first advance estimates for kharif 2026-27 now peg maize production at 26.06 million tonnes, registering a 7.9% decline from the 28.30 million tonnes estimated for the corresponding period last year."
+          ],
+          "bullets": [
+            "2024-25 harvest: 43.40 million tonnes recorded by the agriculture ministry.",
+            "2025-26 harvest: Strong expansion to approximately 55.02 million tonnes.",
+            "2026-27 Kharif estimate: Contraction to 26.06 million tonnes, down 7.9% year-on-year."
+          ]
+        },
+        {
+          "id": "weather-challenges-deficient-rainfall-and-policy-pressures",
+          "heading": "Weather Challenges, Deficient Rainfall, and Policy Pressures",
+          "paragraphs": [
+            "The primary catalyst behind the reduced harvest estimate stems from severe weather-related challenges and deficient rainfall across key agricultural producing regions. Unpredictable monsoon patterns and localized dry spells have severely impacted crop yields during the crucial kharif sowing and growing stages.",
+            "For grain-based ethanol makers, this agricultural deficit translates directly into operational risk and margin compression. Distilleries designed to operate at high capacity face feedstock scarcity, driving up procurement costs and threatening plant utilization rates. As a result, industry stakeholders are actively lobbying policymakers for preemptive measures to safeguard supply chains."
+          ]
+        },
+        {
+          "id": "protecting-industry-investments-and-the-blending-mandate",
+          "heading": "Protecting Industry Investments and the Blending Mandate",
+          "paragraphs": [
+            "The stakes extend far beyond individual balance sheets, directly involving national energy security objectives. Because grain-based ethanol is indispensable for reaching the 20% blending target, any sustained feedstock shortfall risks stalling the broader government decarbonization roadmap.",
+            "Manufacturers are pressing the government to intervene through targeted policy mechanisms, strategic reserve management, or optimized domestic allocation rules. Without timely administrative action to stabilize raw material availability, capital investments poured into modern grain-based distillery infrastructure face prolonged underutilization, threatening both corporate returns and national clean energy timelines."
+          ]
+        }
+      ]
+    },
     {
       "slug": "sbi-targets-march-deal-to-sell-24-yes-bank-stake-2026-12-19",
       "category_slug": "banking",

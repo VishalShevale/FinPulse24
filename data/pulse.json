@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-20T17:54:42Z",
+  "generated_at": "2026-12-21T07:32:29Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 110,
-  "headline": "RBI injects ₹1 Lakh Crore via VRR auction amid policy shifts while SBI advances plans for its 24% Yes Bank stake sale.",
+  "total_articles": 112,
+  "headline": "RBI injects ₹1 lakh crore via VRR auction and repo rate reaches 6.00%, while precious metals face selling pressure and Supreme Court mandates bank pension revisions.",
   "key_metrics": [
     {
       "label": "Repo Rate",
@@ -11,39 +11,44 @@
       "delta": "+75 bps"
     },
     {
-      "label": "RBI VRR Injection",
-      "value": "₹1 Lakh Crore",
-      "delta": null
-    },
-    {
-      "label": "Yes Bank Stake Sale",
-      "value": "24%",
-      "delta": null
+      "label": "VRR Liquidity Injection",
+      "value": "₹1,00,000 Cr",
+      "delta": "+₹1 Lakh Cr"
     },
     {
       "label": "Home Loan Rates",
       "value": "8.35%–8.85%",
-      "delta": null
+      "delta": "Steady"
+    },
+    {
+      "label": "MCX Gold Drop",
+      "value": "~2%",
+      "delta": "-2.00%"
+    },
+    {
+      "label": "Silver Drop",
+      "value": ">5%",
+      "delta": "-5.00%"
     }
   ],
   "key_takeaways": [
     {
-      "title": "SBI Advances Plan to Sell 24% Stake in Yes Bank by March",
-      "summary": "State Bank of India is in advanced discussions to divest its 24% stake in Yes Bank to international bidders for 184.2 billion rupees by the end of March.",
+      "title": "RBI Conducts ₹1 Lakh Crore VRR Auction to Ease Banking Liquidity",
+      "summary": "The Reserve Bank of India announced a ₹1 lakh crore liquidity injection via a 28-day Variable Rate Repo auction to support banking liquidity conditions.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "RBI Conducts ₹1 Lakh Crore Variable Rate Repo Auction",
-      "summary": "The central bank announced a massive ₹1 lakh crore liquidity injection into the banking system through a 28-day Variable Rate Repo auction.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Policy Shift"
+      "title": "Precious Metals Plunge as US Fed Rate Hike Signals Strengthen Dollar",
+      "summary": "MCX gold dropped roughly 2% and silver plunged over 5% as global rate hike expectations and a stronger US dollar increase opportunity costs.",
+      "desk": "Markets Desk",
+      "sentiment": "Bearish"
     },
     {
-      "title": "Whistleblower Flags Privacy Risks in ₹176 Cr PNB SMS Routing Deal",
-      "summary": "Concerns have emerged over customer transaction metadata being routed through third-party applications without explicit user consent.",
-      "desk": "Markets Desk",
-      "sentiment": "Actionable"
+      "title": "Supreme Court Directs Banks to Align Retiree Pensions with RBI Formula",
+      "summary": "The Supreme Court has ordered commercial banks to revise retiree pensions using the RBI staff formula, leading to enhanced payouts and arrears for beneficiaries.",
+      "desk": "Tax & Wealth Desk",
+      "sentiment": "Policy Shift"
     }
   ]
 }
