@@ -4,11 +4,94 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-20T06:46:47Z",
-  "generated_at": "2026-12-20T06:46:47Z",
+  "updated_at": "2026-12-21T21:47:27Z",
+  "generated_at": "2026-12-21T21:47:27Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 13,
+  "article_count": 14,
   "articles": [
+    {
+      "slug": "ai-s-1-trillion-debt-binge-how-tech-infrastructure-spending-2026-12-22",
+      "category_slug": "stock-market",
+      "edition": "Morning, 22 Dec 2026",
+      "headline": "AI’s $1 Trillion Debt Binge: How Tech Infrastructure Spending is Reshaping Global Credit Markets",
+      "meta_title": "AI’s $1 Trillion Debt Binge: Impact on 2027 Borrowing Costs",
+      "meta_description": "Tech firms are projected to issue nearly $1 trillion in new loans and bonds in 2027 to fund AI chips and data centers.",
+      "primary_keyword": "AI infrastructure debt",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/ais-1-trillion-debt-binge-will-force-rates-to-climb-higher-11797882756089.html",
+      "published_at": "2026-12-21T19:52:35Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Tech firms are projected to issue nearly $1 trillion in new loans and bonds in 2027 to fund AI chips and data centers.",
+        "The massive volume of corporate debt issuance is expanding 40% year-over-year, following a 2026 market dominated by tech borrowing.",
+        "An over-supplied bond market allows investors to demand higher yields, driving up borrowing costs across all corporate sectors."
+      ],
+      "intro": "The sheer volume of global borrowing dedicated to artificial intelligence infrastructure has dominated fixed-income markets in unprecedented ways. In 2026, tech issuance reached such massive proportions that some market participants suggested the heavy borrowing crowded out US Treasuries, known as the world’s deepest and most liquid pool of bonds. As institutional investors prepare for the year ahead, this financial pressure is intensifying rather than abating. Even after a record-breaking issuance cycle, technology companies are expected to sell almost $1 trillion in new loans and bonds. This capital directly finances data center construction and the advanced semiconductor chips required to compete in a sector reshaping the global economy. Understanding how this relentless debt issuance alters corporate borrowing costs is essential for investors navigating the macroeconomic landscape.",
+      "sections": [
+        {
+          "id": "the-escalating-scale-of-ai-infrastructure-borrowing",
+          "heading": "The Escalating Scale of AI Infrastructure Borrowing",
+          "paragraphs": [
+            "The financial commitment required to sustain artificial intelligence development continues to scale at an extraordinary pace. Technology corporations are borrowing aggressively to secure the physical assets necessary for long-term sector dominance.",
+            "According to research from Morgan Stanley, global credit markets are expected to facilitate roughly $940 billion of AI-related debt deals in 2027. This represents a significant 40% jump from approximately $670 billion in 2026. Despite intermittent skepticism regarding whether the commercial applications of artificial intelligence will deliver immediate returns, corporate borrowers show no signs of curtailing their issuance plans."
+          ],
+          "bullets": [
+            "2026 Baseline: Global credit markets absorbed approximately $670 billion in AI-related debt issuance.",
+            "2027 Projection: Issuance is forecast to surge by 40% to reach roughly $940 billion.",
+            "Primary Uses: Capital is earmarked specifically for data center construction and advanced processing chips."
+          ]
+        },
+        {
+          "id": "market-mechanics-why-oversupplied-debt-empowers-investors",
+          "heading": "Market Mechanics: Why Over-Supplied Debt Empowers Investors",
+          "paragraphs": [
+            "The sheer scale of collective tech ambitions alters traditional supply-and-demand dynamics within global credit markets. Because companies are issuing unprecedented quantities of debt simultaneously, institutional buyers find themselves spoiled for choice when evaluating corporate offerings.",
+            "This abundance of supply shifts leverage directly into the hands of investors. With so many dollars competing for buyers, institutional lenders are positioned to ask for higher compensation and stiffer terms. Even when market participants voice doubts about the ultimate profitability of the AI trade, the continuous pipeline of debt issuance persists unabated."
+          ]
+        },
+        {
+          "id": "spillover-effects-rising-borrowing-costs-across-corporate-sectors",
+          "heading": "Spillover Effects: Rising Borrowing Costs Across Corporate Sectors",
+          "paragraphs": [
+            "The consequences of the technology sector's borrowing binge extend far beyond Silicon Valley. Because tech issuers consume a massive share of available liquidity, the deluge of debt is expected to raise borrowing costs for all companies operating in the corporate bond market, regardless of their industry.",
+            "This market-wide pressure compounds existing macroeconomic challenges. The Federal Reserve's ongoing mission to tame inflation has kept interest rates on an upward path. The combination of heavy tech sector issuance and restrictive monetary policy makes capital progressively more expensive for every business seeking financing."
+          ]
+        },
+        {
+          "id": "navigating-fixed-income-pressures-in-the-year-ahead",
+          "heading": "Navigating Fixed-Income Pressures in the Year Ahead",
+          "paragraphs": [
+            "As 2027 approaches, market participants must monitor how sustained corporate borrowing interacts with broader monetary conditions. The fixed-income landscape is adapting to a new baseline where technology capital expenditures directly dictate broader credit yields and liquidity availability.",
+            "Evaluating these credit trends requires a clear understanding of the macroeconomic variables shaping corporate debt. The comparison below outlines the shift in market conditions from the previous year to the current projections."
+          ],
+          "table": {
+            "headers": [
+              "Metric / Factor",
+              "2026 Market Environment",
+              "2027 Outlook"
+            ],
+            "rows": [
+              [
+                "AI Debt Issuance",
+                "~ $670 billion",
+                "~ $940 billion (40% increase)"
+              ],
+              [
+                "Market Impact",
+                "Crowding out concerns in US Treasuries",
+                "Intensified investor leverage and choice"
+              ],
+              [
+                "Monetary Backdrop",
+                "Transition toward restrictive policy",
+                "Persistent upward pressure on borrowing costs"
+              ]
+            ]
+          }
+        }
+      ]
+    },
     {
       "slug": "why-micron-shares-fell-despite-a-fourfold-surge-in-q1-2026-12-20",
       "category_slug": "stock-market",

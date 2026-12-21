@@ -4,11 +4,104 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-20T17:54:42Z",
-  "generated_at": "2026-12-20T17:54:42Z",
+  "updated_at": "2026-12-21T21:47:27Z",
+  "generated_at": "2026-12-21T21:47:27Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 11,
+  "article_count": 12,
   "articles": [
+    {
+      "slug": "nps-swasthya-explained-aditya-birla-s-new-retirement-and-health-2026-12-22",
+      "category_slug": "personal-finance",
+      "edition": "Morning, 22 Dec 2026",
+      "headline": "NPS Swasthya Explained: Aditya Birla’s New Retirement and Health Cover",
+      "meta_title": "NPS Swasthya: Aditya Birla Pension Fund Health Cover &",
+      "meta_description": "Aditya Birla Sun Life Pension Fund has launched NPS Swasthya, blending National Pension System retirement savings with family health insurance up to ₹30 lakh.",
+      "primary_keyword": "NPS Swasthya",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/aditya-birla-sl-pension-fund-launches-nps-swasthya-with-30-lakh-health-cover-eligibility-and-benefits-explained-11797871576054.html",
+      "published_at": "2026-12-21T16:57:05Z",
+      "sentiment": "Actionable",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Aditya Birla Sun Life Pension Fund has launched NPS Swasthya, blending National Pension System retirement savings with family health insurance up to ₹30 lakh.",
+        "The product includes a family floater super top-up policy issued by Zurich Kotak General Insurance Company covering the subscriber, spouse, and up to two children.",
+        "Subscribers can choose from four combinations of health cover and annual aggregate deductibles, and also withdraw a portion of NPS contributions for medical needs."
+      ],
+      "intro": "Balancing long-term retirement savings with immediate healthcare protection is a central challenge for many individuals. To address this financial hurdle, Aditya Birla Sun Life Pension Fund Management has introduced NPS Swasthya. This offering provides National Pension System subscribers access to a family health insurance cover of up to ₹30 lakh alongside their retirement corpus. By integrating a family floater super top-up policy with the flexibility to withdraw a portion of NPS contributions for eligible medical expenses, the product aims to mitigate out-of-pocket medical risks while maintaining disciplined pension accumulation.",
+      "sections": [
+        {
+          "id": "how-nps-swasthya-combines-retirement-savings-with-health-insurance",
+          "heading": "How NPS Swasthya Combines Retirement Savings with Health Insurance",
+          "paragraphs": [
+            "NPS Swasthya bridges the gap between asset accumulation for retirement and unforeseen medical liabilities. Traditional pension accounts focus strictly on long-term wealth building, leaving subscribers vulnerable to major healthcare expenditures before retirement age. This offering weaves a health insurance layer directly into the pension framework.",
+            "The health insurance component is managed by Zurich Kotak General Insurance Company under a group master policy held by the pension fund. This structure is designed to help subscribers build a robust retirement corpus while maintaining an additional layer of financial protection against rising healthcare costs. However, the insurance operates on a strict deductible basis, requiring subscribers to meet specific medical expense thresholds before the insurer activates coverage."
+          ],
+          "bullets": [
+            "Integrates retirement corpus building with health insurance protection.",
+            "Operates via a group master policy held by the pension fund.",
+            "Incorporates a deductible mechanism to manage overall policy pricing."
+          ]
+        },
+        {
+          "id": "family-coverage-scope-and-eligible-beneficiaries",
+          "heading": "Family Coverage Scope and Eligible Beneficiaries",
+          "paragraphs": [
+            "Healthcare planning typically requires protection that extends beyond the individual earner. NPS Swasthya addresses household medical needs by utilizing a family floater super top-up insurance structure. This framework ensures that a single comprehensive limit applies across the household rather than requiring separate policies for every family member.",
+            "The policy scope specifically extends to the primary subscriber, their spouse, and up to two dependent children. By covering the core nuclear family under one umbrella, the offering simplifies administration and reduces the administrative burden of managing multiple standalone health insurance policies while building retirement assets."
+          ],
+          "bullets": [
+            "Structured as a family floater super top-up policy.",
+            "Extends coverage to the primary subscriber and spouse.",
+            "Includes coverage for up to two dependent children."
+          ]
+        },
+        {
+          "id": "understanding-deductibles-and-payment-options",
+          "heading": "Understanding Deductibles and Payment Options",
+          "paragraphs": [
+            "A critical operational element of the NPS Swasthya health insurance component is its deductible mechanism. The deductible represents the specific financial threshold that subscribers must bear before the super top-up insurance cover becomes applicable and the insurer starts covering eligible costs.",
+            "Subscribers can satisfy this deductible requirement through two distinct avenues. Eligible healthcare expenses can be met either by utilizing funds withdrawn from the NPS Swasthya account or through traditional out-of-pocket payments. This flexibility ensures that accumulated retirement funds can act as an immediate financial buffer when medical emergencies occur."
+          ],
+          "bullets": [
+            "Deductibles must be cleared before super top-up coverage applies.",
+            "Thresholds can be met via direct out-of-pocket payments.",
+            "Subscribers can use eligible NPS Swasthya account funds to clear deductibles."
+          ],
+          "table": {
+            "headers": [
+              "Payment Mechanism",
+              "Source of Funds",
+              "Impact on Coverage"
+            ],
+            "rows": [
+              [
+                "Out-of-Pocket",
+                "Personal savings and active income",
+                "Preserves retirement corpus while meeting deductible"
+              ],
+              [
+                "NPS Medical Withdrawal",
+                "Partial withdrawal from pension contributions",
+                "Utilizes retirement savings for immediate healthcare costs"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "plan-combinations-and-medical-expense-withdrawals",
+          "heading": "Plan Combinations and Medical Expense Withdrawals",
+          "paragraphs": [
+            "To accommodate varying risk appetites and financial capacities, NPS Swasthya allows subscribers to choose from four distinct combinations of family floater health insurance cover and annual aggregate deductibles. These tiered choices let members tailor their protection level and deductible commitments according to their current financial planning stage.",
+            "In addition to the super top-up policy, the product provides the flexibility to withdraw a portion of accumulated NPS contributions specifically for eligible medical expenses. This dual mechanism ensures that members are not forced to completely liquidate long-term investments without structured provisions when faced with significant healthcare demands."
+          ],
+          "bullets": [
+            "Four distinct combinations of health cover and deductibles available.",
+            "Flexibility to withdraw a portion of NPS contributions for medical needs.",
+            "Designed to protect retirement savings from abrupt medical liquidations."
+          ]
+        }
+      ]
+    },
     {
       "slug": "rbi-vrr-auction-understanding-the-central-bank-s-1-lakh-2026-12-20",
       "category_slug": "personal-finance",

@@ -1,54 +1,49 @@
 {
-  "generated_at": "2026-12-21T07:32:29Z",
+  "generated_at": "2026-12-21T21:47:27Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 112,
-  "headline": "RBI injects ₹1 lakh crore via VRR auction and repo rate reaches 6.00%, while precious metals face selling pressure and Supreme Court mandates bank pension revisions.",
+  "total_articles": 114,
+  "headline": "RBI Repo Rate Raised to 6.00% Amid Inflation Pressures as Precious Metals Drop and Supreme Court Mandates Bank Pension Revisions",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+75 bps"
-    },
-    {
-      "label": "VRR Liquidity Injection",
-      "value": "₹1,00,000 Cr",
-      "delta": "+₹1 Lakh Cr"
+      "delta": "+75 bps · Dec 2026"
     },
     {
       "label": "Home Loan Rates",
       "value": "8.35%–8.85%",
-      "delta": "Steady"
+      "delta": null
     },
     {
       "label": "MCX Gold Drop",
-      "value": "~2%",
-      "delta": "-2.00%"
+      "value": "2.00%",
+      "delta": "-2% weekly"
     },
     {
-      "label": "Silver Drop",
-      "value": ">5%",
-      "delta": "-5.00%"
+      "label": "Silver Plunge",
+      "value": "5.00%",
+      "delta": "-5% weekly"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Conducts ₹1 Lakh Crore VRR Auction to Ease Banking Liquidity",
-      "summary": "The Reserve Bank of India announced a ₹1 lakh crore liquidity injection via a 28-day Variable Rate Repo auction to support banking liquidity conditions.",
+      "title": "RBI Repo Rate Hike to 6.00% Impacts Borrowing Costs",
+      "summary": "The central bank has raised the repo rate to 6.00% to combat inflation pressures. Borrowers should anticipate higher interest costs across home, auto, and personal loans as banks pass on the rate increase.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Precious Metals Plunge as US Fed Rate Hike Signals Strengthen Dollar",
-      "summary": "MCX gold dropped roughly 2% and silver plunged over 5% as global rate hike expectations and a stronger US dollar increase opportunity costs.",
-      "desk": "Markets Desk",
-      "sentiment": "Bearish"
-    },
-    {
-      "title": "Supreme Court Directs Banks to Align Retiree Pensions with RBI Formula",
-      "summary": "The Supreme Court has ordered commercial banks to revise retiree pensions using the RBI staff formula, leading to enhanced payouts and arrears for beneficiaries.",
+      "title": "Supreme Court Directs Banks to Revise Pension Rates",
+      "summary": "The Supreme Court has ordered banks to recalculate retiree pensions using the RBI staff formula. Retired bank employees can expect enhanced payouts and potential arrears, improving fixed monthly cash flows.",
       "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
+    },
+    {
+      "title": "Precious Metals Slide on US Fed Rate Hike Signals",
+      "summary": "MCX gold fell about 2% and silver plummeted over 5% as stronger US dollar dynamics and Federal Reserve rate signals increased opportunity costs. Retail investors should prepare for near-term commodity volatility.",
+      "desk": "Markets Desk",
+      "sentiment": "Bearish"
     }
   ]
 }
