@@ -1,42 +1,52 @@
 {
-  "generated_at": "2026-12-22T07:45:48Z",
+  "generated_at": "2026-12-22T20:02:17Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 116,
-  "headline": "Sensex Plunges 900 Points as Precious Metals Slide, While RBI Sets Repo Rate at 6.00% Amid Inflation Pressures",
+  "total_articles": 118,
+  "headline": "Sensex Plunges 900 Points as Global Yields Surge, While RBI Repo Rate Holds at 6.00% and Supreme Court Mandates Bank Pension Revisions",
   "key_metrics": [
+    {
+      "label": "Sensex",
+      "value": "25,300",
+      "delta": "-900 pts"
+    },
     {
       "label": "Repo Rate",
       "value": "6.00%",
       "delta": "+75 bps"
     },
     {
-      "label": "Nifty 50",
-      "value": "25,300",
-      "delta": "-900 pts"
+      "label": "MCX Gold",
+      "value": "-2%",
+      "delta": "Weekly"
     },
     {
-      "label": "PNB SMS Deal",
-      "value": "₹176 Cr",
-      "delta": null
+      "label": "Silver",
+      "value": "-5%",
+      "delta": "Weekly"
+    },
+    {
+      "label": "Home Loan Rates",
+      "value": "8.35%–8.85%",
+      "delta": "Steady"
     }
   ],
   "key_takeaways": [
     {
-      "title": "Markets and Commodities Drop Sharply Amid Fed Signals",
-      "summary": "The BSE Sensex plummeted roughly 900 points while Nifty slipped below 25,300. Concurrently, MCX Gold dropped 2% and silver slumped over 5% due to US Federal Reserve rate hike signals.",
+      "title": "Domestic Equities Slide Sharply Amid Global Pressures",
+      "summary": "The Sensex dropped roughly 900 points while the Nifty slipped below 25,300. Precious metals also corrected heavily as stronger US dollar signals and global yields pressured risk assets.",
       "desk": "Markets Desk",
       "sentiment": "Bearish"
     },
     {
-      "title": "Supreme Court Mandates Pension Revision for Bank Retirees",
-      "summary": "The Supreme Court directed commercial banks to align and revise retiree pension calculations using the official RBI staff formula. This policy shift promises enhanced fixed monthly cash flows and arrears.",
+      "title": "Supreme Court Directs Pension Formula Revision for Retirees",
+      "summary": "Banks have been ordered by the Supreme Court to align retiree pensions with the RBI staff formula. This policy shift will enhance monthly payouts and clear pending arrears for eligible individuals.",
       "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Data Privacy Concerns Emerge Over PNB SMS Routing",
-      "summary": "A whistleblower flagged potential data privacy risks regarding a ₹176 Cr PNB SMS deal routing alerts via Truecaller. Bank customers face potential exposure of personal transaction metadata.",
+      "title": "Data Privacy Concerns Raised Over ₹176 Cr PNB Messaging Routing",
+      "summary": "A whistleblower flagged potential data privacy risks regarding customer metadata exposure in a major PNB SMS deal routing alerts via third-party messaging apps.",
       "desk": "Markets Desk",
       "sentiment": "Actionable"
     }
