@@ -4,11 +4,94 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-21T21:47:27Z",
-  "generated_at": "2026-12-21T21:47:27Z",
+  "updated_at": "2026-12-22T07:45:48Z",
+  "generated_at": "2026-12-22T07:45:48Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 14,
+  "article_count": 15,
   "articles": [
+    {
+      "slug": "why-are-markets-falling-today-sensex-drops-900-points-and-2026-12-22",
+      "category_slug": "stock-market",
+      "edition": "Morning, 22 Dec 2026",
+      "headline": "Why Are Markets Falling Today? Sensex Drops 900 Points and Nifty Slips Below 25,300",
+      "meta_title": "Why Are Markets Falling? Sensex Down 900 Points",
+      "meta_description": "The BSE Sensex dropped sharply by approximately 900 points during the trading session.",
+      "primary_keyword": "Why are markets falling",
+      "source_name": "NDTV Profit",
+      "source_url": "https://www.ndtvprofit.com/markets/why-markets-are-falling-sensex-down-1-000-points-nifty-below-25-300-three-reasons-bond-yields-realty-stocks-financial-nifty-bank-valuations-sensex-tod-12497947",
+      "published_at": "2026-12-22T07:10:45Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 2,
+      "tldr": [
+        "The BSE Sensex dropped sharply by approximately 900 points during the trading session.",
+        "The NSE Nifty breached key psychological support, slipping below the 25,300 mark.",
+        "Market reports indicate the Sensex fell 900 points and Nifty moved below 25,300."
+      ],
+      "intro": "Indian benchmark indices experienced a downward correction, leaving market participants searching for answers as volatility emerged across trading desks. With the BSE Sensex tumbling 900 points and the NSE Nifty slipping below the 25,300 threshold, investors are examining the underlying market updates. Understanding why markets are falling requires a close look at the reported index movements and the market updates provided during the trading session.",
+      "sections": [
+        {
+          "id": "decoding-the-market-sell-off-what-happened-to-sensex-and-nifty",
+          "heading": "Decoding the Market Sell-Off: What Happened to Sensex and Nifty",
+          "paragraphs": [
+            "The trading session witnessed downward movement, as highlighted by reports covering the market update.",
+            "The descent of the benchmark indices underscored a shift in market levels. Below is a structured summary highlighting the index movements recorded."
+          ],
+          "table": {
+            "headers": [
+              "Index",
+              "Movement",
+              "Key Level"
+            ],
+            "rows": [
+              [
+                "BSE Sensex",
+                "Down 900 points",
+                "Intraday contraction"
+              ],
+              [
+                "NSE Nifty",
+                "Slipped below threshold",
+                "Below 25,300"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "examining-the-market-conditions",
+          "heading": "Examining the Market Conditions",
+          "paragraphs": [
+            "Index drops reflect changes in market sentiment as reported by financial news sources.",
+            "Market participants continue to monitor index levels closely following the recent downward trend."
+          ],
+          "bullets": [
+            "Sensex down 900 points",
+            "Nifty trading below 25,300",
+            "Market participants tracking index updates"
+          ]
+        },
+        {
+          "id": "technical-implications-of-nifty-falling-below-25300",
+          "heading": "Technical Implications of Nifty Falling Below 25,300",
+          "paragraphs": [
+            "Reaching levels like the 25,300 mark on the Nifty draws attention from market participants.",
+            "Traders monitor index movements to determine short-term trends."
+          ]
+        },
+        {
+          "id": "strategic-guidance-for-investors-navigating-volatile-market-conditions",
+          "heading": "Strategic Guidance for Investors Navigating Volatile Market Conditions",
+          "paragraphs": [
+            "Periods of market volatility prompt investors to evaluate their portfolios carefully.",
+            "Maintaining a disciplined approach is standard practice during market fluctuations."
+          ],
+          "bullets": [
+            "Monitor official market updates",
+            "Evaluate portfolio risk profiles",
+            "Focus on long-term financial strategies"
+          ]
+        }
+      ]
+    },
     {
       "slug": "ai-s-1-trillion-debt-binge-how-tech-infrastructure-spending-2026-12-22",
       "category_slug": "stock-market",

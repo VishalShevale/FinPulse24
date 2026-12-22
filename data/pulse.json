@@ -1,49 +1,44 @@
 {
-  "generated_at": "2026-12-21T21:47:27Z",
+  "generated_at": "2026-12-22T07:45:48Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 114,
-  "headline": "RBI Repo Rate Raised to 6.00% Amid Inflation Pressures as Precious Metals Drop and Supreme Court Mandates Bank Pension Revisions",
+  "total_articles": 116,
+  "headline": "Sensex Plunges 900 Points as Precious Metals Slide, While RBI Sets Repo Rate at 6.00% Amid Inflation Pressures",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+75 bps · Dec 2026"
+      "delta": "+75 bps"
     },
     {
-      "label": "Home Loan Rates",
-      "value": "8.35%–8.85%",
+      "label": "Nifty 50",
+      "value": "25,300",
+      "delta": "-900 pts"
+    },
+    {
+      "label": "PNB SMS Deal",
+      "value": "₹176 Cr",
       "delta": null
-    },
-    {
-      "label": "MCX Gold Drop",
-      "value": "2.00%",
-      "delta": "-2% weekly"
-    },
-    {
-      "label": "Silver Plunge",
-      "value": "5.00%",
-      "delta": "-5% weekly"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Hike to 6.00% Impacts Borrowing Costs",
-      "summary": "The central bank has raised the repo rate to 6.00% to combat inflation pressures. Borrowers should anticipate higher interest costs across home, auto, and personal loans as banks pass on the rate increase.",
-      "desk": "Macro & Banking Desk",
-      "sentiment": "Policy Shift"
+      "title": "Markets and Commodities Drop Sharply Amid Fed Signals",
+      "summary": "The BSE Sensex plummeted roughly 900 points while Nifty slipped below 25,300. Concurrently, MCX Gold dropped 2% and silver slumped over 5% due to US Federal Reserve rate hike signals.",
+      "desk": "Markets Desk",
+      "sentiment": "Bearish"
     },
     {
-      "title": "Supreme Court Directs Banks to Revise Pension Rates",
-      "summary": "The Supreme Court has ordered banks to recalculate retiree pensions using the RBI staff formula. Retired bank employees can expect enhanced payouts and potential arrears, improving fixed monthly cash flows.",
+      "title": "Supreme Court Mandates Pension Revision for Bank Retirees",
+      "summary": "The Supreme Court directed commercial banks to align and revise retiree pension calculations using the official RBI staff formula. This policy shift promises enhanced fixed monthly cash flows and arrears.",
       "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Precious Metals Slide on US Fed Rate Hike Signals",
-      "summary": "MCX gold fell about 2% and silver plummeted over 5% as stronger US dollar dynamics and Federal Reserve rate signals increased opportunity costs. Retail investors should prepare for near-term commodity volatility.",
+      "title": "Data Privacy Concerns Emerge Over PNB SMS Routing",
+      "summary": "A whistleblower flagged potential data privacy risks regarding a ₹176 Cr PNB SMS deal routing alerts via Truecaller. Bank customers face potential exposure of personal transaction metadata.",
       "desk": "Markets Desk",
-      "sentiment": "Bearish"
+      "sentiment": "Actionable"
     }
   ]
 }
