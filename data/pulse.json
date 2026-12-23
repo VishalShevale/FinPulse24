@@ -1,54 +1,49 @@
 {
-  "generated_at": "2026-12-22T20:02:17Z",
+  "generated_at": "2026-12-23T07:33:11Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 118,
-  "headline": "Sensex Plunges 900 Points as Global Yields Surge, While RBI Repo Rate Holds at 6.00% and Supreme Court Mandates Bank Pension Revisions",
+  "total_articles": 120,
+  "headline": "RBI Repo Rate Climbs to 6.00% Amid Inflation Pressures as BharatPe Secures Final Payment Aggregator Authorisation",
   "key_metrics": [
-    {
-      "label": "Sensex",
-      "value": "25,300",
-      "delta": "-900 pts"
-    },
     {
       "label": "Repo Rate",
       "value": "6.00%",
       "delta": "+75 bps"
     },
     {
-      "label": "MCX Gold",
-      "value": "-2%",
-      "delta": "Weekly"
-    },
-    {
-      "label": "Silver",
-      "value": "-5%",
-      "delta": "Weekly"
-    },
-    {
       "label": "Home Loan Rates",
       "value": "8.35%–8.85%",
       "delta": "Steady"
+    },
+    {
+      "label": "MCX Gold Drop",
+      "value": "2%",
+      "delta": "-2% Weekly"
+    },
+    {
+      "label": "Silver Plunge",
+      "value": "5%",
+      "delta": "-5% Weekly"
     }
   ],
   "key_takeaways": [
     {
-      "title": "Domestic Equities Slide Sharply Amid Global Pressures",
-      "summary": "The Sensex dropped roughly 900 points while the Nifty slipped below 25,300. Precious metals also corrected heavily as stronger US dollar signals and global yields pressured risk assets.",
-      "desk": "Markets Desk",
-      "sentiment": "Bearish"
-    },
-    {
-      "title": "Supreme Court Directs Pension Formula Revision for Retirees",
-      "summary": "Banks have been ordered by the Supreme Court to align retiree pensions with the RBI staff formula. This policy shift will enhance monthly payouts and clear pending arrears for eligible individuals.",
-      "desk": "Tax & Wealth Desk",
+      "title": "RBI Repo Rate Hike Drives Up Borrowing Costs Across Banks",
+      "summary": "The RBI has implemented a cumulative 75 basis point repo rate hike, bringing the repo rate to 6.00% amid persistent inflation pressures. Borrowers should anticipate increased interest rates on home, auto, and personal loans as institutions pass on the hike.",
+      "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Data Privacy Concerns Raised Over ₹176 Cr PNB Messaging Routing",
-      "summary": "A whistleblower flagged potential data privacy risks regarding customer metadata exposure in a major PNB SMS deal routing alerts via third-party messaging apps.",
+      "title": "BharatPe Secures Final RBI Authorisation as Payment Aggregator",
+      "summary": "BharatPe has successfully obtained final authorization from the Reserve Bank of India to operate as both an offline and online payment aggregator. This milestone brings formal regulatory compliance and standardized security frameworks for its merchant network.",
+      "desk": "Tools Desk",
+      "sentiment": "Policy Shift"
+    },
+    {
+      "title": "Precious Metals Slide as US Fed Rate Hike Signals Strengthen Dollar",
+      "summary": "MCX gold prices dropped roughly 2% while silver plunged over 5% following US Federal Reserve rate hike signals and a strengthening dollar. Retail investors should prepare for continued near-term volatility and elevated opportunity costs.",
       "desk": "Markets Desk",
-      "sentiment": "Actionable"
+      "sentiment": "Bearish"
     }
   ]
 }

@@ -4,11 +4,109 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-22T07:45:48Z",
-  "generated_at": "2026-12-22T07:45:48Z",
+  "updated_at": "2026-12-23T07:33:11Z",
+  "generated_at": "2026-12-23T07:33:11Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 15,
+  "article_count": 16,
   "articles": [
+    {
+      "slug": "is-buying-the-dip-becoming-dangerous-for-investors-2026-12-23",
+      "category_slug": "stock-market",
+      "edition": "Morning, 23 Dec 2026",
+      "headline": "Is Buying the Dip Becoming Dangerous for Investors?",
+      "meta_title": "Is Buying the Dip Becoming Dangerous for Investors?",
+      "meta_description": "Buying the dip has become standard behavior for Indian investors during the post-covid market cycle.",
+      "primary_keyword": "buying the dip",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/stock-market-news/buying-dip-becoming-dangerous-for-investors-11797954630105.html",
+      "published_at": "2026-12-23T07:26:40Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Buying the dip has become standard behavior for Indian investors during the post-covid market cycle.",
+        "Market participants warn that falling stock prices no longer automatically guarantee better value.",
+        "Retail capital must adapt to changing market environments where historical playbooks carry heightened risks."
+      ],
+      "intro": "Buying the dip—the practice of acquiring an asset immediately after a price drop—has become almost second nature to Indian investors. Over the course of the post-covid market cycle, market participants grew accustomed to treating every market correction as an automatic buying opportunity. However, financial experts and market observers warn that this entrenched mindset could prove increasingly risky in the current market environment, where a sharp fall in stock prices may no longer reflect genuine long-term value.",
+      "sections": [
+        {
+          "id": "origins-of-the-buy-the-dip-reflex",
+          "heading": "The Origins of the Buy the Dip Reflex in India",
+          "paragraphs": [
+            "The habit of buying every market decline was largely forged during the unique post-covid market cycle. During this period, the Indian stock market experienced a structural shift defined by a massive influx of retail capital. Individual investors entered equity markets in unprecedented numbers, supported by digital trading platforms and broader financial inclusion.",
+            "Simultaneously, this era was characterized by a robust multi-year bull run. The upward trajectory of asset prices was driven by healthy corporate earnings and periodic valuation resets that offered genuine entry points for market participants. Because previous corrections were consistently followed by swift recoveries, investors learned to trust that dips were temporary setbacks rather than structural threats."
+          ],
+          "bullets": [
+            "Structural shift toward retail capital participation",
+            "Multi-year bull run supported by corporate earnings growth",
+            "Frequent valuation resets that rewarded post-decline purchasing"
+          ],
+          "table": {
+            "headers": [
+              "Market Driver",
+              "Post-Covid Characteristic",
+              "Investor Impact"
+            ],
+            "rows": [
+              [
+                "Capital Flow",
+                "Massive retail participation",
+                "Heightened reliance on dip-buying"
+              ],
+              [
+                "Earnings",
+                "Multi-year corporate growth",
+                "Reinforced confidence in quick recoveries"
+              ],
+              [
+                "Valuations",
+                "Periodic market resets",
+                "Trained traders to view drops as discounts"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "why-falling-prices-no-longer-guarantee-value",
+          "heading": "Why Falling Prices No Longer Guarantee Value",
+          "paragraphs": [
+            "As market conditions evolve, the foundational assumption that cheaper stocks automatically represent better value is being challenged. In the current market environment, falling stock prices can be symptoms of deeper macroeconomic shifts, compressed margins, or changing sector dynamics rather than temporary mispricings.",
+            "Market participants point out that applying a blanket strategy across all corrections can lead investors directly into value traps. When asset prices decline without a corresponding improvement in fundamental business metrics, acquiring the dip exposes portfolios to prolonged stagnation or further capital erosion."
+          ],
+          "bullets": [
+            "Price drops may indicate structural deterioration rather than short-term noise",
+            "Cheaper valuations do not eliminate underlying business risks",
+            "Automatic reflex buying overlooks fundamental asset quality"
+          ]
+        },
+        {
+          "id": "evaluating-risk-in-a-changing-market-cycle",
+          "heading": "Evaluating Risk in a Changing Market Cycle",
+          "paragraphs": [
+            "The shift in market dynamics requires a critical reassessment of how retail capital approaches volatility. Relying solely on historical playbooks developed during an aggressive bull run leaves portfolios vulnerable to unexpected corrections and sustained downturns.",
+            "Investors must differentiate between a healthy market consolidation and a fundamental shift in trend. Treating every corrective phase as a low-risk opportunity ignores the reality that risk parameters change as market cycles mature and liquidity conditions normalize."
+          ],
+          "bullets": [
+            "Vulnerability of retail capital to outdated market habits",
+            "Dangers of treating all market corrections identically",
+            "Need for enhanced risk awareness during volatile phases"
+          ]
+        },
+        {
+          "id": "navigating-equity-markets-beyond-the-dip",
+          "heading": "Navigating Equity Markets Beyond the Dip",
+          "paragraphs": [
+            "Moving forward, market participants are urged to exercise greater caution before deploying capital during sudden price drops. The transition from reflexive buying to disciplined analysis is critical for protecting wealth in a shifting financial landscape.",
+            "By focusing on fundamental validation rather than automatic impulse, investors can better distinguish between fleeting market noise and genuine shifts in value. Adapting to the current environment demands patience, rigorous evaluation, and a clear understanding that not every dip deserves to be bought."
+          ],
+          "bullets": [
+            "Transitioning from reactive buying to selective evaluation",
+            "Prioritizing fundamental analysis over historical assumptions",
+            "Exercising caution amid changing equity market valuations"
+          ]
+        }
+      ]
+    },
     {
       "slug": "why-are-markets-falling-today-sensex-drops-900-points-and-2026-12-22",
       "category_slug": "stock-market",
