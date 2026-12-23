@@ -4,11 +4,89 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-23T07:33:11Z",
-  "generated_at": "2026-12-23T07:33:11Z",
+  "updated_at": "2026-12-23T19:40:20Z",
+  "generated_at": "2026-12-23T19:40:20Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 16,
+  "article_count": 17,
   "articles": [
+    {
+      "slug": "sebi-scraps-fpi-additional-disclosure-framework-and-revamps-sme-ipo-2026-12-24",
+      "category_slug": "stock-market",
+      "edition": "Morning, 24 Dec 2026",
+      "headline": "SEBI Scraps FPI Additional Disclosure Framework and Revamps SME IPO Rules",
+      "meta_title": "SEBI Removes FPI Disclosure Rules & Revamps SME IPOs",
+      "meta_description": "SEBI's board approved the removal of the additional disclosure framework for foreign portfolio investors to ease compliance and align with global standards.",
+      "primary_keyword": "SEBI additional disclosure framework FPI",
+      "source_name": "Stocks",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/sebi-approves-removal-of-additional-disclosure-framework-for-fpis-here-the-key-changes-investors-should-know/slideshow/136989090.cms",
+      "published_at": "2026-12-23T15:22:34Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 4,
+      "tldr": [
+        "SEBI's board approved the removal of the additional disclosure framework for foreign portfolio investors to ease compliance and align with global standards.",
+        "Promoters and acquirers must now submit quarterly undertakings to ensure transparency and protect minimum public shareholding norms.",
+        "The minimum SME IPO application value has been halved to Rs 1 lakh, while the minimum allottee count has been increased to 500."
+      ],
+      "intro": "The Securities and Exchange Board of India has approved a significant regulatory overhaul designed to ease capital market compliance for overseas participants and small businesses alike. Announced following a crucial board meeting on Tuesday, December 23, 2026, the decisions mark a strategic shift in how Indian markets govern foreign investment flows and domestic small and medium enterprise public offerings. By dismantling older compliance barriers for overseas funds while tightening operational safeguards for growing domestic enterprises, the market regulator aims to boost overall market liquidity and enhance investor participation. Market participants, institutional funds, and emerging corporate promoters must now evaluate how these structural updates alter compliance obligations, listing parameters, and retail participation thresholds in the evolving financial ecosystem.",
+      "sections": [
+        {
+          "id": "sebi-removes-additional-disclosure-framework-for-fpis",
+          "heading": "SEBI Removes Additional Disclosure Framework for FPIs",
+          "paragraphs": [
+            "In a decisive move to modernize overseas capital regulations, the board of the Securities and Exchange Board of India approved the complete removal of the additional disclosure framework for foreign portfolio investors. This structural reform directly targets long-standing friction points that previously complicated operations for overseas funds allocating capital to Indian markets. Regulators designed the latest policy shift to synchronize Indian oversight mechanisms with established global regulatory practices, fostering a more welcoming environment for international institutional investors.",
+            "Industry stakeholders had frequently argued that the legacy disclosure framework acted as an unintended entry barrier, placing local jurisdictions at a competitive disadvantage against rival emerging markets. By scrapping these extra reporting layers, authorities seek to streamline foreign fund onboarding without sacrificing market integrity. The transition reflects a balanced regulatory approach aimed at maintaining robust market surveillance while eliminating redundant compliance hurdles that discourage international capital allocation."
+          ],
+          "bullets": [
+            "Aligns Indian market regulations closely with standard global practices.",
+            "Eliminates entry barriers that previously hindered foreign capital deployment.",
+            "Removes competitive disadvantages relative to rival international financial jurisdictions."
+          ]
+        },
+        {
+          "id": "new-transparency-safeguards-for-promoters-and-acquirers",
+          "heading": "New Transparency Safeguards for Promoters and Acquirers",
+          "paragraphs": [
+            "Even as regulatory authorities dismantle the additional disclosure framework for foreign portfolio investors, the board has instituted mandatory accountability measures to preserve market transparency. Under the updated regulatory framework, promoters and corporate acquirers bear the direct responsibility of providing formal quarterly undertakings. These scheduled declarations serve as a structural safeguard to prevent any potential violations of minimum public shareholding norms across listed entities.",
+            "This shift moves the regulatory burden from retroactive investigation to proactive, periodic compliance reporting. By requiring corporate insiders and large stakeholders to formally affirm their adherence to shareholding standards on a quarterly basis, market regulators can maintain high oversight standards. This mechanism ensures that market integrity remains fully protected even as compliance pathways for external participants become significantly more streamlined and accessible."
+          ]
+        },
+        {
+          "id": "sweeping-changes-to-sme-ipo-application-sizes-and-allottees",
+          "heading": "Sweeping Changes to SME IPO Application Sizes and Allottees",
+          "paragraphs": [
+            "Alongside overseas investment reforms, the board approved a comprehensive structural revamp of public listings for small and medium enterprises. A primary modification involves the retail investment threshold, where the minimum application value for SME initial public offerings has been halved from Rs 2 lakh down to Rs 1 lakh. Under the revised guidelines, this minimum application structure now comprises four distinct lots valued at Rs 25,000 each, expanding accessibility for smaller market participants.",
+            "To balance broader retail access with structural market stability, regulators simultaneously increased the minimum number of allottees required in any SME initial public offering from 200 to 500. This mandatory expansion ensures a wider distribution of shareholding across public participants, preventing ownership concentration and fostering a healthier, more liquid secondary market for growing domestic enterprises once trading commences."
+          ],
+          "table": {
+            "headers": [
+              "SME IPO Parameter",
+              "Previous Regulation",
+              "Revised Regulation"
+            ],
+            "rows": [
+              [
+                "Minimum Application Value",
+                "Rs 2 lakh",
+                "Rs 1 lakh (four lots of Rs 25,000 each)"
+              ],
+              [
+                "Minimum Number of Allottees",
+                "200 allottees",
+                "500 allottees"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "revised-market-capitalization-limits-for-sme-platforms",
+          "heading": "Revised Market Capitalization Limits for SME Platforms",
+          "paragraphs": [
+            "The recent regulatory package also refines the structural boundaries governing where growing domestic businesses access public equity. As part of a comprehensive overhaul of public listing frameworks for small and medium enterprises, specific corporate valuation thresholds have been formally codified to streamline capital-raising pathways for emerging firms.",
+            "Under the updated guidelines, companies exhibiting a post-issue market capitalization of up to Rs 1,000 crore are required to list their shares directly on designated SME platforms. This clear capitalization ceiling provides absolute operational clarity for corporate issuers planning their public market debuts, ensuring that growing enterprises channel their listings through the appropriate regulatory segment tailored to their operational scale and maturity."
+          ]
+        }
+      ]
+    },
     {
       "slug": "is-buying-the-dip-becoming-dangerous-for-investors-2026-12-23",
       "category_slug": "stock-market",

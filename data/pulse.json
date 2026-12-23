@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-23T07:33:11Z",
+  "generated_at": "2026-12-23T19:40:20Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 120,
-  "headline": "RBI Repo Rate Climbs to 6.00% Amid Inflation Pressures as BharatPe Secures Final Payment Aggregator Authorisation",
+  "total_articles": 122,
+  "headline": "Markets react as RBI sets repo rate at 6.00% amid policy shifts, SEBI revamps SME IPO rules, and Supreme Court mandates pension formula revisions.",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+75 bps"
+      "delta": "+75 bps · RBI"
     },
     {
       "label": "Home Loan Rates",
       "value": "8.35%–8.85%",
-      "delta": "Steady"
+      "delta": null
     },
     {
       "label": "MCX Gold Drop",
-      "value": "2%",
-      "delta": "-2% Weekly"
+      "value": "2.00%",
+      "delta": "Weekly"
     },
     {
       "label": "Silver Plunge",
-      "value": "5%",
-      "delta": "-5% Weekly"
+      "value": "5.00%",
+      "delta": "Weekly"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Hike Drives Up Borrowing Costs Across Banks",
-      "summary": "The RBI has implemented a cumulative 75 basis point repo rate hike, bringing the repo rate to 6.00% amid persistent inflation pressures. Borrowers should anticipate increased interest rates on home, auto, and personal loans as institutions pass on the hike.",
+      "title": "RBI Repo Rate Adjustment and Loan Impact",
+      "summary": "The central bank delivered a cumulative 75 basis point repo rate hike to 6.00% amid persistent inflation pressures, prompting expectations of higher borrowing costs across home, auto, and personal loans.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "BharatPe Secures Final RBI Authorisation as Payment Aggregator",
-      "summary": "BharatPe has successfully obtained final authorization from the Reserve Bank of India to operate as both an offline and online payment aggregator. This milestone brings formal regulatory compliance and standardized security frameworks for its merchant network.",
-      "desk": "Tools Desk",
+      "title": "SEBI Regulatory Overhaul for FPIs and SME IPOs",
+      "summary": "SEBI scrapped the additional disclosure framework for foreign portfolio investors to ease compliance and simultaneously revamped SME IPO rules to improve market integrity and transparency.",
+      "desk": "Markets Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Precious Metals Slide as US Fed Rate Hike Signals Strengthen Dollar",
-      "summary": "MCX gold prices dropped roughly 2% while silver plunged over 5% following US Federal Reserve rate hike signals and a strengthening dollar. Retail investors should prepare for continued near-term volatility and elevated opportunity costs.",
-      "desk": "Markets Desk",
-      "sentiment": "Bearish"
+      "title": "Supreme Court Mandates Bank Pension Revision",
+      "summary": "The Supreme Court directed banks to revise retiree pension rates using the RBI staff formula, ensuring retired bank employees stand to gain enhanced payouts and eligible arrears.",
+      "desk": "Tax & Wealth Desk",
+      "sentiment": "Policy Shift"
     }
   ]
 }

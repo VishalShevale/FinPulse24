@@ -4,11 +4,95 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-22T20:02:17Z",
-  "generated_at": "2026-12-22T20:02:17Z",
+  "updated_at": "2026-12-23T19:40:20Z",
+  "generated_at": "2026-12-23T19:40:20Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 13,
+  "article_count": 14,
   "articles": [
+    {
+      "slug": "upi-mdr-rollout-put-on-hold-what-the-delay-means-2026-12-24",
+      "category_slug": "personal-finance",
+      "edition": "Morning, 24 Dec 2026",
+      "headline": "UPI MDR Rollout Put on Hold: What the Delay Means for Merchants",
+      "meta_title": "UPI MDR Rollout Put on Hold: Official Status and Impact",
+      "meta_description": "The central government has officially deferred the rollout of the Merchant Discount Rate on UPI transactions above ₹2,000.",
+      "primary_keyword": "UPI MDR rollout on hold",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/relief-for-merchants-upi-mdr-rollout-for-transactions-above-rs-2-000-put-on-hold-no-fresh-date-announced-yet-11798046480519.html",
+      "published_at": "2026-12-23T17:31:26Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "The central government has officially deferred the rollout of the Merchant Discount Rate on UPI transactions above ₹2,000.",
+        "Minister of State for Finance Pankaj Chaudhary confirmed the decision in a written reply to the Rajya Sabha.",
+        "No fresh implementation date has been announced yet by the National Payments Corporation of India."
+      ],
+      "intro": "The central government has announced that the rollout of the Merchant Discount Rate on select Unified Payments Interface transactions will remain on hold for now. This update comes as a significant relief for merchants and business owners who rely heavily on digital payments for daily sales. Speaking in a written reply to the Rajya Sabha on Tuesday, Minister of State for Finance Pankaj Chaudhary confirmed that the framework has been deferred. No fresh implementation date has been announced yet, leaving merchants clear of any immediate fee burdens as regulatory bodies review the operational framework.",
+      "sections": [
+        {
+          "id": "understanding-the-deferred-upi-mdr-framework-and-official-updates",
+          "heading": "Understanding the Deferred UPI MDR Framework and Official Updates",
+          "paragraphs": [
+            "The parliamentary disclosure provides clarity on the shifting timeline of digital payment processing rules in India. Minister Pankaj Chaudhary addressed the upper house regarding the status of the framework, noting that the National Payments Corporation of India and the UPI & Services Steering Committee hold the responsibility for deciding its applicability and implementation.",
+            "The proposed framework has faced a series of delays since its inception. Originally announced in September, the regulations were scheduled to come into effect on October 15. However, authorities postponed the rollout until after Diwali, citing the peak festive season as a crucial period to protect small business transaction volumes. With the latest announcement, the implementation remains on hold indefinitely, providing businesses with temporary regulatory certainty."
+          ]
+        },
+        {
+          "id": "what-is-the-merchant-discount-rate-and-how-does-it-work",
+          "heading": "What Is the Merchant Discount Rate and How Does It Work?",
+          "paragraphs": [
+            "For business owners navigating digital collections, understanding the underlying mechanics of payment processing is essential. The Merchant Discount Rate is a fee that merchants pay to banks or payment service providers for successfully processing digital transactions.",
+            "When customers complete purchases using digital payment rails, acquiring banks and infrastructure providers incur operational costs for maintaining the network security, transaction routing, and settlement systems. The MDR functions as the compensation mechanism for these services. Because digital adoption is massive across retail segments, any introduction or adjustment of MDR directly impacts the operating margins of small and medium merchants who rely on low-cost digital payments."
+          ]
+        },
+        {
+          "id": "proposed-fee-structure-thresholds-and-caps-for-transactions",
+          "heading": "Proposed Fee Structure, Thresholds, and Caps for Transactions",
+          "paragraphs": [
+            "Although the rollout is currently deferred, the previously outlined framework details specific parameters that define how the fees would apply once implemented. The proposal establishes clear monetary thresholds and protective caps to limit the financial exposure of merchants.",
+            "The proposed structure focuses primarily on higher-value digital transfers rather than micro-payments, ensuring everyday consumer transactions remain unaffected by additional processing costs."
+          ],
+          "bullets": [
+            "Threshold trigger: The framework proposed levying MDR exclusively on UPI transactions exceeding ₹2,000.",
+            "Proposed rate: A levy of 0.4% was proposed for qualifying transactions.",
+            "Maximum charge cap: The maximum fee that can be levied is capped at ₹300.",
+            "Applicability tier: The maximum charge structure specifically targets high-value transfers of ₹75,000 and above."
+          ],
+          "table": {
+            "headers": [
+              "Transaction Parameter",
+              "Proposed Rule"
+            ],
+            "rows": [
+              [
+                "Threshold Limit",
+                "Transactions exceeding ₹2,000"
+              ],
+              [
+                "Proposed Rate",
+                "0.4% levy"
+              ],
+              [
+                "Maximum Fee Cap",
+                "₹300"
+              ],
+              [
+                "High-Value Tier",
+                "Transactions of ₹75,000 and above"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "sector-specific-charges-and-the-outlook-for-digital-payments",
+          "heading": "Sector-Specific Charges and the Outlook for Digital Payments",
+          "paragraphs": [
+            "Certain public utility and essential sectors were designated for distinct treatment under the proposed framework. In public sectors such as railways, telecommunications, insurance, and fuel, qualifying transactions were slated to attract a flat charge of ₹5 rather than the percentage-based model.",
+            "With the rollout officially on hold and no fresh date announced by the NPCI or the Ministry of Finance, merchants and fintech stakeholders will continue monitoring policy updates. Businesses can operate without factoring these additional payment processing costs into their immediate financial planning until a new implementation roadmap is formally released."
+          ]
+        }
+      ]
+    },
     {
       "slug": "what-the-8th-pay-commission-means-for-india-s-fiscal-2026-12-23",
       "category_slug": "personal-finance",
