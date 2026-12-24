@@ -4,11 +4,108 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-23T19:40:20Z",
-  "generated_at": "2026-12-23T19:40:20Z",
+  "updated_at": "2026-12-24T07:39:40Z",
+  "generated_at": "2026-12-24T07:39:40Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 17,
+  "article_count": 18,
   "articles": [
+    {
+      "slug": "muthoot-fincorp-bond-issue-9-10-annual-yield-terms-and-2026-12-24",
+      "category_slug": "stock-market",
+      "edition": "Morning, 24 Dec 2026",
+      "headline": "Muthoot FinCorp Bond Issue: 9.10% Annual Yield, Terms, and Safety Explained",
+      "meta_title": "Muthoot FinCorp Bond Issue 2026: 9.10% YTM & Key Details",
+      "meta_description": "The Muthoot FinCorp bond issue offers a fixed Yield to Maturity (YTM) of 9.10% annually with a monthly interest payout facility.",
+      "primary_keyword": "Muthoot FinCorp bond issue",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/stock-market-news/muthoot-fincorp-bond-issue-get-fixed-return-of-9-10-annually-minimum-investment-rs-1-000-check-rating-maturity-11798095411918.html",
+      "published_at": "2026-12-24T07:23:27Z",
+      "sentiment": "Actionable",
+      "reading_time_mins": 4,
+      "tldr": [
+        "The Muthoot FinCorp bond issue offers a fixed Yield to Maturity (YTM) of 9.10% annually with a monthly interest payout facility.",
+        "Investors can start with a minimum investment of ₹998.05 per unit, making retail entry accessible.",
+        "The instrument carries an AA credit rating and is classified as a senior secured bond backed by pledged collateral."
+      ],
+      "intro": "Investors seeking fixed-income alternatives that outperform traditional bank instruments often look toward corporate debt offerings. Currently, the Muthoot FinCorp bond issue is open for investment, providing yields higher than conventional fixed deposits. This comprehensive financial explainer details the yield structure, investment thresholds, credit ratings, and return projections associated with the instrument based on verified market data.",
+      "sections": [
+        {
+          "id": "understanding-the-muthoot-fincorp-bond-structure-and-yield",
+          "heading": "Understanding the Muthoot FinCorp Bond Structure and Yield",
+          "paragraphs": [
+            "The Muthoot FinCorp bond currently offers a yield to maturity (YTM) of 9.10% annually. This yield profile positions the instrument as an attractive option for income-focused investors who compare corporate debt against standard guaranteed-return products like fixed deposits.",
+            "A notable structural feature of this issuance is the monthly interest payout facility. Rather than compounding interest until the end of the term, the issuer distributes the interest amount to investors every month. The principal amount is subsequently repaid in full upon maturity.",
+            "The bond is scheduled to mature on September 24, 2029, leaving approximately 33 months remaining in its tenure from the current valuation period. This medium-term duration allows investors to lock in high yields while maintaining a defined timeline for capital recovery."
+          ],
+          "table": {
+            "headers": [
+              "Parameter",
+              "Bond Detail"
+            ],
+            "rows": [
+              [
+                "Yield to Maturity (YTM)",
+                "9.10% annually"
+              ],
+              [
+                "Interest Payout",
+                "Monthly"
+              ],
+              [
+                "Maturity Date",
+                "September 24, 2029"
+              ],
+              [
+                "Remaining Tenure",
+                "33 months"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "investment-requirements-and-return-projections",
+          "heading": "Investment Requirements and Return Projections",
+          "paragraphs": [
+            "Accessibility remains a key consideration for retail participants evaluating corporate debt. The minimum amount required to invest in the Muthoot FinCorp bond is set at ₹998.05 per unit, which is approximately ₹1,000. Investors are permitted to start with a minimum allocation of just one unit.",
+            "To illustrate how returns accumulate over the remaining tenure, financial models provide concrete projections. According to standard calculations, an initial investment of ₹49,902 allocated across 50 units will generate a total return of ₹11,935 over the remaining 33-month tenure.",
+            "This predictable income stream supports cash-flow planning for retail portfolios, as the combination of monthly interest distributions and the final principal payout provides clear visibility into total cash inflows."
+          ],
+          "bullets": [
+            "Minimum unit price: ₹998.05",
+            "Minimum entry barrier: 1 unit",
+            "Sample investment of ₹49,902 (50 units) generates ₹11,935 in returns"
+          ]
+        },
+        {
+          "id": "credit-rating-and-security-framework",
+          "heading": "Credit Rating and Security Framework",
+          "paragraphs": [
+            "Evaluating credit risk is essential when allocating capital to corporate fixed-income instruments. The Muthoot FinCorp bond carries an AA credit rating, which indicates very high credit quality within the debt markets.",
+            "An AA rating signifies that the issuing company maintains a strong capacity to repay its debt obligations on time, accompanied by a very low risk of default. This classification provides a measure of institutional reassurance for investors prioritizing capital preservation alongside yield generation.",
+            "Furthermore, the instrument is classified as a senior secured bond. A senior secured debt structure means the issuance is directly backed by pledged collateral, such as property, equipment, or other financial assets held by the company, offering an additional layer of security for debtholders."
+          ],
+          "bullets": [
+            "Credit Rating: AA (Very high credit quality)",
+            "Default Risk: Very low, with strong debt-servicing capacity",
+            "Collateral Security: Senior secured status backed by property, equipment, or financial assets"
+          ]
+        },
+        {
+          "id": "evaluating-fixed-income-alternatives-for-retail-portfolios",
+          "heading": "Evaluating Fixed-Income Alternatives for Retail Portfolios",
+          "paragraphs": [
+            "Incorporating high-yield corporate bonds into a diversified asset allocation strategy requires balancing income generation against credit risk. While sovereign instruments and bank fixed deposits offer government backing or simpler deposit insurance structures, corporate bonds bridge the gap by offering enhanced yield potential.",
+            "For investors seeking regular liquidity or monthly cash flows, instruments featuring monthly payout schedules deliver tangible advantages over cumulative fixed-income products. However, investors must consistently review issuer ratings, remaining tenures, and collateral disclosures to ensure the asset aligns with their individual risk tolerance and financial objectives.",
+            "As market conditions fluctuate, senior secured offerings with transparent payout terms and documented credit ratings provide a structured pathway for retail participants looking to diversify beyond traditional savings channels."
+          ],
+          "bullets": [
+            "Supplements traditional fixed deposits with higher yields",
+            "Provides regular liquidity via monthly cash distributions",
+            "Requires ongoing monitoring of issuer credit health and tenure alignment"
+          ]
+        }
+      ]
+    },
     {
       "slug": "sebi-scraps-fpi-additional-disclosure-framework-and-revamps-sme-ipo-2026-12-24",
       "category_slug": "stock-market",

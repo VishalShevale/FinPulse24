@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-23T19:40:20Z",
+  "generated_at": "2026-12-24T07:39:40Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 122,
-  "headline": "Markets react as RBI sets repo rate at 6.00% amid policy shifts, SEBI revamps SME IPO rules, and Supreme Court mandates pension formula revisions.",
+  "total_articles": 124,
+  "headline": "Markets and banking desks react to falling precious metals, repo rate pressures, and landmark Supreme Court retiree pension revisions.",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+75 bps · RBI"
+      "delta": "+75 bps"
     },
     {
       "label": "Home Loan Rates",
       "value": "8.35%–8.85%",
-      "delta": null
+      "delta": "Steady"
     },
     {
-      "label": "MCX Gold Drop",
-      "value": "2.00%",
-      "delta": "Weekly"
+      "label": "Muthoot Bond Yield",
+      "value": "9.10%",
+      "delta": "Annual YTM"
     },
     {
-      "label": "Silver Plunge",
-      "value": "5.00%",
-      "delta": "Weekly"
+      "label": "ITAT Cash Relief",
+      "value": "₹6.53 Lakh",
+      "delta": "Section 69A"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Adjustment and Loan Impact",
-      "summary": "The central bank delivered a cumulative 75 basis point repo rate hike to 6.00% amid persistent inflation pressures, prompting expectations of higher borrowing costs across home, auto, and personal loans.",
-      "desk": "Macro & Banking Desk",
-      "sentiment": "Policy Shift"
-    },
-    {
-      "title": "SEBI Regulatory Overhaul for FPIs and SME IPOs",
-      "summary": "SEBI scrapped the additional disclosure framework for foreign portfolio investors to ease compliance and simultaneously revamped SME IPO rules to improve market integrity and transparency.",
-      "desk": "Markets Desk",
-      "sentiment": "Policy Shift"
-    },
-    {
-      "title": "Supreme Court Mandates Bank Pension Revision",
-      "summary": "The Supreme Court directed banks to revise retiree pension rates using the RBI staff formula, ensuring retired bank employees stand to gain enhanced payouts and eligible arrears.",
+      "title": "Supreme Court Orders Banks to Revise Pension Rates Using RBI Formula",
+      "summary": "Retired bank employees will receive an upward revision in their monthly pension payouts and potential arrears as banks implement the mandated Supreme Court formula.",
       "desk": "Tax & Wealth Desk",
+      "sentiment": "Policy Shift"
+    },
+    {
+      "title": "Precious Metals Plunge as US Fed Rate Hike Signals Strengthen Dollar",
+      "summary": "MCX gold dropped 2% and silver plunged over 5% following rate hike signals, increasing near-term volatility and opportunity costs for retail investors holding bullion.",
+      "desk": "Markets Desk",
+      "sentiment": "Bearish"
+    },
+    {
+      "title": "BharatPe Secures Final RBI Payment Aggregator Authorisation",
+      "summary": "BharatPe has successfully obtained final RBI authorization to operate as an offline and online payment aggregator, strengthening compliance standards for merchants.",
+      "desk": "Tools Desk",
       "sentiment": "Policy Shift"
     }
   ]

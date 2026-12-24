@@ -4,11 +4,76 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-23T19:40:20Z",
-  "generated_at": "2026-12-23T19:40:20Z",
-  "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 14,
+  "updated_at": "2026-12-24T07:39:40Z",
+  "generated_at": "2026-12-24T07:39:40Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 15,
   "articles": [
+    {
+      "slug": "itat-relief-on-cash-deposits-why-redeposited-withdrawals-escaped-tax-2026-12-24",
+      "category_slug": "personal-finance",
+      "edition": "Morning, 24 Dec 2026",
+      "headline": "ITAT Relief on Cash Deposits: Why Redeposited Withdrawals Escaped Tax Under Section 69A",
+      "meta_title": "ITAT Relief on Cash Deposits – Section 69A Explained",
+      "meta_description": "The Delhi ITAT deleted a ₹6.53 lakh addition under Section 69A, ruling the cash was unutilised money withdrawn earlier.",
+      "primary_keyword": "ITAT relief on cash deposits",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/itat-relief-on-cash-deposits-why-6-53-lakh-redeposited-from-earlier-bank-withdrawals-escaped-tax-under-section-69a-11797959949762.html",
+      "published_at": "2026-12-24T05:32:18Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 4,
+      "tldr": [
+        "The Delhi ITAT deleted a ₹6.53 lakh addition under Section 69A, ruling the cash was unutilised money withdrawn earlier.",
+        "Taxpayers can avoid unexplained‑money penalties by preserving clear records of cash withdrawals and subsequent deposits.",
+        "The decision signals a tighter scrutiny of cash flow consistency but offers a defence when a logical link between withdrawal and redeposit is shown."
+      ],
+      "intro": "The Delhi Bench of the Income Tax Appellate Tribunal (ITAT) recently granted relief to a temple priest by deleting a ₹6.53 lakh addition under Section 69A of the Income‑Tax Act. The ruling in *Om Prakash Sharma v. ITO* (ITA No. 8387/DEL/2026, AY 2018‑19) answers a pressing question for many taxpayers: can cash that was withdrawn earlier and later redeposited be taxed as unexplained money? This explainer breaks down the facts, the tribunal’s reasoning, and the practical lessons for anyone facing a cash‑deposit dispute.",
+      "sections": [
+        {
+          "id": "understanding-section-69a-tax-dispute",
+          "heading": "Understanding the Section 69A Tax Dispute in Om Prakash Sharma’s Case",
+          "paragraphs": [
+            "The assessee, Om Prakash Sharma, is a temple priest who sold an immovable property for ₹55 lakh in FY 2017‑18 but failed to file a return for that year. During reassessment for AY 2018‑19, he filed a belated return reporting total income of ₹2,33,190, which comprised ₹1 lakh of short‑term capital gains from the property sale and ₹1,33,189 of other income described as cash ‘Dakshina’ received in his priestly duties.",
+            "While examining the return, the Assessing Officer (AO) discovered cash deposits amounting to ₹9.53 lakh in Sharma’s bank account. After crediting the declared Dakshina, the AO treated the remaining ₹8,19,811 as “unexplained money” under Section 69A and levied tax on it through Section 115BBE, which imposes a flat 60 % tax on unexplained income.",
+            "Sharma contested the addition, arguing that the cash deposits were not unexplained but represented money he had withdrawn earlier from the same account and later redeposited. The dispute escalated to the Delhi ITAT, which had to decide whether the cash qualified as “unutilised money” that escaped Section 69A."
+          ]
+        },
+        {
+          "id": "itat-verdict-redeposited-cash",
+          "heading": "ITAT Verdict – Why Redeposited Cash Was Treated as Unutilised Money",
+          "paragraphs": [
+            "The tribunal accepted Sharma’s explanation, holding that the cash deposits were indeed “unutilised money” withdrawn earlier from his own account. The key factor was the audit trail showing the cash had been withdrawn earlier and later redeposited.",
+            "Consequently, the tribunal deleted the ₹6.53 lakh addition.",
+            "The decision underscores that the mere presence of large cash deposits does not automatically trigger Section 69A. Tax authorities must demonstrate that the funds lack a legitimate source, and taxpayers can rebut the claim by presenting a coherent cash‑flow narrative supported by bank records."
+          ]
+        },
+        {
+          "id": "compliance-takeaways-cash-transactions",
+          "heading": "Compliance Takeaways for Taxpayers Managing Cash Transactions",
+          "paragraphs": [
+            "Sharma’s victory offers concrete guidance for anyone who handles cash outside the formal banking system. The following practices can help taxpayers avoid similar disputes:",
+            "Maintain a chronological ledger of all cash withdrawals and deposits, noting dates, amounts, and purposes.",
+            "Preserve supporting documents such such as receipts, invoices, or donation acknowledgments that explain the cash movement.",
+            "If cash is withdrawn for personal use and later replenished, ensure the bank statements clearly reflect both the outflow and inflow within the same assessment year.",
+            "File returns on time and disclose all sources of income, including capital gains, gifts, and miscellaneous receipts like religious offerings."
+          ],
+          "bullets": [
+            "Document every cash withdrawal with a purpose‑specific receipt.",
+            "Match each later deposit to its corresponding withdrawal in your ledger.",
+            "Keep bank statements readily available for audit or reassessment."
+          ]
+        },
+        {
+          "id": "wider-impact-delhi-bench-ruling",
+          "heading": "Wider Impact of the Delhi Bench Ruling on Future Assessments",
+          "paragraphs": [
+            "The Delhi ITAT’s reasoning sets a precedent that appellate forums will scrutinise the factual matrix before applying Section 69A. Tax authorities are likely to demand more granular evidence of cash‑flow consistency, especially when large deposits appear without an accompanying explanation.",
+            "However, the ruling does not grant blanket immunity to cash deposits. If a taxpayer cannot establish a logical link between earlier withdrawals and later deposits, the addition under Section 69A remains viable. The decision therefore sharpens the evidentiary burden on both sides: the AO must prove the absence of a source, and the assessee must produce a credible paper trail.",
+            "In practice, the judgment encourages proactive record‑keeping and timely disclosures. It also signals to tax practitioners that successful challenges to Section 69A often hinge on demonstrating that the cash was “unutilised money” rather than undisclosed income."
+          ]
+        }
+      ]
+    },
     {
       "slug": "upi-mdr-rollout-put-on-hold-what-the-delay-means-2026-12-24",
       "category_slug": "personal-finance",
