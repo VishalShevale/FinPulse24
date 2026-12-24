@@ -4,11 +4,65 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
-  "updated_at": "2026-12-23T07:33:11Z",
-  "generated_at": "2026-12-23T07:33:11Z",
-  "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 14,
+  "updated_at": "2026-12-24T19:39:34Z",
+  "generated_at": "2026-12-24T19:39:34Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 15,
   "articles": [
+    {
+      "slug": "oracle-layoffs-explained-ai-retraining-and-restructuring-insights-2026-12-25",
+      "category_slug": "business-finance",
+      "edition": "Morning, 25 Dec 2026",
+      "headline": "Oracle layoffs explained: AI, retraining, and restructuring insights",
+      "meta_title": "Oracle layoffs: AI, retraining and restructuring explained",
+      "meta_description": "Oracle is reviewing a large headcount reduction but emphasizes retraining before any layoff",
+      "primary_keyword": "Oracle layoffs",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/companies/news/oracle-layoffs-what-co-ceo-mike-sicilia-said-about-ai-retraining-and-hiring-as-reports-of-40-000-job-cuts-go-viral-11798130241151.html",
+      "published_at": "2026-12-24T17:20:59Z",
+      "sentiment": "Neutral",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Oracle is reviewing a large headcount reduction but emphasizes retraining before any layoff",
+        "Restructuring targets AI‑related shifts, legacy management layers from past acquisitions, and low‑return regions",
+        "Decisions are framed as business necessities when retraining is not feasible"
+      ],
+      "intro": "Recent viral posts claim Oracle will cut more than 40,000 jobs, a figure that has dominated headlines across tech and finance circles. In a candid interview with the Wall Street Journal’s Leadership Institute, co‑CEO Mike Sicilia clarified how the software giant decides which positions to eliminate, emphasizing a process that prioritizes employee retraining before any layoff is deemed a business necessity. Sicilia also highlighted that the restructuring is not driven solely by artificial‑intelligence initiatives; legacy management layers from past acquisitions and under‑performing international units play a significant role. This explainer breaks down the verified statements from the interview to show exactly why Oracle is reshaping its workforce and what that means for the broader enterprise‑software market.",
+      "sections": [
+        {
+          "id": "viral-report-40k-cuts",
+          "heading": "The Reality Behind Viral Reports of 40,000+ Job Cuts",
+          "paragraphs": [
+            "The 40,000‑plus job‑cut figure first surfaced on social media and quickly spread through news aggregators. Sicilia confirmed that Oracle is indeed reviewing a large headcount reduction, but he stopped short of providing a precise number, noting that the company’s internal assessments are still ongoing. The emphasis, according to Sicilia, is on the methodology rather than the headline number.",
+            "Oracle’s leadership frames any reduction as a “business decision.” Sicilia said the first question posed to senior managers is whether existing staff can be redeployed into emerging roles. Only when that answer is negative does the company move forward with layoffs, positioning the cuts as a necessary step to preserve profitability."
+          ]
+        },
+        {
+          "id": "retraining-first-policy",
+          "heading": "Retraining First: Oracle’s Internal Workforce Assessment Policy",
+          "paragraphs": [
+            "Retraining is the cornerstone of Oracle’s workforce policy. Sicilia described a formal evaluation that asks, “Do we have people that we can retrain for those roles?” If the answer is affirmative, employees are offered targeted upskilling programs aligned with the company’s AI‑driven product roadmap.",
+            "When the skill gap cannot be bridged through internal training, the decision shifts to a cost‑benefit analysis. Sicilia explained that in such cases, the layoff becomes a “business decision” rather than a punitive measure, underscoring the company’s intent to retain talent wherever feasible."
+          ]
+        },
+        {
+          "id": "acquisitions-management-bloat",
+          "heading": "Beyond Artificial Intelligence: Acquisitions and Management Bloat",
+          "paragraphs": [
+            "AI is only one piece of the restructuring puzzle. Sicilia pointed out that Oracle’s growth through acquisitions has created overlapping management structures and duplicated functions.",
+            "The company is now pruning those layers to streamline decision‑making and reduce overhead. Sicilia said the “pre‑AI phase” of the restructuring focuses on eliminating positions that originated from past deals but no longer add strategic value, a move that mirrors similar post‑merger integration efforts across the tech sector."
+          ]
+        },
+        {
+          "id": "geographic-roi-reassessment",
+          "heading": "Geographic Re‑Evaluation and International ROI Metrics",
+          "paragraphs": [
+            "Geographic performance also informs the headcount review. Sicilia noted that Oracle is examining operations in countries where the return on investment “no longer adds up,” signaling potential exits or downsizing in those markets.",
+            "By aligning staffing levels with regional profitability, Oracle aims to concentrate resources on areas that deliver stronger returns while maintaining a leaner global footprint."
+          ]
+        }
+      ]
+    },
     {
       "slug": "bharatpe-secures-final-rbi-payment-aggregator-authorisation-what-it-means-2026-12-23",
       "category_slug": "business-finance",

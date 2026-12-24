@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-24T07:39:40Z",
+  "generated_at": "2026-12-24T19:39:34Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 124,
-  "headline": "Markets and banking desks react to falling precious metals, repo rate pressures, and landmark Supreme Court retiree pension revisions.",
+  "total_articles": 126,
+  "headline": "RBI Repo Rate Climbs to 6.00% Amid Inflation Pressures as Precious Metals Drop 2% to 5% and Supreme Court Directs Pension Revisions",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+75 bps"
+      "delta": "+25 bps"
+    },
+    {
+      "label": "MCX Gold Drop",
+      "value": "2.00%",
+      "delta": "-2% weekly"
     },
     {
       "label": "Home Loan Rates",
@@ -18,31 +23,26 @@
     {
       "label": "Muthoot Bond Yield",
       "value": "9.10%",
-      "delta": "Annual YTM"
-    },
-    {
-      "label": "ITAT Cash Relief",
-      "value": "₹6.53 Lakh",
-      "delta": "Section 69A"
+      "delta": "Annual"
     }
   ],
   "key_takeaways": [
     {
-      "title": "Supreme Court Orders Banks to Revise Pension Rates Using RBI Formula",
-      "summary": "Retired bank employees will receive an upward revision in their monthly pension payouts and potential arrears as banks implement the mandated Supreme Court formula.",
-      "desk": "Tax & Wealth Desk",
+      "title": "RBI Repo Rate Hike to 6.00% Elevates Borrowing Costs",
+      "summary": "The RBI raised the repo rate to 6.00% amid persistent inflation pressures, prompting Indian banks to face deposit funding squeezes and driving up home loan rates.",
+      "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Precious Metals Plunge as US Fed Rate Hike Signals Strengthen Dollar",
-      "summary": "MCX gold dropped 2% and silver plunged over 5% following rate hike signals, increasing near-term volatility and opportunity costs for retail investors holding bullion.",
+      "title": "Precious Metals Plunge on Stronger Dollar and Fed Signals",
+      "summary": "MCX gold dropped 2% and silver plummeted over 5% due to US Federal Reserve rate hike signals and a stronger dollar, impacting retail borrowing limits on gold loans.",
       "desk": "Markets Desk",
       "sentiment": "Bearish"
     },
     {
-      "title": "BharatPe Secures Final RBI Payment Aggregator Authorisation",
-      "summary": "BharatPe has successfully obtained final RBI authorization to operate as an offline and online payment aggregator, strengthening compliance standards for merchants.",
-      "desk": "Tools Desk",
+      "title": "Supreme Court Mandates Pension Formula Revision for Retirees",
+      "summary": "The Supreme Court directed banks to revise pension calculations using the official RBI staff formula, leading to enhanced payouts and positive cash flows for retirees.",
+      "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
     }
   ]

@@ -4,11 +4,127 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-21T07:32:29Z",
-  "generated_at": "2026-12-21T07:32:29Z",
+  "updated_at": "2026-12-24T19:39:34Z",
+  "generated_at": "2026-12-24T19:39:34Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 13,
+  "article_count": 14,
   "articles": [
+    {
+      "slug": "the-end-of-cheap-deposits-why-indian-banks-face-a-2026-12-25",
+      "category_slug": "banking",
+      "edition": "Morning, 25 Dec 2026",
+      "headline": "The End of Cheap Deposits: Why Indian Banks Face a Margin Squeeze in 2027",
+      "meta_title": "Bank Margin Squeeze: Deposit Rates & Funding Pressures",
+      "meta_description": "Funding pressures intensified toward the end of 2026 and are projected to persist well into 2027.",
+      "primary_keyword": "bank margin squeeze deposit rates 2027",
+      "source_name": "Banking",
+      "source_url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/banks-face-margin-squeeze-as-cheap-deposit-era-ends/articleshow/137025506.cms",
+      "additional_sources": [
+        {
+          "name": "The Economic Times",
+          "url": "https://m.economictimes.com/industry/banking/finance/banking/banks-face-margin-squeeze-as-cheap-deposit-era-ends/articleshow/137025506.cms"
+        }
+      ],
+      "published_at": "2026-12-24T18:29:46Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Funding pressures intensified toward the end of 2026 and are projected to persist well into 2027.",
+        "Low-cost CASA deposits dropped to 34.4% in September 2026 from 44.8% in March 2022.",
+        "Major and small finance banks have raised deposit rates following recent RBI monetary actions."
+      ],
+      "intro": "The Indian banking sector is navigating a critical transitional phase as funding pressures that sharpened toward the end of 2026 are expected to persist well into 2027. Even as credit demand and lending remain robust, lenders face an intensifying margin squeeze. For much of the past decade, financial institutions enjoyed abundant liquidity driven by demonetisation, pandemic-era low interest rates, and loose market conditions. That era has officially ended, forcing banks to fundamentally alter their funding strategies and compensate depositors with significantly higher rates.",
+      "sections": [
+        {
+          "id": "structural-drivers-behind-the-shift-in-bank-funding",
+          "heading": "Structural Drivers Behind the Shift in Bank Funding",
+          "paragraphs": [
+            "According to industry experts, the current funding squeeze is not a temporary anomaly but the result of deep macroeconomic shifts. Gopal Tripathi, head of treasury and capital markets at Jana Small Finance Bank, points to three primary structural catalysts reshaping the banking landscape: the increasing financialisation of savings, structural adjustments in the interest rate cycle, and declining household savings.",
+            "Over recent years, rising consumption demand among young earners has notably reduced traditional household savings rates. Simultaneously, retail investors are channeling funds directly into capital markets, mutual funds, and alternate assets rather than keeping capital idle in low-yielding bank accounts. These combined pressures mean that lenders can no longer rely on the effortless, low-cost capital inflows that characterized the previous economic cycle."
+          ],
+          "bullets": [
+            "Increasing financialisation of household savings across India.",
+            "Structural changes in the prevailing interest rate cycle.",
+            "Declining household savings driven by consumption demand among younger earners."
+          ]
+        },
+        {
+          "id": "the-collapse-of-casa-and-the-rise-of-high-cost-term-deposits",
+          "heading": "The Collapse of CASA and the Rise of High-Cost Term Deposits",
+          "paragraphs": [
+            "The quantitative shift in bank balance sheets highlights the urgency of the current funding environment. Latest Reserve Bank of India data reveals a sharp contraction in low-cost Current Account and Savings Account (CASA) deposits, which fell to 34.4% in September 2026. This represents a significant decline from 44.8% in March 2022, a period when pandemic-era liquidity had heavily inflated savings balances across the financial system.",
+            "To offset declining CASA shares, banks have turned aggressively toward term deposits. Data indicates that term deposits, which carry considerably higher interest rates, grew by 19.2% year-on-year. This rapid expansion reflects a structural reliance on costlier funding instruments to maintain adequate liquidity buffers against steady credit growth."
+          ],
+          "table": {
+            "headers": [
+              "Deposit Metric",
+              "March 2022 Benchmark",
+              "September 2026 Data",
+              "Trend Direction"
+            ],
+            "rows": [
+              [
+                "CASA Deposit Share",
+                "44.8%",
+                "34.4%",
+                "Significant Decline"
+              ],
+              [
+                "Term Deposit Growth",
+                "Baseline",
+                "19.2% YoY",
+                "Strong Upward Growth"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "how-rbi-rate-hikes-triggered-competitive-deposit-re-pricing",
+          "heading": "How RBI Rate Hikes Triggered Competitive Deposit Re-Pricing",
+          "paragraphs": [
+            "Following the Reserve Bank of India rate hike implemented earlier this month, commercial lenders across the spectrum have aggressively revised their deposit offerings. The policy action served as an immediate catalyst, accelerating deposit re-pricing competition as institutions vie for scarce retail capital.",
+            "Public sector and large private sector lenders have introduced targeted high-yield retail products to attract hesitant savers. State Bank of India now offers up to 6.75% on its special 777-day fixed deposit program. Meanwhile, leading private institutions such as HDFC Bank and ICICI Bank provide up to 6.90% on deposits featuring maturities between two and three years. Smaller specialized institutions have pushed yields even higher, with several small finance banks offering returns exceeding 8% on select maturities."
+          ],
+          "table": {
+            "headers": [
+              "Banking Institution",
+              "Selected Deposit Offering",
+              "Maximum Interest Rate"
+            ],
+            "rows": [
+              [
+                "State Bank of India (SBI)",
+                "Special 777-Day Fixed Deposit",
+                "Up to 6.75%"
+              ],
+              [
+                "HDFC Bank & ICICI Bank",
+                "2-to-3 Year Maturities",
+                "Up to 6.90%"
+              ],
+              [
+                "Small Finance Banks",
+                "Select Tenures",
+                "Exceeding 8.00%"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "navigating-margin-pressures-amid-persistent-lending-demand",
+          "heading": "Navigating Margin Pressures Amid Persistent Lending Demand",
+          "paragraphs": [
+            "As the industry looks ahead, the core operational challenge for lenders is balancing expensive deposit liabilities with ongoing credit expansion. While credit demand remains strong across retail and corporate segments, the rising cost of funds directly pressures Net Interest Margins (NIMs).",
+            "Treasury desks must carefully manage asset-liability mismatches as the high-cost deposit era solidifies. Lenders can no longer depend on cheap liability franchises to absorb monetary tightening. Maintaining profitability through 2027 will require disciplined loan pricing, strategic deposit mobilization, and precise duration management to protect balance sheet health against ongoing macroeconomic headwinds."
+          ],
+          "bullets": [
+            "Persistent funding pressures expected to extend well into 2027.",
+            "Strong underlying credit demand colliding with costlier liability structures.",
+            "Critical need for disciplined loan pricing to protect net interest margins."
+          ]
+        }
+      ]
+    },
     {
       "slug": "why-grain-based-ethanol-makers-are-worried-about-india-s-2026-12-21",
       "category_slug": "banking",
