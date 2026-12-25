@@ -4,11 +4,85 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-24T07:39:40Z",
-  "generated_at": "2026-12-24T07:39:40Z",
+  "updated_at": "2026-12-25T19:24:55Z",
+  "generated_at": "2026-12-25T19:24:55Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 18,
+  "article_count": 19,
   "articles": [
+    {
+      "slug": "michael-burry-s-broadcom-investment-marks-a-strategic-shift-in-2026-12-26",
+      "category_slug": "stock-market",
+      "edition": "Morning, 26 Dec 2026",
+      "headline": "Michael Burry’s Broadcom Investment Marks a Strategic Shift in the AI Boom",
+      "meta_title": "Michael Burry Buys Broadcom: A New Bet on Post-Nvidia Chips",
+      "meta_description": "Famous investor Michael Burry revealed in a Substack post that he bought Broadcom shares, signaling a notable shift in his approach to the AI sector.",
+      "primary_keyword": "Michael Burry Broadcom stock",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/big-short-investor-michael-burry-is-buying-broadcom-betting-it-will-thrive-as-nvidias-ai-dominance-fades-11798211420574.html",
+      "published_at": "2026-12-25T15:33:47Z",
+      "sentiment": "Bullish",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Famous investor Michael Burry revealed in a Substack post that he bought Broadcom shares, signaling a notable shift in his approach to the AI sector.",
+        "Burry described Broadcom as entering a revenue hypergrowth phase and noted he decided to buy this consolidation period.",
+        "The investment is rooted in the belief that the next phase of AI expansion will create opportunities in custom silicon beyond Nvidia's dominance."
+      ],
+      "intro": "Michael Burry, the investor who gained fame for predicting the 2008 financial crisis, is placing a new bet on the artificial intelligence boom, this time backing Broadcom as he expects the chipmaker to benefit from a possible shift away from Nvidia's dominance. Burry, known for his sceptical stance on the AI rally, revealed that he had bought Broadcom shares, arguing that the company was entering a period of rapid revenue growth. His investment marks a notable shift in his approach to the sector, even as he continues to question the valuations of several prominent AI companies.",
+      "sections": [
+        {
+          "id": "decoding-the-thesis-why-the-2008-crisis-prophet-chose-broadcom",
+          "heading": "Decoding the Thesis: Why the 2008 Crisis Prophet Chose Broadcom",
+          "paragraphs": [
+            "Michael Burry's latest investment is defined by specific market timing and valuation assessment. Rather than chasing high-flying market momentum across the broader artificial intelligence sector, Burry targeted a specific semiconductor player experiencing consolidation.",
+            "In a public Substack post released on Thursday, Burry detailed his reasoning for taking a stake in the company. His announcement provides clear insight into how he evaluates growth phases within cyclical technology markets."
+          ],
+          "bullets": [
+            "Broadcom is entering what Burry explicitly described as a revenue hypergrowth phase.",
+            "The investor decided to buy shares during the current market consolidation.",
+            "The move contrasts with his ongoing skepticism regarding the elevated valuations of several other prominent AI companies."
+          ]
+        },
+        {
+          "id": "custom-silicon-vs-dominance-the-shift-beyond-nvidia",
+          "heading": "Custom Silicon vs. Dominance: The Shift Beyond Nvidia",
+          "paragraphs": [
+            "Nvidia has long commanded the artificial intelligence chip market, establishing near-total dominance over standard hardware supply chains. However, enterprise priorities are beginning to evolve as major technology firms evaluate their long-term infrastructure expenditures.",
+            "Broadcom operates on a distinct business model by developing custom chips for major technology companies. This specialized capability allows large enterprises to build processors specifically tailored to their unique computing needs rather than relying entirely on off-the-shelf components."
+          ],
+          "bullets": [
+            "Major technology firms are actively looking for alternatives to diversify their AI infrastructure.",
+            "Broadcom's focus on custom application-specific integrated circuits positions it uniquely against general-purpose market leaders.",
+            "Enterprise demand for dedicated processing units creates pathways for alternative semiconductor manufacturers to capture significant market share."
+          ]
+        },
+        {
+          "id": "market-dynamics-and-the-next-phase-of-ai-expansion",
+          "heading": "Market Dynamics and the Next Phase of AI Expansion",
+          "paragraphs": [
+            "The broader artificial intelligence landscape is undergoing a structural evolution. As initial enterprise infrastructure spending matures, industry development is projected to shift toward more specialized operational models.",
+            "Burry's investment thesis rests on the premise that future industry expansion will not be concentrated solely in a single hardware ecosystem. Instead, the market is opening up to diversified approaches as organizations scale their computational capabilities."
+          ],
+          "bullets": [
+            "AI development is gradually moving toward more localized applications.",
+            "Smaller language models and specialized workloads require different hardware configurations than massive foundational training clusters.",
+            "This structural transition is expected to benefit specialized chip developers as enterprise spending broadens."
+          ]
+        },
+        {
+          "id": "strategic-implications-of-burrys-portfolio-recalibration",
+          "heading": "Strategic Implications of Burry's Portfolio Recalibration",
+          "paragraphs": [
+            "Michael Burry's decision to take a long position in Broadcom illustrates a nuanced strategy toward semiconductor equities. While maintaining caution regarding sector-wide exuberance, his purchase highlights how selective value identification can occur inside high-growth industries.",
+            "As large technology firms continue to refine their capital allocation strategies for hardware procurement, market observers will closely monitor whether custom silicon providers achieve the hypergrowth trajectory anticipated by prominent investors."
+          ],
+          "bullets": [
+            "Balances ongoing valuation skepticism with targeted investments in operational growth.",
+            "Emphasizes the importance of custom chip development in enterprise spending strategies.",
+            "Reflects changing dynamics in how institutional investors approach semiconductor diversification."
+          ]
+        }
+      ]
+    },
     {
       "slug": "muthoot-fincorp-bond-issue-9-10-annual-yield-terms-and-2026-12-24",
       "category_slug": "stock-market",

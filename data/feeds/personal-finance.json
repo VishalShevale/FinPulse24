@@ -4,11 +4,91 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-24T07:39:40Z",
-  "generated_at": "2026-12-24T07:39:40Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
-  "article_count": 15,
+  "updated_at": "2026-12-25T19:24:55Z",
+  "generated_at": "2026-12-25T19:24:55Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 16,
   "articles": [
+    {
+      "slug": "rbi-consolidates-digital-payment-rules-what-the-2026-framework-means-2026-12-26",
+      "category_slug": "personal-finance",
+      "edition": "Morning, 26 Dec 2026",
+      "headline": "RBI Consolidates Digital Payment Rules: What the 2026 Framework Means for You",
+      "meta_title": "RBI Digital Payment Framework 2026: Limits & Rules",
+      "meta_description": "The Reserve Bank of India has merged 10 existing circulars into the Payment Systems – Miscellaneous Directions, 2026.",
+      "primary_keyword": "RBI digital payment framework 2026",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/fraud-prevention-rbi-brings-10-digital-payment-circulars-under-one-regulatory-framework-fastag-upi-qr-codes-covered-11798213898650.html",
+      "published_at": "2026-12-25T17:17:53Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "The Reserve Bank of India has merged 10 existing circulars into the Payment Systems – Miscellaneous Directions, 2026.",
+        "Individual offline transactions are now capped at ₹500, with a total instrument limit of ₹2,000 at any given time.",
+        "The new rules mandate enhanced security, fraud reporting protocols, and improved accessibility for disabled users."
+      ],
+      "intro": "The Reserve Bank of India (RBI) has consolidated 10 existing circulars and guidelines governing digital payment systems into a single regulatory framework. Effective immediately, the Payment Systems – Miscellaneous Directions, 2026, aims to simplify compliance requirements while strengthening the overall security, accessibility, and efficiency of India's payment infrastructure. For everyday consumers, navigating digital transactions requires an understanding of how these unified rules affect daily usage, from standard transaction caps to updated fraud reporting protocols.",
+      "sections": [
+        {
+          "id": "whats-inside-the-new-rbi-consolidated-framework",
+          "heading": "What's Inside the New RBI Consolidated Framework?",
+          "paragraphs": [
+            "By bringing multiple regulatory guidelines under a single umbrella, the central bank seeks to eliminate ambiguity for payment system operators and consumers alike. The revised directions cover several critical aspects of digital payments that dictate how modern transactions are processed across the country.",
+            "The newly consolidated regulatory framework spans a wide variety of everyday financial mechanisms, ensuring uniform compliance and standardized consumer protection across different digital touchpoints."
+          ],
+          "bullets": [
+            "Transaction limits for offline payments and UPI Lite",
+            "Credit facilities integration through UPI networks",
+            "FASTag interoperability standards across providers",
+            "QR code standardization for retail consistency",
+            "Streamlined fraud reporting and enhanced customer protection"
+          ]
+        },
+        {
+          "id": "revised-transaction-limits-for-offline-payments-and-upi-lite",
+          "heading": "Revised Transaction Limits for Offline Payments and UPI Lite",
+          "paragraphs": [
+            "A central focus of the 2026 directions is the formalization of transaction caps for small-value and offline transactions. These limits are designed to balance user convenience with financial safety, ensuring that low-value purchases can proceed rapidly without compromising account security.",
+            "The central bank has explicitly detailed the operational limits for instruments utilizing offline capabilities and UPI Lite, which allows users to complete small-value digital payments without entering their UPI PIN for every single transaction."
+          ],
+          "table": {
+            "headers": [
+              "Payment Mode",
+              "Individual Transaction Cap",
+              "Overall Balance / Instrument Limit"
+            ],
+            "rows": [
+              [
+                "Offline Payment",
+                "₹500 maximum",
+                "₹2,000 total value at any given time"
+              ],
+              [
+                "UPI Lite",
+                "₹1,000 maximum",
+                "Subject to overall wallet balance rules"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "strengthening-security-accessibility-and-fraud-prevention",
+          "heading": "Strengthening Security, Accessibility, and Fraud Prevention",
+          "paragraphs": [
+            "Beyond monetary transaction caps, the consolidated framework introduces rigorous requirements aimed at consumer protection and financial inclusion. Security protocols have been tightened to address emerging vulnerabilities across digital channels.",
+            "Crucially, the central bank has introduced mandates designed to improve access to digital payment services for persons with disabilities. Additionally, the framework strengthens the verification process for Aadhaar-enabled Payment System (AePS) operators to minimize operational fraud risks and safeguard user identities."
+          ]
+        },
+        {
+          "id": "how-everyday-users-and-digital-ecosystems-are-impacted",
+          "heading": "How Everyday Users and Digital Ecosystems Are Impacted",
+          "paragraphs": [
+            "Because the Payment Systems – Miscellaneous Directions, 2026, came into effect immediately upon issuance, financial institutions, payment gateways, and everyday consumers must adapt quickly to the streamlined guidelines. The unification of these rules provides a clearer legal foundation for digital wallet safety and transaction dispute resolution.",
+            "For retail users, understanding these baseline thresholds ensures smoother day-to-day transactions when utilizing QR codes, FASTag systems, and PIN-less modes like UPI Lite. As financial ecosystems continue to evolve, this regulatory consolidation sets a dependable benchmark for secure, accessible digital commerce in India."
+          ]
+        }
+      ]
+    },
     {
       "slug": "itat-relief-on-cash-deposits-why-redeposited-withdrawals-escaped-tax-2026-12-24",
       "category_slug": "personal-finance",
