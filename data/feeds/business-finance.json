@@ -4,11 +4,126 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
-  "updated_at": "2026-12-24T19:39:34Z",
-  "generated_at": "2026-12-24T19:39:34Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
-  "article_count": 15,
+  "updated_at": "2026-12-25T07:51:04Z",
+  "generated_at": "2026-12-25T07:51:04Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 16,
   "articles": [
+    {
+      "slug": "trump-accounts-and-free-anthropic-shares-who-qualifies-for-the-2026-12-25",
+      "category_slug": "business-finance",
+      "edition": "Morning, 25 Dec 2026",
+      "headline": "Trump Accounts and Free Anthropic Shares: Who Qualifies for the Historic AI Stock Donation?",
+      "meta_title": "Trump Accounts & Anthropic Shares: Eligibility & Facts",
+      "meta_description": "Anthropic co-founder Tom Brown and his wife Michelle are donating nearly 20 million personal shares, representing about 8% of Brown's post-IPO holdings.",
+      "primary_keyword": "Trump Accounts Anthropic shares",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/companies/news/does-your-child-qualify-for-free-anthropic-share-check-trump-account-eligibility-birth-years-and-1-000-federal-grant-11798171723611.html",
+      "published_at": "2026-12-25T04:15:37Z",
+      "sentiment": "Actionable",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Anthropic co-founder Tom Brown and his wife Michelle are donating nearly 20 million personal shares, representing about 8% of Brown's post-IPO holdings.",
+        "Eligible children born between 2022 and 2026 receive the shares through Trump Accounts created by the US Treasury.",
+        "Eligibility for the Anthropic stock pledge differs from the $1,000 federal government contribution depending on the child's exact birth year."
+      ],
+      "intro": "Millions of children in the United States could soon become shareholders in artificial intelligence company Anthropic following a major stock donation announced by co-founder Tom Brown and his wife, Michelle. The couple has committed to donating nearly 20 million shares from their personal holdings, representing around 8 percent of Brown's equity after the company's initial public offering in November. Because Anthropic began trading on Nasdaq under the ticker symbol ANT on November 19, this unique transfer marks a landmark event in corporate philanthropy and retail youth wealth distribution. However, not every American child qualifies for a free share. Distribution is managed through Trump Accounts, and strict criteria govern who receives the stock versus the federal government's $1,000 financial contribution.",
+      "sections": [
+        {
+          "id": "the-tom-brown-anthropic-stock-pledge-explained",
+          "heading": "The Tom Brown Anthropic Stock Pledge Explained",
+          "paragraphs": [
+            "The historic stock donation stems directly from the personal holdings of Anthropic co-founder Tom Brown and his wife Michelle. Rather than utilizing corporate treasury reserves, the couple is parting with nearly 20 million personal shares. This volume accounts for roughly 8 percent of Brown's total holdings following Anthropic's high-profile market debut.",
+            "Anthropic officially went public on Nasdaq under the symbol ANT on November 19. According to Reese Legacy Capital, which outlines the parameters of the distribution, the donated shares are channeled directly to young Americans through government-established savings vehicles known as Trump Accounts. This mechanism bypasses standard brokerage transfer hurdles for minors by utilizing automated account structures.",
+            "While corporate stock donations to the public are exceedingly rare on this scale, the move highlights a growing trend among tech entrepreneurs to tie youth asset accumulation directly to foundational technological shifts. Financial analysts tracking the offering note that the long-term value of these shares will depend heavily on Anthropic's market performance on Nasdaq following its initial trading period."
+          ],
+          "table": {
+            "headers": [
+              "Metric",
+              "Detail"
+            ],
+            "rows": [
+              [
+                "Donors",
+                "Tom Brown and Michelle Brown"
+              ],
+              [
+                "Asset Donated",
+                "Nearly 20 million personal Anthropic shares"
+              ],
+              [
+                "Percentage of Holdings",
+                "Approximately 8% of post-IPO equity"
+              ],
+              [
+                "Stock Ticker",
+                "ANT (Nasdaq)"
+              ],
+              [
+                "Listing Date",
+                "November 19"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "birth-year-eligibility-who-gets-the-anthropic-shares",
+          "heading": "Birth Year Eligibility: Who Gets the Anthropic Shares?",
+          "paragraphs": [
+            "Determining eligibility for the Anthropic share distribution requires examining strict demographic cutoffs established by Reese Legacy Capital. The donation does not cover all minors nationwide; instead, it targets specific birth cohorts to manage the massive influx of equity transfers.",
+            "The US Treasury automatically created accounts for eligible children on October 1. To qualify for these accounts, children needed valid Social Security numbers and had to be under 18 years of age at the time of creation. However, qualification for the stock donation itself carries an even tighter demographic window.",
+            "Children born between 2022 and 2026, inclusive, are covered by the Anthropic pledge. Minors born outside this specific five-year window do not receive the co-founders' stock donation, meaning parents must carefully verify birth records against the official Treasury and Reese Legacy Capital guidelines to confirm participation."
+          ],
+          "bullets": [
+            "Must have a valid Social Security number and be under 18.",
+            "Accounts automatically created by the US Treasury on October 1.",
+            "Stock distribution strictly covers children born between 2022 and 2026 inclusive."
+          ]
+        },
+        {
+          "id": "anthropic-shares-vs-the-1000-federal-grant",
+          "heading": "Anthropic Shares vs. the $1,000 Federal Grant",
+          "paragraphs": [
+            "A common point of confusion for families is the distinction between the Anthropic stock donation and the federal government's separate $1,000 financial contribution tied to Trump Accounts. While both benefit eligible youth, their eligibility rules and birth year requirements differ significantly.",
+            "For instance, children born between 2022 and 2024 are covered by the Anthropic stock pledge but do not qualify for the $1,000 government contribution. Conversely, children born in 2027 and 2028 do not receive Anthropic shares but qualify for the government money instead. A specific overlap occurs for children born in 2025 and 2026, who are uniquely positioned to receive both benefits.",
+            "Furthermore, securing the federal contribution involves additional administrative steps beyond automatic account creation. The federal grant requires verified US citizenship, a successfully claimed account, and a formal request submitted through the appropriate channels."
+          ],
+          "table": {
+            "headers": [
+              "Birth Years",
+              "Anthropic Shares",
+              "Federal $1,000 Grant"
+            ],
+            "rows": [
+              [
+                "2022–2024",
+                "Eligible",
+                "Not Eligible"
+              ],
+              [
+                "2025–2026",
+                "Eligible",
+                "Eligible"
+              ],
+              [
+                "2027–2028",
+                "Not Eligible",
+                "Eligible"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "broader-context-and-corporate-gifting-trends",
+          "heading": "Broader Context and Corporate Gifting Trends",
+          "paragraphs": [
+            "The integration of private stock pledges into automated US Treasury accounts represents a novel evolution in personal finance and youth asset building. As artificial intelligence firms scale rapidly in public markets, founders are increasingly seeking structured avenues to distribute equity beyond traditional venture capital and employee stock option pools.",
+            "Industry observers note that the Anthropic distribution shares conceptual similarities with other high-profile corporate gifting initiatives, such as promises made by companies like SpaceX regarding active employee and youth allocations. However, the operational execution via Trump Accounts sets a distinct precedent for government-facilitated equity distribution.",
+            "For families navigating these unfolding financial policies, staying informed through verified resources like FinPulse24 is essential. Understanding the precise interplay between private philanthropic pledges and federal program rules ensures that parents can accurately track and claim every benefit for which their children qualify."
+          ]
+        }
+      ]
+    },
     {
       "slug": "oracle-layoffs-explained-ai-retraining-and-restructuring-insights-2026-12-25",
       "category_slug": "business-finance",

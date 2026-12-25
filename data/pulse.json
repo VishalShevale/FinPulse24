@@ -1,19 +1,14 @@
 {
-  "generated_at": "2026-12-24T19:39:34Z",
+  "generated_at": "2026-12-25T07:51:04Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 126,
-  "headline": "RBI Repo Rate Climbs to 6.00% Amid Inflation Pressures as Precious Metals Drop 2% to 5% and Supreme Court Directs Pension Revisions",
+  "total_articles": 128,
+  "headline": "RBI Repo Rate Reaches 6.00% Amid Inflation Pressures as Supreme Court Directs Banks to Revise Pension Rates for Retirees",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+25 bps"
-    },
-    {
-      "label": "MCX Gold Drop",
-      "value": "2.00%",
-      "delta": "-2% weekly"
+      "delta": "+25 bps · Latest MPC"
     },
     {
       "label": "Home Loan Rates",
@@ -21,29 +16,34 @@
       "delta": "Steady"
     },
     {
-      "label": "Muthoot Bond Yield",
-      "value": "9.10%",
-      "delta": "Annual"
+      "label": "MCX Gold Drop",
+      "value": "~2%",
+      "delta": "Weekly"
+    },
+    {
+      "label": "ITAT Cash Relief",
+      "value": "₹6.53 Lakh",
+      "delta": "Section 69A"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Hike to 6.00% Elevates Borrowing Costs",
-      "summary": "The RBI raised the repo rate to 6.00% amid persistent inflation pressures, prompting Indian banks to face deposit funding squeezes and driving up home loan rates.",
+      "title": "RBI Repo Rate Hike to 6.00% Pressures Borrowers",
+      "summary": "The central bank enacted a cumulative 75 basis point repo rate hike bringing the benchmark to 6.00% to combat persistent inflation pressures. Borrowers should prepare for higher interest payments on retail loans as lenders pass on these costs.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Precious Metals Plunge on Stronger Dollar and Fed Signals",
-      "summary": "MCX gold dropped 2% and silver plummeted over 5% due to US Federal Reserve rate hike signals and a stronger dollar, impacting retail borrowing limits on gold loans.",
-      "desk": "Markets Desk",
-      "sentiment": "Bearish"
+      "title": "Supreme Court Mandates Bank Pension Revision Using RBI Formula",
+      "summary": "In a major victory for bank retirees, the Supreme Court directed institutions to recalculate pensions using the official RBI staff formula. Beneficiaries can expect higher payouts and prospective arrears once implementation completes.",
+      "desk": "Tax & Wealth Desk",
+      "sentiment": "Bullish"
     },
     {
-      "title": "Supreme Court Mandates Pension Formula Revision for Retirees",
-      "summary": "The Supreme Court directed banks to revise pension calculations using the official RBI staff formula, leading to enhanced payouts and positive cash flows for retirees.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Policy Shift"
+      "title": "Precious Metals Slide as Global Yields Strengthen US Dollar",
+      "summary": "MCX gold fell roughly 2% while silver plunged over 5% on strong US Federal Reserve rate hike signals and a resurgent dollar. Retail investors should brace for near-term volatility and reassess safe-haven allocations.",
+      "desk": "Markets Desk",
+      "sentiment": "Bearish"
     }
   ]
 }

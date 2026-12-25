@@ -4,11 +4,110 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-24T19:39:34Z",
-  "generated_at": "2026-12-24T19:39:34Z",
+  "updated_at": "2026-12-25T07:51:04Z",
+  "generated_at": "2026-12-25T07:51:04Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 14,
+  "article_count": 15,
   "articles": [
+    {
+      "slug": "rbi-rules-changing-from-january-1-2027-what-bank-customers-2026-12-25",
+      "category_slug": "banking",
+      "edition": "Morning, 25 Dec 2026",
+      "headline": "RBI Rules Changing From January 1, 2027: What Bank Customers Need to Know",
+      "meta_title": "RBI Rules 2027: ATM Limits, SMS Alerts & Fraud Switch",
+      "meta_description": "Mandatory SMS alerts now apply specifically to transactions of Rs 500 or more, prompting major lenders like HDFC, SBI, and ICICI to advise email profile updates.",
+      "primary_keyword": "RBI new rules January 1 2027",
+      "source_name": "The Daily Jagran",
+      "source_url": "https://www.thedailyjagran.com/business/rbi-rules-changing-from-january-1-2027-key-updates-on-atm-limits-digital-fraud-sms-alerts-10341265",
+      "additional_sources": [
+        {
+          "name": "Gadgets 360",
+          "url": "https://www.gadgets360.com/internet/news/no-sms-for-transactions-up-to-rs-500-hdfc-sbi-icici-users-should-update-email-12508711"
+        }
+      ],
+      "published_at": "2026-12-25T06:35:14Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Mandatory SMS alerts now apply specifically to transactions of Rs 500 or more, prompting major lenders like HDFC, SBI, and ICICI to advise email profile updates.",
+        "New structural protections include a dedicated 'Stop Switch' feature to combat digital fraud and revised frameworks for automated payment e-mandates.",
+        "The Reserve Bank of India is consolidating debit and credit card rules while standardizing fixed deposit interest rates across bank branches."
+      ],
+      "intro": "The commencement of a new year on January 1, 2027, brings significant changes in several important banking regulations. Following a series of guidelines issued by the Reserve Bank of India (RBI) throughout 2026, retail customers will encounter updated frameworks governing digital transaction security, bank notification thresholds, automated recurring payments, and automated teller machine usage. While certain provisions take effect directly on January 1, 2027, others are already active or remain proposed for phased implementation. Understanding these adjustments is essential for account holders navigating retail banking across major institutions such as HDFC, State Bank of India, and ICICI Bank. The regulatory shifts aim to bolster consumer protection against digital fraud while streamlining domestic transfers, card frameworks, and fixed deposit structures.",
+      "sections": [
+        {
+          "id": "new-sms-alert-thresholds-and-email-updates",
+          "heading": "New SMS Alert Thresholds and the Push for Email Updates",
+          "paragraphs": [
+            "A notable operational change arriving with the new regulatory framework involves transaction notification thresholds. Under the updated guidelines, mandatory SMS alerts will be triggered specifically for financial transactions amounting to Rs 500 or more. Transactions falling below the Rs 500 threshold may no longer generate real-time text message alerts.",
+            "In response to this threshold adjustment, leading domestic financial institutions including HDFC Bank, State Bank of India (SBI), and ICICI Bank have advised account holders to update their registered email addresses. Maintaining an active and verified email profile ensures that customers continue to receive electronic transaction summaries for micro-payments, preserving complete financial visibility and monitoring capabilities without relying solely on SMS notifications."
+          ],
+          "bullets": [
+            "Mandatory SMS alerts restricted to transactions of Rs 500 or greater.",
+            "Sub-Rs 500 transactions omit SMS alerts, raising reliance on digital statements.",
+            "Major lenders urge prompt email profile updates to secure transaction oversight."
+          ]
+        },
+        {
+          "id": "enhancing-digital-security-with-the-stop-switch-and-fraud-relief",
+          "heading": "Enhancing Digital Security With the 'Stop Switch' and Fraud Relief",
+          "paragraphs": [
+            "As digital banking adoption expands, regulatory bodies are tightening safeguards against unauthorized access and cyber threats. The RBI framework introduces a dedicated 'Stop Switch' feature designed to give account holders immediate control in suspected fraud scenarios. This mechanism allows customers to quickly halt suspicious digital activities, preventing potential financial losses before fraudulent transfers are fully processed.",
+            "Alongside the technical stop-switch tool, the updated guidelines establish standardized relief measures for bank customers impacted by digital fraud. These protocols define clearer institutional responsibilities and recovery paths for victims of unauthorized electronic transactions, reinforcing confidence in digital banking channels across retail networks."
+          ],
+          "bullets": [
+            "Introduction of the 'Stop Switch' tool for rapid fraud intervention.",
+            "Structured customer relief policies for unauthorized digital transactions.",
+            "Proactive measures aimed at mitigating emerging cyber fraud risks."
+          ]
+        },
+        {
+          "id": "streamlining-payments-e-mandates-cards-and-money-transfers",
+          "heading": "Streamlining Payments: E-Mandates, Cards, and Money Transfers",
+          "paragraphs": [
+            "The regulatory update also restructures automated recurring payments and card management systems. New e-mandate rules take effect to govern automated debits and subscription-based payments, providing clearer consumer consent controls and notification timelines for recurring deductions from bank accounts.",
+            "Furthermore, the RBI has consolidated previously distinct debit card and credit card regulations into a unified framework. This harmonization simplifies compliance for issuing banks while establishing consistent consumer rights across plastic and digital payment instruments. Concurrently, unified rules for domestic money transfers streamline peer-to-peer and account-to-account funds movement nationwide."
+          ],
+          "bullets": [
+            "Revised e-mandate protocols for recurring automated payments.",
+            "Consolidation of debit and credit card regulations into one unified framework.",
+            "Standardized operational guidelines for domestic money transfers."
+          ]
+        },
+        {
+          "id": "atm-limits-free-transactions-and-uniform-fixed-deposits",
+          "heading": "ATM Limits, Free Transactions, and Uniform Fixed Deposits",
+          "paragraphs": [
+            "Customer cash management and retail savings products face targeted adjustments under the 2027 guidelines. The regulatory updates introduce refined parameters for ATM withdrawal limits while maintaining structured allocations for free ATM transactions across network providers. These rules govern monthly transaction caps and interchange fee structures for retail users.",
+            "Additionally, the guidelines mandate uniform interest rates on Fixed Deposits (FDs) across all bank branches for respective categories. This consistency ensures that depositors receive standardized returns regardless of their specific branch location. Overall, these measures combine immediate rule changes taking effect on January 1, 2027, with ongoing phased rollouts across the Indian banking sector."
+          ],
+          "table": {
+            "headers": [
+              "Banking Category",
+              "Regulatory Focus",
+              "Implementation Status"
+            ],
+            "rows": [
+              [
+                "ATM Operations",
+                "Updated withdrawal limits and free transaction structures",
+                "Effective January 1, 2027"
+              ],
+              [
+                "Fixed Deposits",
+                "Uniform interest rates across all bank branches",
+                "Active / Phased Rollout"
+              ],
+              [
+                "Card Frameworks",
+                "Consolidation of debit and credit card rules",
+                "Effective January 1, 2027"
+              ]
+            ]
+          }
+        }
+      ]
+    },
     {
       "slug": "the-end-of-cheap-deposits-why-indian-banks-face-a-2026-12-25",
       "category_slug": "banking",
