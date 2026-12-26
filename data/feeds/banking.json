@@ -4,11 +4,71 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-25T07:51:04Z",
-  "generated_at": "2026-12-25T07:51:04Z",
+  "updated_at": "2026-12-26T07:32:57Z",
+  "generated_at": "2026-12-26T07:32:57Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 15,
+  "article_count": 16,
   "articles": [
+    {
+      "slug": "centre-s-proposed-1-trillion-aif-extension-what-banking-and-2026-12-26",
+      "category_slug": "banking",
+      "edition": "Morning, 26 Dec 2026",
+      "headline": "Centre’s Proposed ₹1 Trillion AIF Extension: What Banking and Rural Credit Markets Need to Know",
+      "meta_title": "Centre May Extend ₹1 Trillion AIF Scheme by 5 Years",
+      "meta_description": "The Centre is planning a five-year extension for the ₹1 trillion Agriculture Infrastructure Fund (AIF).",
+      "primary_keyword": "Agriculture Infrastructure Fund extension",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/industry/agriculture/centre-may-extend-1-trillion-farm-infra-fund-by-five-years-11798187610769.html",
+      "published_at": "2026-12-26T00:30:22Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "The Centre is planning a five-year extension for the ₹1 trillion Agriculture Infrastructure Fund (AIF).",
+        "An additional ₹1 trillion will be injected into the scheme's cumulative lending target.",
+        "The official loan-disbursement window extension is expected to be announced in the upcoming Union budget."
+      ],
+      "intro": "The Centre is reportedly planning to extend its flagship ₹1 trillion Agriculture Infrastructure Fund (AIF) by five years, adding another ₹1 trillion to its cumulative lending target. According to sources familiar with the matter, this upcoming policy shift aims to sustain institutional credit flows for agricultural infrastructure following the successful utilization of the scheme's original target. As commercial banks, regional rural lenders, and cooperative institutions prepare for the fiscal year ahead, this proposed budget announcement signals continued government backing for rural capital formation, post-harvest asset creation, and decentralized farm-gate financing frameworks.",
+      "sections": [
+        {
+          "id": "decoding-the-aif-expansion-mechanics-and-financial-targets",
+          "heading": "Decoding the AIF Expansion: Mechanics and Financial Targets",
+          "paragraphs": [
+            "The proposed renewal of the Agriculture Infrastructure Fund introduces significant structural enhancements designed to scale up institutional lending across rural economies. By doubling the overarching financial commitment from ₹1 trillion to ₹2 trillion, policymakers intend to provide long-term debt financing facilities for investments in viable farm-gate projects.",
+            "For institutional lenders, the extension guarantees regulatory and financial continuity, ensuring that interest subvention benefits and credit guarantee supports remain operational. Below are the key parameters defining the proposed fund expansion:"
+          ],
+          "bullets": [
+            "Cumulative Lending Target: Doubled from ₹1 trillion to ₹2 trillion.",
+            "Disbursement Window: Extended by an additional five years.",
+            "Core Beneficiaries: Primary agricultural credit societies, farmer producer organizations, agri-entrepreneurs, and rural banking institutions.",
+            "Financial Backing: Interest subvention and credit guarantee coverage facilitated through institutional banking partnerships."
+          ]
+        },
+        {
+          "id": "why-the-centre-is-scaling-up-the-agriculture-infrastructure-fund",
+          "heading": "Why the Centre Is Scaling Up the Agriculture Infrastructure Fund",
+          "paragraphs": [
+            "The decision to scale up the Agriculture Infrastructure Fund comes as a direct response to robust capital demand across rural sectors. The original scheme successfully crossed its initial ₹1 trillion lending target, proving that institutional mechanisms can effectively channel capital into post-harvest management infrastructure, cold storage units, and modern warehousing facilities.",
+            "Without sustained institutional credit flows, rural agricultural frameworks face persistent bottlenecks in supply chain efficiency and crop realization values. By injecting an additional ₹1 trillion, the administration seeks to address structural deficits in rural storage and processing, mitigating post-harvest losses and supporting long-term agrarian resilience."
+          ]
+        },
+        {
+          "id": "anticipated-union-budget-timeline-and-policy-signals",
+          "heading": "Anticipated Union Budget Timeline and Policy Signals",
+          "paragraphs": [
+            "The formal announcement regarding the five-year loan-disbursement window extension is widely anticipated during the presentation of the upcoming Union budget. Two independent sources familiar with high-level policy deliberations have indicated that administrative preparations are already underway to incorporate the expanded outlay into the fiscal framework.",
+            "For banking desks and financial analysts, the budget serves as the primary policy vehicle for validating long-term rural credit targets. Formalizing the AIF extension within fiscal outlays provides regulatory clarity, allowing commercial and cooperative lenders to align their medium-term capital allocation strategies with national agricultural development goals."
+          ]
+        },
+        {
+          "id": "implications-for-rural-lenders-and-institutional-credit-flows",
+          "heading": "Implications for Rural Lenders and Institutional Credit Flows",
+          "paragraphs": [
+            "The expansion of the Agriculture Infrastructure Fund carries profound implications for banks operating within the rural lending ecosystem. Commercial banks, regional rural banks, and cooperative institutions stand to benefit from a steady pipeline of bankable agricultural term-loan projects backed by government credit guarantees.",
+            "Mitigating asset-liability mismatch risks is a central advantage for lenders participating in the AIF framework. Because the scheme subsidizes interest burdens and secures credit lines for long-gestation infrastructure projects, institutions can safely expand their exposure to rural markets without compromising portfolio quality or increasing non-performing asset vulnerabilities."
+          ]
+        }
+      ]
+    },
     {
       "slug": "rbi-rules-changing-from-january-1-2027-what-bank-customers-2026-12-25",
       "category_slug": "banking",
