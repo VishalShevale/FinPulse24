@@ -4,11 +4,101 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-26T18:16:16Z",
-  "generated_at": "2026-12-26T18:16:16Z",
+  "updated_at": "2026-12-27T07:30:29Z",
+  "generated_at": "2026-12-27T07:30:29Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 17,
+  "article_count": 18,
   "articles": [
+    {
+      "slug": "india-s-real-estate-resilience-2026-market-dynamics-and-2027-2026-12-27",
+      "category_slug": "banking",
+      "edition": "Morning, 27 Dec 2026",
+      "headline": "India's Real Estate Resilience: 2026 Market Dynamics and 2027 Outlook",
+      "meta_title": "India Real Estate 2026: Trends, RBI Rates & 2027 Outlook",
+      "meta_description": "India's property market in 2026 experienced quality-led growth, with heightened demand for luxury housing and larger living spaces.",
+      "primary_keyword": "India real estate market 2026 trends",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/industry/real-estate/real-estate-year-ender-2026-key-trends-that-shaped-the-property-market-what-to-expect-in-2027-forecast-by-experts-11798355564531.html",
+      "published_at": "2026-12-27T07:20:29Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "India's property market in 2026 experienced quality-led growth, with heightened demand for luxury housing and larger living spaces.",
+        "The Reserve Bank of India raised the repo rate by a cumulative 75 basis points in late 2026 to 6%, bringing borrowing costs back into focus.",
+        "Despite monetary tightening and global economic uncertainties, strong domestic demand sustained sector momentum with positive outlooks for 2027."
+      ],
+      "intro": "India’s residential property sector underwent a transformative phase over the past twelve months, defined by a decisive pivot toward quality-led growth, structural shifts in monetary policy, and resilient domestic demand. As developers concentrated on high-value projects, homebuyers navigated a shifting economic landscape marked by evolving preferences for larger living spaces and luxury housing. Simultaneously, macroeconomic adjustments by the central bank reintroduced borrowing costs into active market discussions. This comprehensive explainer evaluates the intersection of consumer behavior, monetary tightening, and market resilience that shaped the Indian property market in 2026, alongside projections for 2027.",
+      "sections": [
+        {
+          "id": "quality-led-growth-and-shifting-buyer-preferences",
+          "heading": "Quality-Led Growth and Shifting Buyer Preferences in 2026",
+          "paragraphs": [
+            "The residential real estate sector across India witnessed a gradual structural shift throughout 2026. Rather than broad-based volume expansion, market activity was propelled by quality-led growth, changing buyer preferences, and an escalating demand for larger living spaces and luxury housing options. Developers actively realigned their portfolios to focus on high-value projects designed to capture this sophisticated segment of buyers.",
+            "Homebuying decisions during the year moved away from purely speculative purchases, with participants evaluating opportunities through rigorous evaluation criteria. Buyers closely examined location potential, physical connectivity, underlying infrastructure, and the projected long-term asset value of properties before committing capital."
+          ],
+          "bullets": [
+            "Shift toward larger living spaces and luxury housing developments",
+            "Developer focus on executing high-value residential projects",
+            "Buyer evaluation driven by location potential and physical connectivity",
+            "Strong emphasis on local infrastructure and long-term asset value"
+          ]
+        },
+        {
+          "id": "macroeconomic-resilience-amid-global-uncertainty",
+          "heading": "Macroeconomic Resilience Amid Global Uncertainty",
+          "paragraphs": [
+            "Despite persistent global economic uncertainties and complex geopolitical challenges throughout 2026, the Indian real estate sector maintained its underlying growth momentum. This performance highlighted the intrinsic strength of domestic demand and demonstrated growing stakeholder confidence in the stability and expansion of India's property market.",
+            "Industry leadership emphasized that domestic market fundamentals remained robust enough to absorb external shocks. Shekhar Patel, President of CREDAI, noted that the sector's ability to withstand international economic headwinds reflects the deep-rooted strength of domestic demand and ongoing confidence among participants navigating the property asset class."
+          ],
+          "table": {
+            "headers": [
+              "Market Factor",
+              "2026 Characteristic",
+              "Market Impact"
+            ],
+            "rows": [
+              [
+                "Global Environment",
+                "Economic uncertainties and geopolitical challenges",
+                "Tested sector resilience without stalling momentum"
+              ],
+              [
+                "Domestic Demand",
+                "Strong domestic purchasing power and confidence",
+                "Acted as the primary anchor for continued residential activity"
+              ],
+              [
+                "Industry Sentiment",
+                "Heightened trust in asset classes",
+                "Maintained steady capital inflows into property developments"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "monetary-policy-shifts-the-rbi-repo-rate-hike",
+          "heading": "Monetary Policy Shifts: The RBI Repo Rate Hike Impact",
+          "paragraphs": [
+            "The monetary policy landscape experienced a notable pivot during the latter half of 2026. The Reserve Bank of India adjusted its monetary stance by increasing the repo rate in both October and December. These consecutive policy actions resulted in a cumulative 75 basis point increase, bringing the benchmark repo rate to 6%.",
+            "These interest rate adjustments effectively brought borrowing costs back into the forefront of financial discussions for prospective homeowners and investors alike. However, despite the higher cost of debt financing, buyers continued to enter the market consistently, demonstrating that broader lifestyle needs and long-term asset accumulation outweighed short-term financing shifts, particularly within active urban segments."
+          ],
+          "bullets": [
+            "RBI increased repo rate by a cumulative 75 basis points",
+            "Policy tightening executed across October and December 2026",
+            "Benchmark repo rate established at 6%",
+            "Borrowing costs re-entered active financial discussions among buyers"
+          ]
+        },
+        {
+          "id": "integrated-urban-development-and-2027-property-forecast",
+          "heading": "Integrated Urban Development and 2027 Property Forecast",
+          "paragraphs": [
+            "Looking ahead toward 2027, industry experts project that the real estate sector is well-positioned to sustain its current growth momentum. The evolving nature of consumer demand, combined with an increasing necessity for integrated urban development, is expected to shape and navigate property trends in the coming year.",
+            "As cities expand and infrastructure projects mature, the demand for cohesive, well-connected urban spaces will remain a primary catalyst. The intersection of disciplined monetary policy, steady domestic capital, and sophisticated buyer expectations will continue to define the trajectory of India's property market throughout 2027."
+          ]
+        }
+      ]
+    },
     {
       "slug": "rbi-weighs-regulatory-relief-for-gold-loan-nbfcs-amid-falling-2026-12-26",
       "category_slug": "banking",

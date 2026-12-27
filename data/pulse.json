@@ -1,47 +1,47 @@
 {
-  "generated_at": "2026-12-26T18:16:16Z",
+  "generated_at": "2026-12-27T07:30:29Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 134,
-  "headline": "RBI Repo Rate Reaches 6.00% Amid Inflation Pressures as Precious Metals Slide 2% to 5% and Supreme Court Mandates Bank Pension Revisions",
+  "total_articles": 136,
+  "headline": "RBI delivers repo rate hike to 6.00% while gold and silver slump on Fed signals, and the Supreme Court mandates pension revisions for bank retirees.",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+25 bps · Latest"
-    },
-    {
-      "label": "MCX Gold Drop",
-      "value": "2.00%",
-      "delta": "Weekly"
-    },
-    {
-      "label": "Silver Plunge",
-      "value": "5.00%",
-      "delta": "Weekly"
+      "delta": "+25 bps · Latest MPC"
     },
     {
       "label": "Home Loan Rates",
-      "value": "8.35%",
-      "delta": "Steady Range"
+      "value": "8.35%–8.85%",
+      "delta": "Steady"
+    },
+    {
+      "label": "MCX Gold Drop",
+      "value": "2%",
+      "delta": "-2% Weekly"
+    },
+    {
+      "label": "Silver Drop",
+      "value": "5%",
+      "delta": "-5% Weekly"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Raised to 6.00% Amid Ongoing Inflationary Pressures",
-      "summary": "The Reserve Bank of India implemented a repo rate hike to 6.00% to combat persistent inflation trends. Borrowers should anticipate higher interest costs across home, auto, and personal loans as commercial lenders pass on the adjustment.",
+      "title": "RBI Implements Repo Rate Hike to 6.00% Amid Persistent Inflation Pressures",
+      "summary": "The central bank raised the repo rate to 6.00% as part of a cumulative tightening cycle, pushing borrowing costs higher. Borrowers across home, auto, and personal loans should expect upward adjustments in interest rates.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Precious Metals Face Strong Selling Pressure Following Fed Signals",
-      "summary": "MCX Gold dropped 2% and silver plunged over 5% as US Federal Reserve rate hike signals boosted the dollar index. Retail investors holding precious metal assets should prepare for near-term volatility and higher opportunity costs.",
-      "desk": "Markets Desk",
+      "title": "Precious Metals Plunge as US Fed Rate Hike Signals Strengthen the US Dollar",
+      "summary": "MCX gold dropped 2% and silver plummeted over 5% on strong US Federal Reserve signals and rising global yields. Retail investors should anticipate near-term volatility and higher opportunity costs in bullion.",
+      "desk": "Macro & Banking Desk",
       "sentiment": "Bearish"
     },
     {
-      "title": "Supreme Court Directs Banks to Align Retiree Pensions with RBI Formula",
-      "summary": "The Supreme Court ordered financial institutions to revise retiree pensions using the standard RBI staff calculation formula. Bank retirees stand to receive enhanced monthly payouts and potential arrears once implemented.",
+      "title": "Supreme Court Orders Banks to Revise Retiree Pension Calculations Using RBI Formula",
+      "summary": "Banks have been directed by the Supreme Court to align retiree pension structures with the official RBI staff formula. Retired bank employees can expect positive revisions in monthly payouts and potential arrears.",
       "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
     }
