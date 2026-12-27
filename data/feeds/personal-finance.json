@@ -4,11 +4,104 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-26T18:16:16Z",
-  "generated_at": "2026-12-26T18:16:16Z",
+  "updated_at": "2026-12-27T18:32:46Z",
+  "generated_at": "2026-12-27T18:32:46Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 18,
+  "article_count": 19,
   "articles": [
+    {
+      "slug": "structuring-your-2027-investment-portfolio-insights-from-institutional-frameworks-2026-12-28",
+      "category_slug": "personal-finance",
+      "edition": "Morning, 28 Dec 2026",
+      "headline": "Structuring Your 2027 Investment Portfolio: Insights From Institutional Frameworks",
+      "meta_title": "2027 Portfolio Allocation: Motilal Oswal Framework",
+      "meta_description": "Motilal Oswal Private Wealth's December 2026 Alpha Strategist report provides a multi-asset allocation framework for 2027.",
+      "primary_keyword": "2027 investment portfolio allocation",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/equity-debt-gold-how-should-you-divide-your-investment-portfolio-in-2027-a-guide-to-asset-allocation-for-invest-11798040443472.html",
+      "published_at": "2026-12-27T17:58:37Z",
+      "sentiment": "Actionable",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Motilal Oswal Private Wealth's December 2026 Alpha Strategist report provides a multi-asset allocation framework for 2027.",
+        "The report advises dividing equity allocations into 60% hybrid and large-cap strategies, 30% mid- and small-cap strategies, and 10% global equities.",
+        "Investors are advised to evaluate debt, alternatives, and commodities separately rather than treating percentages as a universal combined formula."
+      ],
+      "intro": "Planning financial strategies for the upcoming year requires looking past individual asset returns and evaluating how distinct asset classes function collectively. Published in December 2026, the Motilal Oswal Private Wealth Alpha Strategist report offers a multi-asset framework designed to help investors navigate market dynamics. Rather than prescribing a rigid asset split for every participant, the report outlines targeted allocations across equity strategies while providing independent guidance for fixed income, alternatives, and commodities. Understanding these structural guidelines allows retail investors and wealth management clients to align their capital deployment with institutional perspectives on risk, valuation, and market visibility.",
+      "sections": [
+        {
+          "id": "understanding-the-multi-asset-framework-and-asset-separation",
+          "heading": "Understanding the Multi-Asset Framework and Asset Separation",
+          "paragraphs": [
+            "A common pitfall in portfolio management is attempting to apply a single, universal equity-debt-gold formula across diverse investor profiles. The December 2026 Alpha Strategist report explicitly avoids a one-size-fits-all approach. Instead, it establishes discrete allocation guidance for distinct asset categories.",
+            "By treating equity strategies, accrual-oriented fixed income, and commodities as separate buckets, the framework prevents investors from misinterpreting relative percentages as a unified portfolio equation. Gold is positioned specifically as a long-term diversifier, while fixed income follows an accrual-focused mandate. This structural separation gives investors the flexibility to tailor individual segments of their holdings to specific financial horizons without sacrificing overall portfolio resilience."
+          ],
+          "bullets": [
+            "Avoids a single universal portfolio formula for all investors.",
+            "Separates equity guidance from debt, alternative, and commodity allocations.",
+            "Positions gold strictly as a long-term portfolio diversifier."
+          ]
+        },
+        {
+          "id": "breaking-down-the-2027-equity-allocation-strategy",
+          "heading": "Breaking Down the 2027 Equity Allocation Strategy",
+          "paragraphs": [
+            "Within its broader multi-asset framework, the report details an internal percentage breakdown for equity deployment. This structured approach helps investors balance core stability with growth potential across domestic and international markets.",
+            "The core of the equity framework heavily favors established domestic companies while maintaining exposure to high-growth segments and foreign diversification. Below is the exact allocation breakdown recommended by the strategy report:"
+          ],
+          "table": {
+            "headers": [
+              "Equity Strategy Segment",
+              "Allocation Percentage",
+              "Core Focus"
+            ],
+            "rows": [
+              [
+                "Hybrid and Large-Cap Strategies",
+                "60%",
+                "Reasonable valuations and better earnings visibility"
+              ],
+              [
+                "Mid- and Small-Cap Strategies",
+                "30%",
+                "High-growth domestic market participation"
+              ],
+              [
+                "Global Equities",
+                "10%",
+                "International geographic and currency diversification"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "valuation-drivers-and-the-market-outlook-for-equities",
+          "heading": "Valuation Drivers and the Market Outlook for Equities",
+          "paragraphs": [
+            "The heavy weighting toward hybrid and large-cap strategies is driven by specific macroeconomic assessments. Institutional analysts point to reasonable valuations and superior earnings visibility within larger enterprises as key justifications for this defensive yet productive stance.",
+            "Furthermore, the report highlights the anticipated return of foreign investor flows as a vital supporting pillar for large-cap equities. While the near-term outlook for the asset class remains neutral, the long-term perspective is distinctly positive. This dual outlook encourages disciplined asset placement rather than aggressive short-term speculation."
+          ],
+          "bullets": [
+            "Large companies offer better earnings visibility and reasonable valuations.",
+            "Return of foreign investor flows supports large-cap preference.",
+            "Near-term equity outlook is neutral, contrasted by a positive long-term view."
+          ]
+        },
+        {
+          "id": "deployment-tactics-lump-sum-versus-phased-investment",
+          "heading": "Deployment Tactics: Lump-Sum Versus Phased Investment",
+          "paragraphs": [
+            "Execution strategy matters just as much as asset selection when implementing institutional recommendations. The framework addresses capital deployment by favoring lump-sum investments specifically directed into hybrid and large-cap funds.",
+            "For FinPulse24 readers, combining these deployment tactics with accrual-oriented fixed income and gold provides a balanced method for managing risk. As market conditions evolve through 2027, aligning personal risk tolerance with these institutional allocation guidelines ensures that capital remains positioned for both stability and sustainable growth."
+          ],
+          "bullets": [
+            "Favors lump-sum deployment for hybrid and large-cap funds.",
+            "Pairs equity allocation with accrual-oriented fixed income.",
+            "Integrates gold to manage long-term portfolio volatility."
+          ]
+        }
+      ]
+    },
     {
       "slug": "why-loan-repayment-doesn-t-always-end-your-bank-troubles-2026-12-26",
       "category_slug": "personal-finance",

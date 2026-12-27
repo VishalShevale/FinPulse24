@@ -4,11 +4,89 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-25T19:24:55Z",
-  "generated_at": "2026-12-25T19:24:55Z",
+  "updated_at": "2026-12-27T18:32:46Z",
+  "generated_at": "2026-12-27T18:32:46Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 19,
+  "article_count": 20,
   "articles": [
+    {
+      "slug": "how-bulgaria-s-sofix-became-the-world-s-best-performing-2026-12-28",
+      "category_slug": "stock-market",
+      "edition": "Morning, 28 Dec 2026",
+      "headline": "How Bulgaria's SOFIX Became the World's Best-Performing Stock Index in 2026",
+      "meta_title": "Bulgaria SOFIX Index Surges 95%: 2026 Market Explainer",
+      "meta_description": "Bulgaria's benchmark SOFIX index surged roughly 95% in 2026, making it the top-performing global stock market.",
+      "primary_keyword": "Bulgaria SOFIX index performance 2026",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/stock-market-news/not-the-us-korea-or-taiwan-bulgarias-sofix-surges-95-to-become-the-worlds-best-performing-stock-index-11798384110484.html",
+      "published_at": "2026-12-27T15:52:09Z",
+      "sentiment": "Bullish",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Bulgaria's benchmark SOFIX index surged roughly 95% in 2026, making it the top-performing global stock market.",
+        "The rally was sparked by the country replacing its national currency, the lev, with the euro earlier this year.",
+        "Structural transparency reforms and an upcoming MSCI frontier-market upgrade have drastically increased foreign investor accessibility."
+      ],
+      "intro": "In an unexpected twist for global equities, Bulgaria has emerged as the standout performer among international stock markets in 2026. Driven by a historic monetary transition and sweeping structural reforms, the country's $130 billion economy delivered a near-doubling of investor wealth that few analysts anticipated. Bulgaria's benchmark stock market index, the SOFIX, has gained around 95% since the nation replaced its national currency, the lev, with the euro earlier this year. This sharp ascent has put the index on track for its best annual performance since 2003, outperforming the world's 10 largest stock markets and leaving traditional regional leaders far behind. For international investors accustomed to overlooking smaller European exchanges, the 2026 rally marks a structural turning point in how frontier and emerging markets are evaluated.",
+      "sections": [
+        {
+          "id": "outperforming-global-peers-and-major-benchmarks",
+          "heading": "Outperforming Global Peers and Major Benchmarks",
+          "paragraphs": [
+            "The sheer velocity of the SOFIX index performance in 2026 caught global trading desks off guard. While major world indices wrestled with macroeconomic headwinds and modest gains, Bulgaria's primary market delivered returns that dwarfed established financial centers. Among the world's 10 largest stock markets, only Taiwan's Taiex came relatively close, posting gains of around 30%.",
+            "To put the Bulgarian rally into further perspective, the gains realized by the SOFIX index were more than twice those of Bayer AG, which stood as the top-performing stock in the eurozone's benchmark Euro Stoxx 50. Achieving a 95% annual surge in an economy of $130 billion signals a profound shift in market dynamics, transforming a historically overlooked exchange into the epicenter of high-yield European equities for the year."
+          ],
+          "table": {
+            "headers": [
+              "Index or Asset",
+              "2026 Performance Metric",
+              "Market Context"
+            ],
+            "rows": [
+              [
+                "Bulgaria SOFIX",
+                "~95% Gain",
+                "Best annual performance since 2003; top global index."
+              ],
+              [
+                "Taiwan Taiex",
+                "~30% Gain",
+                "Closest major competitor among top 10 global markets."
+              ],
+              [
+                "Bayer AG (Euro Stoxx 50)",
+                "~47.5% (Implied Baseline)",
+                "Top-performing stock in the eurozone benchmark."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "the-eurozone-transition-and-currency-risk-removal",
+          "heading": "The Eurozone Transition and Currency Risk Removal",
+          "paragraphs": [
+            "The primary catalyst behind the 2026 surge was Bulgaria's successful adoption of the euro earlier in the year, which replaced the national currency, the lev. For international funds, currency volatility has long served as a primary deterrent when evaluating smaller European equities. By anchoring its financial system to the euro, Bulgaria instantly eliminated currency risk for foreign institutional investors.",
+            "Until this monumental monetary shift, the Bulgarian Stock Exchange was widely considered too small and illiquid for most foreign capital allocators. Removing exchange-rate uncertainty restructured the risk-reward profile of the entire exchange, encouraging international market participants to allocate capital to an index that was previously dismissed due to perceived structural barriers."
+          ]
+        },
+        {
+          "id": "corporate-governance-reforms-and-transparency",
+          "heading": "Corporate Governance Reforms and Transparency",
+          "paragraphs": [
+            "Monetary policy alone did not fuel the 95% rally. The journey toward eurozone membership required Bulgaria to implement rigorous regulatory and structural reforms. These mandatory policy updates focused heavily on improving corporate transparency across domestic listed entities, aligning local reporting standards with broader European expectations.",
+            "These transparency enhancements served a vital secondary function: making local companies accessible and attractive to international investors who demand stringent compliance and reporting visibility. By elevating governance standards, Bulgarian firms successfully bridged the gap between local operations and global institutional standards, laying the foundation for sustained capital inflows."
+          ]
+        },
+        {
+          "id": "msci-frontier-market-upgrade-and-future-catalysts",
+          "heading": "MSCI Frontier-Market Upgrade and Future Catalysts",
+          "paragraphs": [
+            "Adding institutional momentum to the currency and governance catalysts, MSCI announced a pivotal classification decision in June 2026. MSCI decided to upgrade Bulgarian equities from standalone-market status to frontier-market status, with the reclassification officially effective in May 2027.",
+            "This upcoming institutional reclassification is expected to significantly improve the country's visibility among global institutional managers. Because many passive funds and institutional mandates track specific index tiers, the formal transition to a frontier market acts as a powerful forward-looking signal, promising deeper liquidity and sustained capital deployment as the market enters 2027."
+          ]
+        }
+      ]
+    },
     {
       "slug": "michael-burry-s-broadcom-investment-marks-a-strategic-shift-in-2026-12-26",
       "category_slug": "stock-market",
