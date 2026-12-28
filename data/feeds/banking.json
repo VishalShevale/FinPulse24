@@ -4,11 +4,98 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-27T07:30:29Z",
-  "generated_at": "2026-12-27T07:30:29Z",
-  "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 18,
+  "updated_at": "2026-12-28T23:29:44Z",
+  "generated_at": "2026-12-28T23:29:44Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 19,
   "articles": [
+    {
+      "slug": "gold-backed-bank-loans-jump-73-yoy-outpacing-all-retail-2026-12-29",
+      "category_slug": "banking",
+      "edition": "Morning, 29 Dec 2026",
+      "headline": "Gold‑Backed Bank Loans Jump 73% YoY, Outpacing All Retail Credit Segments",
+      "meta_title": "Bank Gold Loans Surge 73%: RBI Data & Drivers",
+      "meta_description": "Outstanding gold‑backed loans hit ₹4.61 lakh crore at end‑Mar 2026, a 123.7% rise from the previous year.",
+      "primary_keyword": "Bank gold loans surge FY27",
+      "source_name": "Banking",
+      "source_url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/gold-loans-of-banks-rise-73-in-h1-fy27/articleshow/137120304.cms",
+      "published_at": "2026-12-28T18:38:03Z",
+      "sentiment": "Bullish",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Outstanding gold‑backed loans hit ₹4.61 lakh crore at end‑Mar 2026, a 123.7% rise from the previous year.",
+        "RBI attributes the surge to higher gold prices, banks’ shift to collateralised lending, and a higher LTV for small‑ticket gold loans.",
+        "Gold‑loan growth (73% YoY in Oct 2026) far outpaced vehicle, personal and housing loans, reshaping banks’ retail‑credit mix."
+      ],
+      "intro": "Bank gold loans in India have exploded, rising 123.7% to ₹4.61 lakh crore in FY26 and continuing with a 73% year‑on‑year jump by October 2026. The Reserve Bank of India (RBI) cites soaring gold prices, a strategic tilt toward collateralised credit, and a relaxed loan‑to‑value (LTV) ratio for small‑ticket consumption loans as the primary catalysts. This explainer breaks down the data, compares gold‑loan growth with other retail credit segments, and examines what the trend means for banks’ risk profiles and strategic positioning.",
+      "sections": [
+        {
+          "id": "record-growth-figures",
+          "heading": "Record Growth Figures: 123.7% Rise in FY26 and 73% YoY in Oct 2026",
+          "paragraphs": [
+            "The RBI’s latest credit‑monitoring report shows that outstanding loans secured by gold jewellery more than doubled in FY26, climbing 123.7% to ₹4.61 lakh crore at the end of March 2026 from ₹2.06 lakh crore a year earlier. This surge represents the fastest expansion among major retail‑credit categories during the fiscal year.",
+            "The momentum did not stop at the fiscal year‑end. By the close of October 2026, gold‑backed lending had risen another 73% on a year‑on‑year basis, outstripping growth in other personal‑loan and housing‑loan portfolios. The data underscores a structural shift in banks’ retail‑credit mix toward asset‑backed products."
+          ]
+        },
+        {
+          "id": "drivers-of-gold-loan-expansion",
+          "heading": "Drivers of the Gold‑Loan Expansion",
+          "paragraphs": [
+            "Three inter‑related factors explain the unprecedented rise. First, a sharp rally in global gold prices lifted the market value of pledged jewellery, allowing borrowers to extract larger loan amounts against the same collateral. Second, banks have deliberately increased their exposure to secured lending, viewing gold‑backed loans as lower‑risk compared with unsecured personal credit. Third, the RBI reported an upward revision of the loan‑to‑value (LTV) ratio for small‑ticket gold‑backed consumption loans, effectively permitting higher credit limits for modest purchases such as appliances or education fees.",
+            "Together, higher collateral values, a strategic preference for secured assets, and more generous LTV ratios created a feedback loop: borrowers could access more funds, banks could grow loan books with reduced credit‑risk exposure, and the overall gold‑loan segment accelerated far beyond the pace of other retail products."
+          ]
+        },
+        {
+          "id": "comparative-retail-credit-analysis",
+          "heading": "Comparative Retail Credit Analysis",
+          "paragraphs": [
+            "Gold‑loan growth starkly outpaced the expansion of other key retail‑credit segments during the same periods. While gold‑backed lending surged 73% YoY in October 2026, other personal loans grew only 15% and housing loans 10.1% over the same interval. The contrast is even sharper when looking at FY26 year‑end figures, where vehicle loans rose 13.7% to ₹7.72 lakh crore, other personal loans increased 13% to ₹17.36 lakh crore, and housing loans grew 11.5% to ₹33.56 lakh crore."
+          ],
+          "table": {
+            "headers": [
+              "Metric",
+              "FY26 End‑Mar 2026",
+              "FY26 Growth %",
+              "Oct‑2026 YoY Growth %"
+            ],
+            "rows": [
+              [
+                "Gold‑backed loans",
+                "₹4.61 lakh crore",
+                "123.7",
+                "73"
+              ],
+              [
+                "Vehicle loans",
+                "₹7.72 lakh crore",
+                "13.7",
+                "N/A"
+              ],
+              [
+                "Other personal loans",
+                "₹17.36 lakh crore",
+                "13.0",
+                "15"
+              ],
+              [
+                "Housing loans",
+                "₹33.56 lakh crore",
+                "11.5",
+                "10.1"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "risk-and-strategic-implications",
+          "heading": "Risk Management and Strategic Implications for Banks",
+          "paragraphs": [
+            "From a risk‑management perspective, the shift toward gold‑backed credit improves the asset quality of banks’ retail portfolios. Gold’s high liquidity and price transparency provide a reliable collateral buffer, reducing expected loss rates relative to unsecured personal loans. Moreover, the higher LTV ratios are calibrated against the recent price appreciation, meaning that even a modest correction in gold prices would likely leave the loan‑to‑value ratio within prudent limits.",
+            "Strategically, the rapid expansion creates new revenue streams through interest margins and ancillary fees, while also deepening banks’ relationships with a traditionally underserved consumer segment. However, banks must monitor gold‑price volatility and maintain robust valuation models to avoid over‑exposure should market sentiment shift. The RBI’s data suggests that, for now, the gold‑loan segment is a win‑win: borrowers gain affordable credit, and banks capture growth with comparatively lower credit risk."
+          ]
+        }
+      ]
+    },
     {
       "slug": "india-s-real-estate-resilience-2026-market-dynamics-and-2027-2026-12-27",
       "category_slug": "banking",
