@@ -4,11 +4,112 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-27T18:32:46Z",
-  "generated_at": "2026-12-27T18:32:46Z",
+  "updated_at": "2026-12-28T08:28:49Z",
+  "generated_at": "2026-12-28T08:28:49Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 20,
+  "article_count": 21,
   "articles": [
+    {
+      "slug": "bank-of-india-shares-slip-amid-third-cyber-incident-in-2026-12-28",
+      "category_slug": "stock-market",
+      "edition": "Morning, 28 Dec 2026",
+      "headline": "Bank of India Shares Slip Amid Third Cyber Incident in 10 Days: What Investors Need to Know",
+      "meta_title": "Bank of India Shares Fall on Cyber Incident Disclosures",
+      "meta_description": "Bank of India shares fell nearly 5% in early trade following the disclosure of a suspected cybersecurity incident.",
+      "primary_keyword": "Bank of India share price",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/stock-market-news/bank-of-india-share-price-fall-10-in-10-days-after-3rd-cyber-attack-disclosure-this-month-should-you-buy-sell-or-hold-11798440075203.html",
+      "published_at": "2026-12-28T07:10:36Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Bank of India shares fell nearly 5% in early trade following the disclosure of a suspected cybersecurity incident.",
+        "The latest event marks the third cyber incident reported by the public sector bank within a 10-day span.",
+        "Management temporarily suspended fund transfer and beneficiary addition services across major digital banking platforms."
+      ],
+      "intro": "Shares of state-owned Bank of India experienced sharp morning volatility on Monday, December 28, declining nearly 5% in early trade. The downward pressure followed the lender's disclosure of a suspected cybersecurity incident involving customer credentials, forcing a temporary suspension of several digital banking services as a precautionary measure. This latest disclosure marks the third cyber incident reported by Bank of India in the last ten days. Consequently, the public sector undertaking stock has recorded an approximate 10% correction over the same period, prompting retail and institutional investors to reassess near-term operational risks.",
+      "sections": [
+        {
+          "id": "market-reaction-and-stock-performance",
+          "heading": "Market Reaction and Stock Performance on the NSE",
+          "paragraphs": [
+            "Bank of India shares opened the trading session at ₹158.98 apiece on the National Stock Exchange. As selling pressure accelerated in early trade, the stock fell as much as 4.64% to hit an intraday low of ₹154.68, contrasting sharply with its previous close of ₹162.20.",
+            "Despite the sharp initial drop, the PSU bank stock managed to pare some of its losses as the session progressed. Market participants absorbed the latest exchange filings, and by midday, the shares traded at ₹159.25 apiece on the NSE, registering a moderated decline of 1.83%. However, this resilience follows a persistent downward trend over the preceding ten days, reflecting heightened sensitivity among investors regarding banking sector cybersecurity vulnerabilities."
+          ],
+          "bullets": [
+            "NSE Opening Price: ₹158.98",
+            "Intraday Low: ₹154.68 (down 4.64%)",
+            "Previous Close: ₹162.20",
+            "Midday Trading Price: ₹159.25 (down 1.83%)"
+          ]
+        },
+        {
+          "id": "anatomy-of-the-cyber-incident",
+          "heading": "Anatomy of the Cyber Incident and Universal Application Vulnerability",
+          "paragraphs": [
+            "According to an official exchange filing released on December 24, the bank detected a security anomaly within the transaction flow of its Universal Application. Initial technical reviews indicated that the credentials of a small number of customers were suspected to have been compromised.",
+            "While the incident affects only a limited segment of the user base, the repetition of security disclosures within a compressed timeframe underscores ongoing challenges in digital transaction monitoring. The bank has emphasized that detailed assessments are underway to trace the vector of the breach and secure vulnerable endpoints across its digital architecture."
+          ],
+          "bullets": [
+            "Incident Location: Transaction flow of the Universal Application",
+            "Primary Concern: Suspected compromise of customer credentials",
+            "Frequency: Third reported security incident within 10 days",
+            "Remediation Status: Detailed technical assessment currently underway"
+          ]
+        },
+        {
+          "id": "operational-containment-and-suspended-services",
+          "heading": "Operational Containment and Suspended Digital Services",
+          "paragraphs": [
+            "To mitigate potential financial losses and safeguard the interests of affected account holders, Bank of India instituted immediate operational curbs. Management authorized the temporary suspension of specific high-risk transactional workflows across multiple digital channels.",
+            "The restrictions apply directly to fund transfer mechanisms and beneficiary addition functionalities. By locking these specific pathways, the lender aims to prevent unauthorized outflows while technical teams investigate the extent of the credential compromise."
+          ],
+          "bullets": [
+            "Retail internet banking platforms affected",
+            "Retail mobile banking applications restricted",
+            "Corporate internet banking channels subjected to precautionary halts",
+            "Core focus placed on blocking fund transfers and new beneficiary additions"
+          ],
+          "table": {
+            "headers": [
+              "Digital Channel",
+              "Suspended Feature",
+              "Operational Status"
+            ],
+            "rows": [
+              [
+                "Retail Internet Banking",
+                "Fund transfers & beneficiary addition",
+                "Temporarily suspended"
+              ],
+              [
+                "Retail Mobile Banking",
+                "Fund transfers & beneficiary addition",
+                "Temporarily suspended"
+              ],
+              [
+                "Corporate Internet Banking",
+                "Fund transfers & beneficiary addition",
+                "Temporarily suspended"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "investor-outlook-and-risk-management",
+          "heading": "Investor Outlook and Navigating PSU Bank Volatility",
+          "paragraphs": [
+            "The recurrence of cybersecurity disruptions introduces short-term friction for Bank of India shareholders. While the bank has taken proactive steps to safeguard customer assets and contain the fallout, recurring technical vulnerabilities can weigh on investor sentiment and delay broader valuation reratings for public sector equities.",
+            "Market analysts suggest that retail investors monitor official exchange updates regarding service restoration timelines and the final findings of the ongoing security audit. Evaluating how swiftly management stabilizes digital infrastructure will remain critical for gauging the medium-term stability of the stock."
+          ],
+          "bullets": [
+            "Monitor official exchange updates for service restoration notices",
+            "Assess management transparency and audit findings",
+            "Weigh short-term tech volatility against broader PSU banking fundamentals"
+          ]
+        }
+      ]
+    },
     {
       "slug": "how-bulgaria-s-sofix-became-the-world-s-best-performing-2026-12-28",
       "category_slug": "stock-market",
