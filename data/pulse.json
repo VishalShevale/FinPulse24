@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-29T08:35:52Z",
+  "generated_at": "2026-12-29T20:55:26Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 144,
-  "headline": "RBI Repo Rate Raised to 6.00% Amid Inflation Pressures as Supreme Court Mandates Bank Pension Formula Revisions",
+  "total_articles": 146,
+  "headline": "Macro Pulse: RBI Holds Repo Rate at 6.00% Amid Sticky Inflation as Gold Prices Slide and Supreme Court Mandates Bank Pension Revisions",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+25 bps · Dec 2026"
-    },
-    {
-      "label": "Retail Inflation",
-      "value": "6.17%",
-      "delta": "+9.04% Food"
-    },
-    {
-      "label": "Home Loan Rates",
-      "value": "8.35%–8.85%",
-      "delta": null
+      "delta": "+50 bps · Dec 2026"
     },
     {
       "label": "MCX Gold Drop",
-      "value": "~2%",
-      "delta": "-2% Weekly"
+      "value": "2.00%",
+      "delta": "-2% weekly"
+    },
+    {
+      "label": "Home Loan Rates",
+      "value": "8.35% - 8.85%",
+      "delta": "Steady"
+    },
+    {
+      "label": "Consumer Fine",
+      "value": "₹75,000",
+      "delta": "UPI Failure"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Hike to 6.00% Impacts Retail Borrowers and Loan Costs",
-      "summary": "The Reserve Bank of India has raised the repo rate to 6.00% following persistent inflation pressures. Borrowers should anticipate higher interest expenses across home, auto, and personal loans as commercial banks pass on the tighter monetary stance.",
-      "desk": "Macro & Banking Desk",
+      "title": "Supreme Court Orders Banks to Align Retiree Pensions with RBI Formula",
+      "summary": "The Supreme Court has directed banks to revise pension structures for retired employees using the RBI staff formula. This will boost fixed monthly cash flows and unlock potential arrears for retirees.",
+      "desk": "Tax & Wealth Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Supreme Court Directs Banks to Align Retiree Pensions with RBI Staff Formula",
-      "summary": "In a major relief for retired banking personnel, the Supreme Court has ordered banks to revise pension structures using the official RBI formula. Beneficiaries can expect enhanced monthly payouts and potential arrears once implemented.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Bullish"
-    },
-    {
-      "title": "Precious Metals Face Sell-Off as MCX Gold Drops 2% and Silver Plunges 5%",
-      "summary": "MCX gold prices fell nearly 2% and silver plummeted over 5% following US Federal Reserve rate hike signals and a surging US dollar. Investors holding precious metal exposures should prepare for near-term volatility.",
+      "title": "Precious Metals Plunge as Global Yields Rise and Fed Signals Hikes",
+      "summary": "MCX gold dropped 2% and silver plummeted over 5% due to stronger dollar sentiment and US Federal Reserve rate hike signals. Retail investors holding gold loans face tighter loan-to-value ratios and potential margin calls.",
       "desk": "Markets Desk",
       "sentiment": "Bearish"
+    },
+    {
+      "title": "Consumer Court Penalizes Bank ₹75,000 for Failed UPI Transfer",
+      "summary": "A recent consumer court ruling penalizes a regional bank for a failed UPI transaction, holding financial institutions legally accountable for transfer errors and protecting customer interests.",
+      "desk": "Tools Desk",
+      "sentiment": "Actionable"
     }
   ]
 }

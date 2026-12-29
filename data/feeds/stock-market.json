@@ -4,11 +4,99 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-28T08:28:49Z",
-  "generated_at": "2026-12-28T08:28:49Z",
-  "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 21,
+  "updated_at": "2026-12-29T20:55:26Z",
+  "generated_at": "2026-12-29T20:55:26Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 22,
   "articles": [
+    {
+      "slug": "us-10-year-treasury-yield-hits-near-month-high-as-2026-12-30",
+      "category_slug": "stock-market",
+      "edition": "Morning, 30 Dec 2026",
+      "headline": "US 10-Year Treasury Yield Hits Near-Month High as Markets Price January Rate Hike",
+      "meta_title": "US 10-Year Yield Near-Month High on Rate Outlook",
+      "meta_description": "The benchmark 10-year Treasury yield rose to 5.07%, its highest level since Dec. 4.",
+      "primary_keyword": "US 10-year Treasury yield",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/us-10-year-yield-highest-in-nearly-a-month-7-year-note-auction-sees-lukewarm-demand-11798569218318.html",
+      "published_at": "2026-12-29T18:33:37Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "The benchmark 10-year Treasury yield rose to 5.07%, its highest level since Dec. 4.",
+        "A $44 billion 7‑year note auction showed lukewarm demand, nudging yields higher.",
+        "CME FedWatch shows an 85% chance of a 25‑bp Fed rate hike in January and a 36% chance of three hikes in 2027."
+      ],
+      "intro": "On Dec. 29 the benchmark US 10-year Treasury note climbed 3.6 basis points to 5.07%, its highest level since early December. The move reflects investors’ focus on the Federal Reserve’s upcoming policy minutes, a modestly received $44 billion 7‑year note auction, and lingering concerns about the 2027 budget deficit. This explainer breaks down what drove the yield spike, how short‑term rates responded, and what market pricing suggests for future Fed actions.",
+      "sections": [
+        {
+          "id": "10-year-and-2-year-yield-reaction",
+          "heading": "10‑Year and 2‑Year Treasury Yields React to Rate Expectations",
+          "paragraphs": [
+            "The 10-year Treasury yield rose 3.6 basis points to 5.07%, marking its highest reading since Dec. 4. At the same time, the 2-year yield edged up 0.5 basis point, reaching 4.87%. Short‑term yields typically track expectations for Federal Reserve policy, so the modest rise in the 2-year rate signals that investors are already pricing in a tighter monetary stance.",
+            "The increase came after a global bond sell‑off in Asian trading hours. Molly Brooks, a US rates strategist at TD Securities, noted that “dip buying” by some market participants helped temper the overall rise, suggesting that while sentiment is cautious, there remains appetite for higher‑yielding Treasuries when prices briefly retreat."
+          ]
+        },
+        {
+          "id": "lukewarm-7-year-auction",
+          "heading": "Lukewarm Demand Greets $44 Billion 7‑Year Treasury Auction",
+          "paragraphs": [
+            "The Treasury’s latest auction of 7‑year notes raised $44 billion but attracted only tepid demand from investors. The lackluster appetite contributed to the slight upward pressure on yields observed later in the day. Market participants cited concerns over the US budget deficit as a backdrop for the cautious bidding, reinforcing the view that supply‑side dynamics are now a key driver of Treasury pricing.",
+            "Even with the modest demand, the auction’s results were not enough to reverse the broader trend of rising yields, underscoring that investors remain focused on the macro‑economic narrative rather than short‑term pricing differentials."
+          ]
+        },
+        {
+          "id": "cme-fedwatch-rate-hike-probabilities",
+          "heading": "CME FedWatch Prices High Probability of January Rate Hike",
+          "paragraphs": [
+            "Traders are using the CME FedWatch tool to gauge the market’s view of upcoming Federal Reserve moves. The tool currently assigns an 85% probability to a 25‑basis‑point rate increase in January, reflecting strong consensus that the Fed will begin tightening again after a period of elevated inflation.",
+            "Beyond the immediate hike, market pricing suggests a 36% chance of three total rate hikes throughout 2027. This outlook aligns with analysts’ expectations that the Fed may need two or three moves next year to bring inflation back to target levels."
+          ],
+          "table": {
+            "headers": [
+              "Metric",
+              "Value",
+              "Interpretation"
+            ],
+            "rows": [
+              [
+                "10‑Year Yield",
+                "5.07%",
+                "Highest since Dec. 4; reflects rate‑rise expectations"
+              ],
+              [
+                "2‑Year Yield",
+                "4.87%",
+                "Moves with Fed policy outlook"
+              ],
+              [
+                "7‑Year Auction Size",
+                "$44 B",
+                "Lukewarm demand, modest upward pressure on yields"
+              ],
+              [
+                "Jan Rate‑Hike Probability (FedWatch)",
+                "85%",
+                "Strong market consensus for a 25‑bp hike"
+              ],
+              [
+                "2027 Hike Probability (FedWatch)",
+                "36%",
+                "Three hikes across the year deemed plausible"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "upcoming-federal-reserve-minutes-and-deficit-outlook",
+          "heading": "Anticipation Builds for Fed Minutes and Deficit Outlook",
+          "paragraphs": [
+            "Investors are awaiting the Federal Reserve’s policy‑committee minutes, scheduled for release on Wednesday. The minutes are expected to clarify policymakers’ views on the economy, especially regarding inflation trends and the timing of future rate moves.",
+            "Alongside the Fed’s guidance, market participants remain vigilant about the US budget deficit outlook for 2027. With muted trading and a cautious stance on Treasury supply, any signals of fiscal tightening or relief could quickly shift yield dynamics. For now, the combination of a high‑probability January hike and a tentative auction response keeps the fixed‑income market on edge."
+          ]
+        }
+      ]
+    },
     {
       "slug": "bank-of-india-shares-slip-amid-third-cyber-incident-in-2026-12-28",
       "category_slug": "stock-market",

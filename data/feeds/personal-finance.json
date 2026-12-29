@@ -4,11 +4,91 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-28T08:28:49Z",
-  "generated_at": "2026-12-28T08:28:49Z",
+  "updated_at": "2026-12-29T20:55:26Z",
+  "generated_at": "2026-12-29T20:55:26Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 20,
+  "article_count": 21,
   "articles": [
+    {
+      "slug": "gold-loan-risks-how-a-price-correction-triggers-margin-calls-2026-12-30",
+      "category_slug": "personal-finance",
+      "edition": "Morning, 30 Dec 2026",
+      "headline": "Gold Loan Risks: How a Price Correction Triggers Margin Calls and Puts Jewellery at Stake",
+      "meta_title": "Gold Loan Risks: Price Drops Trigger Margin Calls",
+      "meta_description": "Bank and NBFC gold loans surged significantly in 2026 as soaring bullion prices boosted the appraised value of household jewellery used as collateral.",
+      "primary_keyword": "gold loan margin calls",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/have-you-taken-a-gold-loan-a-29-fall-in-gold-prices-could-trigger-margin-calls-and-put-your-jewellery-at-risk-11798557788216.html",
+      "published_at": "2026-12-29T15:37:30Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Bank and NBFC gold loans surged significantly in 2026 as soaring bullion prices boosted the appraised value of household jewellery used as collateral.",
+        "A sharp ~29% correction in domestic gold prices from January peaks has weakened that collateral backing, threatening existing loan-to-value limits.",
+        "Lenders are responding with margin calls that require borrowers to make partial repayments or pledge additional gold to avert auction notices."
+      ],
+      "intro": "Gold loans witnessed a sharp surge in 2026 as rising bullion prices increased the value of household jewellery and encouraged borrowers to tap their gold holdings for credit. However, the subsequent correction in prices has created fresh risks, with borrowers facing margin calls and auction notices from lenders. According to the National Stock Exchange's December 2026 Market Pulse report, bank loans against gold jewellery grew 73.2% year-on-year in October 2026. Gold loans extended by non-banking financial companies also increased 59.5% during the same period. However, the nearly 29% correction in domestic gold prices from their January peak has weakened the collateral backing these loans, potentially forcing borrowers to repay part of their outstanding dues or pledge additional gold.",
+      "sections": [
+        {
+          "id": "the-2026-gold-loan-surge-and-changing-market-dynamics",
+          "heading": "The 2026 Gold Loan Surge and Changing Market Dynamics",
+          "paragraphs": [
+            "The expansion of gold-backed credit during 2026 reflected a broader trend of households leveraging idle assets to secure immediate liquidity. As global and domestic bullion values climbed, the estimated market worth of family jewellery expanded rapidly, giving retail borrowers greater borrowing capacity against existing holdings.",
+            "Data published in the National Stock Exchange's December 2026 Market Pulse report underscores this surge. Bank loans secured against gold jewellery expanded by 73.2% year-on-year as of October 2026. Non-banking financial companies experienced a similarly robust trajectory, with their gold loan portfolios expanding by 59.5% over the same twelve-month period.",
+            "This rapid accumulation of credit occurred during a period of peak valuations. According to India Bullion and Jewellers Association rates, 24-carat gold reached a high of ₹1,75,340 per 10 grams. However, market conditions shifted abruptly when domestic gold prices underwent a nearly 29% correction from that January peak, immediately altering the risk profile of outstanding credit portfolios."
+          ],
+          "table": {
+            "headers": [
+              "Lender Category",
+              "YoY Growth Rate (October 2026)",
+              "Market Context"
+            ],
+            "rows": [
+              [
+                "Scheduled Commercial Banks",
+                "73.2%",
+                "Reflects strong retail preference for bank-backed gold credit amid high valuations."
+              ],
+              [
+                "Non-Banking Financial Companies",
+                "59.5%",
+                "Indicates rapid non-bank credit expansion driven by jewellery asset monetization."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "mechanics-of-a-gold-loan-understanding-ltv-ratios",
+          "heading": "Mechanics of a Gold Loan: Understanding LTV Ratios",
+          "paragraphs": [
+            "Gold loans operate as secured credit facilities where borrowers pledge physical gold ornaments, coins, or bars in exchange for funds. To determine the eligible loan amount, lending institutions evaluate the purity and weight of the pledged items against prevailing market rates, applying a strict loan-to-value ratio.",
+            "The loan-to-value ratio establishes the maximum percentage of the gold's appraised market value that a lender is permitted to disburse as credit. Under normal circumstances, this ratio ensures that the lender maintains an adequate safety buffer should the borrower default and the collateral require liquidation.",
+            "When an account is originated, the outstanding loan balance remains constant unless the borrower makes regular principal payments or interest adjustments. The collateral backing that loan, however, is subject to daily market fluctuations. As long as gold prices remain stable or rise, the loan-to-value ratio stays within permissible regulatory limits, protecting both parties from structural imbalances."
+          ]
+        },
+        {
+          "id": "why-falling-gold-prices-spark-margin-calls-and-auction-notices",
+          "heading": "Why Falling Gold Prices Spark Margin Calls and Auction Notices",
+          "paragraphs": [
+            "A downward shift in bullion markets directly destabilizes the financial balance of outstanding credit facilities. When gold prices fall significantly, the market value of the pledged collateral declines while the outstanding loan principal remains unchanged. This dynamic pushes the loan-to-value ratio beyond the permissible limit established by the lender.",
+            "When permissible thresholds are breached, lenders face heightened exposure risk and respond by issuing margin calls. A margin call is a formal demand requiring the borrower to take corrective action to restore the required loan-to-value ratio before further deterioration occurs.",
+            "Borrowers faced with a margin call generally have two immediate options to resolve the discrepancy:",
+            "Making a partial cash repayment to reduce the outstanding loan principal, thereby lowering the loan-to-value ratio back to acceptable levels.",
+            "Providing additional gold collateral to increase the total appraised value backing the existing credit facility.",
+            "If a borrower fails to meet these margin requirements within the stipulated timeframe, lenders retain the legal right to initiate recovery proceedings, which can include issuing auction notices to sell the pledged jewellery in the open market."
+          ]
+        },
+        {
+          "id": "practical-steps-for-borrowers-facing-collateral-risk",
+          "heading": "Practical Steps for Borrowers Facing Collateral Risk",
+          "paragraphs": [
+            "Navigating a steep market correction requires proactive management from individuals who have leveraged their household jewellery. Borrowers should actively track domestic gold rate movements relative to the valuation established at the time their loan was disbursed, rather than waiting for formal notices from financial institutions.",
+            "Evaluating personal liquidity reserves is an essential first step. Maintaining a cash buffer allows borrowers to execute partial prepayments immediately if a margin call is triggered, safeguarding sentimental or high-value ornaments from being listed for public auction.",
+            "Alternatively, borrowers with access to supplementary gold assets can evaluate whether pledging additional ornaments is feasible. By diversifying or increasing the collateral pool before lenders intervene, consumers can maintain compliance with loan-to-value parameters and preserve long-term financial stability during volatile market cycles."
+          ]
+        }
+      ]
+    },
     {
       "slug": "navigating-the-pinch-how-indian-households-can-balance-finances-amid-2026-12-28",
       "category_slug": "personal-finance",
