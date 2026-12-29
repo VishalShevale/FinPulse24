@@ -4,11 +4,93 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-28T23:29:44Z",
-  "generated_at": "2026-12-28T23:29:44Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
-  "article_count": 19,
+  "updated_at": "2026-12-29T08:35:52Z",
+  "generated_at": "2026-12-29T08:35:52Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 20,
   "articles": [
+    {
+      "slug": "debt-free-only-on-paper-what-the-rbi-s-latest-2026-12-29",
+      "category_slug": "banking",
+      "edition": "Morning, 29 Dec 2026",
+      "headline": "Debt-Free Only on Paper? What the RBI’s Latest Analysis Reveals About Post-Loan Closure Struggles",
+      "meta_title": "RBI Reveals Post-Loan Closure Struggles for Borrowers",
+      "meta_description": "RBI's December bulletin highlights growing post-loan-closure grievances faced by borrowers.",
+      "primary_keyword": "Loan closure problems RBI analysis",
+      "source_name": "Banking",
+      "source_url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/rbi-probe-borrowers-face-recovery-agents-delayed-property-papers-credit-score-trouble-even-after-loan-closure/articleshow/137128433.cms",
+      "published_at": "2026-12-29T06:23:04Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "RBI's December bulletin highlights growing post-loan-closure grievances faced by borrowers.",
+        "Persistent recovery calls, delayed property documents, and active status on closed credit reports account for 30.7% of examined customer-favourable complaints.",
+        "Central bank findings are driving preparations for tougher accountability rules for commercial banks."
+      ],
+      "intro": "For many retail banking customers, the most difficult part of borrowing was once securing loan approval and managing disbursement. However, a recent analysis released by the Reserve Bank of India in its December bulletin reveals a concerning shift in consumer friction. Today, a growing challenge for borrowers is getting financial institutions to officially recognize that a loan has been fully repaid. Even after a borrower settles an account in full, systemic administrative delays can leave them trapped in a financial limbo where debt recovery agents continue calling, collateral remains withheld, and credit reports continue to flag outstanding balances. This widening gap between collecting money and completing administrative closure has pushed regulators to scrutinize institutional accountability.",
+      "sections": [
+        {
+          "id": "the-three-major-post-closure-failures-identified-by-the-rbi",
+          "heading": "The Three Major Post-Closure Failures Identified by the RBI",
+          "paragraphs": [
+            "The central bank's examination uncovered specific operational bottlenecks that persist long after a borrower clears their financial obligations. These failures directly undermine the financial standing and peace of mind of consumers who have successfully met their repayment schedules."
+          ],
+          "bullets": [
+            "Recovery attempts after repayment: Borrowers continue to receive calls and notices from collection agents despite having settled their loans in full.",
+            "Delayed property documents: Banks fail to return original title deeds and collateral paperwork promptly after loan closure.",
+            "Active status on credit reports: Closed retail loans and settled credit cards continue to appear as active debt obligations in credit bureau records."
+          ]
+        },
+        {
+          "id": "quantifying-the-crisis-307-percent-of-customer-complaints",
+          "heading": "Quantifying the Crisis: 30.7% of Customer Complaints",
+          "paragraphs": [
+            "The scale of these post-repayment grievances is substantial when evaluated against institutional complaint data. Out of 1,08,178 customer-favourable complaints examined by the central bank, these three post-closure failures account for nearly a third of the total volume.",
+            "This concentration highlights that post-settlement neglect is not an isolated administrative error, but a widespread systemic issue across the banking sector."
+          ],
+          "table": {
+            "headers": [
+              "Grievance Category",
+              "Operational Impact on Borrower",
+              "Share of Examined Complaints"
+            ],
+            "rows": [
+              [
+                "Post-Repayment Recovery",
+                "Continued harassment and unwarranted collection actions",
+                "Portion of 30.7% aggregate"
+              ],
+              [
+                "Delayed Collateral Return",
+                "Inability to utilize or transfer property assets",
+                "Portion of 30.7% aggregate"
+              ],
+              [
+                "Credit Report Errors",
+                "Suppressed credit scores and restricted future borrowing capacity",
+                "Portion of 30.7% aggregate"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "the-growing-gap-between-debt-collection-and-account-closure",
+          "heading": "The Growing Gap Between Debt Collection and Account Closure",
+          "paragraphs": [
+            "The core structural issue exposed by the RBI analysis is the disconnect between frontline collection efficiency and back-office administrative follow-through. Banking institutions deploy considerable resources to ensure timely debt collection and settlement execution, yet they frequently fail to invest the necessary operational bandwidth into updating internal ledgers, releasing collateral, and transmitting closure data to credit bureaus.",
+            "For the consumer, this operational lag creates severe practical roadblocks. A financially settled customer attempting to secure new credit or manage personal assets can find their applications stalled because their previous lender's system still registers them as active debtors."
+          ]
+        },
+        {
+          "id": "regulatory-response-and-the-push-for-bank-accountability",
+          "heading": "Regulatory Response and the Push for Bank Accountability",
+          "paragraphs": [
+            "To map out these systemic inefficiencies, the central bank utilized advanced analytical tools, including AI-assisted data evaluation, to review tens of thousands of consumer grievances. These empirical insights arrive as regulatory authorities prepare to introduce stricter compliance frameworks.",
+            "The impending rules are designed to increase institutional accountability, forcing banks to streamline their customer complaint resolution mechanisms and establish hard deadlines for post-repayment administration. By penalizing administrative inertia, the regulatory push aims to ensure that a closed loan is genuinely closed both in practice and on paper."
+          ]
+        }
+      ]
+    },
     {
       "slug": "gold-backed-bank-loans-jump-73-yoy-outpacing-all-retail-2026-12-29",
       "category_slug": "banking",

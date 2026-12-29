@@ -1,47 +1,47 @@
 {
-  "generated_at": "2026-12-28T23:29:44Z",
+  "generated_at": "2026-12-29T08:35:52Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 142,
-  "headline": "RBI Repo Rate Hits 6.00% Amid Inflation Pressures While Gold Loans Surge 73% YoY and Supreme Court Mandates Bank Pension Revisions",
+  "total_articles": 144,
+  "headline": "RBI Repo Rate Raised to 6.00% Amid Inflation Pressures as Supreme Court Mandates Bank Pension Formula Revisions",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+75 bps · RBI"
-    },
-    {
-      "label": "Gold-Backed Loans",
-      "value": "₹4.61 lakh crore",
-      "delta": "+73% YoY"
+      "delta": "+25 bps · Dec 2026"
     },
     {
       "label": "Retail Inflation",
       "value": "6.17%",
-      "delta": "Nov 2026"
+      "delta": "+9.04% Food"
     },
     {
-      "label": "IIFL Tax Dispute",
-      "value": "₹9,292 crore",
-      "delta": "7-year period"
+      "label": "Home Loan Rates",
+      "value": "8.35%–8.85%",
+      "delta": null
+    },
+    {
+      "label": "MCX Gold Drop",
+      "value": "~2%",
+      "delta": "-2% Weekly"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Repo Rate Rises to 6.00% Amid Heightened Inflation Pressures",
-      "summary": "The Reserve Bank of India implemented a cumulative 75 basis point repo rate hike, bringing the repo rate to 6.00% as retail inflation climbed to 6.17%. Borrowers should prepare for higher interest outgoes across home, auto, and personal loans.",
+      "title": "RBI Repo Rate Hike to 6.00% Impacts Retail Borrowers and Loan Costs",
+      "summary": "The Reserve Bank of India has raised the repo rate to 6.00% following persistent inflation pressures. Borrowers should anticipate higher interest expenses across home, auto, and personal loans as commercial banks pass on the tighter monetary stance.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Supreme Court Directs Banks to Revise Pension Rates Using RBI Formula",
-      "summary": "In a major relief for retired banking personnel, the Supreme Court has directed financial institutions to revise retiree pensions using the standard RBI staff formula. This will enhance fixed monthly cash flows and provide pending arrears.",
+      "title": "Supreme Court Directs Banks to Align Retiree Pensions with RBI Staff Formula",
+      "summary": "In a major relief for retired banking personnel, the Supreme Court has ordered banks to revise pension structures using the official RBI formula. Beneficiaries can expect enhanced monthly payouts and potential arrears once implemented.",
       "desk": "Tax & Wealth Desk",
       "sentiment": "Bullish"
     },
     {
-      "title": "Gold-Backed Loans Jump 73% YoY While Precious Metals Face Global Sell-Off",
-      "summary": "Outstanding gold-backed bank loans surged to ₹4.61 lakh crore, even as MCX gold dropped 2% and silver plunged 5% on US Federal Reserve rate hike signals. Borrowers should monitor loan-to-value ratios closely amid asset price volatility.",
+      "title": "Precious Metals Face Sell-Off as MCX Gold Drops 2% and Silver Plunges 5%",
+      "summary": "MCX gold prices fell nearly 2% and silver plummeted over 5% following US Federal Reserve rate hike signals and a surging US dollar. Investors holding precious metal exposures should prepare for near-term volatility.",
       "desk": "Markets Desk",
       "sentiment": "Bearish"
     }
