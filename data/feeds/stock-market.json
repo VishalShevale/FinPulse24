@@ -4,11 +4,123 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-29T20:55:26Z",
-  "generated_at": "2026-12-29T20:55:26Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
-  "article_count": 22,
+  "updated_at": "2026-12-30T08:13:24Z",
+  "generated_at": "2026-12-30T08:13:24Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 23,
   "articles": [
+    {
+      "slug": "indian-condom-maker-cupid-erases-1-4-billion-in-historic-2026-12-30",
+      "category_slug": "stock-market",
+      "edition": "Morning, 30 Dec 2026",
+      "headline": "Indian Condom Maker Cupid Erases $1.4 Billion in Historic Derivatives Debut",
+      "meta_title": "Cupid Ltd Drops After Derivatives Debut | FinPulse24",
+      "meta_description": "Cupid Ltd shares plummeted up to 26% after making their derivatives debut on the National Stock Exchange of India.",
+      "primary_keyword": "Indian condom maker derivatives debut",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/indian-condom-maker-erases-1-4-billion-on-derivatives-debut-11798617170388.html",
+      "published_at": "2026-12-30T07:52:49Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Cupid Ltd shares plummeted up to 26% after making their derivatives debut on the National Stock Exchange of India.",
+        "The introduction of derivatives provided traders with an avenue to express bearish views following a 126-fold rally since 2021.",
+        "Market analysts highlighted growing concerns over lofty stock valuations and a lack of local or global brokerage tracking."
+      ],
+      "intro": "Cupid Ltd., a prominent Mumbai-based manufacturer of condoms and sexual wellness products, recently suffered a sharp reversal of fortune. The company lost more than a quarter of its market value, tumbling as much as 26% in its steepest single-day drop in 23 years. This dramatic selloff erased approximately $1.4 billion in market capitalization. The catalyst behind the sudden plunge was the stock's inclusion in the derivatives segment on the National Stock Exchange of India, which immediately unlocked new mechanisms for traders to bet against one of the healthcare sector's most extraordinary multi-year performers.",
+      "sections": [
+        {
+          "id": "mechanics-of-the-selloff-derivatives-and-bearish-bets",
+          "heading": "The Mechanics of the Selloff: How Derivatives Enabled Bearish Bets",
+          "paragraphs": [
+            "The introduction of derivatives fundamentally changed how market participants could interact with Cupid's equity. Prior to this inclusion, investors seeking to capitalize on a potential correction faced significant structural limitations. The new trading instruments instantly altered that dynamic.",
+            "According to Chandan Taparia, head of derivatives and technical research at Motilal Oswal Financial Services Ltd., Cupid’s inclusion in the derivatives segment opened up a direct avenue for investors to express a bearish view on the stock following its phenomenal rally over the previous two years."
+          ],
+          "bullets": [
+            "Cupid was among seven stocks making their derivatives debut on the National Stock Exchange.",
+            "The debut cohort included eyewear retailer Lenskart Solutions Ltd. and Groww parent Billionbrains Garage Ventures Ltd.",
+            "Out of the seven newly added equities, exactly three managed to advance during the session while the rest faced varied pressure."
+          ]
+        },
+        {
+          "id": "anatomy-of-a-meteoric-rally-delivery-tailwinds",
+          "heading": "Anatomy of a Meteoric Rally: Instant Delivery Tailwinds and Growth",
+          "paragraphs": [
+            "The intensity of the recent selloff is directly proportional to the magnitude of Cupid's prior expansion. Before the derivatives-induced correction, shares of the Mumbai-based manufacturer had surged roughly 126-fold since the end of 2021. This historic ascent positioned the company among the top-performing healthcare stocks globally.",
+            "The primary fuel behind this phenomenal growth was the steadily rising consumption and normalization of contraceptives across India. This structural shift in consumer behavior was powerfully accelerated by the rapid rise of instant home delivery services operated by firms such as Eternal Ltd. and Swiggy Ltd., which transformed consumer access to wellness products."
+          ]
+        },
+        {
+          "id": "valuation-pressures-and-institutional-coverage-gaps",
+          "heading": "Valuation Pressures and the Absence of Institutional Coverage",
+          "paragraphs": [
+            "Beneath the celebratory figures of a 126-fold multi-year rally lay mounting anxiety regarding the company's underlying pricing multiples. The sudden introduction of derivatives exposed a market harboring deep hesitation about whether the company's fundamental performance justified its soaring share price.",
+            "Market analysts pointed out that Cupid shares trade at a steep premium relative to the corporate owner of the world’s biggest condom brand. Compounding this valuation tension is the fact that the company's equity is not actively tracked by local or global brokerages, leaving retail-driven momentum largely unchecked by institutional research until the derivatives listing provided a reality check."
+          ],
+          "table": {
+            "headers": [
+              "Metric / Feature",
+              "Cupid Ltd. Status"
+            ],
+            "rows": [
+              [
+                "Single-Day Max Drop",
+                "Up to 26% (steepest in 23 years)"
+              ],
+              [
+                "Market Cap Erased",
+                "Approximately $1.4 billion"
+              ],
+              [
+                "Multi-Year Surge",
+                "Roughly 126-fold since end of 2021"
+              ],
+              [
+                "Brokerage Coverage",
+                "Not tracked by local or global brokerages"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "comparative-overview-of-the-nse-derivatives-debut-group",
+          "heading": "Comparative Overview of the NSE Derivatives Debut Group",
+          "paragraphs": [
+            "Cupid's dramatic correction did not occur in a vacuum; it formed part of a broader expansion of the National Stock Exchange's derivatives framework. On the same Wednesday, seven distinct companies made their respective debuts in the derivatives segment, highlighting differing market receptions across sectors.",
+            "While Cupid suffered a historic 26% plunge driven by valuation correction and short-selling mechanisms, the broader debut group experienced mixed fortunes. Across the entire cohort of seven newly eligible stocks—which featured high-profile names like Lenskart Solutions Ltd. and Billionbrains Garage Ventures Ltd.—three companies managed to advance, proving that market sentiment remained highly selective."
+          ],
+          "table": {
+            "headers": [
+              "Company Name",
+              "Business Sector",
+              "Derivatives Debut Outcome"
+            ],
+            "rows": [
+              [
+                "Cupid Ltd.",
+                "Condoms & Sexual Wellness",
+                "Tumbled up to 26% ($1.4B erased)"
+              ],
+              [
+                "Lenskart Solutions Ltd.",
+                "Eyewear Retail",
+                "Included in NSE debut cohort"
+              ],
+              [
+                "Billionbrains Garage Ventures Ltd. (Groww)",
+                "Financial Services / Fintech",
+                "Included in NSE debut cohort"
+              ],
+              [
+                "Broad Debut Group",
+                "Mixed Sectors",
+                "Three of the seven total stocks advanced"
+              ]
+            ]
+          }
+        }
+      ]
+    },
     {
       "slug": "us-10-year-treasury-yield-hits-near-month-high-as-2026-12-30",
       "category_slug": "stock-market",

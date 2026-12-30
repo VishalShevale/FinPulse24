@@ -4,11 +4,99 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-29T08:35:52Z",
-  "generated_at": "2026-12-29T08:35:52Z",
-  "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 20,
+  "updated_at": "2026-12-30T08:13:24Z",
+  "generated_at": "2026-12-30T08:13:24Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
+  "article_count": 21,
   "articles": [
+    {
+      "slug": "rbi-mandates-cyberattack-simulations-for-banks-amid-rising-ai-driven-2026-12-30",
+      "category_slug": "banking",
+      "edition": "Morning, 30 Dec 2026",
+      "headline": "RBI Mandates Cyberattack Simulations for Banks Amid Rising AI-Driven Threats",
+      "meta_title": "RBI Requires Mandatory Cyber Simulations for Indian Banks",
+      "meta_description": "The RBI has issued a confidential advisory requiring banks to run cyber‑attack simulations and report results within 10 days.",
+      "primary_keyword": "RBI cyberattack simulation bank directive",
+      "source_name": "Banking",
+      "source_url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/rbi-asks-banks-to-simulate-cyberattacks-as-ai-powered-threats-mount-report/articleshow/137161262.cms",
+      "additional_sources": [
+        {
+          "name": "Banking",
+          "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/jio-financial-services-says-cyber-incident-at-jio-payments-bank-has-no-material-impact-on-company/articleshow/137160585.cms"
+        }
+      ],
+      "published_at": "2026-12-30T06:51:07Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "The RBI has issued a confidential advisory requiring banks to run cyber‑attack simulations and report results within 10 days.",
+        "The move replaces voluntary red‑team exercises with mandatory stress tests, targeting compliance gaps especially among smaller lenders.",
+        "Recent incidents like the Jio Payments Bank vendor breach highlight the urgency of tighter cyber‑risk management and vendor oversight."
+      ],
+      "intro": "The Reserve Bank of India (RBI) has escalated its cyber‑risk oversight by mandating that banks conduct cyber‑attack simulations and submit the findings within ten days. This directive, disclosed in a written advisory last week, shifts the regulatory approach from voluntary red‑team exercises to compulsory stress tests, reflecting growing concerns that sophisticated artificial‑intelligence tools are amplifying threats to customer data and fund security across the Indian banking sector.",
+      "sections": [
+        {
+          "id": "shift-to-mandatory-cyber-stress-tests",
+          "heading": "The Shift to Mandatory Cyber Stress Tests",
+          "paragraphs": [
+            "The RBI’s confidential advisory marks a shift from voluntary red‑team exercises to mandated stress tests. Under the new rule, each lender must design a realistic attack scenario, execute the test, and deliver a detailed report to the RBI within ten days of completion.",
+            "By imposing a strict reporting timeline, the RBI aligns with recent efforts by regulators in the United States, Singapore and Britain, signaling a global trend toward proactive cyber‑risk assessment as AI tools lower the barrier for sophisticated attacks."
+          ]
+        },
+        {
+          "id": "ai-risks-and-compliance-gaps",
+          "heading": "Driving Forces: AI Risks and Baseline Compliance Gaps",
+          "paragraphs": [
+            "Artificial intelligence is reshaping the threat landscape. Generative models can craft phishing lures, automate vulnerability scanning, and even produce code that exploits zero‑day flaws. The RBI’s months‑long review of audit reports and cyber incidents revealed that many Indian banks—particularly smaller institutions—still fall short of existing cyber‑security guidelines, leaving critical data pipelines exposed.",
+            "The central bank therefore set a bare‑minimum safeguard baseline: banks must demonstrate that their detection, containment and recovery mechanisms can withstand AI‑enhanced attacks. The advisory also stresses the need for robust third‑party risk management, as breaches can originate from vendor‑managed platforms."
+          ]
+        },
+        {
+          "id": "jio-payments-bank-incident",
+          "heading": "Real‑World Vulnerabilities: The Jio Payments Bank Incident",
+          "paragraphs": [
+            "A recent breach at Jio Payments Bank underscores the urgency of the RBI’s directive. The incident involved a vendor system that managed the bank’s Business Correspondence network. Once the anomaly was detected, Jio Payments Bank isolated and shut down the affected system within 32 minutes, then launched a forensic investigation, root‑cause analysis and full remediation.",
+            "The bank reported the breach to the Indian Computer Emergency Response Team (CERT‑In) and the RBI’s CSITE unit, complying with the Securities and Exchange Board of India’s (SEBI) disclosure requirements. A news report titled “Jio Payments Bank cyber fraud: Rs 3.63 crore siphoned off in 17 minutes” referenced a loss of Rs 3.63 crore, but the RBI clarification did not confirm the amount."
+          ],
+          "bullets": [
+            "Incident source: Vendor‑managed Business Correspondence network",
+            "Detection‑to‑shutdown time: 32 minutes",
+            "Regulatory notifications: CERT‑In, CSITE‑RBI, SEBI disclosures"
+          ]
+        },
+        {
+          "id": "sector-preparedness-and-implications",
+          "heading": "Preparing the Financial Sector for Evolving Threat Vectors",
+          "paragraphs": [
+            "Mandatory simulations will force banks to stress‑test not only internal defenses but also the security posture of third‑party providers. Institutions will need to map data flows, assess encryption strength against emerging quantum‑computing threats, and embed AI‑driven monitoring tools that can flag anomalous behavior in real time. The broader implication is a shift from reactive patching to proactive resilience building, aligning Indian banks with international best practices."
+          ],
+          "table": {
+            "headers": [
+              "Aspect",
+              "Voluntary Red‑Teaming (Past)",
+              "Mandated Stress Test (Current)"
+            ],
+            "rows": [
+              [
+                "Scope",
+                "Self‑selected scenarios, limited frequency",
+                "Standardized AI‑driven attack vectors, required for all banks"
+              ],
+              [
+                "Reporting",
+                "Optional summary to internal risk committees",
+                "Formal report submitted to RBI within 10 days"
+              ],
+              [
+                "Regulatory Oversight",
+                "Advisory guidance only",
+                "Compliance enforcement with penalties for non‑submission"
+              ]
+            ]
+          }
+        }
+      ]
+    },
     {
       "slug": "debt-free-only-on-paper-what-the-rbi-s-latest-2026-12-29",
       "category_slug": "banking",
