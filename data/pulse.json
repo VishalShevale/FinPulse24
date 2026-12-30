@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-30T08:13:24Z",
-  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "generated_at": "2026-12-30T23:45:00Z",
+  "provider_used": "groq:openai/gpt-oss-120b",
   "categories_covered": 24,
-  "total_articles": 148,
-  "headline": "RBI mandates cyber simulations and sets repo rate at 6.00%, while precious metals slump and Supreme Court orders bank pension revisions.",
+  "total_articles": 150,
+  "headline": "RBI’s 75 bps repo hike to 6.00% tightens credit as gold prices plunge 2% and Nvidia’s $12.93 bn Hugging Face buy fuels AI optimism",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+25 bps · Latest MPC"
+      "delta": "+75 bps · Dec 2026"
     },
     {
-      "label": "MCX Gold Drop",
-      "value": "2%",
-      "delta": "Weekly"
+      "label": "PNB SMS Deal Value",
+      "value": "₹176 Cr",
+      "delta": null
     },
     {
-      "label": "MCX Silver Drop",
-      "value": "5%",
-      "delta": "Weekly"
+      "label": "Nvidia‑Hugging Face Deal",
+      "value": "$12.93 bn",
+      "delta": null
     },
     {
       "label": "Home Loan Rates",
@@ -28,22 +28,22 @@
   ],
   "key_takeaways": [
     {
-      "title": "RBI Mandates Cyber Simulations and Sets Repo Rate",
-      "summary": "The RBI requires banks to execute stringent cyberattack simulations following rising AI threats, while also maintaining the repo rate at 6.00% amid persistent macroeconomic pressures.",
+      "title": "RBI’s repo rate hike raises borrowing costs",
+      "summary": "The RBI’s cumulative 75 bps increase to 6.00% will push home, auto and personal loan rates higher, prompting borrowers to consider refinancing. Banks are expected to pass the higher cost of funds to customers.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Precious Metals Plunge on Global Yields and Rate Hike Signals",
-      "summary": "MCX gold dropped roughly 2% and silver plummeted over 5% as US Federal Reserve rate hike signals and a stronger dollar increased opportunity costs for retail investors.",
-      "desk": "Markets Desk",
+      "title": "Falling gold prices tighten gold‑loan borrowing",
+      "summary": "Gold prices slipped about 2% weekly, causing gold‑loan LTV ratios to shrink and prompting margin‑call risks for borrowers. The trend threatens household liquidity for those reliant on gold pledges.",
+      "desk": "Tools Desk",
       "sentiment": "Bearish"
     },
     {
-      "title": "Supreme Court Orders Banks to Revise Pension Rates",
-      "summary": "The Supreme Court has directed financial institutions to align retiree pensions with the official RBI staff formula, boosting monthly cash flows and providing positive arrears for retirees.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Policy Shift"
+      "title": "Nvidia’s $12.93 bn acquisition fuels AI market optimism",
+      "summary": "Nvidia agreed to buy Hugging Face for roughly $12.93 bn, expanding its AI ecosystem and signaling strong growth prospects. Investors may see a bullish shift in AI‑related equities.",
+      "desk": "Tools Desk",
+      "sentiment": "Bullish"
     }
   ]
 }

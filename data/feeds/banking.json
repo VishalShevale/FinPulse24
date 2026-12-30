@@ -4,11 +4,103 @@
   "desk": "Macro & Banking Desk",
   "desk_id": "macro-banking-desk",
   "description": "RBI banking directives, PSU & private bank NIMs, deposit growth, CASA ratios, and digital banking infrastructure.",
-  "updated_at": "2026-12-30T08:13:24Z",
-  "generated_at": "2026-12-30T08:13:24Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
-  "article_count": 21,
+  "updated_at": "2026-12-30T23:45:00Z",
+  "generated_at": "2026-12-30T23:45:00Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
+  "article_count": 22,
   "articles": [
+    {
+      "slug": "rbi-financial-stability-report-december-2026-indian-banking-resilience-amid-2026-12-31",
+      "category_slug": "banking",
+      "edition": "Morning, 31 Dec 2026",
+      "headline": "RBI Financial Stability Report December 2026: Indian Banking Resilience Amid Global Headwinds",
+      "meta_title": "RBI FSR December 2026: Indian Banks Weather Stress Tests",
+      "meta_description": "The RBI released its December 2026 Financial Stability Report, highlighting the resilience of the Indian banking system amid global headwinds.",
+      "primary_keyword": "RBI Financial Stability Report December 2026",
+      "source_name": "Banking",
+      "source_url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/indian-banks-can-withstand-prolonged-wars-and-economic-shocks-but-six-lenders-face-capital-risk-in-extreme-stress-rbi/articleshow/137175943.cms",
+      "additional_sources": [
+        {
+          "name": "PRESS RELEASES FROM RBI",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64288"
+        }
+      ],
+      "published_at": "2026-12-30T15:50:33Z",
+      "sentiment": "Neutral",
+      "reading_time_mins": 4,
+      "tldr": [
+        "The RBI released its December 2026 Financial Stability Report, highlighting the resilience of the Indian banking system amid global headwinds.",
+        "Stress tests indicate that baseline gross non-performing asset ratios will hold steady at 1.6% through March 2028.",
+        "Aggregate capital buffers remain well above regulatory thresholds under adverse stress scenarios."
+      ],
+      "intro": "The Reserve Bank of India released the December 2026 edition of its Financial Stability Report, reflecting the collective assessment of the Sub-Committee of the Financial Stability and Development Council on the resilience of the domestic financial system. While global financial conditions tighten amid elevated public debt, AI investment reassessments, and rising geopolitical uncertainties, the Indian economy continues to demonstrate considerable strength. Anchored by sound macroeconomic fundamentals, robust corporate balance sheets, and prudent policies, the domestic banking sector maintains solid foundations. However, emerging operational, cyber, and geopolitical risks warrant continued vigilance across both bank and non-bank financial institutions.",
+      "sections": [
+        {
+          "id": "global-macro-pressures-and-domestic-fundamentals",
+          "heading": "Global Macro Pressures and Domestic Fundamentals in the December 2026 FSR",
+          "paragraphs": [
+            "The December 2026 Financial Stability Report outlines a complex international landscape where the global financial system remains resilient despite heightened geopolitical tensions and tightening financial conditions. Central to these international pressures is a reassessment of artificial intelligence investment prospects, alongside underlying vulnerabilities such as elevated global public debt and growing financial interconnectedness linked to AI-related financing. Furthermore, increasing operational risks driven by sophisticated cyber-attacks present ongoing challenges that could amplify global financial stability risks over time.",
+            "In contrast to these global vulnerabilities, the Indian economy has demonstrated notable strength and resilience against substantial international headwinds. This stability is underpinned by strong macroeconomic fundamentals, sound corporate balance sheets, a well-capitalized banking system, and prudent regulatory policies. Both bank and non-bank balance sheets feature adequate capital and liquidity buffers, alongside improved asset quality. Nevertheless, the domestic financial system remains exposed to geopolitical shocks and emerging cyber and AI-related risks, requiring sustained supervisory watchfulness."
+          ],
+          "bullets": [
+            "Global vulnerabilities include elevated public debt and AI financing interconnectedness.",
+            "Domestic strength is supported by sound corporate balance sheets and prudent policies.",
+            "Operational risks from cyber-attacks require continued vigilance across institutions."
+          ]
+        },
+        {
+          "id": "assessing-asset-quality-baseline-vs-adverse-gnpra-projections",
+          "heading": "Assessing Asset Quality: Baseline vs. Adverse GNPA Projections",
+          "paragraphs": [
+            "To evaluate the robustness of domestic lenders, the central bank conducted rigorous stress tests examining the resilience of 46 major scheduled commercial banks. These evaluations measured the capacity of lenders to absorb hypothetical shocks over an 18-month period stemming from geopolitical tensions and energy market volatility. It is important to note that these projections represent hypothetical adverse scenarios rather than direct forecasts of actual economic developments.",
+            "Under baseline projections, the gross non-performing asset ratio of scheduled commercial banks is expected to remain unchanged at 1.6% by March 2028, matching the level recorded in September 2026. However, under the most adverse hypothetical macro-financial scenario tested by the central bank, the aggregate GNPA ratio could climb to 3.8% over the same timeframe. This projected rise illustrates the potential impact of severe external shocks on borrower repayment capacity while confirming that baseline asset quality trajectories remain stable."
+          ],
+          "table": {
+            "headers": [
+              "Stress Scenario",
+              "September 2026 GNPA Ratio",
+              "Projected March 2028 GNPA Ratio",
+              "Evaluation Horizon"
+            ],
+            "rows": [
+              [
+                "Baseline Projection",
+                "1.6%",
+                "1.6%",
+                "18-Month Period"
+              ],
+              [
+                "Adverse Scenario",
+                "1.6%",
+                "3.8%",
+                "18-Month Period"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "capital-adequacy-stress-tests-systemic-strength-and-lenders-at-risk",
+          "heading": "Capital Adequacy Stress Tests: Systemic Strength and Lenders at Risk",
+          "paragraphs": [
+            "The central bank's stress tests also examined the capital adequacy of scheduled commercial banks under extreme stress conditions involving energy shocks and geopolitical friction. Even in the most severe hypothetical scenario, the banking system's aggregate capital ratios are projected to stay safely above regulatory thresholds. Specifically, the Common Equity Tier 1 ratio could decline from 15.6% in September 2026 to 11.5% by March 2028. Similarly, the capital-to-risk-weighted-assets ratio may fall from 17.5% to 13% over the same horizon.",
+            "Despite robust system-wide aggregate buffers, the Reserve Bank of India cautioned that one bank could fall below the minimum overall capital adequacy requirement of 9% under the most adverse scenario. The central bank did not disclose the specific identity of the institution at risk. However, all scheduled commercial banks are expected to successfully maintain the minimum CET1 requirement of 5.5% even under severe macroeconomic duress."
+          ],
+          "bullets": [
+            "Aggregate CET1 ratio projected to drop from 15.6% to 11.5% under severe stress.",
+            "CRAR expected to decline from 17.5% to 13% in adverse scenarios.",
+            "One bank could fall below the 9% overall capital adequacy requirement under extreme stress."
+          ]
+        },
+        {
+          "id": "navigating-emerging-operational-cyber-and-geopolitical-risks",
+          "heading": "Navigating Emerging Operational, Cyber, and Geopolitical Risks",
+          "paragraphs": [
+            "The findings of the December 2026 Financial Stability Report underscore that while traditional credit and capital metrics point to substantial systemic resilience, non-financial risks are rapidly evolving. The intersection of emerging artificial intelligence applications in financing and elevated global debt levels creates complex transmission channels for financial stress. Furthermore, the rising frequency and sophistication of cyber-attacks pose ongoing operational challenges for financial institutions operating in an increasingly interconnected global economy.",
+            "Safeguarding the domestic financial system requires ongoing cooperation between regulators, banks, and non-bank financial companies. The sustained strength of the Indian financial architecture remains anchored by adequate capital cushions, robust liquidity buffers, and clean balance sheets. By maintaining rigorous supervisory standards and proactive risk management frameworks, the banking sector is well-positioned to navigate prolonged macroeconomic shocks while supporting sustainable economic expansion."
+          ]
+        }
+      ]
+    },
     {
       "slug": "rbi-mandates-cyberattack-simulations-for-banks-amid-rising-ai-driven-2026-12-30",
       "category_slug": "banking",
