@@ -4,11 +4,91 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-31T08:12:23Z",
-  "generated_at": "2026-12-31T08:12:23Z",
+  "updated_at": "2026-12-31T20:38:58Z",
+  "generated_at": "2026-12-31T20:38:58Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 24,
+  "article_count": 25,
   "articles": [
+    {
+      "slug": "dollar-posts-best-year-in-a-decade-as-hawkish-fed-2027-01-01",
+      "category_slug": "stock-market",
+      "edition": "Morning, 01 Jan 2027",
+      "headline": "Dollar Posts Best Year in a Decade as Hawkish Fed Signals 2027 Hikes",
+      "meta_title": "Dollar Posts Best Year in a Decade; Gold Slumps",
+      "meta_description": "The US dollar index rose 9.32% in 2026, securing its strongest annual performance since 2015.",
+      "primary_keyword": "US dollar 2026 performance",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/dollar-posts-best-year-in-a-decade-11798746827923.html",
+      "additional_sources": [
+        {
+          "name": "mint",
+          "url": "https://www.livemint.com/market/fed-rate-hike-fears-drag-gold-towards-worst-annual-loss-since-2013-11798743723087.html"
+        }
+      ],
+      "published_at": "2026-12-31T19:53:47Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 4,
+      "tldr": [
+        "The US dollar index rose 9.32% in 2026, securing its strongest annual performance since 2015.",
+        "Federal Reserve meeting minutes revealed a solid majority of policymakers see a need for further rate hikes in 2027.",
+        "Spot gold climbed 1.6% to $3,579.68 per ounce on Thursday, but remained on track for its worst annual drop since 2013."
+      ],
+      "intro": "The US dollar posted its best year in over a decade as traders evaluated how many times the Federal Reserve is likely to hike rates next year, with trading volumes thin ahead of the New Year's Day holiday. Driven by a hawkish central bank, capital inflows into artificial intelligence investments, and safe-haven demand stemming from stock market volatility, the currency strengthened significantly. At the same time, persistent inflation and geopolitical conflicts weighed heavily on precious metals, pushing gold toward its steepest annual loss in over thirteen years.",
+      "sections": [
+        {
+          "id": "decoding-the-drivers-behind-the-2026-us-dollar-surge",
+          "heading": "Decoding the Drivers Behind the 2026 US Dollar Surge",
+          "paragraphs": [
+            "The US dollar index recorded a 9.32% gain over the course of 2026, matching its strongest annual performance since 2015. Market analysts note that the currency benefited from a combination of robust macroeconomic fundamentals and structural capital shifts. Solid economic growth and a resilient labor market provided the Federal Reserve with ample cover to maintain its tight monetary stance while battling elevated inflation.",
+            "Beyond traditional macroeconomic indicators, capital flowing into artificial intelligence investments served as a notable tailwind for the greenback. Safe-haven demand driven by periodic stock market volatility further elevated the currency to a 22-month high during the year. This broad dollar strength reverberated across global foreign exchange markets, putting severe pressure on rival currencies."
+          ],
+          "bullets": [
+            "Dollar index increased by 9.32% throughout 2026.",
+            "Euro depreciated 10.23% against the surging greenback.",
+            "Japanese yen lost ground as the persistent US-Japan interest rate gap remained wide."
+          ]
+        },
+        {
+          "id": "federal-reserve-policy-outlook-and-2027-rate-hike-expectations",
+          "heading": "Federal Reserve Policy Outlook and 2027 Rate Hike Expectations",
+          "paragraphs": [
+            "Minutes from the US central bank's latest policy meeting revealed that a solid majority of policymakers see a clear need for further interest rate hikes in 2027. Furthermore, a couple of participants indicated readiness to move in increments greater than a quarter point if inflation fails to show convincing progress toward the central bank's 2% target.",
+            "Despite this hawkish posture, some economists and analysts warn that aggressive monetary tightening could ultimately suppress economic growth. These experts suggest that sustained rate hikes might eventually force the Fed to reverse course, particularly if artificial intelligence capital spending slows down and energy price dynamics shift unexpectedly."
+          ],
+          "bullets": [
+            "Solid majority of policymakers support further tightening in 2027.",
+            "Some officials considered larger-than-quarter-point rate increases if inflation persists.",
+            "External analysts warn of potential economic growth risks from excessive tightening."
+          ]
+        },
+        {
+          "id": "gold-suffers-worst-annual-loss-since-2013-amid-macroeconomic-pressures",
+          "heading": "Gold Suffers Worst Annual Loss Since 2013 Amid Macroeconomic Pressures",
+          "paragraphs": [
+            "While the greenback soared, precious metals experienced a brutal twelve months. Gold was on track to post its worst annual loss in more than a decade, shedding around 17% over the course of the year and tumbling roughly 36% from its record high of $5,594.82 per ounce recorded in January.",
+            "The commodity faced persistent headwinds as the Iran war sent global oil prices soaring, stoking inflation and prompting central banks worldwide to tighten monetary policy. Higher interest rates inherently reduce the appeal of non-yielding bullion by increasing the relative attractiveness of yield-bearing assets. Simultaneously, the rally in the US dollar to a 22-month high made greenback-priced metals significantly more expensive for international buyers holding other currencies."
+          ],
+          "bullets": [
+            "Spot gold rose 1.6% to $3,579.68 per ounce on Thursday.",
+            "US gold futures for February delivery climbed 1.8% to settle at $3,596.70 per ounce.",
+            "Annual performance marks the worst drop for gold since 2013."
+          ]
+        },
+        {
+          "id": "market-implications-and-looking-ahead-to-2027",
+          "heading": "Market Implications and Looking Ahead to 2027",
+          "paragraphs": [
+            "As global markets transition into 2027, the interplay between central bank policy, currency valuation, and commodity pricing remains the central focus for institutional and retail investors. The persistence of the US-Japan interest rate gap continues to dictate foreign exchange strategies, while the broader trajectory of artificial intelligence capital expenditures will likely influence broader stock market stability.",
+            "Market participants are closely monitoring upcoming economic data releases to gauge whether inflation will finally converge toward the Federal Reserve's target. Until definitive signs of monetary easing emerge, the macroeconomic environment established in late 2026 will continue to shape cross-asset volatility and global capital flows."
+          ],
+          "bullets": [
+            "Monetary policy trajectory remains the primary catalyst for asset valuations.",
+            "Geopolitical developments and energy price trends continue to dictate inflation risks.",
+            "Foreign exchange markets remain sensitive to central bank divergence."
+          ]
+        }
+      ]
+    },
     {
       "slug": "copper-tariff-shock-why-cable-stocks-and-precious-metals-surged-2026-12-31",
       "category_slug": "stock-market",

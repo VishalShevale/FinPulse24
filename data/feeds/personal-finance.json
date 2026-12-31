@@ -4,11 +4,95 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-29T20:55:26Z",
-  "generated_at": "2026-12-29T20:55:26Z",
+  "updated_at": "2026-12-31T20:38:58Z",
+  "generated_at": "2026-12-31T20:38:58Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 21,
+  "article_count": 22,
   "articles": [
+    {
+      "slug": "section-87a-tax-rebate-on-short-term-capital-gains-what-2027-01-01",
+      "category_slug": "personal-finance",
+      "edition": "Morning, 01 Jan 2027",
+      "headline": "Section 87A Tax Rebate on Short-Term Capital Gains: What the ITAT Jodhpur Ruling Means for Investors",
+      "meta_title": "ITAT Jodhpur Rules on Section 87A Rebate for STCG AY",
+      "meta_description": "The ITAT Jodhpur Bench ruled that eligible taxpayers can claim the ₹25,000 Section 87A rebate against short-term capital gains under Section 111A.",
+      "primary_keyword": "Section 87A tax rebate short-term capital gains",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/shortterm-capital-gains-tax-can-you-claim-a-25-000-section-87a-rebate-what-the-latest-itat-ruling-says-11798737953808.html",
+      "published_at": "2026-12-31T18:07:16Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "The ITAT Jodhpur Bench ruled that eligible taxpayers can claim the ₹25,000 Section 87A rebate against short-term capital gains under Section 111A.",
+        "The case involved taxpayer Shanti Jain, whose revised return declared an income of ₹6.56 lakh, including ₹5.85 lakh in equity short-term capital gains.",
+        "Tax authorities and the CPC had previously denied the rebate, but the tribunal directed them to recompute tax liability and honor the claim."
+      ],
+      "intro": "Equity investors who were denied the Section 87A tax rebate on short-term capital gains may have another reason to revisit their tax calculations for Assessment Year (AY) 2024-25. The Income Tax Appellate Tribunal (ITAT), Jodhpur Bench, has ruled that eligible taxpayers could claim the rebate against tax payable on short-term capital gains (STCG) under Section 111A, provided their total income did not exceed ₹7 lakh. This decision addresses widespread confusion among retail investors whose automated tax filings were rejected simply because a significant portion of their income originated from equity-related capital gains.",
+      "sections": [
+        {
+          "id": "understanding-the-itat-jodhpur-ruling-and-the-shanti-jain-case",
+          "heading": "Understanding the ITAT Jodhpur Ruling and the Shanti Jain Case",
+          "paragraphs": [
+            "In a definitive ruling involving taxpayer Shanti Jain, the tribunal directed the tax authorities to allow a rebate of ₹25,000 and recompute her tax liability. The decision reinforces the legal interpretation that the rebate could not be denied merely because part of the taxpayer's income came from equity-related short-term capital gains.",
+            "Jain filed a revised income tax return for AY 2024-25, declaring a total income of ₹6.56 lakh. This figure included ₹5.85 lakh in short-term capital gains taxable under Section 111A. Despite meeting all aggregate income criteria, her claim faced administrative barriers until reaching the tribunal."
+          ]
+        },
+        {
+          "id": "eligibility-rules-for-the-section-87a-rebate-under-the-new-tax-regime",
+          "heading": "Eligibility Rules for the Section 87A Rebate Under the New Tax Regime",
+          "paragraphs": [
+            "The Section 87A tax rebate serves as a vital relief mechanism for lower- and middle-income earners, but its application depends on strictly defined statutory parameters. Taxpayers must satisfy precise criteria before factoring the rebate into their equity investment returns.",
+            "The key requirements for qualifying for this financial relief include:"
+          ],
+          "bullets": [
+            "Must be a resident individual taxpayer.",
+            "Must opt for the new tax regime during the relevant assessment year.",
+            "Total income must not exceed the ₹7 lakh ceiling.",
+            "Maximum rebate amount is capped strictly at ₹25,000."
+          ]
+        },
+        {
+          "id": "why-the-centralised-processing-centre-cpc-initially-denied-the-rebate",
+          "heading": "Why the Centralised Processing Centre (CPC) Initially Denied the Rebate",
+          "paragraphs": [
+            "Before reaching the ITAT Jodhpur Bench, taxpayers faced automated friction during electronic filing reviews. The Centralised Processing Centre (CPC) routinely denied the rebate while processing returns that featured significant Section 111A capital gains, operating on a narrower interpretation of tax adjustments.",
+            "Her subsequent rectification application filed under Section 154 was rejected by tax authorities. Furthermore, the Commissioner of Income Tax (Appeals) upheld the disallowance. These successive rejections prompted the taxpayer to approach the ITAT, ultimately establishing a favorable precedent for similarly situated resident investors."
+          ]
+        },
+        {
+          "id": "how-affected-taxpayers-can-revisit-their-ay-2024-25-tax-calculations",
+          "heading": "How Affected Taxpayers Can Revisit Their AY 2024-25 Tax Calculations",
+          "paragraphs": [
+            "Taxpayers who experienced similar automated rejections on their AY 2024-25 filings should review their assessment documents. Evaluating whether total income falls beneath the ₹7 lakh threshold is the first step toward correcting past computations.",
+            "The table below outlines the procedural pathway for investors navigating disputed Section 87A claims:"
+          ],
+          "table": {
+            "headers": [
+              "Filing Stage",
+              "Action Required",
+              "Key Consideration"
+            ],
+            "rows": [
+              [
+                "Initial Review",
+                "Verify AY 2024-25 return data",
+                "Ensure total income stays at or below ₹7 lakh including STCG."
+              ],
+              [
+                "Rectification",
+                "File Section 154 application",
+                "Reference judicial interpretations where CPC automation denied the rebate."
+              ],
+              [
+                "Tribunal Appeal",
+                "Consult qualified tax professionals",
+                "Evaluate ITAT Jodhpur precedent for pending appeals or contested demands."
+              ]
+            ]
+          }
+        }
+      ]
+    },
     {
       "slug": "gold-loan-risks-how-a-price-correction-triggers-margin-calls-2026-12-30",
       "category_slug": "personal-finance",
