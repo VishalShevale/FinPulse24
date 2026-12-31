@@ -4,11 +4,114 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-30T08:13:24Z",
-  "generated_at": "2026-12-30T08:13:24Z",
+  "updated_at": "2026-12-31T08:12:23Z",
+  "generated_at": "2026-12-31T08:12:23Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 23,
+  "article_count": 24,
   "articles": [
+    {
+      "slug": "copper-tariff-shock-why-cable-stocks-and-precious-metals-surged-2026-12-31",
+      "category_slug": "stock-market",
+      "edition": "Morning, 31 Dec 2026",
+      "headline": "Copper Tariff Shock: Why Cable Stocks and Precious Metals Surged on the Final Trading Day of 2026",
+      "meta_title": "Copper Tariff Stock Rally: Cable Equities and MCX Gold",
+      "meta_description": "US President Donald Trump announced a 15% tariff on refined copper imports effective January 1, 2027, escalating to 30% by 2028.",
+      "primary_keyword": "copper tariff stock rally",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/market/commodities/gold-silver-price-today-why-precious-metals-are-rising-check-24-carat-gold-rate-in-delhi-mumbai-chennai-kolkata-11798699496825.html",
+      "additional_sources": [
+        {
+          "name": "mint",
+          "url": "https://www.livemint.com/market/stock-market-news/polycab-india-vs-kei-industries-vs-havells-india-vs-rr-kabel-vs-finolex-cables-best-cable-stocks-to-buy-target-sl-11798699100523.html"
+        },
+        {
+          "name": "mint",
+          "url": "https://www.livemint.com/market/stock-market-news/why-hindustan-copper-polycab-india-kei-industries-shares-are-rising-today-explained-11798697554300.html"
+        }
+      ],
+      "published_at": "2026-12-31T07:23:23Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 4,
+      "tldr": [
+        "US President Donald Trump announced a 15% tariff on refined copper imports effective January 1, 2027, escalating to 30% by 2028.",
+        "Indian cable and wire stocks including Polycab India and KEI Industries rallied up to 10% on expected margin benefits.",
+        "MCX gold and silver jumped sharply amid renewed trade tensions despite facing annual declines from central bank monetary tightening."
+      ],
+      "intro": "The final trading session of 2026 delivered a sharp volatility spark across global commodities and Indian equity markets, driven by a major international trade announcement. On Thursday, December 31, 2026, copper-linked equities and precious metals recorded substantial gains following US policy shifts regarding industrial metals. As traders evaluated the immediate impact of new trade duties on industrial supply chains, investors rushed into non-ferrous metals, cable manufacturers, and safe-haven assets. This explainer breaks down the core catalysts behind the copper tariff stock rally, examining how shifting US trade policy reverberated through domestic stock exchanges and the Multi Commodity Exchange.",
+      "sections": [
+        {
+          "id": "us-tariff-proclamation-trigger",
+          "heading": "The US Tariff Proclamation: Trigger Behind the Copper Rally",
+          "paragraphs": [
+            "The primary catalyst for the sudden metal sector rally stems from a signed proclamation by US President Donald Trump introducing a 15% additional tariff on refined copper imports. Scheduled to take effect on January 1, 2027, the levy is structured to increase further to 30% starting January 1, 2028.",
+            "This sweeping policy shift has immediately disrupted international supply expectations. Anticipation of the upcoming import duties has fuelled front-loading of copper buying within the United States ahead of the implementation date. Consequently, market participants raised concerns regarding tighter metal availability in other international markets, propelling domestic and global copper prices upward."
+          ],
+          "bullets": [
+            "15% refined copper import tariff effective January 1, 2027.",
+            "Escalation schedule set to 30% beginning January 1, 2028.",
+            "Front-loading of US purchases driving global supply tightness."
+          ]
+        },
+        {
+          "id": "cable-and-wire-stocks-scale-new-highs",
+          "heading": "How Cable and Wire Stocks Scaled New Highs",
+          "paragraphs": [
+            "Amid the bull trend in copper-linked equities, cable and wire manufacturers witnessed strong upside during early morning trade on Thursday and sustained their elevated levels. Stocks such as Polycab India, KEI Industries, RR Kabel, Havells India, and Finolex Cables skyrocketed by up to 10% on the NSE.",
+            "According to SEBI-registered market expert Anuj Gupta, the rally in cable stocks is directly tied to estimated margin benefits. Companies operating in the copper-linked segment are projected to capture favorable balance sheet impacts from rising copper prices post-tariff implementation. Below is a snapshot of specific stock movements recorded during the trading session."
+          ],
+          "table": {
+            "headers": [
+              "Company Name",
+              "NSE Stock Movement",
+              "Traded Price (₹)"
+            ],
+            "rows": [
+              [
+                "Polycab India",
+                "Gained 7.96%",
+                "7,286.50"
+              ],
+              [
+                "KEI Industries",
+                "Advanced 6.47%",
+                "3,677.90"
+              ],
+              [
+                "Hindustan Copper",
+                "Up 8.48%",
+                "377.55"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "broader-industrial-metal-momentum",
+          "heading": "Broader Industrial Metal Momentum: Hindustan Copper and Producers",
+          "paragraphs": [
+            "Pure-play copper producers and broader industrial metals also tracked higher on December 31, reflecting positive domestic and international market momentum. Hindustan Copper shares rose significantly, trading up 8.48% at ₹377.55 on the National Stock Exchange.",
+            "Other prominent metal equities, including Hindalco Industries, Vedanta, and National Aluminium Company (NALCO), traded higher alongside copper-linked counterparts. Copper remains an essential raw material underpinning multiple critical sectors, including power transmission, electrical equipment, infrastructure construction, and electric vehicle manufacturing, keeping the industrial metal at the center of market focus amid ongoing energy transition developments."
+          ],
+          "bullets": [
+            "Hindustan Copper surged 8.48% to ₹377.55 on the NSE.",
+            "Hindalco, Vedanta, and NALCO participated in the broader metal rally.",
+            "Copper remains vital for power, infrastructure, and electric vehicles."
+          ]
+        },
+        {
+          "id": "mcx-gold-and-silver-movements",
+          "heading": "MCX Gold and Silver Movements Amid Trade Tensions and Monetary Pressures",
+          "paragraphs": [
+            "Precious metals on the Multi Commodity Exchange also experienced notable intraday surges during the final trading session of 2026. MCX gold futures for February expiry jumped as much as 1.3%, adding ₹1,591 to reach ₹1,24,642 per 10 grams, before trading at ₹1,24,105 per 10 grams. Meanwhile, March silver futures surged up to 3.32%, gaining ₹4,827 to hit ₹1,50,110 per kg.",
+            "According to Pinky Yadav, Commodity Fundamental Analyst at Choice Broking, renewed global trade tensions stemming from the US copper tariff announcement lifted immediate demand for precious metals. However, Yadav noted that despite these sharp year-end gains, both gold and silver remain on course for their steepest annual decline. Persistent global monetary tightening by central banks, inflation concerns, and ongoing fears regarding further interest rate hikes by the US Federal Reserve continue to weigh on the broader outlook for bullion."
+          ],
+          "bullets": [
+            "February gold futures touched ₹1,24,642 per 10 grams on MCX.",
+            "March silver futures surged to ₹1,50,110 per kg.",
+            "Precious metals face annual declines despite short-term trade tension gains."
+          ]
+        }
+      ]
+    },
     {
       "slug": "indian-condom-maker-cupid-erases-1-4-billion-in-historic-2026-12-30",
       "category_slug": "stock-market",

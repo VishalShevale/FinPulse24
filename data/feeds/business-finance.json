@@ -4,11 +4,99 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
-  "updated_at": "2026-12-30T23:45:00Z",
-  "generated_at": "2026-12-30T23:45:00Z",
+  "updated_at": "2026-12-31T08:12:23Z",
+  "generated_at": "2026-12-31T08:12:23Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 20,
+  "article_count": 21,
   "articles": [
+    {
+      "slug": "infosys-gratuity-policy-2027-how-new-labor-code-alignment-changes-2026-12-31",
+      "category_slug": "business-finance",
+      "edition": "Morning, 31 Dec 2026",
+      "headline": "Infosys Gratuity Policy 2027: How New Labor Code Alignment Changes Employee Benefits",
+      "meta_title": "Infosys Gratuity Policy 2027: What New Calculations Mean",
+      "meta_description": "Infosys is updating its gratuity and provident fund calculation methods effective January 1, 2027, to align with new labor codes.",
+      "primary_keyword": "Infosys gratuity policy change 2027",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/companies/news/new-infosys-gratuity-policy-from-jan-1-2027-how-employees-benefits-will-change-all-details-here-11798697106186.html",
+      "published_at": "2026-12-31T06:43:23Z",
+      "sentiment": "Policy Shift",
+      "reading_time_mins": 3,
+      "tldr": [
+        "Infosys is updating its gratuity and provident fund calculation methods effective January 1, 2027, to align with new labor codes.",
+        "Gratuity entitlements will now be calculated using 50% of fixed gross pay rather than the traditional basic salary for eligible employees.",
+        "Overall fixed gross salary remains unchanged while allowance baskets and bonus structures are restructured to absorb the updated formula."
+      ],
+      "intro": "Software major Infosys has announced significant updates to its gratuity and provident fund calculations in line with upcoming labor codes. Set to take effect on January 1, 2027, the revised Infosys gratuity policy change 2027 is designed to increase gratuity entitlements for corporate employees whose basic salary constitutes less than 50% of their fixed pay. Crucially, this regulatory alignment keeps overall fixed gross compensation completely unchanged while transforming how long-term retirals are computed. Based on internal human resources communications, the shift marks a major adjustment in corporate compensation structuring across the technology sector.",
+      "sections": [
+        {
+          "id": "understanding-the-shift-from-basic-salary-to-50-percent-fixed-gross-pay",
+          "heading": "Understanding the Shift: From Basic Salary to 50% Fixed Gross Pay",
+          "paragraphs": [
+            "Under traditional corporate compensation frameworks, employee gratuity calculations relied strictly on the monthly basic salary component. However, many enterprise compensation models structure basic pay well below half of an employee's total fixed earnings, routing the remainder through allowances and bonuses. To comply with evolving regulatory guidelines under the new labor codes, Infosys is altering this methodology.",
+            "Starting January 1, 2027, the company will use wages equivalent to 50% of fixed gross pay for gratuity computations instead of the standalone basic salary. This structural pivot directly impacts professionals whose basic salary falls beneath the 50% threshold, ensuring that mandatory retiral payouts better reflect overall fixed earnings without altering monthly take-home pay structures or employer cost burdens."
+          ]
+        },
+        {
+          "id": "financial-impact-analysis-a-case-study-of-a-20-year-tenure",
+          "heading": "Financial Impact Analysis: A Case Study of a 20-Year Tenure",
+          "paragraphs": [
+            "To illustrate the practical financial implications of the updated policy, internal company communications shared a detailed corporate scenario. The example examines an employee earning a fixed gross salary of ₹5.12 lakh per month who has completed 20 years of continuous service with the software major.",
+            "Under previous calculation parameters, this employee's gratuity entitlement stood at ₹17.31 lakh, derived from a monthly basic salary of ₹1.5 lakh across 20 years. Under the newly revised formula, the calculation uses a wage base of ₹2.56 lakh per month, pushing the total estimated gratuity entitlement to approximately ₹29.54 lakh. This adjustment delivers a substantial 70.7% net increase in final retiral value for eligible long-term personnel."
+          ],
+          "table": {
+            "headers": [
+              "Calculation Metric",
+              "Previous Policy Framework",
+              "Revised 2027 Policy Framework"
+            ],
+            "rows": [
+              [
+                "Fixed Gross Salary",
+                "₹5.12 lakh / month",
+                "₹5.12 lakh / month"
+              ],
+              [
+                "Wage Base Considered",
+                "₹1.50 lakh (Basic Salary)",
+                "₹2.56 lakh (50% of Fixed Gross)"
+              ],
+              [
+                "Service Tenure",
+                "20 years",
+                "20 years"
+              ],
+              [
+                "Calculated Gratuity Entitlement",
+                "₹17.31 lakh",
+                "₹29.54 lakh (~70.7% increase)"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "salary-component-restructuring-and-retirals-explained",
+          "heading": "Salary Component Restructuring and Retirals Explained",
+          "paragraphs": [
+            "While calculated retiral benefits increase significantly, the structural overhaul requires careful internal adjustments to employee salary baskets. Infosys has clarified that individual basic salaries will remain anchored at ₹1.5 lakh per month, and monthly retirals will stay fixed at ₹50,000 to maintain overall compensation stability.",
+            "To accommodate the higher wage calculation base without expanding total fixed gross pay, the company is reallocating specific financial components within the compensation architecture."
+          ],
+          "bullets": [
+            "The allowance basket increases from ₹2.75 lakh to ₹3.12 lakh per month.",
+            "This expanded allowance basket successfully absorbs the previous bonus or ex-gratia component of ₹30,000.",
+            "The basket also absorbs a ₹7,215 gratuity component to maintain budget neutrality for the employer."
+          ]
+        },
+        {
+          "id": "broader-industry-implications-and-timeline-for-implementation",
+          "heading": "Broader Industry Implications and Timeline for Implementation",
+          "paragraphs": [
+            "The implementation timeline gives corporate employees and payroll administrators ample time to adjust to the new paradigm. With the effective date scheduled for January 1, 2027, the policy underscores a broader movement across India's IT and services sector as organizations proactively adapt their compensation frameworks to meet regulatory expectations.",
+            "By redefining how wage components interact with statutory liabilities, Infosys sets a prominent corporate precedent. Professionals across the business finance and technology landscape are closely monitoring these adjustments as a benchmark for how upcoming labor code enforcement will reshape long-term employee benefits and corporate reward strategies in the years ahead."
+          ]
+        }
+      ]
+    },
     {
       "slug": "nvidia-s-12-9b-hugging-face-acquisition-what-you-need-2026-12-31",
       "category_slug": "business-finance",

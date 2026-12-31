@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-30T23:45:00Z",
-  "provider_used": "groq:openai/gpt-oss-120b",
+  "generated_at": "2026-12-31T08:12:23Z",
+  "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 150,
-  "headline": "RBI’s 75 bps repo hike to 6.00% tightens credit as gold prices plunge 2% and Nvidia’s $12.93 bn Hugging Face buy fuels AI optimism",
+  "total_articles": 152,
+  "headline": "RBI delivers repo rate hike to 6.00% while gold plunges 2% and Supreme Court mandates bank pension revisions using RBI formula.",
   "key_metrics": [
     {
       "label": "Repo Rate",
@@ -11,39 +11,39 @@
       "delta": "+75 bps · Dec 2026"
     },
     {
-      "label": "PNB SMS Deal Value",
-      "value": "₹176 Cr",
-      "delta": null
-    },
-    {
-      "label": "Nvidia‑Hugging Face Deal",
-      "value": "$12.93 bn",
-      "delta": null
-    },
-    {
       "label": "Home Loan Rates",
       "value": "8.35%–8.85%",
+      "delta": null
+    },
+    {
+      "label": "MCX Gold Drop",
+      "value": "-2.00%",
+      "delta": null
+    },
+    {
+      "label": "Silver Plunge",
+      "value": "-5.00%",
       "delta": null
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI’s repo rate hike raises borrowing costs",
-      "summary": "The RBI’s cumulative 75 bps increase to 6.00% will push home, auto and personal loan rates higher, prompting borrowers to consider refinancing. Banks are expected to pass the higher cost of funds to customers.",
+      "title": "RBI Repo Rate Hike to 6.00% Shifting Borrowing Costs",
+      "summary": "The central bank delivered a cumulative 75 basis point repo rate hike, bringing the repo rate to 6.00% amid rising inflation pressures. Borrowers should anticipate higher interest rates on home, auto, and personal loans.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Falling gold prices tighten gold‑loan borrowing",
-      "summary": "Gold prices slipped about 2% weekly, causing gold‑loan LTV ratios to shrink and prompting margin‑call risks for borrowers. The trend threatens household liquidity for those reliant on gold pledges.",
-      "desk": "Tools Desk",
+      "title": "Precious Metals Face Correction as Gold Drops 2% and Silver Slides 5%",
+      "summary": "MCX gold fell roughly 2% and silver plummeted over 5% due to US Federal Reserve rate hike signals and a stronger dollar. Retail investors should prepare for near-term volatility and tighter gold loan-to-value ratios.",
+      "desk": "Markets Desk",
       "sentiment": "Bearish"
     },
     {
-      "title": "Nvidia’s $12.93 bn acquisition fuels AI market optimism",
-      "summary": "Nvidia agreed to buy Hugging Face for roughly $12.93 bn, expanding its AI ecosystem and signaling strong growth prospects. Investors may see a bullish shift in AI‑related equities.",
-      "desk": "Tools Desk",
-      "sentiment": "Bullish"
+      "title": "Supreme Court Directs Banks to Revise Pension Rates Using RBI Staff Formula",
+      "summary": "In a major relief for retirees, the Supreme Court ordered banks to revise pension structures using the RBI staff formula. This will enhance monthly cash flows and provide overdue arrears to eligible retired bank employees.",
+      "desk": "Tax & Wealth Desk",
+      "sentiment": "Policy Shift"
     }
   ]
 }
