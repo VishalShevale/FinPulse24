@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-31T20:38:58Z",
+  "generated_at": "2027-01-01T08:42:46Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 154,
-  "headline": "RBI raises repo rate to 6.00% amid inflationary pressures while the Supreme Court mandates bank pension revisions using RBI formula.",
+  "total_articles": 156,
+  "headline": "RBI delivers a 75 bps repo rate hike to 6.00% while gold and silver prices plunge under hawkish US Fed signals and a surging dollar.",
   "key_metrics": [
     {
       "label": "Repo Rate",
       "value": "6.00%",
-      "delta": "+25 bps · Dec 2026"
+      "delta": "+75 bps · Dec 2026"
+    },
+    {
+      "label": "PPF Rate",
+      "value": "7.10%",
+      "delta": "Unchanged Q1 2027"
+    },
+    {
+      "label": "Home Loan Rates",
+      "value": "8.35% - 8.85%",
+      "delta": "Steady"
     },
     {
       "label": "MCX Gold Drop",
       "value": "2.00%",
       "delta": "Weekly"
-    },
-    {
-      "label": "Silver Plunge",
-      "value": "5.00%",
-      "delta": "Weekly"
-    },
-    {
-      "label": "Section 87A Rebate",
-      "value": "₹25,000",
-      "delta": "ITAT Jodhpur"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Delivers Cumulative Repo Rate Hike to 6.00% Amid Inflation Pressures",
-      "summary": "The Reserve Bank of India has adjusted its policy rates to combat ongoing inflation. Borrowers should anticipate higher interest costs across home, auto, and personal loans as banks pass on the rate hike.",
+      "title": "RBI Enacts Cumulative Repo Rate Hike to 6.00%",
+      "summary": "The Reserve Bank of India has raised the repo rate by a cumulative 75 basis points to 6.00% in response to persistent inflation pressures. Borrowers should anticipate higher EMIs across home, auto, and personal loan segments as lenders pass on the transmission.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Supreme Court Directs Banks to Revise Pension Rates Using RBI Staff Formula",
-      "summary": "In a major victory for retired bank personnel, the Supreme Court has ordered banks to align retiree pension structures with the RBI formula. This will result in higher monthly payouts and back arrears.",
-      "desk": "Tax & Wealth Desk",
-      "sentiment": "Policy Shift"
-    },
-    {
-      "title": "MCX Gold and Silver Slide Sharply on US Fed Signals and Stronger Dollar",
-      "summary": "Precious metals experienced steep declines with gold falling roughly 2% and silver dropping over 5% weekly. Investors should prepare for near-term volatility driven by elevated global yields.",
+      "title": "Precious Metals Slide as US Dollar Secures Best Year in a Decade",
+      "summary": "MCX gold fell 2% and silver dropped over 5% weekly following hawkish US Federal Reserve rate hike signals and a stronger dollar. Retail investors should prepare for near-term volatility and higher opportunity costs in precious metal allocations.",
       "desk": "Markets Desk",
       "sentiment": "Bearish"
+    },
+    {
+      "title": "Supreme Court Orders Banks to Revise Retiree Pensions",
+      "summary": "The Supreme Court has directed commercial banks to recalculate and revise pension structures for retirees using the established RBI staff formula. Beneficiaries can expect positive monthly cash flow revisions and arrears payouts upon compliance.",
+      "desk": "Tax & Wealth Desk",
+      "sentiment": "Policy Shift"
     }
   ]
 }

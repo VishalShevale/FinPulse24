@@ -4,11 +4,99 @@
   "desk": "Tax & Wealth Desk",
   "desk_id": "tax-wealth-desk",
   "description": "Budgeting, emergency funds, UPI & payment rules, household savings rate, and everyday money decisions.",
-  "updated_at": "2026-12-31T20:38:58Z",
-  "generated_at": "2026-12-31T20:38:58Z",
+  "updated_at": "2027-01-01T08:42:46Z",
+  "generated_at": "2027-01-01T08:42:46Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 22,
+  "article_count": 23,
   "articles": [
+    {
+      "slug": "small-savings-rates-january-march-2027-ppf-stays-at-7-2027-01-01",
+      "category_slug": "personal-finance",
+      "edition": "Morning, 01 Jan 2027",
+      "headline": "Small Savings Rates January-March 2027: PPF Stays at 7.1% Alongside SCSS and Sukanya Samriddhi",
+      "meta_title": "Small Savings Rates Jan-Mar 2027: PPF & SCSS Unchanged",
+      "meta_description": "The Ministry of Finance has retained interest rates on all small savings schemes for the January-March 2027 quarter.",
+      "primary_keyword": "small savings rates January-March 2027",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/money/personal-finance/small-savings-rates-january-march-2027-ppf-stays-at-7-1-scss-and-sukanya-samriddhi-offer-8-2-returns-to-investors-11798785998557.html",
+      "published_at": "2027-01-01T07:03:08Z",
+      "sentiment": "Neutral",
+      "reading_time_mins": 3,
+      "tldr": [
+        "The Ministry of Finance has retained interest rates on all small savings schemes for the January-March 2027 quarter.",
+        "Prominent options including PPF, SCSS, and Sukanya Samriddhi maintain their previous return levels for millions of depositors.",
+        "Rates remain steady despite rising retail inflation and intensified competition from bank fixed deposits."
+      ],
+      "intro": "The central government has officially retained interest rates on all small savings schemes for the January-March 2027 quarter, ensuring continuity and predictability for millions of depositors across the nation. Announced by the Finance Ministry on December 31, 2026, this decision extends the existing status quo for another three months. Savers relying on prominent instruments such as the Public Provident Fund (PPF), Senior Citizen Savings Scheme (SCSS), and Sukanya Samriddhi Account (SSA) will continue to earn the same returns as in previous quarters, navigating an economic backdrop marked by rising retail inflation and accelerating competition for bank fixed deposits.",
+      "sections": [
+        {
+          "id": "government-retains-status-quo-for-january-march-2027-quarter",
+          "heading": "Government Retains Status Quo for January-March 2027 Quarter",
+          "paragraphs": [
+            "The decision to keep small savings interest rates unchanged for the first quarter of 2027 provides a measure of stability for household savings. Released on December 31, 2026, the Ministry of Finance notification preserves the return structures across the entire spectrum of government-backed savings instruments.",
+            "For millions of retail investors, this continuity eliminates the uncertainty typically associated with quarterly rate reviews. By maintaining the status quo, the administration prioritizes predictable income generation for ordinary savers over immediate adjustments to shifting macroeconomic gauges."
+          ],
+          "bullets": [
+            "Announcement issued by the Finance Ministry on December 31, 2026.",
+            "Applies across all small savings schemes for the January-March 2027 period.",
+            "Ensures complete return predictability for depositors."
+          ]
+        },
+        {
+          "id": "key-small-savings-scheme-interest-rates-at-a-glance",
+          "heading": "Key Small Savings Scheme Interest Rates at a Glance",
+          "paragraphs": [
+            "With the status quo extended, prominent small savings options continue to offer their established yields. Depositors utilizing long-term wealth accumulation tools and retirement-focused schemes will see no alteration in their quarterly accruals.",
+            "The table below details the active interest rates for the prominent small savings schemes maintained for the January-March 2027 quarter."
+          ],
+          "table": {
+            "headers": [
+              "Small Savings Scheme",
+              "Interest Rate for Jan-Mar 2027"
+            ],
+            "rows": [
+              [
+                "Public Provident Fund (PPF)",
+                "7.1%"
+              ],
+              [
+                "Senior Citizen Savings Scheme (SCSS)",
+                "8.2%"
+              ],
+              [
+                "Sukanya Samriddhi Account (SSA)",
+                "8.2%"
+              ],
+              [
+                "National Savings Certificate (NSC)",
+                "Unchanged"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "economic-context-inflation-bank-fds-and-g-sec-benchmarks",
+          "heading": "Economic Context: Inflation, Bank FDs, and G-Sec Benchmarks",
+          "paragraphs": [
+            "The decision to freeze interest rates comes despite notable external financial pressures. Over the preceding months, the broader economy has contended with rising retail inflation alongside rapidly increasing competition for capital from bank fixed deposits. Commercial lenders have frequently adjusted deposit rates to attract liquidity, putting pressure on government-managed yields.",
+            "Despite these competitive market forces, small savings rates are fundamentally benchmarked against government securities (G-Secs) of comparable maturities. This structural indexing dictates how adjustments are theoretically calculated, even when authorities choose to exercise discretionary status quo extensions."
+          ]
+        },
+        {
+          "id": "a-three-year-stagnation-looking-back-at-the-last-rate-revision",
+          "heading": "A Three-Year Stagnation: Looking Back at the Last Rate Revision",
+          "paragraphs": [
+            "The extension of current rates underscores a prolonged period of policy stability. The last active revision in small savings interest rates occurred back in December 2023—about three years prior to the current notification.",
+            "During that December 2023 adjustment, the government raised the Sukanya Samriddhi Account rate from 8% to 8.2% and increased the three-year time deposit rate from 7% to 7.1%. Since then, subsequent quarterly reviews have consistently left these established return parameters untouched."
+          ],
+          "bullets": [
+            "Last substantive revision took place in December 2023.",
+            "Sukanya Samriddhi previously climbed from 8% to 8.2%.",
+            "Three-year time deposit previously moved from 7% to 7.1%."
+          ]
+        }
+      ]
+    },
     {
       "slug": "section-87a-tax-rebate-on-short-term-capital-gains-what-2027-01-01",
       "category_slug": "personal-finance",
