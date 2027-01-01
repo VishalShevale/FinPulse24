@@ -4,11 +4,96 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
-  "updated_at": "2026-12-31T08:12:23Z",
-  "generated_at": "2026-12-31T08:12:23Z",
+  "updated_at": "2027-01-01T20:58:24Z",
+  "generated_at": "2027-01-01T20:58:24Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 21,
+  "article_count": 22,
   "articles": [
+    {
+      "slug": "procmart-secures-rs-50-crore-in-equity-and-debt-to-2027-01-02",
+      "category_slug": "business-finance",
+      "edition": "Morning, 02 Jan 2027",
+      "headline": "ProcMart Secures Rs 50 Crore in Equity and Debt to Scale B2B Procurement Operations",
+      "meta_title": "ProcMart Secures Rs 50 Cr Funding: Valuation & Shareholding",
+      "meta_description": "B2B procurement marketplace ProcMart raised Rs 50 crore ($5.3 million) through a mix of equity and debt financing from existing investors.",
+      "primary_keyword": "ProcMart funding",
+      "source_name": "Indian Retailer",
+      "source_url": "https://www.indianretailer.com/news/funding-alert-procmart-secures-rs-53-mn-funding-existing-investors",
+      "published_at": "2027-01-01T17:48:45Z",
+      "sentiment": "Bullish",
+      "reading_time_mins": 3,
+      "tldr": [
+        "B2B procurement marketplace ProcMart raised Rs 50 crore ($5.3 million) through a mix of equity and debt financing from existing investors.",
+        "The capital infusion increased the company's post-money valuation by 35.7 percent to reach Rs 1,235 crore.",
+        "Founder Anish Popli holds a 27.78 percent stake, while Sixth Sense Ventures remains the largest external shareholder."
+      ],
+      "intro": "B2B procurement marketplace ProcMart has secured Rs 50 crore, approximately $5.3 million, through a strategic combination of equity and debt financing from its existing institutional backers, Fundamentum and Alteria Capital. This capital infusion demonstrates continued investor confidence in supply chain management and indirect procurement solutions. Following the transaction, ProcMart's post-money valuation expanded by 35.7 percent to Rs 1,235 crore, reflecting strong growth compared to its previous valuation of Rs 910 crore. Founded in 2015 by Anish Popli, the company leverages its technology platform to help enterprises streamline their procurement processes. This financial news explainer breaks down the exact structure of the transaction, the valuation metrics, and the updated cap table distribution.",
+      "sections": [
+        {
+          "id": "breakdown-of-the-funding-structure-equity-and-debt-allocation",
+          "heading": "Breakdown of the Funding Structure: Equity and Debt Allocation",
+          "paragraphs": [
+            "ProcMart structured its Rs 50 crore financing round by utilizing both equity and debt instruments to balance capitalization and minimize immediate equity dilution. The company's board approved the allotment of Series B1 compulsorily convertible preference shares alongside non-convertible debentures to secure capital from distinct financial backers.",
+            "Fundamentum led the equity component by committing Rs 35 crore. This portion involved issuing 3,617 Series B1 compulsorily convertible preference shares at an issue price of Rs 96,776 per share. In a separate transaction, Alteria Capital provided Rs 15 crore in debt financing through the issuance of 1,500 non-convertible debentures, each carrying a face value of Rs 1 lakh. This dual-instrument strategy allows the B2B marketplace to finance its operational expansion efficiently."
+          ],
+          "table": {
+            "headers": [
+              "Investor",
+              "Instrument Type",
+              "Capital Allocated",
+              "Security Details"
+            ],
+            "rows": [
+              [
+                "Fundamentum",
+                "Equity",
+                "Rs 35 crore",
+                "3,617 Series B1 CCPS at Rs 96,776 per share"
+              ],
+              [
+                "Alteria Capital",
+                "Debt",
+                "Rs 15 crore",
+                "1,500 NCDs at Rs 1 lakh face value each"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "valuation-growth-and-financial-momentum",
+          "heading": "Valuation Growth and Financial Momentum",
+          "paragraphs": [
+            "The latest capital infusion generated a substantial increase in ProcMart's enterprise valuation, signaling robust market demand for B2B supply chain solutions. The company's post-money valuation climbed to Rs 1,235 crore following the latest share allotments.",
+            "This represents a 35.7 percent valuation increase compared to its previous funding round, where the company was valued at Rs 910 crore. Such growth indicates that enterprise adoption of indirect procurement platforms is accelerating, validating the operational model established by the company a decade ago."
+          ]
+        },
+        {
+          "id": "updated-shareholding-pattern-and-cap-table-dynamics",
+          "heading": "Updated Shareholding Pattern and Cap Table Dynamics",
+          "paragraphs": [
+            "Following the issuance of new preference shares and debt instruments, ProcMart's cap table reflects a diverse mix of founder ownership, institutional investors, and employee stock options. Founder Anish Popli retains the largest individual stake in the enterprise.",
+            "Anish Popli holds a 27.78 percent stake in the company. Among external institutional investors, Sixth Sense Ventures remains the largest shareholder with a 22.27 percent holding. Fundamentum follows with 13.95 percent, IndiaMART holds 12.70 percent, Edelweiss Discovery Fund maintains 9.33 percent, and Paramark Ventures accounts for 6.22 percent. Additionally, the employee stock ownership plan pool comprises the remaining 5.98 percent of the company."
+          ],
+          "bullets": [
+            "Anish Popli (Founder): 27.78%",
+            "Sixth Sense Ventures: 22.27%",
+            "Fundamentum: 13.95%",
+            "IndiaMART: 12.70%",
+            "Edelweiss Discovery Fund: 9.33%",
+            "Paramark Ventures: 6.22%",
+            "ESOP Pool: 5.98%"
+          ]
+        },
+        {
+          "id": "company-background-and-market-positioning-in-b2b-procurement",
+          "heading": "Company Background and Market Positioning in B2B Procurement",
+          "paragraphs": [
+            "Established in 2015, ProcMart operates as a specialized B2B procurement marketplace designed to address inefficiencies in supply chain management and indirect procurement. Enterprises often struggle with fragmented vendor networks and complex purchasing workflows for non-core goods and services.",
+            "ProcMart resolves these operational challenges by deploying a proprietary technology platform that enables businesses to streamline their procurement lifecycle. By automating transactions and centralizing vendor management, the platform helps enterprises reduce administrative overhead. The fresh capital raised from Fundamentum and Alteria Capital will support the continued scaling of these technological infrastructure capabilities."
+          ]
+        }
+      ]
+    },
     {
       "slug": "infosys-gratuity-policy-2027-how-new-labor-code-alignment-changes-2026-12-31",
       "category_slug": "business-finance",
