@@ -4,11 +4,109 @@
   "desk": "Tools Desk",
   "desk_id": "tools-desk",
   "description": "Startup funding, VC/PE deal flow, MSME credit guarantees, GST compliance, working capital, and unit economics.",
-  "updated_at": "2027-01-01T20:58:24Z",
-  "generated_at": "2027-01-01T20:58:24Z",
+  "updated_at": "2027-01-02T08:01:19Z",
+  "generated_at": "2027-01-02T08:01:19Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 22,
+  "article_count": 23,
   "articles": [
+    {
+      "slug": "byd-logs-weakest-sales-growth-in-six-years-amid-china-2027-01-02",
+      "category_slug": "business-finance",
+      "edition": "Morning, 02 Jan 2027",
+      "headline": "BYD Logs Weakest Sales Growth in Six Years Amid China EV Price War",
+      "meta_title": "BYD 2026 Sales Growth Slows Amid China EV Price War",
+      "meta_description": "BYD recorded its slowest global sales growth in six years during 2026, totaling 4.6 million vehicles with minimal year-over-year gains.",
+      "primary_keyword": "BYD sales growth 2026",
+      "source_name": "mint",
+      "source_url": "https://www.livemint.com/companies/news/byd-logs-weakest-sales-growth-in-6-years-as-china-ev-price-war-intensifies-overseas-expansion-slows-11798858131955.html",
+      "published_at": "2027-01-02T03:17:46Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 4,
+      "tldr": [
+        "BYD recorded its slowest global sales growth in six years during 2026, totaling 4.6 million vehicles with minimal year-over-year gains.",
+        "Export growth nearly halved to 76.5% amid intensifying international competition and rising regulatory trade barriers.",
+        "A newly signed US law bans Chinese cars through at least 2042, prompting BYD to accelerate local manufacturing expansion in Europe."
+      ],
+      "intro": "Chinese electric vehicle maker BYD recorded its weakest global sales growth in six years in 2026, selling 4.6 million vehicles. The annual figure was little changed from a year earlier as intensifying competition in its domestic market and slowing overseas expansion weighed heavily on overall growth. Although the world's top electric vehicle manufacturer experienced a late-year acceleration in December, the rebound proved insufficient to lift full-year expansion past the previous year's 7.7% pace. As domestic margins compress and regulatory walls rise across major Western economies, the automaker faces a critical operational inflection point.",
+      "sections": [
+        {
+          "id": "domestic-price-wars-and-decelerating-export-momentum",
+          "heading": "Domestic Price Wars and Decelerating Export Momentum",
+          "paragraphs": [
+            "The primary drag on performance stemmed from a fierce domestic price war within China. As local automakers aggressively cut retail prices to capture market share in a saturated domestic environment, profit margins and volume growth across the board came under intense pressure. To offset these home-market challenges, major Chinese EV producers have increasingly turned to international markets.",
+            "However, BYD's export growth also decelerated sharply. Export expansion almost halved to 76.5% in 2026, down significantly from 150.7% a year earlier. This slowdown highlights the mounting challenges facing the company's overseas expansion strategy as a broader export push by multiple Chinese automakers intensifies international competition and triggers protectionist responses abroad."
+          ],
+          "bullets": [
+            "Full-year 2026 global volume reached 4.6 million units.",
+            "Export growth dropped to 76.5% from 150.7% year-over-year.",
+            "Domestic price pressures compressed traditional volume gains."
+          ],
+          "table": {
+            "headers": [
+              "Performance Metric",
+              "2025 Result",
+              "2026 Result"
+            ],
+            "rows": [
+              [
+                "Full-Year Global Sales",
+                "7.7% Growth",
+                "Flat / Weakest in 6 Years (4.6M units)"
+              ],
+              [
+                "Export Growth Rate",
+                "150.7%",
+                "76.5%"
+              ],
+              [
+                "December Monthly Volume",
+                "Baseline",
+                "483,860 units (Up 15.1% YoY)"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "december-sales-rebound-and-volume-metrics",
+          "heading": "December Sales Rebound and Volume Metrics",
+          "paragraphs": [
+            "Despite the broader annual slowdown, corporate filings revealed a notable volume recovery in the final month of the year. BYD sold 483,860 vehicles in December, representing a 15.1% increase compared to the same period a year earlier. This performance marked a sharp acceleration from the modest 4.2% increase recorded in November.",
+            "Reuters calculations based on company disclosures confirmed the late-year surge. While the December rebound demonstrated resilient consumer demand and effective year-end promotional execution, it arrived too late in the fiscal calendar to reverse the sluggish momentum accumulated during the first three quarters of 2026."
+          ],
+          "bullets": [
+            "December sales totaled 483,860 vehicles.",
+            "Year-over-year monthly growth reached 15.1%.",
+            "Performance accelerated from November's 4.2% increase."
+          ]
+        },
+        {
+          "id": "regulatory-headwinds-and-the-us-market-ban-through-2042",
+          "heading": "Regulatory Headwinds and the US Market Ban Through 2042",
+          "paragraphs": [
+            "External policy barriers continue to threaten a vital engine of long-term growth for Chinese automotive exporters. The industry faced another major legislative setback after United States President Donald Trump signed into law a bill banning Chinese cars from sale in the world's most profitable auto market until at least 2042.",
+            "This statutory restriction effectively locks Chinese electric vehicle manufacturers out of the United States for over a decade and a half. Coupled with emerging trade barriers in other key regions, the North American exclusion forces firms like BYD to recalibrate their international distribution and capital expenditure strategies away from the Western hemisphere."
+          ],
+          "bullets": [
+            "US federal legislation bans Chinese cars through 2042.",
+            "Restriction isolates the world's most profitable auto market.",
+            "Trade barriers increase the risk profile of global expansion."
+          ]
+        },
+        {
+          "id": "strategic-pivots-localized-manufacturing-and-european-expansion",
+          "heading": "Strategic Pivots: Localized Manufacturing and European Expansion",
+          "paragraphs": [
+            "To navigate the shifting global trade environment and maintain international market share, BYD is actively working to establish localized production hubs. The company has confirmed plans to expand its manufacturing footprint directly inside Europe, allowing it to bypass import tariffs and prepare for anticipated European Union local-content rules.",
+            "Establishing domestic European assembly plants represents a necessary evolution for the automaker. By localizing supply chains and production facilities within target consumer zones, BYD aims to insulate its export-dependent business model from sudden geopolitical shifts, cross-border tariff escalations, and regional protectionist policies."
+          ],
+          "bullets": [
+            "Manufacturing footprint expansion targeted in Europe.",
+            "Strategy designed to navigate evolving EU trade rules.",
+            "Localized assembly mitigates cross-border tariff risks."
+          ]
+        }
+      ]
+    },
     {
       "slug": "procmart-secures-rs-50-crore-in-equity-and-debt-to-2027-01-02",
       "category_slug": "business-finance",

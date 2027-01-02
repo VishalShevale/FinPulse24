@@ -4,11 +4,109 @@
   "desk": "Markets Desk",
   "desk_id": "markets-desk",
   "description": "Nifty 50, Sensex, corporate earnings, IPOs, FII/DII flows, and global equity market moves.",
-  "updated_at": "2026-12-31T20:38:58Z",
-  "generated_at": "2026-12-31T20:38:58Z",
+  "updated_at": "2027-01-02T08:01:19Z",
+  "generated_at": "2027-01-02T08:01:19Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
-  "article_count": 25,
+  "article_count": 26,
   "articles": [
+    {
+      "slug": "how-us-iran-military-escalation-and-90-oil-threaten-nifty-2027-01-02",
+      "category_slug": "stock-market",
+      "edition": "Morning, 02 Jan 2027",
+      "headline": "How US-Iran Military Escalation and $90 Oil Threaten Nifty Bulls",
+      "meta_title": "US-Iran Tensions & Nifty: Oil Spikes Threaten Indian",
+      "meta_description": "Fresh US and Israeli joint military strikes against Iran have pushed crude oil prices past the $90-per-barrel mark.",
+      "primary_keyword": "US-Iran tensions Nifty impact",
+      "source_name": "The Economic Times",
+      "source_url": "https://m.economictimes.com/markets/stocks/news/will-escalating-us-iran-tensions-knock-nifty-bulls-off-balance-heres-what-analysts-say/articleshow/137242463.cms",
+      "published_at": "2027-01-02T07:42:29Z",
+      "sentiment": "Bearish",
+      "reading_time_mins": 4,
+      "tldr": [
+        "Fresh US and Israeli joint military strikes against Iran have pushed crude oil prices past the $90-per-barrel mark.",
+        "Higher energy costs threaten India's import bill, inflation outlook, and corporate earnings.",
+        "Market analysts warn that sustained geopolitical uncertainty could trigger foreign institutional selling on Dalal Street."
+      ],
+      "intro": "Fresh geopolitical shocks in the Middle East have sent immediate ripples across global financial markets, testing the resilience of domestic equities. As the Markets Desk at FinPulse24 monitors developments, investors on Dalal Street are recalibrating their risk exposure following a sharp escalation in hostilities between the United States and Iran. With energy markets reacting violently to renewed military action, benchmark indices face mounting pressure. Analysts warn that a sustained crude oil rally, coupled with heightened geopolitical uncertainty, could weigh heavily on investor sentiment and prompt foreign portfolio investors to turn cautious, raising the concrete risk of fresh selling in Indian equities.",
+      "sections": [
+        {
+          "id": "how-us-iran-military-escalation-and-90-oil-threaten-nifty-bulls",
+          "heading": "How US-Iran Military Escalation and $90 Oil Threaten Nifty Bulls",
+          "paragraphs": [
+            "The latest volatility on Dalal Street follows a dramatic escalation in the Middle East after US President Donald Trump announced that the United States and Israel had launched fresh joint military strikes against Iran. This decisive military action escalated the long-simmering conflict and immediately renewed deep concerns over global energy supplies and maritime trade routes in the region.",
+            "Energy markets reacted swiftly to the news. Crude oil prices surged by more than 7% in a single session, decisively crossing the psychological and critical $90-per-barrel mark. For Indian equity markets, which had enjoyed robust momentum, this sudden energy shock threatens to knock Nifty bulls off balance as traders reevaluate macroeconomic assumptions for the year."
+          ],
+          "bullets": [
+            "US and Israel launch fresh joint military strikes against Iran.",
+            "Crude oil prices surge more than 7% past $90 per barrel.",
+            "Renewed global supply concerns spark immediate risk-off sentiment."
+          ]
+        },
+        {
+          "id": "why-crude-oil-spikes-hit-indias-macroeconomic-fundamentals-hard",
+          "heading": "Why Crude Oil Spikes Hit India’s Macroeconomic Fundamentals Hard",
+          "paragraphs": [
+            "The primary transmission channel from geopolitical conflict to the Indian stock market is through energy imports. Given India's heavy structural dependence on imported crude oil to meet domestic energy demands, any sharp and sustained increase in energy costs carries immediate macroeconomic repercussions.",
+            "A prolonged rise in crude oil prices directly expands India's national import bill, complicates the central bank's inflation management outlook, and creates severe margin pressure for domestic manufacturing and consumer-facing corporations. When operating costs rise across sectors due to expensive fuel and raw materials, corporate earnings forecasts are inevitably downgraded, removing a fundamental pillar of equity valuation support."
+          ],
+          "bullets": [
+            "High structural dependence on imported crude oil.",
+            "Direct expansion of the national import bill.",
+            "Upward pressure on domestic inflation and corporate operating costs."
+          ],
+          "table": {
+            "headers": [
+              "Macroeconomic Factor",
+              "Direct Impact of $90+ Crude Oil",
+              "Implication for Equities"
+            ],
+            "rows": [
+              [
+                "Import Bill",
+                "Expands significantly due to higher unit costs",
+                "Widens current account deficit pressures"
+              ],
+              [
+                "Inflation Outlook",
+                "Drives up transportation and manufacturing expenses",
+                "Limits room for monetary policy easing"
+              ],
+              [
+                "Corporate Earnings",
+                "Compresses operating margins across sectors",
+                "Triggers downward revisions in valuations"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "foreign-investor-sentiment-and-the-risk-of-fresh-selling-on-dalal-street",
+          "heading": "Foreign Investor Sentiment and the Risk of Fresh Selling on Dalal Street",
+          "paragraphs": [
+            "Beyond domestic fundamentals, market sentiment remains highly sensitive to institutional capital flows. Foreign portfolio investors have historically exhibited a low tolerance for sustained geopolitical instability, frequently rotating capital out of emerging market equities like Indian securities during periods of heightened global risk.",
+            "Market analysts warn that if the conflict remains unresolved or intensifies further, foreign institutional investors are likely to turn increasingly cautious. This shift in institutional behavior raises the distinct risk of fresh, sustained selling pressure on Dalal Street, potentially reversing recent gains and testing key technical support levels for the Nifty benchmark."
+          ],
+          "bullets": [
+            "Institutional capital sensitive to global geopolitical shocks.",
+            "Risk-off rotation away from emerging market equities.",
+            "Heightened vulnerability to sudden foreign portfolio outflows."
+          ]
+        },
+        {
+          "id": "analyst-outlook-what-prolonged-conflict-means-for-market-stability",
+          "heading": "Analyst Outlook: What Prolonged Conflict Means for Market Stability",
+          "paragraphs": [
+            "Navigating the current market environment requires a clear distinction between a short-term geopolitical flare-up and a prolonged military campaign. Financial experts emphasize that the ultimate trajectory of Indian equities depends heavily on the duration of the supply disruption and whether oil prices remain elevated above the $90 threshold.",
+            "G Chokkalingam, founder and head of research at Equinomics Research, along with other prominent market analysts, has cautioned that a prolonged or further escalation of the US-Iran conflict could intensify selling pressure on Dalal Street. As market participants monitor diplomatic channels and energy inventories, risk management and capital preservation have become paramount for investors navigating these uncertain conditions."
+          ],
+          "bullets": [
+            "Distinction required between short-term shocks and prolonged conflict.",
+            "Expert warnings from Equinomics Research regarding sustained selling pressure.",
+            "Heightened focus on risk management and energy price tracking."
+          ]
+        }
+      ]
+    },
     {
       "slug": "dollar-posts-best-year-in-a-decade-as-hawkish-fed-2027-01-01",
       "category_slug": "stock-market",

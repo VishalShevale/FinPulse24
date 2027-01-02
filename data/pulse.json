@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-01T20:58:24Z",
+  "generated_at": "2027-01-02T08:01:19Z",
   "provider_used": "gemini:gemini-3.5-flash-lite",
   "categories_covered": 24,
-  "total_articles": 158,
-  "headline": "RBI Repo Rate Climbs to 6.00% Amid Inflation Pressures While Precious Metals Drop and Supreme Court Orders Bank Pension Overhauls",
+  "total_articles": 160,
+  "headline": "Macro Pulse: RBI sets Repo Rate to 6.00% amid inflation, while Supreme Court mandates bank pension revisions.",
   "key_metrics": [
     {
       "label": "Repo Rate",
@@ -11,37 +11,37 @@
       "delta": "+75 bps · Jan 2027"
     },
     {
+      "label": "PPF Rate",
+      "value": "7.10%",
+      "delta": "Unchanged Q4"
+    },
+    {
       "label": "Home Loan Rates",
       "value": "8.35%–8.85%",
-      "delta": "Steady"
+      "delta": "Stable"
     },
     {
-      "label": "PPF Interest Rate",
-      "value": "7.1%",
-      "delta": "Unchanged"
-    },
-    {
-      "label": "MCX Gold Drop",
-      "value": "2%",
-      "delta": "Weekly"
+      "label": "PNB Deal Value",
+      "value": "₹176 Cr",
+      "delta": "Data Leak"
     }
   ],
   "key_takeaways": [
     {
-      "title": "RBI Raises Repo Rate to 6.00% Amid Rising Inflation Pressures",
-      "summary": "The central bank delivered a cumulative 75 basis point repo rate hike to 6.00%, impacting borrowing costs for retail consumers and businesses. Borrowers should anticipate higher interest rates on home, auto, and personal loans as banks pass on the increase.",
+      "title": "RBI Delivers Cumulative 75 Basis Point Repo Rate Hike to 6.00%",
+      "summary": "The central bank has raised the repo rate to 6.00% to combat persistent inflation pressures. Borrowers should anticipate increased interest rates across home, auto, and personal loan segments as lenders transmit the policy shift.",
       "desk": "Macro & Banking Desk",
       "sentiment": "Policy Shift"
     },
     {
-      "title": "Supreme Court Directs Banks to Revise Retiree Pensions Using RBI Formula",
-      "summary": "In a major victory for retired bank employees, the Supreme Court has ordered banks to align pension structures with the RBI staff formula. Beneficiaries can expect positive revisions in monthly payouts and potential arrears.",
+      "title": "Supreme Court Directs Banks to Revise Pension Calculations Using RBI Staff Formula",
+      "summary": "In a major relief for retired personnel, the Supreme Court has ordered banks to align pension structures with the official RBI staff formula. This will trigger upward revisions in monthly payouts and deliver overdue financial arrears.",
       "desk": "Tax & Wealth Desk",
-      "sentiment": "Policy Shift"
+      "sentiment": "Bullish"
     },
     {
-      "title": "Precious Metals Plunge as US Dollar Surges on Fed Rate Hike Signals",
-      "summary": "MCX gold dropped roughly 2% and silver plunged over 5% as a hawkish US Federal Reserve signalled further rate hikes and the dollar posted strong gains. Retail investors holding precious metals should prepare for near-term volatility.",
+      "title": "MCX Gold Drops 2% and Silver Plunges 5% on US Federal Reserve Rate Signals",
+      "summary": "Precious metals experienced sharp weekly declines as strong US yields and Federal Reserve rate hike signals boosted the dollar. Retail investors should brace for near-term volatility and reassess commodity allocations.",
       "desk": "Markets Desk",
       "sentiment": "Bearish"
     }
